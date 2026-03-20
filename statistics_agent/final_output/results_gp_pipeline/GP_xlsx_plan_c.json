@@ -1,0 +1,144 @@
+{
+  "profile_id": "GP_xlsx_plan_c",
+  "layouts": [
+    {
+      "name": "page1_summary",
+      "page_scope": {
+        "pages": [
+          1
+        ]
+      },
+      "fields": {
+        "date_from": {
+          "anchor": {
+            "words": [
+              "Date:",
+              "2025.12.30"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              200,
+              400
+            ]
+          },
+          "validate": {
+            "regex": "^\\d{4}.\\d{2}.\\d{2}$"
+          }
+        },
+        "po_number": {
+          "anchor": {
+            "words": [
+              "PO",
+              "NO."
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              150,
+              300
+            ]
+          },
+          "validate": {
+            "regex": "^\\d{6}$"
+          }
+        },
+        "invoice_number": {
+          "anchor": {
+            "words": [
+              "INV",
+              "NO."
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              200,
+              400
+            ]
+          },
+          "validate": {
+            "regex": "^GP-\\d{3}/\\d{4}$"
+          }
+        },
+        "total_amount": {
+          "anchor": {
+            "words": [
+              "TOTAL"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              300,
+              600
+            ]
+          },
+          "validate": {
+            "regex": "^\\d{6}.\\d{2}$"
+          }
+        }
+      },
+      "records": [
+        {
+          "header_anchor": {
+            "words": [
+              "PO",
+              "#",
+              "Item",
+              "#",
+              "Item",
+              "Description"
+            ]
+          },
+          "columns": [
+            {
+              "name": "po_number",
+              "x_range": [
+                100,
+                200
+              ]
+            },
+            {
+              "name": "item_number",
+              "x_range": [
+                250,
+                350
+              ]
+            },
+            {
+              "name": "description",
+              "x_range": [
+                400,
+                600
+              ]
+            },
+            {
+              "name": "quantity",
+              "x_range": [
+                650,
+                750
+              ]
+            },
+            {
+              "name": "unit_price",
+              "x_range": [
+                800,
+                900
+              ]
+            },
+            {
+              "name": "amount",
+              "x_range": [
+                950,
+                1050
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

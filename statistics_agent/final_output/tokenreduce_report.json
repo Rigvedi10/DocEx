@@ -1,0 +1,122 @@
+[
+  {
+    "strategy": "A",
+    "version": "original",
+    "prompt_chars": 25243,
+    "prompt_tokens": 7169,
+    "completion_tokens": 1418,
+    "llm_elapsed_s": 4.32,
+    "matched": 2,
+    "total": 8
+  },
+  {
+    "strategy": "A",
+    "version": "reduced",
+    "prompt_chars": 12791,
+    "prompt_tokens": 3579,
+    "completion_tokens": 1360,
+    "llm_elapsed_s": 3.71,
+    "matched": 2,
+    "total": 8
+  },
+  {
+    "strategy": "B",
+    "version": "original",
+    "prompt_chars": 25391,
+    "prompt_tokens": 7202,
+    "completion_tokens": 972,
+    "llm_elapsed_s": 3.45,
+    "matched": 0,
+    "total": 8
+  },
+  {
+    "strategy": "B",
+    "version": "reduced",
+    "prompt_chars": 12939,
+    "prompt_tokens": 3612,
+    "completion_tokens": 1354,
+    "llm_elapsed_s": 3.83,
+    "matched": 0,
+    "total": 8
+  },
+  {
+    "strategy": "C",
+    "version": "original",
+    "prompt_chars": 25424,
+    "prompt_tokens": 7204,
+    "completion_tokens": 1420,
+    "llm_elapsed_s": 4.42,
+    "matched": 0,
+    "total": 8
+  },
+  {
+    "strategy": "C",
+    "version": "reduced",
+    "prompt_chars": 12972,
+    "prompt_tokens": 3614,
+    "completion_tokens": 1457,
+    "llm_elapsed_s": 3.94,
+    "matched": 0,
+    "total": 8
+  },
+  {
+    "strategy": "D",
+    "version": "original",
+    "prompt_chars": 26208,
+    "prompt_tokens": 7391,
+    "completion_tokens": 1177,
+    "llm_elapsed_s": 3.73,
+    "matched": 0,
+    "total": 8
+  },
+  {
+    "strategy": "D",
+    "version": "reduced",
+    "prompt_chars": 13756,
+    "prompt_tokens": 3801,
+    "completion_tokens": 1118,
+    "llm_elapsed_s": 3.31,
+    "matched": 2,
+    "total": 8
+  },
+  {
+    "strategy": "E",
+    "version": "original",
+    "prompt_chars": 26318,
+    "prompt_tokens": 7396,
+    "completion_tokens": 828,
+    "llm_elapsed_s": 3.59,
+    "matched": 0,
+    "total": 8
+  },
+  {
+    "strategy": "E",
+    "version": "reduced",
+    "prompt_chars": 13866,
+    "prompt_tokens": 3806,
+    "completion_tokens": 1694,
+    "llm_elapsed_s": 4.04,
+    "matched": 0,
+    "total": 8
+  },
+  {
+    "strategy": "F",
+    "version": "original",
+    "prompt_chars": 26265,
+    "prompt_tokens": 7429,
+    "completion_tokens": 873,
+    "llm_elapsed_s": 3.18,
+    "matched": 0,
+    "total": 8
+  },
+  {
+    "strategy": "F",
+    "version": "reduced",
+    "prompt_chars": 13813,
+    "prompt_tokens": 3839,
+    "completion_tokens": 1055,
+    "llm_elapsed_s": 3.29,
+    "matched": 0,
+    "total": 8
+  }
+]

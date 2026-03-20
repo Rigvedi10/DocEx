@@ -1,0 +1,39 @@
+{
+  "profile_id": "chunkedplusa_verify",
+  "layouts": [
+    {
+      "name": "summary_bill_number_layout",
+      "page_scope": {
+        "pages": [
+          1
+        ]
+      },
+      "fields": {
+        "summary_bill_number": {
+          "anchor": {
+            "words": [
+              "NO."
+            ],
+            "x_range": [
+              638,
+              656
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_below_anchor",
+            "x_range": [
+              643,
+              730
+            ],
+            "y_tolerance": 10,
+            "max_words_right": 5
+          },
+          "validate": {
+            "regex": "^NO.:YAX\\d{7}$"
+          }
+        }
+      }
+    }
+  ]
+}

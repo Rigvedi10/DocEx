@@ -1,0 +1,37 @@
+```json
+{
+  "name": "date_from_layout",
+  "page_scope": {
+    "pages": [
+      1
+    ]
+  },
+  "fields": {
+    "date_from": {
+      "anchor": {
+        "words": [
+          "Date:2025.12.30"
+        ],
+        "x_range": [
+          630,
+          730
+        ],
+        "any_y": true
+      },
+      "pick": {
+        "type": "first_match_right_of_anchor",
+        "x_range": [
+          730,
+          780
+        ],
+        "y_tolerance": 6,
+        "max_words_right": 2
+      },
+      "validate": {
+        "regex": "^\\d{4}.\\d{2}.\\d{2}$"
+      }
+    }
+  },
+  "records": {}
+}
+```

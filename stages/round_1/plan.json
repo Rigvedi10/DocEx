@@ -1,0 +1,707 @@
+{
+  "profile_id": "grainger_summary_bill_v5",
+  "_comments": {
+    "coordinate_system": "x1,y1,x2,y2 in pixels at 200 DPI on 2198px wide Letter page. words[i] and boxes[i] are parallel arrays. All x-ranges and y-tolerances are calibrated from the actual token bounding boxes of this template.",
+    "key_principle": "Every field pick uses spatial zones (x_range + y_below_anchor) not flat word scanning. This prevents false matches when the same word/number appears multiple times on a page.",
+    "row_grouping": "Words within 5px y-overlap are considered the same row. Rows are sorted top-to-bottom by y1. Within a row words are sorted left-to-right by x1.",
+    "page_image_width_px": 2198,
+    "dpi": 200,
+    "y_row_tolerance_px": 5
+  },
+  "layouts": [
+    {
+      "name": "page1_summary",
+      "page_scope": {
+        "pages": [
+          1
+        ]
+      },
+      "fields": {
+        "summary_bill_number": {
+          "_comment": "Anchor: SUMMARY BILL INVOICE at approx y=140. After separator line (cleaned), next token matching 10 digits is the bill number. Search directly below anchor, full page width.",
+          "anchor": {
+            "words": [
+              "SUMMARY",
+              "BILL",
+              "INVOICE"
+            ]
+          },
+          "pick": {
+            "type": "first_match_below_anchor",
+            "x_range": [
+              0,
+              40
+            ],
+            "max_rows_below": 3
+          },
+          "validate": {
+            "regex": "^\\d{10}$"
+          }
+        },
+        "date_from": {
+          "_comment": "On same row as summary_bill_number (y~175-195). 'Date from' header is at x~293-364. The value 01/01/2026 is at x~293 same column, row below.",
+          "anchor": {
+            "words": [
+              "SUMMARY",
+              "BILL",
+              "INVOICE"
+            ]
+          },
+          "pick": {
+            "type": "first_match_below_anchor",
+            "x_range": [
+              260,
+              400
+            ],
+            "max_rows_below": 4
+          },
+          "validate": {
+            "regex": "^\\d{2}/\\d{2}/\\d{4}$"
+          }
+        },
+        "date_to": {
+          "_comment": "'Date to' header is at x~383-446. Value 01/15/2026 is at x~383, row below.",
+          "anchor": {
+            "words": [
+              "SUMMARY",
+              "BILL",
+              "INVOICE"
+            ]
+          },
+          "pick": {
+            "type": "first_match_below_anchor",
+            "x_range": [
+              370,
+              500
+            ],
+            "max_rows_below": 4
+          },
+          "validate": {
+            "regex": "^\\d{2}/\\d{2}/\\d{4}$"
+          }
+        },
+        "account_number": {
+          "_comment": "Dept. is at x~412, account number 804433613 is immediately to its right on same row at x~447-510.",
+          "anchor": {
+            "words": [
+              "Dept."
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "y_tolerance": 5,
+            "max_words_right": 3
+          },
+          "validate": {
+            "regex": "^\\d{6,12}$"
+          }
+        },
+        "net_invoice_amount": {
+          "_comment": "NET INVOICE AMOUNT at x~232-335, y~419. $ is at x~555, value 30,707.60 is at x~642 same row.",
+          "anchor": {
+            "words": [
+              "NET",
+              "INVOICE",
+              "AMOUNT"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              550,
+              750
+            ],
+            "y_tolerance": 8
+          },
+          "validate": {
+            "regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}$"
+          }
+        },
+        "shipping_charges": {
+          "_comment": "SHIPPING CHARGES at x~232-360, y~449. Value at x~659 same row.",
+          "anchor": {
+            "words": [
+              "SHIPPING",
+              "CHARGES"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              550,
+              750
+            ],
+            "y_tolerance": 8
+          },
+          "validate": {
+            "regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}$"
+          }
+        },
+        "tax": {
+          "_comment": "TAX at x~232-258, y~478. Value at x~649 same row. TAX anchor is unique on page 1 at this y-band.",
+          "anchor": {
+            "words": [
+              "TAX"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              550,
+              750
+            ],
+            "y_tolerance": 8
+          },
+          "validate": {
+            "regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}$"
+          }
+        },
+        "total_due": {
+          "_comment": "PLEASE PAY THIS AMOUNT........... — AMOUNT has dots fused so anchor stops at THIS. Value 33,878.12 is at x~642, y~508.",
+          "anchor": {
+            "words": [
+              "PLEASE",
+              "PAY",
+              "THIS"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              550,
+              750
+            ],
+            "y_tolerance": 8
+          },
+          "validate": {
+            "regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}$"
+          }
+        },
+        "due_date": {
+          "_comment": "*** FULL SUMMARY BILL DUE ON 03/16/2026 *** at top of page y~890. DUE ON is unique. Date is immediately right.",
+          "anchor": {
+            "words": [
+              "DUE",
+              "ON"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\d{2}/\\d{2}/\\d{4}$"
+          }
+        }
+      }
+    },
+    {
+      "name": "pages2plus_po_blocks",
+      "page_scope": {
+        "pages": "2.."
+      },
+      "_comment": "PO blocks are extracted using spatial table parsing. Each page's words+boxes are grouped into rows by y-coordinate, then rows are processed top-to-bottom. Anchors use word+coordinate matching. Column values use x-range intersection against known column bands.",
+      "records": {
+        "type": "block_repeat",
+        "block_start": {
+          "_comment": "PURCHASE ORDER #: at x=17-125. The PO number token immediately follows on the same row at x~128-162.",
+          "anchor": {
+            "words": [
+              "PURCHASE",
+              "ORDER",
+              "#:"
+            ],
+            "x_range": [
+              0,
+              200
+            ],
+            "any_y": true
+          },
+          "field": "po_number",
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\d{4,10}$"
+          }
+        },
+        "block_end": {
+          "_comment": "TOTAL FOR PURCHASE ORDER #: — marks end of this PO's block.",
+          "anchor": {
+            "words": [
+              "TOTAL",
+              "FOR",
+              "PURCHASE",
+              "ORDER",
+              "#:"
+            ],
+            "x_range": [
+              0,
+              400
+            ],
+            "any_y": true
+          }
+        },
+        "subrecords": {
+          "invoice_rows": {
+            "_comment": "Each invoice row is a data row that appears directly below a column header row containing ACCOUNT # INVOICE # INV DATE ORDER # NET AMOUNT SHIPPING TAX TOTAL INVOICE. One PO can have 1-3 such header+data pairs. Each data row is identified by: same y-band as words matching the column x-ranges. Negative credit rows have trailing-minus e.g. 492.00-",
+            "type": "spatial_table_repeat",
+            "header_anchor": {
+              "words": [
+                "ACCOUNT",
+                "#",
+                "INVOICE",
+                "#",
+                "INV",
+                "DATE",
+                "ORDER",
+                "#",
+                "NET",
+                "AMOUNT",
+                "SHIPPING",
+                "TAX",
+                "TOTAL",
+                "INVOICE"
+              ],
+              "x_range": [
+                0,
+                950
+              ]
+            },
+            "data_rows_below_header": {
+              "max_rows": 1,
+              "_comment": "Exactly 1 data row per header occurrence. Multiple invoices = multiple header+row pairs."
+            },
+            "columns": [
+              {
+                "name": "account_number",
+                "x_range": [
+                  0,
+                  90
+                ],
+                "validate": {
+                  "regex": "^\\d{6,12}$"
+                }
+              },
+              {
+                "name": "invoice_number",
+                "x_range": [
+                  80,
+                  190
+                ],
+                "validate": {
+                  "regex": "^\\d{8,12}$"
+                }
+              },
+              {
+                "name": "inv_date",
+                "x_range": [
+                  185,
+                  290
+                ],
+                "validate": {
+                  "regex": "^\\d{2}/\\d{2}/\\d{4}$"
+                }
+              },
+              {
+                "name": "order_number",
+                "x_range": [
+                  280,
+                  500
+                ],
+                "validate": {
+                  "regex": "^\\d{8,12}$"
+                }
+              },
+              {
+                "name": "net_amount",
+                "x_range": [
+                  490,
+                  630
+                ],
+                "_comment": "Trailing minus for credit rows e.g. 492.00-",
+                "validate": {
+                  "regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}-?$"
+                }
+              },
+              {
+                "name": "shipping",
+                "x_range": [
+                  620,
+                  770
+                ],
+                "validate": {
+                  "regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}$"
+                }
+              },
+              {
+                "name": "inv_tax",
+                "x_range": [
+                  760,
+                  840
+                ],
+                "_comment": "Can be 0.00. Trailing minus for credit rows.",
+                "validate": {
+                  "regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}-?$"
+                }
+              },
+              {
+                "name": "total_invoice",
+                "x_range": [
+                  835,
+                  940
+                ],
+                "_comment": "Trailing minus for credit rows.",
+                "validate": {
+                  "regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}-?$"
+                }
+              }
+            ]
+          },
+          "line_items": {
+            "_comment": "Each line item row appears below a PO LINE# header. CUST MATL# column (x=533-597) may or may not have a value — irrelevant because unit_price and total_price are identified purely by x_range, not position count. This solves the optional-column problem completely.",
+            "type": "spatial_table_repeat",
+            "header_anchor": {
+              "words": [
+                "PO",
+                "LINE#",
+                "QUANTITY",
+                "ITEM#",
+                "DESCRIPTION",
+                "CUST",
+                "MATL#",
+                "UNIT",
+                "PRICE",
+                "TOTAL",
+                "PRICE"
+              ],
+              "x_range": [
+                0,
+                950
+              ]
+            },
+            "data_rows_below_header": {
+              "max_rows": 20,
+              "min_non_null_cols": 5,
+              "stop_when_row_contains": {
+                "words": [
+                  "Delivery",
+                  "#:"
+                ],
+                "x_range": [
+                  0,
+                  200
+                ]
+              },
+              "skip_row_when_x0_matches": {
+                "x_range": [
+                  0,
+                  300
+                ],
+                "word_regex": "^([A-Za-z_]|0$)"
+              }
+            },
+            "columns": [
+              {
+                "name": "po_line_number",
+                "x_range": [
+                  0,
+                  40
+                ],
+                "validate": {
+                  "regex": "^\\d{1,2}$"
+                }
+              },
+              {
+                "name": "quantity",
+                "x_range": [
+                  100,
+                  175
+                ],
+                "validate": {
+                  "regex": "^\\d{1,4}$"
+                }
+              },
+              {
+                "name": "item_number",
+                "x_range": [
+                  200,
+                  270
+                ],
+                "validate": {
+                  "regex": "^[A-Z0-9]{4,8}$"
+                }
+              },
+              {
+                "name": "description",
+                "x_range": [
+                  270,
+                  680
+                ],
+                "_comment": "May be a single token or multi-word. Join all tokens in this x-range on this row.",
+                "type": "join_all_in_range"
+              },
+              {
+                "name": "unit_price",
+                "x_range": [
+                  700,
+                  800
+                ],
+                "_comment": "UNIT PRICE column x=720-777. Unambiguous even when CUST MATL# is populated at x=533-597.",
+                "validate": {
+                  "regex": "^\\d{1,5}\\.\\d{2}$"
+                }
+              },
+              {
+                "name": "total_price",
+                "x_range": [
+                  820,
+                  940
+                ],
+                "_comment": "TOTAL PRICE column x=831-899.",
+                "validate": {
+                  "regex": "^\\d{1,7}\\.\\d{2}$"
+                }
+              }
+            ]
+          }
+        },
+        "fields": {
+          "part_code_before_each": {
+            "collect_all": true,
+            "_comment": "Find EACH and pick the nearest 8-digit token immediately to the left on the same row.",
+            "anchor": {
+              "words": [
+                "EACH"
+              ],
+              "any_y": true
+            },
+            "pick": {
+              "type": "first_match_left_of_anchor",
+              "y_tolerance": 6,
+              "max_words_left": 10
+            },
+            "validate": {
+              "regex": "^\\d{8}$"
+            }
+          },
+          "delivery_number": {
+            "collect_all": true,
+            "_comment": "Delivery #: at x=17-65, y varies. Number token is immediately right on same row at x=76-133.",
+            "anchor": {
+              "words": [
+                "Delivery",
+                "#:"
+              ],
+              "x_range": [
+                0,
+                150
+              ]
+            },
+            "pick": {
+              "type": "first_match_right_of_anchor",
+              "y_tolerance": 5,
+              "max_words_right": 2
+            },
+            "validate": {
+              "regex": "^\\d{8,15}$"
+            }
+          },
+          "tracking_numbers": {
+            "collect_all": true,
+            "_comment": "TRACKING token at x=163-216. Followed by 1-4 tokens on same row each starting with #: fused e.g. #:490478564594. Collect ALL same-row tokens right of TRACKING that start with #:, strip prefix, return as list.",
+            "anchor": {
+              "words": [
+                "TRACKING"
+              ],
+              "x_range": [
+                100,
+                300
+              ]
+            },
+            "pick": {
+              "type": "collect_same_row_right_matching",
+              "word_regex": "^#:\\d+$",
+              "strip_prefix": "#:",
+              "max_words": 10
+            },
+            "validate": {
+              "regex": "^\\d{8,20}$"
+            }
+          },
+          "ship_to": {
+            "collect_all": true,
+            "anchor": {
+              "words": [
+                "SHIP",
+                "TO:"
+              ],
+              "x_range": [
+                0,
+                100
+              ]
+            },
+            "pick": {
+              "type": "collect_until_anchor_word",
+              "stop_words": [
+                "CALLER:"
+              ],
+              "max_rows": 2,
+              "join": " "
+            }
+          },
+          "caller": {
+            "collect_all": true,
+            "_comment": "CALLER: at x~218. Name tokens follow on same row until PHONE#:. Handles MRS./MR. prefix and multi-part names.",
+            "anchor": {
+              "words": [
+                "CALLER:"
+              ],
+              "x_range": [
+                200,
+                320
+              ]
+            },
+            "pick": {
+              "type": "collect_same_row_until_word",
+              "stop_words": [
+                "PHONE#:"
+              ],
+              "max_words": 6,
+              "join": " "
+            }
+          },
+          "phone_number": {
+            "collect_all": true,
+            "_comment": "PHONE#: at x~468. Number follows immediately right on same row.",
+            "anchor": {
+              "words": [
+                "PHONE#:"
+              ],
+              "x_range": [
+                430,
+                560
+              ]
+            },
+            "pick": {
+              "type": "first_match_right_of_anchor",
+              "y_tolerance": 5,
+              "max_words_right": 2
+            },
+            "validate": {
+              "regex": "^\\d{7,15}$"
+            }
+          },
+          "po_total_net": {
+            "_comment": "TOTAL FOR PURCHASE ORDER #: row. After the PO number token, the 4 amounts follow in x-column order matching invoice row columns.",
+            "anchor": {
+              "words": [
+                "TOTAL",
+                "FOR",
+                "PURCHASE",
+                "ORDER",
+                "#:"
+              ],
+              "x_range": [
+                0,
+                400
+              ]
+            },
+            "pick": {
+              "type": "first_match_right_of_anchor",
+              "x_range": [
+                490,
+                630
+              ],
+              "y_tolerance": 5
+            },
+            "validate": {
+              "regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}$"
+            }
+          },
+          "po_total_shipping": {
+            "anchor": {
+              "words": [
+                "TOTAL",
+                "FOR",
+                "PURCHASE",
+                "ORDER",
+                "#:"
+              ],
+              "x_range": [
+                0,
+                400
+              ]
+            },
+            "pick": {
+              "type": "first_match_right_of_anchor",
+              "x_range": [
+                620,
+                770
+              ],
+              "y_tolerance": 5
+            },
+            "validate": {
+              "regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}$"
+            }
+          },
+          "po_total_tax": {
+            "anchor": {
+              "words": [
+                "TOTAL",
+                "FOR",
+                "PURCHASE",
+                "ORDER",
+                "#:"
+              ],
+              "x_range": [
+                0,
+                400
+              ]
+            },
+            "pick": {
+              "type": "first_match_right_of_anchor",
+              "x_range": [
+                760,
+                840
+              ],
+              "y_tolerance": 5
+            },
+            "validate": {
+              "regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}$"
+            }
+          },
+          "po_total_invoice": {
+            "anchor": {
+              "words": [
+                "TOTAL",
+                "FOR",
+                "PURCHASE",
+                "ORDER",
+                "#:"
+              ],
+              "x_range": [
+                0,
+                400
+              ]
+            },
+            "pick": {
+              "type": "first_match_right_of_anchor",
+              "x_range": [
+                835,
+                940
+              ],
+              "y_tolerance": 5
+            },
+            "validate": {
+              "regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}$"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

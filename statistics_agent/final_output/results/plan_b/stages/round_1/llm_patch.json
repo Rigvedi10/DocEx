@@ -1,0 +1,499 @@
+{
+  "patch": [
+    {
+      "field": "account_number",
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          580.0,
+          750.0
+        ],
+        "y_range": [
+          560.0,
+          610.0
+        ]
+      },
+      "anchor_words": [
+        "ACCOUNT",
+        "NUMBER"
+      ],
+      "y_tolerance": 10,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 200
+      }
+    },
+    {
+      "field": "description",
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          100.0,
+          800.0
+        ],
+        "y_range": [
+          400.0,
+          900.0
+        ]
+      },
+      "anchor_words": [
+        "DESCRIPTION",
+        "DETAILS"
+      ],
+      "y_tolerance": 10,
+      "pick": {
+        "same_line": false,
+        "max_dy": 500
+      }
+    },
+    {
+      "field": "inv_date",
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          280.0,
+          380.0
+        ],
+        "y_range": [
+          140.0,
+          200.0
+        ]
+      },
+      "anchor_words": [
+        "DATE",
+        "FROM"
+      ],
+      "y_tolerance": 10,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 100
+      }
+    },
+    {
+      "field": "inv_tax",
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          630.0,
+          730.0
+        ],
+        "y_range": [
+          470.0,
+          530.0
+        ]
+      },
+      "anchor_words": [
+        "TAX",
+        "AMOUNT"
+      ],
+      "y_tolerance": 10,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 100
+      }
+    },
+    {
+      "field": "invoice_number",
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          90.0,
+          250.0
+        ],
+        "y_range": [
+          170.0,
+          230.0
+        ]
+      },
+      "anchor_words": [
+        "INVOICE",
+        "NUMBER"
+      ],
+      "y_tolerance": 10,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 150
+      }
+    },
+    {
+      "field": "item_number",
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          200.0,
+          350.0
+        ],
+        "y_range": [
+          410.0,
+          470.0
+        ]
+      },
+      "anchor_words": [
+        "ITEM",
+        "NUMBER"
+      ],
+      "y_tolerance": 10,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 100
+      }
+    },
+    {
+      "field": "net_amount",
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          530.0,
+          630.0
+        ],
+        "y_range": [
+          410.0,
+          470.0
+        ]
+      },
+      "anchor_words": [
+        "NET",
+        "AMOUNT"
+      ],
+      "y_tolerance": 10,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 100
+      }
+    },
+    {
+      "field": "net_invoice_amount",
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          630.0,
+          730.0
+        ],
+        "y_range": [
+          500.0,
+          560.0
+        ]
+      },
+      "anchor_words": [
+        "NET",
+        "INVOICE",
+        "AMOUNT"
+      ],
+      "y_tolerance": 10,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 100
+      }
+    },
+    {
+      "field": "order_number",
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          280.0,
+          380.0
+        ],
+        "y_range": [
+          690.0,
+          750.0
+        ]
+      },
+      "anchor_words": [
+        "ORDER",
+        "NUMBER"
+      ],
+      "y_tolerance": 10,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 100
+      }
+    },
+    {
+      "field": "po_line_number",
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          400.0,
+          500.0
+        ],
+        "y_range": [
+          710.0,
+          770.0
+        ]
+      },
+      "anchor_words": [
+        "PO",
+        "LINE",
+        "NUMBER"
+      ],
+      "y_tolerance": 10,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 100
+      }
+    },
+    {
+      "field": "po_number",
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          440.0,
+          540.0
+        ],
+        "y_range": [
+          690.0,
+          750.0
+        ]
+      },
+      "anchor_words": [
+        "PO",
+        "NUMBER"
+      ],
+      "y_tolerance": 10,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 100
+      }
+    },
+    {
+      "field": "quantity",
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          100.0,
+          250.0
+        ],
+        "y_range": [
+          410.0,
+          470.0
+        ]
+      },
+      "anchor_words": [
+        "QUANTITY"
+      ],
+      "y_tolerance": 10,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 100
+      }
+    },
+    {
+      "field": "shipping",
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          630.0,
+          730.0
+        ],
+        "y_range": [
+          440.0,
+          500.0
+        ]
+      },
+      "anchor_words": [
+        "SHIPPING",
+        "CHARGES"
+      ],
+      "y_tolerance": 10,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 100
+      }
+    },
+    {
+      "field": "shipping_charges",
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          630.0,
+          730.0
+        ],
+        "y_range": [
+          440.0,
+          500.0
+        ]
+      },
+      "anchor_words": [
+        "SHIPPING",
+        "CHARGES"
+      ],
+      "y_tolerance": 10,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 100
+      }
+    },
+    {
+      "field": "summary_bill_number",
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          90.0,
+          250.0
+        ],
+        "y_range": [
+          170.0,
+          230.0
+        ]
+      },
+      "anchor_words": [
+        "SUMMARY",
+        "BILL",
+        "NUMBER"
+      ],
+      "y_tolerance": 10,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 150
+      }
+    },
+    {
+      "field": "total_due",
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          530.0,
+          630.0
+        ],
+        "y_range": [
+          890.0,
+          950.0
+        ]
+      },
+      "anchor_words": [
+        "TOTAL",
+        "DUE"
+      ],
+      "y_tolerance": 10,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 100
+      }
+    },
+    {
+      "field": "total_invoice",
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          630.0,
+          730.0
+        ],
+        "y_range": [
+          890.0,
+          950.0
+        ]
+      },
+      "anchor_words": [
+        "TOTAL",
+        "INVOICE"
+      ],
+      "y_tolerance": 10,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 100
+      }
+    },
+    {
+      "field": "total_price",
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          700.0,
+          800.0
+        ],
+        "y_range": [
+          410.0,
+          470.0
+        ]
+      },
+      "anchor_words": [
+        "TOTAL",
+        "PRICE"
+      ],
+      "y_tolerance": 10,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 100
+      }
+    },
+    {
+      "field": "unit_price",
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          700.0,
+          800.0
+        ],
+        "y_range": [
+          410.0,
+          470.0
+        ]
+      },
+      "anchor_words": [
+        "UNIT",
+        "PRICE"
+      ],
+      "y_tolerance": 10,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 100
+      }
+    }
+  ]
+}

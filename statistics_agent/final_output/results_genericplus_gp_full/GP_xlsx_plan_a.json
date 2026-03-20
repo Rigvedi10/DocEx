@@ -1,0 +1,251 @@
+{
+  "profile_id": "GP_xlsx_plan_a",
+  "layouts": [
+    {
+      "name": "header_region",
+      "page_scope": {
+        "pages": [
+          1
+        ]
+      },
+      "fields": {
+        "company_name": {
+          "anchor": {
+            "words": [
+              "金荣发展有限公司"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              580,
+              700
+            ],
+            "y_tolerance": 5
+          }
+        },
+        "company_name_english": {
+          "anchor": {
+            "words": [
+              "GOLD",
+              "PROUD",
+              "DEVELOPMENT"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              600,
+              750
+            ],
+            "y_tolerance": 5
+          }
+        },
+        "address": {
+          "anchor": {
+            "words": [
+              "Unit",
+              "10,"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              230,
+              500
+            ],
+            "y_tolerance": 5
+          }
+        },
+        "tel": {
+          "anchor": {
+            "words": [
+              "Tel:"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              603,
+              700
+            ],
+            "y_tolerance": 5
+          }
+        },
+        "fax": {
+          "anchor": {
+            "words": [
+              "Fax:"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              725,
+              820
+            ],
+            "y_tolerance": 5
+          }
+        },
+        "email": {
+          "anchor": {
+            "words": [
+              "wesley@gpd.com.hk"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              600,
+              750
+            ],
+            "y_tolerance": 5
+          }
+        },
+        "invoice_type": {
+          "anchor": {
+            "words": [
+              "COMMERCIAL",
+              "INVOICE"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              615,
+              750
+            ],
+            "y_tolerance": 5
+          }
+        },
+        "bill_to": {
+          "anchor": {
+            "words": [
+              "To:"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              175,
+              400
+            ],
+            "y_tolerance": 5
+          }
+        },
+        "date_from": {
+          "anchor": {
+            "words": [
+              "Date:"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              639,
+              750
+            ],
+            "y_tolerance": 5
+          }
+        },
+        "po_number": {
+          "anchor": {
+            "words": [
+              "PO",
+              "NO.:"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              640,
+              750
+            ],
+            "y_tolerance": 5
+          }
+        },
+        "payment_term": {
+          "anchor": {
+            "words": [
+              "Payment",
+              "Term:"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              657,
+              750
+            ],
+            "y_tolerance": 5
+          }
+        },
+        "country_of_origin": {
+          "anchor": {
+            "words": [
+              "Country",
+              "of",
+              "Origin:"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              657,
+              750
+            ],
+            "y_tolerance": 5
+          }
+        },
+        "sale_term": {
+          "anchor": {
+            "words": [
+              "Term",
+              "of",
+              "Sale:"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              657,
+              750
+            ],
+            "y_tolerance": 5
+          }
+        },
+        "shipping_marks": {
+          "anchor": {
+            "words": [
+              "Shipping",
+              "Marks:"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              192,
+              400
+            ],
+            "y_tolerance": 5
+          }
+        },
+        "total": {
+          "anchor": {
+            "words": [
+              "TOTAL:"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              287,
+              400
+            ],
+            "y_tolerance": 5
+          }
+        }
+      }
+    }
+  ]
+}

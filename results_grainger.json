@@ -1,0 +1,51 @@
+{
+  "_note": "Ground truth reference for grainger.pdf extraction. Fill in expected values after verifying against the actual document.",
+  "fields": {
+    "summary_bill_number": null,
+    "date_from": null,
+    "date_to": null,
+    "account_number": null,
+    "net_invoice_amount": null,
+    "shipping_charges": null,
+    "tax": null,
+    "total_due": null,
+    "due_date": null
+  },
+  "records": [
+    {
+      "_note": "One entry per PO block. Fill in expected values.",
+      "delivery_number": null,
+      "tracking_numbers": null,
+      "ship_to": null,
+      "caller": null,
+      "phone_number": null,
+      "part_code_before_each": null,
+      "po_total_net": null,
+      "po_total_shipping": null,
+      "po_total_tax": null,
+      "po_total_invoice": null,
+      "invoice_rows": [
+        {
+          "account_number": null,
+          "invoice_number": null,
+          "inv_date": null,
+          "order_number": null,
+          "net_amount": null,
+          "shipping": null,
+          "inv_tax": null,
+          "total_invoice": null
+        }
+      ],
+      "line_items": [
+        {
+          "po_line_number": null,
+          "quantity": null,
+          "item_number": null,
+          "description": null,
+          "unit_price": null,
+          "total_price": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,769 @@
+You are an expert document extraction engineer writing ONE layout JSON object.
+
+
+=== LAYOUT JSON SCHEMA ===
+Output ONE layout object (a single element of the "layouts" array):
+
+{
+  "name": "<descriptive_name>",
+  "page_scope": { "pages": [<page numbers>] },
+  "fields": {
+    "<field_name>": {
+      "anchor": { "words": ["WORD"], "x_range": [x1, x2], "any_y": true },
+      "pick": { "type": "<pick_type>", "x_range": [x1, x2], "y_tolerance": 6, "max_words_right": 2 },
+      "validate": { "regex": "^pattern$" }
+    }
+  },
+  "records": {
+    "type": "block_repeat",
+    "block_start": { "anchor": {...}, "field": "<id_field>", "pick": {...} },
+    "block_end": { "anchor": {...} },
+    "subrecords": {
+      "<name>": {
+        "type": "spatial_table_repeat",
+        "header_anchor": { "words": [...], "x_range": [0, 1000] },
+        "data_rows_below_header": { "max_rows": 20, "min_non_null_cols": 2,
+          "stop_when_row_contains": { "words": [...], "x_range": [...] } },
+        "columns": [
+          { "name": "<col>", "x_range": [x1, x2], "validate": { "regex": "..." } },
+          { "name": "<col>", "x_range": [x1, x2], "type": "join_all_in_range" }
+        ]
+      }
+    },
+    "fields": {
+      "<field>": { "collect_all": true, "anchor": {...}, "pick": {...}, "validate": {...} }
+    }
+  }
+}
+
+PICK TYPES: first_match_right_of_anchor | first_match_below_anchor |
+            first_match_left_of_anchor | collect_same_row_until_word |
+            collect_same_row_right_matching | collect_until_anchor_word
+
+RULES:
+- All coordinates normalised 0-1000. Add ~10px padding around token positions.
+- Every anchor word must appear verbatim in the token list shown.
+- Output ONLY the layout JSON object. No markdown. No explanation.
+
+
+=== REFERENCE RECORDS STRUCTURE (adapt x_ranges to match this document's tokens) ===
+{
+  "type": "block_repeat",
+  "block_start": {
+    "anchor": {
+      "words": [
+        "PURCHASE",
+        "ORDER",
+        "#:"
+      ],
+      "x_range": [
+        0,
+        200
+      ],
+      "any_y": true
+    },
+    "field": "po_number",
+    "pick": {
+      "type": "first_match_right_of_anchor",
+      "y_tolerance": 5,
+      "max_words_right": 2
+    },
+    "validate": {
+      "regex": "^\\d{4,10}$"
+    }
+  },
+  "block_end": {
+    "anchor": {
+      "words": [
+        "TOTAL",
+        "FOR",
+        "PURCHASE",
+        "ORDER",
+        "#:"
+      ],
+      "x_range": [
+        0,
+        400
+      ],
+      "any_y": true
+    }
+  },
+  "subrecords": {
+    "invoice_rows": {
+      "type": "spatial_table_repeat",
+      "header_anchor": {
+        "words": [
+          "ACCOUNT",
+          "#",
+          "INVOICE",
+          "#",
+          "INV",
+          "DATE",
+          "ORDER",
+          "#",
+          "NET",
+          "AMOUNT",
+          "SHIPPING",
+          "TAX",
+          "TOTAL",
+          "INVOICE"
+        ],
+        "x_range": [
+          0,
+          950
+        ]
+      },
+      "data_rows_below_header": {
+        "max_rows": 1
+      },
+      "columns": [
+        {
+          "name": "account_number",
+          "x_range": [
+            0,
+            90
+          ],
+          "validate": {
+            "regex": "^\\d{6,12}$"
+          }
+        },
+        {
+          "name": "invoice_number",
+          "x_range": [
+            80,
+            190
+          ],
+          "validate": {
+            "regex": "^\\d{8,12}$"
+          }
+        },
+        {
+          "name": "inv_date",
+          "x_range": [
+            185,
+            290
+          ],
+          "validate": {
+            "regex": "^\\d{2}/\\d{2}/\\d{4}$"
+          }
+        },
+        {
+          "name": "order_number",
+          "x_range": [
+            280,
+            500
+          ],
+          "validate": {
+            "regex": "^\\d{8,12}$"
+          }
+        },
+        {
+          "name": "net_amount",
+          "x_range": [
+            490,
+            630
+          ],
+          "validate": {
+            "regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}-?$"
+          }
+        },
+        {
+          "name": "shipping",
+          "x_range": [
+            620,
+            770
+          ],
+          "validate": {
+            "regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}$"
+          }
+        },
+        {
+          "name": "inv_tax",
+          "x_range": [
+            760,
+            840
+          ],
+          "validate": {
+            "regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}-?$"
+          }
+        },
+        {
+          "name": "total_invoice",
+          "x_range": [
+            835,
+            940
+          ],
+          "validate": {
+            "regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}-?$"
+          }
+        }
+      ]
+    },
+    "line_items": {
+      "type": "spatial_table_repeat",
+      "header_anchor": {
+        "words": [
+          "PO",
+          "LINE#",
+          "QUANTITY",
+          "ITEM#",
+          "DESCRIPTION",
+          "CUST",
+          "MATL#",
+          "UNIT",
+          "PRICE",
+          "TOTAL",
+          "PRICE"
+        ],
+        "x_range": [
+          0,
+          950
+        ]
+      },
+      "data_rows_below_header": {
+        "max_rows": 20,
+        "min_non_null_cols": 5,
+        "stop_when_row_contains": {
+          "words": [
+            "Delivery",
+            "#:"
+          ],
+          "x_range": [
+            0,
+            200
+          ]
+        },
+        "skip_row_when_x0_matches": {
+          "x_range": [
+            0,
+            300
+          ],
+          "word_regex": "^([A-Za-z_]|0$)"
+        }
+      },
+      "columns": [
+        {
+          "name": "po_line_number",
+          "x_range": [
+            0,
+            40
+          ],
+          "validate": {
+            "regex": "^\\d{1,2}$"
+          }
+        },
+        {
+          "name": "quantity",
+          "x_range": [
+            100,
+            175
+          ],
+          "validate": {
+            "regex": "^\\d{1,4}$"
+          }
+        },
+        {
+          "name": "item_number",
+          "x_range": [
+            200,
+            270
+          ],
+          "validate": {
+            "regex": "^[A-Z0-9]{4,8}$"
+          }
+        },
+        {
+          "name": "description",
+          "x_range": [
+            270,
+            680
+          ],
+          "type": "join_all_in_range"
+        },
+        {
+          "name": "unit_price",
+          "x_range": [
+            700,
+            800
+          ],
+          "validate": {
+            "regex": "^\\d{1,5}\\.\\d{2}$"
+          }
+        },
+        {
+          "name": "total_price",
+          "x_range": [
+            820,
+            940
+          ],
+          "validate": {
+            "regex": "^\\d{1,7}\\.\\d{2}$"
+          }
+        }
+      ]
+    }
+  },
+  "fields": {
+    "part_code_before_each": {
+      "collect_all": true,
+      "anchor": {
+        "words": [
+          "EACH"
+        ],
+        "any_y": true
+      },
+      "pick": {
+        "type": "first_match_left_of_anchor",
+        "y_tolerance": 6,
+        "max_words_left": 10
+      },
+      "validate": {
+        "regex": "^\\d{8}$"
+      }
+    },
+    "delivery_number": {
+      "collect_all": true,
+      "anchor": {
+        "words": [
+          "Delivery",
+          "#:"
+        ],
+        "x_range": [
+          0,
+          150
+        ]
+      },
+      "pick": {
+        "type": "first_match_right_of_anchor",
+        "y_tolerance": 5,
+        "max_words_right": 2
+      },
+      "validate": {
+        "regex": "^\\d{8,15}$"
+      }
+    },
+    "tracking_numbers": {
+      "collect_all": true,
+      "anchor": {
+        "words": [
+          "TRACKING"
+        ],
+        "x_range": [
+          100,
+          300
+        ]
+      },
+      "pick": {
+        "type": "collect_same_row_right_matching",
+        "word_regex": "^#:\\d+$",
+        "strip_prefix": "#:",
+        "max_words": 10
+      },
+      "validate": {
+        "regex": "^\\d{8,20}$"
+      }
+    },
+    "ship_to": {
+      "collect_all": true,
+      "anchor": {
+        "words": [
+          "SHIP",
+          "TO:"
+        ],
+        "x_range": [
+          0,
+          100
+        ]
+      },
+      "pick": {
+        "type": "collect_until_anchor_word",
+        "stop_words": [
+          "CALLER:"
+        ],
+        "max_rows": 2,
+        "join": " "
+      }
+    },
+    "caller": {
+      "collect_all": true,
+      "anchor": {
+        "words": [
+          "CALLER:"
+        ],
+        "x_range": [
+          200,
+          320
+        ]
+      },
+      "pick": {
+        "type": "collect_same_row_until_word",
+        "stop_words": [
+          "PHONE#:"
+        ],
+        "max_words": 6,
+        "join": " "
+      }
+    },
+    "phone_number": {
+      "collect_all": true,
+      "anchor": {
+        "words": [
+          "PHONE#:"
+        ],
+        "x_range": [
+          430,
+          560
+        ]
+      },
+      "pick": {
+        "type": "first_match_right_of_anchor",
+        "y_tolerance": 5,
+        "max_words_right": 2
+      },
+      "validate": {
+        "regex": "^\\d{7,15}$"
+      }
+    },
+    "po_total_net": {
+      "anchor": {
+        "words": [
+          "TOTAL",
+          "FOR",
+          "PURCHASE",
+          "ORDER",
+          "#:"
+        ],
+        "x_range": [
+          0,
+          400
+        ]
+      },
+      "pick": {
+        "type": "first_match_right_of_anchor",
+        "x_range": [
+          490,
+          630
+        ],
+        "y_tolerance": 5
+      },
+      "validate": {
+        "regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}$"
+      }
+    },
+    "po_total_shipping": {
+      "anchor": {
+        "words": [
+          "TOTAL",
+          "FOR",
+          "PURCHASE",
+          "ORDER",
+          "#:"
+        ],
+        "x_range": [
+          0,
+          400
+        ]
+      },
+      "pick": {
+        "type": "first_match_right_of_anchor",
+        "x_range": [
+          620,
+          770
+        ],
+        "y_tolerance": 5
+      },
+      "validate": {
+        "regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}$"
+      }
+    },
+    "po_total_tax": {
+      "anchor": {
+        "words": [
+          "TOTAL",
+          "FOR",
+          "PURCHASE",
+          "ORDER",
+          "#:"
+        ],
+        "x_range": [
+          0,
+          400
+        ]
+      },
+      "pick": {
+        "type": "first_match_right_of_anchor",
+        "x_range": [
+          760,
+          840
+        ],
+        "y_tolerance": 5
+      },
+      "validate": {
+        "regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}$"
+      }
+    },
+    "po_total_invoice": {
+      "anchor": {
+        "words": [
+          "TOTAL",
+          "FOR",
+          "PURCHASE",
+          "ORDER",
+          "#:"
+        ],
+        "x_range": [
+          0,
+          400
+        ]
+      },
+      "pick": {
+        "type": "first_match_right_of_anchor",
+        "x_range": [
+          835,
+          940
+        ],
+        "y_tolerance": 5
+      },
+      "validate": {
+        "regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}$"
+      }
+    }
+  }
+}
+
+=== DOCUMENT TOKENS (pages [27, 28, 29, 30, 31]) ===
+
+--- PAGE 27  (image 2198x1692 px, coords 0-1000) ---
+  TOTAL                                     x= 107- 141  y= 163- 177
+  FOR                                       x= 143- 165  y= 163- 177
+  DEPARTMENT:                               x= 168- 241  y= 163- 177
+  456.76                                    x= 538- 569  y= 163- 177
+  27.10                                     x= 659- 684  y= 163- 177
+  39.91                                     x= 773- 799  y= 163- 177
+  523.77                                    x= 897- 928  y= 163- 177
+  ___________________________________________________________________________________________________________________________________________________  x= 107- 934  y= 165- 179
+  TOTAL                                     x=  71- 105  y= 186- 199
+  FOR                                       x= 108- 129  y= 186- 199
+  PURCHASE                                  x= 132- 189  y= 186- 199
+  ORDER                                     x= 191- 228  y= 186- 199
+  #:                                        x= 231- 240  y= 186- 199
+  463211                                    x= 243- 276  y= 186- 199
+  456.76                                    x= 538- 569  y= 186- 199
+  27.10                                     x= 659- 684  y= 186- 199
+  39.91                                     x= 773- 799  y= 186- 199
+  523.77                                    x= 897- 928  y= 186- 199
+  __________________________________________________________________________________________________________________________________________________________  x=  71- 937  y= 188- 201
+  PURCHASE                                  x=  17-  74  y= 232- 245
+  ORDER                                     x=  77- 113  y= 232- 245
+  #:                                        x= 116- 125  y= 232- 245
+  463216                                    x= 128- 162  y= 232- 245
+  DEPARTMENT:                               x= 173- 247  y= 232- 245
+  __________________________________________________________________________________________________________________________________________________________________  x=  17- 929  y= 254- 267
+  ACCOUNT                                   x=  17-  68  y= 273- 286
+  #                                         x=  71-  76  y= 273- 286
+  INVOICE                                   x= 107- 149  y= 273- 286
+  #                                         x= 151- 157  y= 273- 286
+  INV                                       x= 197- 213  y= 273- 286
+  DATE                                      x= 216- 244  y= 273- 286
+  ORDER                                     x= 286- 323  y= 273- 286
+  #                                         x= 325- 331  y= 273- 286
+  NET                                       x= 498- 518  y= 273- 286
+  AMOUNT                                    x= 521- 566  y= 273- 286
+  ... (+249 more tokens on this page)
+
+--- PAGE 28  (image 2198x1692 px, coords 0-1000) ---
+  __________________________________________________________________________________________________________________________________________________________________  x=  17- 929  y= 130- 143
+  ACCOUNT                                   x=  17-  68  y= 150- 163
+  #                                         x=  71-  76  y= 150- 163
+  INVOICE                                   x= 107- 149  y= 150- 163
+  #                                         x= 151- 157  y= 150- 163
+  INV                                       x= 197- 213  y= 150- 163
+  DATE                                      x= 216- 244  y= 150- 163
+  ORDER                                     x= 286- 323  y= 150- 163
+  #                                         x= 325- 331  y= 150- 163
+  NET                                       x= 498- 518  y= 150- 163
+  AMOUNT                                    x= 521- 566  y= 150- 163
+  SHIPPING                                  x= 632- 680  y= 150- 163
+  TAX                                       x= 775- 795  y= 150- 163
+  TOTAL                                     x= 850- 883  y= 150- 163
+  INVOICE                                   x= 886- 928  y= 150- 163
+  804433613                                 x=  17-  68  y= 169- 183
+  9770886464                                x= 107- 163  y= 169- 183
+  01/14/2026                                x= 197- 247  y= 169- 183
+  1572519892                                x= 286- 342  y= 169- 183
+  236.70                                    x= 535- 566  y= 169- 183
+  0.00                                      x= 661- 680  y= 169- 183
+  19.52                                     x= 770- 795  y= 169- 183
+  256.22                                    x= 897- 928  y= 169- 183
+  PO                                        x=  17-  32  y= 189- 202
+  LINE#                                     x=  35-  63  y= 189- 202
+  QUANTITY                                  x= 111- 162  y= 189- 202
+  ITEM#                                     x= 214- 244  y= 189- 202
+  DESCRIPTION                               x= 329- 398  y= 189- 202
+  CUST                                      x= 533- 561  y= 189- 202
+  MATL#                                     x= 564- 597  y= 189- 202
+  UNIT                                      x= 720- 743  y= 189- 202
+  PRICE                                     x= 746- 777  y= 189- 202
+  TOTAL                                     x= 831- 865  y= 189- 202
+  PRICE                                     x= 868- 899  y= 189- 202
+  1                                         x=  17-  23  y= 204- 217
+  ... (+291 more tokens on this page)
+
+--- PAGE 29  (image 2198x1692 px, coords 0-1000) ---
+  __________________________________________________________________________________________________________________________________________________________________  x=  17- 929  y= 130- 143
+  ACCOUNT                                   x=  17-  68  y= 150- 163
+  #                                         x=  71-  76  y= 150- 163
+  INVOICE                                   x= 107- 149  y= 150- 163
+  #                                         x= 151- 157  y= 150- 163
+  INV                                       x= 197- 213  y= 150- 163
+  DATE                                      x= 216- 244  y= 150- 163
+  ORDER                                     x= 286- 323  y= 150- 163
+  #                                         x= 325- 331  y= 150- 163
+  NET                                       x= 498- 518  y= 150- 163
+  AMOUNT                                    x= 521- 566  y= 150- 163
+  SHIPPING                                  x= 632- 680  y= 150- 163
+  TAX                                       x= 775- 795  y= 150- 163
+  TOTAL                                     x= 850- 883  y= 150- 163
+  INVOICE                                   x= 886- 928  y= 150- 163
+  804433613                                 x=  17-  68  y= 169- 183
+  9770886480                                x= 107- 163  y= 169- 183
+  01/14/2026                                x= 197- 247  y= 169- 183
+  1572902387                                x= 286- 342  y= 169- 183
+  119.30                                    x= 535- 566  y= 169- 183
+  0.00                                      x= 661- 680  y= 169- 183
+  9.85                                      x= 775- 795  y= 169- 183
+  129.15                                    x= 897- 928  y= 169- 183
+  PO                                        x=  17-  32  y= 189- 202
+  LINE#                                     x=  35-  63  y= 189- 202
+  QUANTITY                                  x= 111- 162  y= 189- 202
+  ITEM#                                     x= 214- 244  y= 189- 202
+  DESCRIPTION                               x= 329- 398  y= 189- 202
+  CUST                                      x= 533- 561  y= 189- 202
+  MATL#                                     x= 564- 597  y= 189- 202
+  UNIT                                      x= 720- 743  y= 189- 202
+  PRICE                                     x= 746- 777  y= 189- 202
+  TOTAL                                     x= 831- 865  y= 189- 202
+  PRICE                                     x= 868- 899  y= 189- 202
+  1                                         x=  17-  23  y= 204- 217
+  ... (+293 more tokens on this page)
+
+--- PAGE 30  (image 2198x1692 px, coords 0-1000) ---
+  __________________________________________________________________________________________________________________________________________________________________  x=  17- 929  y= 130- 143
+  ACCOUNT                                   x=  17-  68  y= 150- 163
+  #                                         x=  71-  76  y= 150- 163
+  INVOICE                                   x= 107- 149  y= 150- 163
+  #                                         x= 151- 157  y= 150- 163
+  INV                                       x= 197- 213  y= 150- 163
+  DATE                                      x= 216- 244  y= 150- 163
+  ORDER                                     x= 286- 323  y= 150- 163
+  #                                         x= 325- 331  y= 150- 163
+  NET                                       x= 498- 518  y= 150- 163
+  AMOUNT                                    x= 521- 566  y= 150- 163
+  SHIPPING                                  x= 632- 680  y= 150- 163
+  TAX                                       x= 775- 795  y= 150- 163
+  TOTAL                                     x= 850- 883  y= 150- 163
+  INVOICE                                   x= 886- 928  y= 150- 163
+  804433613                                 x=  17-  68  y= 169- 183
+  9773055711                                x= 107- 163  y= 169- 183
+  01/15/2026                                x= 197- 247  y= 169- 183
+  1572986684                                x= 286- 342  y= 169- 183
+  1,457.98                                  x= 526- 566  y= 169- 183
+  0.00                                      x= 661- 680  y= 169- 183
+  120.29                                    x= 764- 795  y= 169- 183
+  1,578.27                                  x= 888- 927  y= 169- 183
+  PO                                        x=  17-  32  y= 189- 202
+  LINE#                                     x=  35-  63  y= 189- 202
+  QUANTITY                                  x= 111- 162  y= 189- 202
+  ITEM#                                     x= 214- 244  y= 189- 202
+  DESCRIPTION                               x= 329- 398  y= 189- 202
+  CUST                                      x= 533- 561  y= 189- 202
+  MATL#                                     x= 564- 597  y= 189- 202
+  UNIT                                      x= 720- 743  y= 189- 202
+  PRICE                                     x= 746- 777  y= 189- 202
+  TOTAL                                     x= 831- 865  y= 189- 202
+  PRICE                                     x= 868- 899  y= 189- 202
+  1                                         x=  17-  23  y= 204- 217
+  ... (+282 more tokens on this page)
+
+--- PAGE 31  (image 2198x1692 px, coords 0-1000) ---
+  NET                                       x= 125- 150  y= 165- 181
+  INVOICE                                   x= 154- 206  y= 165- 181
+  AMOUNT                                    x= 209- 265  y= 165- 181
+  $                                         x= 447- 454  y= 165- 181
+  30,707.60                                 x= 534- 590  y= 165- 181
+  SHIPPING                                  x= 125- 185  y= 194- 211
+  CHARGES                                   x= 189- 252  y= 194- 211
+  $                                         x= 447- 454  y= 194- 211
+  595.10                                    x= 552- 590  y= 194- 211
+  TAX                                       x= 125- 150  y= 224- 240
+  $                                         x= 447- 454  y= 224- 240
+  2,575.42                                  x= 541- 590  y= 224- 240
+  PLEASE                                    x= 125- 175  y= 253- 270
+  PAY                                       x= 179- 205  y= 253- 270
+  THIS                                      x= 209- 237  y= 253- 270
+  AMOUNT...........                         x= 241- 335  y= 253- 270
+  $                                         x= 447- 454  y= 253- 270
+  33,878.12                                 x= 534- 590  y= 253- 270
+  ***                                       x= 174- 194  y= 307- 330
+  FULL                                      x= 199- 244  y= 307- 330
+  SUMMARY                                   x= 249- 341  y= 307- 330
+  BILL                                      x= 346- 385  y= 307- 330
+  DUE                                       x= 390- 427  y= 307- 330
+  ON                                        x= 432- 459  y= 307- 330
+  03/16/2026                                x= 464- 552  y= 307- 330
+  ***                                       x= 557- 578  y= 307- 330
+  Unless                                    x=  17-  56  y= 372- 388
+  otherwise                                 x=  60- 114  y= 372- 388
+  specifically                              x= 117- 178  y= 372- 388
+  agreed                                    x= 182- 221  y= 372- 388
+  to                                        x= 224- 235  y= 372- 388
+  in                                        x= 239- 248  y= 372- 388
+  writing                                   x= 252- 288  y= 372- 388
+  by                                        x= 292- 305  y= 372- 388
+  the                                       x= 309- 326  y= 372- 388
+  ... (+69 more tokens on this page)
+
+=== YOUR TASK ===
+Write ONE layout object that extracts REPEATING BLOCK records from pages [27, 28, 29, 30, 31].
+
+Set page_scope to: {"pages": [27, 28, 29, 30, 31]}
+The layout MUST have a "records" section using block_repeat.
+
+Record-level fields (in records.fields, each with collect_all: true):
+  - part_code_before_each  (use collect_all: true)
+  - delivery_number  (use collect_all: true)
+  - tracking_numbers  (use collect_all: true)
+  - ship_to  (use collect_all: true)
+  - caller  (use collect_all: true)
+  - phone_number  (use collect_all: true)
+  - po_total_net  (use collect_all: true)
+  - po_total_shipping  (use collect_all: true)
+  - po_total_tax  (use collect_all: true)
+  - po_total_invoice  (use collect_all: true)
+
+Subrecord columns (in records.subrecords):
+
+  Subrecord 'invoice_rows' columns:
+    - invoice_number
+    - inv_date
+    - order_number
+    - net_amount
+    - shipping
+    - inv_tax
+    - total_invoice
+
+  Subrecord 'line_items' columns:
+    - po_line_number
+    - quantity
+    - item_number
+    - description
+    - unit_price
+    - total_price
+
+Critical rules:
+- block_start.anchor must use the EXACT token words that mark the start of each repeating block.
+- block_end.anchor must use the EXACT token words that mark the end of the block.
+- header_anchor.words for each subrecord must exactly match the column header row in tokens.
+- Every column x_range must match the actual x positions in the tokens.
+- Do NOT include a "fields" key -- only "name", "page_scope", and "records".
+- Output ONLY the layout JSON object.

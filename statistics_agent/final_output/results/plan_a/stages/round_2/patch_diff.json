@@ -1,0 +1,1222 @@
+[
+  {
+    "field": "account_number",
+    "llm_changes": {
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          580.0,
+          700.0
+        ],
+        "y_range": [
+          560.0,
+          600.0
+        ]
+      },
+      "anchor_words": [
+        "ACCOUNT",
+        "NUMBER"
+      ],
+      "y_tolerance": 8,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 150
+      }
+    },
+    "before_spec": {
+      "anchor": {
+        "words": [
+          "ACCOUNT"
+        ],
+        "x_range": [
+          17,
+          80
+        ]
+      },
+      "pick": {
+        "type": "first_match_right_of_anchor",
+        "x_range": [
+          90,
+          180
+        ],
+        "y_tolerance": 6,
+        "max_words_right": 1,
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 150
+      },
+      "validate": {
+        "regex": "^\\d{6,12}$"
+      },
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          580.0,
+          700.0
+        ],
+        "y_range": [
+          560.0,
+          600.0
+        ]
+      },
+      "anchor_words": [
+        "ACCOUNT",
+        "NUMBER"
+      ],
+      "y_tolerance": 8
+    },
+    "after_spec": {
+      "anchor": {
+        "words": [
+          "ACCOUNT"
+        ],
+        "x_range": [
+          17,
+          80
+        ]
+      },
+      "pick": {
+        "type": "first_match_right_of_anchor",
+        "x_range": [
+          90,
+          180
+        ],
+        "y_tolerance": 6,
+        "max_words_right": 1,
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 150
+      },
+      "validate": {
+        "regex": "^\\d{6,12}$"
+      },
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          580.0,
+          700.0
+        ],
+        "y_range": [
+          560.0,
+          600.0
+        ]
+      },
+      "anchor_words": [
+        "ACCOUNT",
+        "NUMBER"
+      ],
+      "y_tolerance": 8
+    }
+  },
+  {
+    "field": "description",
+    "llm_changes": {
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          270.0,
+          680.0
+        ],
+        "y_range": [
+          140.0,
+          300.0
+        ]
+      },
+      "anchor_words": [
+        "DESCRIPTION"
+      ],
+      "y_tolerance": 10,
+      "pick": {
+        "direction": "right",
+        "same_line": false,
+        "max_dx": 300
+      }
+    },
+    "before_spec": {
+      "name": "description",
+      "x_range": [
+        270,
+        680
+      ],
+      "type": "join_all_in_range",
+      "_record_level": true,
+      "_subrecord": "line_items"
+    },
+    "after_spec": {
+      "name": "description",
+      "x_range": [
+        270,
+        680
+      ],
+      "type": "join_all_in_range",
+      "_record_level": true,
+      "_subrecord": "line_items"
+    }
+  },
+  {
+    "field": "due_date",
+    "llm_changes": {
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          540.0,
+          620.0
+        ],
+        "y_range": [
+          880.0,
+          920.0
+        ]
+      },
+      "anchor_words": [
+        "DUE",
+        "ON"
+      ],
+      "y_tolerance": 8,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 100
+      }
+    },
+    "before_spec": {
+      "anchor": {
+        "words": [
+          "DUE",
+          "ON"
+        ],
+        "x_range": [
+          540,
+          620
+        ]
+      },
+      "pick": {
+        "type": "first_match_right_of_anchor",
+        "x_range": [
+          630,
+          710
+        ],
+        "y_tolerance": 6,
+        "max_words_right": 1,
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 100
+      },
+      "validate": {
+        "regex": "^\\d{2}/\\d{2}/\\d{4}$"
+      },
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          540.0,
+          620.0
+        ],
+        "y_range": [
+          880.0,
+          920.0
+        ]
+      },
+      "anchor_words": [
+        "DUE",
+        "ON"
+      ],
+      "y_tolerance": 8
+    },
+    "after_spec": {
+      "anchor": {
+        "words": [
+          "DUE",
+          "ON"
+        ],
+        "x_range": [
+          540,
+          620
+        ]
+      },
+      "pick": {
+        "type": "first_match_right_of_anchor",
+        "x_range": [
+          630,
+          710
+        ],
+        "y_tolerance": 6,
+        "max_words_right": 1,
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 100
+      },
+      "validate": {
+        "regex": "^\\d{2}/\\d{2}/\\d{4}$"
+      },
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          540.0,
+          620.0
+        ],
+        "y_range": [
+          880.0,
+          920.0
+        ]
+      },
+      "anchor_words": [
+        "DUE",
+        "ON"
+      ],
+      "y_tolerance": 8
+    }
+  },
+  {
+    "field": "inv_date",
+    "llm_changes": {
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          185.0,
+          290.0
+        ],
+        "y_range": [
+          140.0,
+          200.0
+        ]
+      },
+      "anchor_words": [
+        "DATE"
+      ],
+      "y_tolerance": 10,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 100
+      }
+    },
+    "before_spec": {
+      "name": "inv_date",
+      "x_range": [
+        185,
+        290
+      ],
+      "validate": {
+        "regex": "^\\d{2}/\\d{2}/\\d{4}$"
+      },
+      "_record_level": true,
+      "_subrecord": "invoice_rows"
+    },
+    "after_spec": {
+      "name": "inv_date",
+      "x_range": [
+        185,
+        290
+      ],
+      "validate": {
+        "regex": "^\\d{2}/\\d{2}/\\d{4}$"
+      },
+      "_record_level": true,
+      "_subrecord": "invoice_rows"
+    }
+  },
+  {
+    "field": "inv_tax",
+    "llm_changes": {
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          760.0,
+          840.0
+        ],
+        "y_range": [
+          440.0,
+          490.0
+        ]
+      },
+      "anchor_words": [
+        "TAX"
+      ],
+      "y_tolerance": 8,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 100
+      }
+    },
+    "before_spec": {
+      "name": "inv_tax",
+      "x_range": [
+        760,
+        840
+      ],
+      "validate": {
+        "regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}$"
+      },
+      "_record_level": true,
+      "_subrecord": "invoice_rows"
+    },
+    "after_spec": {
+      "name": "inv_tax",
+      "x_range": [
+        760,
+        840
+      ],
+      "validate": {
+        "regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}$"
+      },
+      "_record_level": true,
+      "_subrecord": "invoice_rows"
+    }
+  },
+  {
+    "field": "invoice_number",
+    "llm_changes": {
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          100.0,
+          190.0
+        ],
+        "y_range": [
+          140.0,
+          200.0
+        ]
+      },
+      "anchor_words": [
+        "INVOICE",
+        "NUMBER"
+      ],
+      "y_tolerance": 10,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 100
+      }
+    },
+    "before_spec": {
+      "name": "invoice_number",
+      "x_range": [
+        100,
+        190
+      ],
+      "validate": {
+        "regex": "^\\d{8,12}$"
+      },
+      "_record_level": true,
+      "_subrecord": "invoice_rows"
+    },
+    "after_spec": {
+      "name": "invoice_number",
+      "x_range": [
+        100,
+        190
+      ],
+      "validate": {
+        "regex": "^\\d{8,12}$"
+      },
+      "_record_level": true,
+      "_subrecord": "invoice_rows"
+    }
+  },
+  {
+    "field": "item_number",
+    "llm_changes": {
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          200.0,
+          270.0
+        ],
+        "y_range": [
+          140.0,
+          200.0
+        ]
+      },
+      "anchor_words": [
+        "ITEM",
+        "NUMBER"
+      ],
+      "y_tolerance": 10,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 100
+      }
+    },
+    "before_spec": {
+      "name": "item_number",
+      "x_range": [
+        200,
+        270
+      ],
+      "validate": {
+        "regex": "^[A-Z0-9]{4,8}$"
+      },
+      "_record_level": true,
+      "_subrecord": "line_items"
+    },
+    "after_spec": {
+      "name": "item_number",
+      "x_range": [
+        200,
+        270
+      ],
+      "validate": {
+        "regex": "^[A-Z0-9]{4,8}$"
+      },
+      "_record_level": true,
+      "_subrecord": "line_items"
+    }
+  },
+  {
+    "field": "net_amount",
+    "llm_changes": {
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          490.0,
+          630.0
+        ],
+        "y_range": [
+          440.0,
+          490.0
+        ]
+      },
+      "anchor_words": [
+        "NET",
+        "AMOUNT"
+      ],
+      "y_tolerance": 8,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 100
+      }
+    },
+    "before_spec": {
+      "name": "net_amount",
+      "x_range": [
+        490,
+        630
+      ],
+      "validate": {
+        "regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}$"
+      },
+      "_record_level": true,
+      "_subrecord": "invoice_rows"
+    },
+    "after_spec": {
+      "name": "net_amount",
+      "x_range": [
+        490,
+        630
+      ],
+      "validate": {
+        "regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}$"
+      },
+      "_record_level": true,
+      "_subrecord": "invoice_rows"
+    }
+  },
+  {
+    "field": "order_number",
+    "llm_changes": {
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          280.0,
+          500.0
+        ],
+        "y_range": [
+          140.0,
+          200.0
+        ]
+      },
+      "anchor_words": [
+        "ORDER",
+        "NUMBER"
+      ],
+      "y_tolerance": 10,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 100
+      }
+    },
+    "before_spec": {
+      "name": "order_number",
+      "x_range": [
+        280,
+        500
+      ],
+      "validate": {
+        "regex": "^\\d{8,12}$"
+      },
+      "_record_level": true,
+      "_subrecord": "invoice_rows"
+    },
+    "after_spec": {
+      "name": "order_number",
+      "x_range": [
+        280,
+        500
+      ],
+      "validate": {
+        "regex": "^\\d{8,12}$"
+      },
+      "_record_level": true,
+      "_subrecord": "invoice_rows"
+    }
+  },
+  {
+    "field": "po_line_number",
+    "llm_changes": {
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          0.0,
+          40.0
+        ],
+        "y_range": [
+          140.0,
+          200.0
+        ]
+      },
+      "anchor_words": [
+        "PO",
+        "LINE",
+        "NUMBER"
+      ],
+      "y_tolerance": 10,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 100
+      }
+    },
+    "before_spec": {
+      "name": "po_line_number",
+      "x_range": [
+        0,
+        40
+      ],
+      "validate": {
+        "regex": "^\\d{1,2}$"
+      },
+      "_record_level": true,
+      "_subrecord": "line_items"
+    },
+    "after_spec": {
+      "name": "po_line_number",
+      "x_range": [
+        0,
+        40
+      ],
+      "validate": {
+        "regex": "^\\d{1,2}$"
+      },
+      "_record_level": true,
+      "_subrecord": "line_items"
+    }
+  },
+  {
+    "field": "po_number",
+    "llm_changes": {
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          0.0,
+          200.0
+        ],
+        "y_range": [
+          140.0,
+          200.0
+        ]
+      },
+      "anchor_words": [
+        "PURCHASE",
+        "ORDER",
+        "#:"
+      ],
+      "y_tolerance": 10,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 100
+      }
+    },
+    "before_spec": {
+      "anchor": {
+        "words": [
+          "PURCHASE",
+          "ORDER",
+          "#:"
+        ],
+        "x_range": [
+          0,
+          200
+        ],
+        "any_y": true
+      },
+      "field": "po_number",
+      "pick": {
+        "type": "first_match_right_of_anchor",
+        "y_tolerance": 5,
+        "max_words_right": 2
+      },
+      "validate": {
+        "regex": "^\\d{4,10}$"
+      },
+      "_record_level": true
+    },
+    "after_spec": {
+      "anchor": {
+        "words": [
+          "PURCHASE",
+          "ORDER",
+          "#:"
+        ],
+        "x_range": [
+          0,
+          200
+        ],
+        "any_y": true
+      },
+      "field": "po_number",
+      "pick": {
+        "type": "first_match_right_of_anchor",
+        "y_tolerance": 5,
+        "max_words_right": 2
+      },
+      "validate": {
+        "regex": "^\\d{4,10}$"
+      },
+      "_record_level": true
+    }
+  },
+  {
+    "field": "quantity",
+    "llm_changes": {
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          100.0,
+          175.0
+        ],
+        "y_range": [
+          140.0,
+          200.0
+        ]
+      },
+      "anchor_words": [
+        "QUANTITY"
+      ],
+      "y_tolerance": 10,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 100
+      }
+    },
+    "before_spec": {
+      "name": "quantity",
+      "x_range": [
+        100,
+        175
+      ],
+      "validate": {
+        "regex": "^\\d{1,4}$"
+      },
+      "_record_level": true,
+      "_subrecord": "line_items"
+    },
+    "after_spec": {
+      "name": "quantity",
+      "x_range": [
+        100,
+        175
+      ],
+      "validate": {
+        "regex": "^\\d{1,4}$"
+      },
+      "_record_level": true,
+      "_subrecord": "line_items"
+    }
+  },
+  {
+    "field": "shipping",
+    "llm_changes": {
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          620.0,
+          770.0
+        ],
+        "y_range": [
+          440.0,
+          490.0
+        ]
+      },
+      "anchor_words": [
+        "SHIPPING"
+      ],
+      "y_tolerance": 8,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 100
+      }
+    },
+    "before_spec": {
+      "name": "shipping",
+      "x_range": [
+        620,
+        770
+      ],
+      "validate": {
+        "regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}$"
+      },
+      "_record_level": true,
+      "_subrecord": "invoice_rows"
+    },
+    "after_spec": {
+      "name": "shipping",
+      "x_range": [
+        620,
+        770
+      ],
+      "validate": {
+        "regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}$"
+      },
+      "_record_level": true,
+      "_subrecord": "invoice_rows"
+    }
+  },
+  {
+    "field": "shipping_charges",
+    "llm_changes": {
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          620.0,
+          770.0
+        ],
+        "y_range": [
+          440.0,
+          490.0
+        ]
+      },
+      "anchor_words": [
+        "SHIPPING",
+        "CHARGES"
+      ],
+      "y_tolerance": 8,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 100
+      }
+    },
+    "before_spec": {
+      "anchor": {
+        "words": [
+          "SHIPPING",
+          "CHARGES"
+        ],
+        "x_range": [
+          620,
+          770
+        ]
+      },
+      "pick": {
+        "type": "first_match_right_of_anchor",
+        "x_range": [
+          780,
+          860
+        ],
+        "y_tolerance": 6,
+        "max_words_right": 1,
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 100
+      },
+      "validate": {
+        "regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}$"
+      },
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          620.0,
+          770.0
+        ],
+        "y_range": [
+          440.0,
+          490.0
+        ]
+      },
+      "anchor_words": [
+        "SHIPPING",
+        "CHARGES"
+      ],
+      "y_tolerance": 8
+    },
+    "after_spec": {
+      "anchor": {
+        "words": [
+          "SHIPPING",
+          "CHARGES"
+        ],
+        "x_range": [
+          620,
+          770
+        ]
+      },
+      "pick": {
+        "type": "first_match_right_of_anchor",
+        "x_range": [
+          780,
+          860
+        ],
+        "y_tolerance": 6,
+        "max_words_right": 1,
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 100
+      },
+      "validate": {
+        "regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}$"
+      },
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          620.0,
+          770.0
+        ],
+        "y_range": [
+          440.0,
+          490.0
+        ]
+      },
+      "anchor_words": [
+        "SHIPPING",
+        "CHARGES"
+      ],
+      "y_tolerance": 8
+    }
+  },
+  {
+    "field": "summary_bill_number",
+    "llm_changes": {
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          35.0,
+          250.0
+        ],
+        "y_range": [
+          140.0,
+          180.0
+        ]
+      },
+      "anchor_words": [
+        "SUMMARY",
+        "BILL",
+        "INVOICE"
+      ],
+      "y_tolerance": 8,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 100
+      }
+    },
+    "before_spec": {
+      "anchor": {
+        "words": [
+          "SUMMARY",
+          "BILL",
+          "INVOICE"
+        ],
+        "x_range": [
+          35,
+          250
+        ]
+      },
+      "pick": {
+        "type": "first_match_right_of_anchor",
+        "x_range": [
+          260,
+          400
+        ],
+        "y_tolerance": 6,
+        "max_words_right": 2,
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 100
+      },
+      "validate": {
+        "regex": "^\\d{10}$"
+      },
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          35.0,
+          250.0
+        ],
+        "y_range": [
+          140.0,
+          180.0
+        ]
+      },
+      "anchor_words": [
+        "SUMMARY",
+        "BILL",
+        "INVOICE"
+      ],
+      "y_tolerance": 8
+    },
+    "after_spec": {
+      "anchor": {
+        "words": [
+          "SUMMARY",
+          "BILL",
+          "INVOICE"
+        ],
+        "x_range": [
+          35,
+          250
+        ]
+      },
+      "pick": {
+        "type": "first_match_right_of_anchor",
+        "x_range": [
+          260,
+          400
+        ],
+        "y_tolerance": 6,
+        "max_words_right": 2,
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 100
+      },
+      "validate": {
+        "regex": "^\\d{10}$"
+      },
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          35.0,
+          250.0
+        ],
+        "y_range": [
+          140.0,
+          180.0
+        ]
+      },
+      "anchor_words": [
+        "SUMMARY",
+        "BILL",
+        "INVOICE"
+      ],
+      "y_tolerance": 8
+    }
+  },
+  {
+    "field": "total_invoice",
+    "llm_changes": {
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          835.0,
+          940.0
+        ],
+        "y_range": [
+          440.0,
+          490.0
+        ]
+      },
+      "anchor_words": [
+        "TOTAL",
+        "INVOICE"
+      ],
+      "y_tolerance": 8,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 100
+      }
+    },
+    "before_spec": {
+      "name": "total_invoice",
+      "x_range": [
+        835,
+        940
+      ],
+      "validate": {
+        "regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}$"
+      },
+      "_record_level": true,
+      "_subrecord": "invoice_rows"
+    },
+    "after_spec": {
+      "name": "total_invoice",
+      "x_range": [
+        835,
+        940
+      ],
+      "validate": {
+        "regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}$"
+      },
+      "_record_level": true,
+      "_subrecord": "invoice_rows"
+    }
+  },
+  {
+    "field": "total_price",
+    "llm_changes": {
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          820.0,
+          940.0
+        ],
+        "y_range": [
+          440.0,
+          490.0
+        ]
+      },
+      "anchor_words": [
+        "TOTAL",
+        "PRICE"
+      ],
+      "y_tolerance": 8,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 100
+      }
+    },
+    "before_spec": {
+      "name": "total_price",
+      "x_range": [
+        820,
+        940
+      ],
+      "validate": {
+        "regex": "^\\d{1,7}\\.\\d{2}$"
+      },
+      "_record_level": true,
+      "_subrecord": "line_items"
+    },
+    "after_spec": {
+      "name": "total_price",
+      "x_range": [
+        820,
+        940
+      ],
+      "validate": {
+        "regex": "^\\d{1,7}\\.\\d{2}$"
+      },
+      "_record_level": true,
+      "_subrecord": "line_items"
+    }
+  },
+  {
+    "field": "unit_price",
+    "llm_changes": {
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          700.0,
+          800.0
+        ],
+        "y_range": [
+          440.0,
+          490.0
+        ]
+      },
+      "anchor_words": [
+        "UNIT",
+        "PRICE"
+      ],
+      "y_tolerance": 8,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 100
+      }
+    },
+    "before_spec": {
+      "name": "unit_price",
+      "x_range": [
+        700,
+        800
+      ],
+      "validate": {
+        "regex": "^\\d{1,5}\\.\\d{2}$"
+      },
+      "_record_level": true,
+      "_subrecord": "line_items"
+    },
+    "after_spec": {
+      "name": "unit_price",
+      "x_range": [
+        700,
+        800
+      ],
+      "validate": {
+        "regex": "^\\d{1,5}\\.\\d{2}$"
+      },
+      "_record_level": true,
+      "_subrecord": "line_items"
+    }
+  }
+]

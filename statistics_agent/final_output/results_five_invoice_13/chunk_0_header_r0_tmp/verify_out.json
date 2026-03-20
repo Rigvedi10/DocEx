@@ -1,0 +1,12 @@
+{
+  "profile_id": "chunkedplusa_verify",
+  "fields": {
+    "summary_bill_number": "INV318528",
+    "net_invoice_amount": "30",
+    "shipping_charges": "$21.00"
+  },
+  "records": [],
+  "summary_bill_number": "INV318528",
+  "net_invoice_amount": "30",
+  "shipping_charges": "$21.00"
+}

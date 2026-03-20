@@ -1,0 +1,486 @@
+{
+  "profile_id": "future_electronics_invoice_v1",
+  "_comments": {
+    "coordinate_system": "0-1000 normalized. Source PDF 612x792pts. Use normalize_pdf.py to produce tokens.json.",
+    "label_column": "Labels sit at x=145-260. Values always at x=403+. Single value column, not two-column layout.",
+    "table": "Line items: SKU x=133-208, description x=274-446, qty x=556-575, unit_price x=639-698, line_total x=756-834.",
+    "remittance": "All on one long row y=628-641 then account number wraps to y=644-656.",
+    "company_name_note": "'Future' ends at x=462, 'Electronics' starts at x=470 \u2014 both on same row y=103-125. collect_same_row_until_word starts AFTER anchor so returns only 'Electronics'. Use two fields and join in post-processing, OR anchor on '237' address and pick above \u2014 not supported. Documented as known limitation."
+  },
+  "layouts": [
+    {
+      "name": "page1_header",
+      "page_scope": {
+        "pages": [
+          1
+        ]
+      },
+      "fields": {
+        "company_name_word1": {
+          "_comment": "collect_same_row_until_word starts AFTER anchor so returns 'Electronics' only. 'Future' is the anchor word. Post-process: prepend 'Future ' to this value. No plan-only fix possible without an include-anchor primitive.",
+          "anchor": {
+            "words": [
+              "Future"
+            ],
+            "x_range": [
+              360,
+              470
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              465,
+              640
+            ],
+            "y_tolerance": 8,
+            "max_words_right": 1
+          }
+        },
+        "invoice_number": {
+          "_comment": "'Invoice Number' label x=145-259 y=173-186. Value 'INV602832' at x=403-485 same row.",
+          "anchor": {
+            "words": [
+              "Invoice",
+              "Number"
+            ],
+            "x_range": [
+              130,
+              270
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              390,
+              500
+            ],
+            "y_tolerance": 8,
+            "max_words_right": 1
+          },
+          "validate": {
+            "regex": "^INV\\d+$"
+          }
+        },
+        "invoice_date": {
+          "_comment": "'Invoice Date' label x=145-235 y=196-208. Value '2026-02-21' at x=403-487 same row.",
+          "anchor": {
+            "words": [
+              "Invoice",
+              "Date"
+            ],
+            "x_range": [
+              130,
+              245
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              390,
+              500
+            ],
+            "y_tolerance": 8,
+            "max_words_right": 1
+          },
+          "validate": {
+            "regex": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        },
+        "customer": {
+          "_comment": "'Customer' label x=145-215 y=219-231. Value 'NextGen Semiconductor' two tokens at x=403-581. collect_same_row_until_word stops before 'Ship' on next row.",
+          "anchor": {
+            "words": [
+              "Customer"
+            ],
+            "x_range": [
+              130,
+              220
+            ]
+          },
+          "pick": {
+            "type": "collect_same_row_until_word",
+            "stop_words": [],
+            "max_words": 5,
+            "join": " "
+          }
+        },
+        "ship_to": {
+          "_comment": "'Ship To' label. Anchor on 'To' x=182-201 y=241-254. collect right: 'Phoenix AZ'.",
+          "anchor": {
+            "words": [
+              "Ship",
+              "To"
+            ],
+            "x_range": [
+              130,
+              210
+            ]
+          },
+          "pick": {
+            "type": "collect_same_row_until_word",
+            "stop_words": [],
+            "max_words": 4,
+            "join": " "
+          }
+        },
+        "purchase_order": {
+          "_comment": "'Purchase Order' label x=145-260 y=264-277. Value 'PO532764' at x=403-482.",
+          "anchor": {
+            "words": [
+              "Purchase",
+              "Order"
+            ],
+            "x_range": [
+              130,
+              270
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              390,
+              500
+            ],
+            "y_tolerance": 8,
+            "max_words_right": 1
+          },
+          "validate": {
+            "regex": "^PO\\d+$"
+          }
+        },
+        "payment_terms": {
+          "_comment": "'Payment Terms' label x=145-260 y=287-299. Value 'Net 30' two tokens at x=403-452.",
+          "anchor": {
+            "words": [
+              "Payment",
+              "Terms"
+            ],
+            "x_range": [
+              130,
+              270
+            ]
+          },
+          "pick": {
+            "type": "collect_same_row_until_word",
+            "stop_words": [],
+            "max_words": 4,
+            "join": " "
+          }
+        },
+        "subtotal": {
+          "_comment": "'Subtotal' at x=156-216 y=523-536. Value '$59263.00' at x=686-763 same row.",
+          "anchor": {
+            "words": [
+              "Subtotal"
+            ],
+            "x_range": [
+              145,
+              225
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              670,
+              780
+            ],
+            "y_tolerance": 8,
+            "max_words_right": 1
+          },
+          "validate": {
+            "regex": "^\\$[\\d,]+\\.\\d{2}$"
+          }
+        },
+        "tax": {
+          "_comment": "'Tax' at x=156-184 y=546-558. Value '$5037.36' at x=686-754.",
+          "anchor": {
+            "words": [
+              "Tax"
+            ],
+            "x_range": [
+              145,
+              195
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              670,
+              780
+            ],
+            "y_tolerance": 8,
+            "max_words_right": 1
+          },
+          "validate": {
+            "regex": "^\\$[\\d,]+\\.\\d{2}$"
+          }
+        },
+        "shipping": {
+          "_comment": "'Shipping' at x=156-220 y=569-581. Value '$97.00' at x=686-736.",
+          "anchor": {
+            "words": [
+              "Shipping"
+            ],
+            "x_range": [
+              145,
+              230
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              670,
+              780
+            ],
+            "y_tolerance": 8,
+            "max_words_right": 1
+          },
+          "validate": {
+            "regex": "^\\$[\\d,]+\\.\\d{2}$"
+          }
+        },
+        "total": {
+          "_comment": "'TOTAL' at x=156-209 y=591-604. Value '$64397.36' at x=686-763.",
+          "anchor": {
+            "words": [
+              "TOTAL"
+            ],
+            "x_range": [
+              145,
+              220
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              670,
+              780
+            ],
+            "y_tolerance": 8,
+            "max_words_right": 1
+          },
+          "validate": {
+            "regex": "^\\$[\\d,]+\\.\\d{2}$"
+          }
+        },
+        "remittance_method": {
+          "_comment": "'Remittance:' at x=127-214 y=628-641. Stop collecting at '|' pipe token.",
+          "anchor": {
+            "words": [
+              "Remittance:"
+            ],
+            "x_range": [
+              115,
+              220
+            ]
+          },
+          "pick": {
+            "type": "collect_same_row_until_word",
+            "stop_words": [
+              "|"
+            ],
+            "max_words": 5,
+            "join": " "
+          }
+        },
+        "bank_name": {
+          "_comment": "'Bank:' at x=374-415 y=628-641. Collect until next '|' pipe.",
+          "anchor": {
+            "words": [
+              "Bank:"
+            ],
+            "x_range": [
+              360,
+              420
+            ]
+          },
+          "pick": {
+            "type": "collect_same_row_until_word",
+            "stop_words": [
+              "|"
+            ],
+            "max_words": 6,
+            "join": " "
+          }
+        },
+        "routing_number": {
+          "_comment": "'Routing' at x=643-699 y=628-641. Value '121000358' immediately right at x=704-786.",
+          "anchor": {
+            "words": [
+              "Routing"
+            ],
+            "x_range": [
+              630,
+              710
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              695,
+              800
+            ],
+            "y_tolerance": 8,
+            "max_words_right": 1
+          },
+          "validate": {
+            "regex": "^\\d{9}$"
+          }
+        },
+        "account_number": {
+          "_comment": "'98765432' at x=127-200 y=644-656 wraps to line below 'Account' token. group_into_rows(tol=5) merges remittance line with this token making it unreachable via first_match_below. REQUIRES row_tol fix in extract.py: add row_tol to layout spec (default 5, set to 1 here to separate the lines).",
+          "anchor": {
+            "words": [
+              "Account"
+            ],
+            "x_range": [
+              785,
+              870
+            ]
+          },
+          "pick": {
+            "type": "first_match_below_anchor",
+            "x_range": [
+              115,
+              215
+            ],
+            "max_rows_below": 2
+          },
+          "validate": {
+            "regex": "^\\d{6,12}$"
+          },
+          "row_tol": 1.0
+        }
+      }
+    },
+    {
+      "name": "page1_line_items",
+      "page_scope": {
+        "pages": [
+          1
+        ]
+      },
+      "records": {
+        "type": "block_repeat",
+        "block_start": {
+          "_comment": "'Item' column header at x=133-165 y=337-349. Tight x_range avoids matching 'Item' in description text.",
+          "anchor": {
+            "words": [
+              "Item"
+            ],
+            "x_range": [
+              125,
+              175
+            ],
+            "any_y": true
+          },
+          "field": "section",
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "y_tolerance": 8,
+            "max_words_right": 1
+          }
+        },
+        "block_end": {
+          "_comment": "'Subtotal' at x=156-216 is the natural end of line items.",
+          "anchor": {
+            "words": [
+              "Subtotal"
+            ],
+            "x_range": [
+              145,
+              225
+            ],
+            "any_y": true
+          }
+        },
+        "subrecords": {
+          "line_items": {
+            "type": "spatial_table_repeat",
+            "header_anchor": {
+              "words": [
+                "Item",
+                "Description",
+                "Qty"
+              ],
+              "x_range": [
+                125,
+                590
+              ]
+            },
+            "data_rows_below_header": {
+              "max_rows": 50,
+              "min_non_null_cols": 3,
+              "stop_when_row_contains": {
+                "words": [
+                  "Subtotal"
+                ],
+                "x_range": [
+                  145,
+                  225
+                ]
+              }
+            },
+            "columns": [
+              {
+                "name": "sku",
+                "_comment": "SKU tokens at x=133-208.",
+                "x_range": [
+                  125,
+                  215
+                ],
+                "validate": {
+                  "regex": "^SKU-\\d+$"
+                }
+              },
+              {
+                "name": "description",
+                "_comment": "Description words span x=274-446 depending on product name length. join_all_in_range captures all words.",
+                "x_range": [
+                  265,
+                  550
+                ],
+                "type": "join_all_in_range"
+              },
+              {
+                "name": "quantity",
+                "_comment": "Qty values at x=556-575.",
+                "x_range": [
+                  548,
+                  590
+                ],
+                "validate": {
+                  "regex": "^\\d+$"
+                }
+              },
+              {
+                "name": "unit_price",
+                "_comment": "Unit price values at x=639-698.",
+                "x_range": [
+                  630,
+                  715
+                ],
+                "validate": {
+                  "regex": "^\\$[\\d,]+\\.\\d{2}$"
+                }
+              },
+              {
+                "name": "line_total",
+                "_comment": "Line total values at x=756-834.",
+                "x_range": [
+                  748,
+                  845
+                ],
+                "validate": {
+                  "regex": "^\\$[\\d,]+\\.\\d{2}$"
+                }
+              }
+            ]
+          }
+        },
+        "fields": {}
+      }
+    }
+  ]
+}

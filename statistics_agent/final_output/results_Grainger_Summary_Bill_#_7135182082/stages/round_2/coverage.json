@@ -1,0 +1,68 @@
+{
+  "round": 2,
+  "total_fields": 23,
+  "locked_count": 21,
+  "satisfied_count": 21,
+  "failing_fields": [
+    "shipping_charges",
+    "summary_bill_number"
+  ],
+  "coverage": [
+    {
+      "field": "date_from",
+      "kind": "date",
+      "available": 1,
+      "extracted": 1,
+      "matched": 1,
+      "missing": 0,
+      "satisfied": true,
+      "available_candidates": [
+        "01/01/2026"
+      ],
+      "missing_candidates": []
+    },
+    {
+      "field": "shipping_charges",
+      "kind": "text",
+      "available": 2,
+      "extracted": 0,
+      "matched": 0,
+      "missing": 2,
+      "satisfied": false,
+      "available_candidates": [
+        "SHIPPING",
+        "CHARGES"
+      ],
+      "missing_candidates": [
+        "SHIPPING",
+        "CHARGES"
+      ]
+    },
+    {
+      "field": "summary_bill_number",
+      "kind": "id",
+      "available": 1,
+      "extracted": 0,
+      "matched": 0,
+      "missing": 1,
+      "satisfied": false,
+      "available_candidates": [
+        "NUMBER"
+      ],
+      "missing_candidates": [
+        "NUMBER"
+      ]
+    },
+    {
+      "field": "total_due",
+      "kind": "amount",
+      "available": 0,
+      "extracted": 0,
+      "matched": 0,
+      "missing": 0,
+      "satisfied": true,
+      "available_candidates": [],
+      "missing_candidates": []
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "round": 2,
+  "total_fields": 23,
+  "locked_count": 18,
+  "satisfied_count": 18,
+  "failing_fields": [
+    "date_from",
+    "date_to",
+    "due_date",
+    "shipping_charges",
+    "total_due"
+  ],
+  "coverage": [
+    {
+      "field": "date_from",
+      "kind": "date",
+      "available": 1,
+      "extracted": 0,
+      "matched": 0,
+      "missing": 1,
+      "satisfied": false,
+      "available_candidates": [
+        "01/01/2026"
+      ],
+      "missing_candidates": [
+        "01/01/2026"
+      ]
+    },
+    {
+      "field": "date_to",
+      "kind": "date",
+      "available": 1,
+      "extracted": 0,
+      "matched": 0,
+      "missing": 1,
+      "satisfied": false,
+      "available_candidates": [
+        "01/15/2026"
+      ],
+      "missing_candidates": [
+        "01/15/2026"
+      ]
+    },
+    {
+      "field": "due_date",
+      "kind": "date",
+      "available": 1,
+      "extracted": 0,
+      "matched": 0,
+      "missing": 1,
+      "satisfied": false,
+      "available_candidates": [
+        "03/16/2026"
+      ],
+      "missing_candidates": [
+        "03/16/2026"
+      ]
+    },
+    {
+      "field": "net_invoice_amount",
+      "kind": "amount",
+      "available": 0,
+      "extracted": 0,
+      "matched": 0,
+      "missing": 0,
+      "satisfied": true,
+      "available_candidates": [],
+      "missing_candidates": []
+    },
+    {
+      "field": "shipping_charges",
+      "kind": "text",
+      "available": 2,
+      "extracted": 0,
+      "matched": 0,
+      "missing": 2,
+      "satisfied": false,
+      "available_candidates": [
+        "SHIPPING",
+        "CHARGES"
+      ],
+      "missing_candidates": [
+        "SHIPPING",
+        "CHARGES"
+      ]
+    },
+    {
+      "field": "summary_bill_number",
+      "kind": "id",
+      "available": 0,
+      "extracted": 0,
+      "matched": 0,
+      "missing": 0,
+      "satisfied": true,
+      "available_candidates": [],
+      "missing_candidates": []
+    },
+    {
+      "field": "tax",
+      "kind": "amount",
+      "available": 0,
+      "extracted": 0,
+      "matched": 0,
+      "missing": 0,
+      "satisfied": true,
+      "available_candidates": [],
+      "missing_candidates": []
+    },
+    {
+      "field": "total_due",
+      "kind": "amount",
+      "available": 1,
+      "extracted": 0,
+      "matched": 0,
+      "missing": 1,
+      "satisfied": false,
+      "available_candidates": [
+        "33,878.12"
+      ],
+      "missing_candidates": [
+        "33,878.12"
+      ]
+    }
+  ]
+}

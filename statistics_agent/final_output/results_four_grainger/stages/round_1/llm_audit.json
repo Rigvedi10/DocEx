@@ -1,0 +1,171 @@
+{
+  "failing_fields": [
+    "bill_to",
+    "date_from",
+    "invoice_date",
+    "invoice_number",
+    "shipping_charges",
+    "summary_bill_number"
+  ],
+  "prompt": "You are tuning an OCR extraction plan. Return ONLY JSON with key 'patch'.\nDo NOT output extracted values.\nOnly propose minimal updates to region_hint / anchor_words / y_tolerance / pick.\nNever set pages to all pages unless clearly necessary.\nKeep regions tight; do not create huge ranges.\nOutput format example:\n{\n  \"patch\": [\n    {\n      \"field\": \"invoice_number\",\n      \"region_hint\": {\n        \"pages\": [\n          1\n        ],\n        \"x_range\": [\n          800,\n          1700\n        ],\n        \"y_range\": [\n          0,\n          280\n        ]\n      },\n      \"anchor_words\": [\n        \"Invoice\",\n        \"Number\",\n        \"No\",\n        \"#\"\n      ],\n      \"y_tolerance\": 8,\n      \"pick\": {\n        \"direction\": \"right\",\n        \"same_line\": true,\n        \"max_dx\": 300\n      }\n    }\n  ]\n}\n\n\nFIELD: bill_to\nKIND: text\nCOVERAGE: available=19, extracted=1, matched=0, missing=19\nCURRENT_SPEC_SNIPPET:\n{\"anchor\": {\"words\": [\"BILL\", \"TO\"], \"x_range\": [537, 612], \"any_y\": true}, \"pick\": {\"type\": \"first_match_right_of_anchor\", \"x_range\": [612, 1000], \"y_tolerance\": 8, \"max_words_right\": 3}}\nTOKENS_NEAR_REGION:\np1 (591,78,615,91): F.E.I.\np1 (537,140,576,163): BILL\np1 (581,140,612,163): TO:\np1 (537,224,578,240): IGLOO\np1 (581,224,618,240): CORP\np1 (537,244,572,260): RUTH\np1 (537,263,609,280): ACCOUNTS\np1 (537,283,558,299): 777\np1 (562,283,602,299): IGLOO\np1 (606,283,624,299): RD\np1 (537,303,571,319): KATY\np1 (575,303,591,319): TX\np1 (598,303,633,319): 77494\np1 (510,373,577,396): ADVICE\np1 (555,419,562,436): $\np1 (555,449,562,465): $\np1 (555,478,562,495): $\np1 (555,508,562,524): $\np1 (509,567,536,583): AND\np1 (540,567,576,583): YOUR\np1 (580,567,643,583): ACCOUNT\np1 (530,634,592,650): PAYMENT\np1 (595,634,617,650): TO:\np1 (518,732,586,749): 64141-6267\np1 (523,797,588,813): SUMMARY\np1 (592,797,620,813): BILL\np1 (556,816,584,833): BILL\np1 (587,816,605,833): TO\np1 (608,816,634,833): THE\np1 (540,890,566,913): ON\np1 (571,890,660,913): 03/16/2026\nTASK: Propose a better region_hint and/or anchor_words and/or pick to improve extraction coverage.\n\n\nFIELD: date_from\nKIND: date\nCOVERAGE: available=2, extracted=1, matched=1, missing=1\nCURRENT_SPEC_SNIPPET:\n{\"anchor\": {\"words\": [\"Date\", \"from\"], \"x_range\": [293, 432], \"any_y\": true}, \"pick\": {\"type\": \"first_match_below_anchor\", \"x_range\": [293, 357]}, \"validate\": {\"regex\": \"^\\\\d{2}/\\\\d{2}/\\\\d{4}$\"}}\nTOKENS_NEAR_REGION:\np1 (293,142,326,162): Date\np1 (330,142,364,162): from\np1 (394,142,427,162): Date\np1 (431,142,445,162): to\np1 (293,178,357,194): 01/01/2026\np1 (383,178,446,194): 01/15/2026\np1 (265,274,335,294): business!\np1 (389,373,505,396): REMITTANCE\np1 (261,419,313,436): INVOICE\np1 (317,419,372,436): AMOUNT\np1 (296,449,360,465): CHARGES\np1 (287,508,313,524): PAY\np1 (316,508,345,524): THIS\np1 (348,508,442,524): AMOUNT...........\np1 (268,567,333,583): SUMMARY\np1 (336,567,364,583): BILL\np1 (368,567,423,583): NUMBER\np1 (232,587,345,603): ________________\np1 (268,634,303,650): COPY\np1 (307,634,324,650): OF\np1 (328,634,353,650): THE\np1 (356,634,439,650): REMITTANCE\np1 (412,673,464,690): Grainger\np1 (412,693,443,709): Dept.\np1 (412,713,437,729): P.O.\np1 (440,713,464,729): Box\np1 (412,732,457,749): Kansas\np1 (229,797,387,813): FINANCIAL/ACCOUNTING\np1 (390,797,465,813): QUESTIONS\np1 (230,816,371,833): CHANGES/QUESTIONS\np1 (374,816,434,833): RELATED\np1 (437,816,455,833): TO\np1 (281,890,302,913): ***\np1 (307,890,352,913): FULL\np1 (357,890,448,913): SUMMARY\nTASK: Propose a better region_hint and/or anchor_words and/or pick to improve extraction coverage.\n\n\nFIELD: invoice_date\nKIND: date\nCOVERAGE: available=1, extracted=0, matched=0, missing=1\nCURRENT_SPEC_SNIPPET:\n{\"anchor\": {\"words\": [\"INVOICE\", \"Date\"], \"x_range\": [176, 326], \"any_y\": true}, \"pick\": {\"type\": \"first_match_right_of_anchor\", \"x_range\": [326, 1000], \"y_tolerance\": 8, \"max_words_right\": 3}, \"validate\": {\"regex\": \"^\\\\d{1,2}/\\\\d{1,2}/\\\\d{4}$\"}}\nTOKENS_NEAR_REGION:\np1 (132,140,171,163): BILL\np1 (176,140,249,163): INVOICE\np1 (293,142,326,162): Date\np1 (330,142,364,162): from\np1 (35,152,457,165): ___________________________________________________________________________\np1 (293,178,357,194): 01/01/2026\np1 (147,274,223,294): appreciate\np1 (228,274,260,294): your\np1 (265,274,335,294): business!\np1 (232,419,258,436): NET\np1 (261,419,313,436): INVOICE\np1 (317,419,372,436): AMOUNT\np1 (232,449,293,465): SHIPPING\np1 (296,449,360,465): CHARGES\np1 (232,478,258,495): TAX\np1 (232,508,283,524): PLEASE\np1 (287,508,313,524): PAY\np1 (316,508,345,524): THIS\np1 (125,567,175,583): PLEASE\np1 (179,567,235,583): INCLUDE\np1 (239,567,264,583): THE\np1 (268,567,333,583): SUMMARY\np1 (336,567,364,583): BILL\np1 (125,587,170,603): CHECK\np1 (173,587,229,603): NUMBER\np1 (232,587,345,603): ________________\np1 (125,634,175,650): PLEASE\np1 (179,634,232,650): RETURN\np1 (235,634,264,650): THIS\np1 (268,634,303,650): COPY\np1 (307,634,324,650): OF\np1 (328,634,353,650): THE\np1 (125,797,175,813): PLEASE\np1 (179,797,226,813): DIRECT\np1 (229,797,387,813): FINANCIAL/ACCOUNTING\np1 (125,816,175,833): PLEASE\np1 (179,816,226,833): DIRECT\np1 (230,816,371,833): CHANGES/QUESTIONS\np1 (281,890,302,913): ***\np1 (307,890,352,913): FULL\nTASK: Propose a better region_hint and/or anchor_words and/or pick to improve extraction coverage.\n\n\nFIELD: invoice_number\nKIND: id\nCOVERAGE: available=9, extracted=1, matched=0, missing=9\nCURRENT_SPEC_SNIPPET:\n{\"anchor\": {\"words\": [\"INVOICE\"], \"x_range\": [176, 249], \"any_y\": true}, \"pick\": {\"type\": \"first_match_right_of_anchor\", \"x_range\": [249, 350], \"y_tolerance\": 5, \"max_words_right\": 3}}\nTOKENS_NEAR_REGION:\np1 (176,140,249,163): INVOICE\np1 (35,152,457,165): ___________________________________________________________________________\np1 (147,274,223,294): appreciate\np1 (228,274,260,294): your\np1 (232,419,258,436): NET\np1 (232,449,293,465): SHIPPING\np1 (232,478,258,495): TAX\np1 (232,508,283,524): PLEASE\np1 (179,567,235,583): INCLUDE\np1 (239,567,264,583): THE\np1 (173,587,229,603): NUMBER\np1 (179,634,232,650): RETURN\np1 (235,634,264,650): THIS\np1 (179,797,226,813): DIRECT\np1 (179,816,226,833): DIRECT\nTASK: Propose a better region_hint and/or anchor_words and/or pick to improve extraction coverage.\n\n\nFIELD: shipping_charges\nKIND: text\nCOVERAGE: available=25, extracted=1, matched=0, missing=25\nCURRENT_SPEC_SNIPPET:\n{\"anchor\": {\"words\": [\"SHIPPING\", \"CHARGES\"], \"x_range\": [232, 360], \"any_y\": true}, \"pick\": {\"type\": \"first_match_right_of_anchor\", \"x_range\": [659, 698]}, \"validate\": {\"regex\": \"^\\\\$?\\\\d{1,3}(,\\\\d{3})*(\\\\.\\\\d+)?$\"}}\nTOKENS_NEAR_REGION:\np1 (176,140,249,163): INVOICE\np1 (293,142,326,162): Date\np1 (330,142,364,162): from\np1 (35,152,457,165): ___________________________________________________________________________\np1 (293,178,357,194): 01/01/2026\np1 (228,274,260,294): your\np1 (265,274,335,294): business!\np1 (232,419,258,436): NET\np1 (261,419,313,436): INVOICE\np1 (317,419,372,436): AMOUNT\np1 (232,449,293,465): SHIPPING\np1 (296,449,360,465): CHARGES\np1 (232,478,258,495): TAX\np1 (232,508,283,524): PLEASE\np1 (287,508,313,524): PAY\np1 (316,508,345,524): THIS\np1 (179,567,235,583): INCLUDE\np1 (239,567,264,583): THE\np1 (268,567,333,583): SUMMARY\np1 (336,567,364,583): BILL\np1 (232,587,345,603): ________________\np1 (235,634,264,650): THIS\np1 (268,634,303,650): COPY\np1 (307,634,324,650): OF\np1 (328,634,353,650): THE\np1 (229,797,387,813): FINANCIAL/ACCOUNTING\np1 (230,816,371,833): CHANGES/QUESTIONS\np1 (281,890,302,913): ***\np1 (307,890,352,913): FULL\nTASK: Propose a better region_hint and/or anchor_words and/or pick to improve extraction coverage.\n\n\nFIELD: summary_bill_number\nKIND: id\nCOVERAGE: available=14, extracted=0, matched=0, missing=14\nCURRENT_SPEC_SNIPPET:\n{\"anchor\": {\"words\": [\"BILL\", \"NUMBER\"], \"x_range\": [125, 250], \"any_y\": true}, \"pick\": {\"type\": \"first_match_right_of_anchor\", \"x_range\": [250, 350], \"y_tolerance\": 10}}\nTOKENS_NEAR_REGION:\np1 (132,140,171,163): BILL\np1 (176,140,249,163): INVOICE\np1 (35,152,457,165): ___________________________________________________________________________\np1 (96,175,181,195): 7135182082\np1 (80,274,143,294): Grainger\np1 (147,274,223,294): appreciate\np1 (228,274,260,294): your\np1 (232,419,258,436): NET\np1 (232,449,293,465): SHIPPING\np1 (232,478,258,495): TAX\np1 (232,508,283,524): PLEASE\np1 (125,567,175,583): PLEASE\np1 (179,567,235,583): INCLUDE\np1 (239,567,264,583): THE\np1 (125,587,170,603): CHECK\np1 (173,587,229,603): NUMBER\np1 (125,634,175,650): PLEASE\np1 (179,634,232,650): RETURN\np1 (235,634,264,650): THIS\np1 (125,797,175,813): PLEASE\np1 (179,797,226,813): DIRECT\np1 (125,816,175,833): PLEASE\np1 (179,816,226,833): DIRECT\nTASK: Propose a better region_hint and/or anchor_words and/or pick to improve extraction coverage.\n",
+  "raw_response": "```json\n{\n  \"patch\": [\n    {\n      \"field\": \"bill_to\",\n      \"region_hint\": {\n        \"pages\": [\n          1\n        ],\n        \"x_range\": [\n          500,\n          700\n        ],\n        \"y_range\": [\n          200,\n          400\n        ]\n      },\n      \"anchor_words\": [\n        \"BILL\",\n        \"TO\"\n      ],\n      \"y_tolerance\": 10,\n      \"pick\": {\n        \"direction\": \"right\",\n        \"same_line\": true,\n        \"max_dx\": 200\n      }\n    },\n    {\n      \"field\": \"date_from\",\n      \"region_hint\": {\n        \"pages\": [\n          1\n        ],\n        \"x_range\": [\n          250,\n          450\n        ],\n        \"y_range\": [\n          100,\n          250\n        ]\n      },\n      \"anchor_words\": [\n        \"Date\",\n        \"from\"\n      ],\n      \"y_tolerance\": 10,\n      \"pick\": {\n        \"direction\": \"right\",\n        \"same_line\": true,\n        \"max_dx\": 150\n      }\n    },\n    {\n      \"field\": \"invoice_date\",\n      \"region_hint\": {\n        \"pages\": [\n          1\n        ],\n        \"x_range\": [\n          150,\n          400\n        ],\n        \"y_range\": [\n          100,\n          200\n        ]\n      },\n      \"anchor_words\": [\n        \"INVOICE\",\n        \"Date\"\n      ],\n      \"y_tolerance\": 10,\n      \"pick\": {\n        \"direction\": \"right\",\n        \"same_line\": true,\n        \"max_dx\": 100\n      }\n    },\n    {\n      \"field\": \"invoice_number\",\n      \"region_hint\": {\n        \"pages\": [\n          1\n        ],\n        \"x_range\": [\n          150,\n          400\n        ],\n        \"y_range\": [\n          100,\n          200\n        ]\n      },\n      \"anchor_words\": [\n        \"INVOICE\"\n      ],\n      \"y_tolerance\": 10,\n      \"pick\": {\n        \"direction\": \"right\",\n        \"same_line\": true,\n        \"max_dx\": 100\n      }\n    },\n    {\n      \"field\": \"shipping_charges\",\n      \"region_hint\": {\n        \"pages\": [\n          1\n        ],\n        \"x_range\": [\n          200,\n          500\n        ],\n        \"y_range\": [\n          400,\n          500\n        ]\n      },\n      \"anchor_words\": [\n        \"SHIPPING\",\n        \"CHARGES\"\n      ],\n      \"y_tolerance\": 10,\n      \"pick\": {\n        \"direction\": \"right\",\n        \"same_line\": true,\n        \"max_dx\": 100\n      }\n    },\n    {\n      \"field\": \"summary_bill_number\",\n      \"region_hint\": {\n        \"pages\": [\n          1\n        ],\n        \"x_range\": [\n          100,\n          300\n        ],\n        \"y_range\": [\n          500,\n          600\n        ]\n      },\n      \"anchor_words\": [\n        \"BILL\",\n        \"NUMBER\"\n      ],\n      \"y_tolerance\": 10,\n      \"pick\": {\n        \"direction\": \"right\",\n        \"same_line\": true,\n        \"max_dx\": 100\n      }\n    }\n  ]\n}\n```",
+  "validated_patch": {
+    "patch": [
+      {
+        "field": "bill_to",
+        "region_hint": {
+          "pages": [
+            1
+          ],
+          "x_range": [
+            500.0,
+            700.0
+          ],
+          "y_range": [
+            200.0,
+            400.0
+          ]
+        },
+        "anchor_words": [
+          "BILL",
+          "TO"
+        ],
+        "y_tolerance": 10,
+        "pick": {
+          "direction": "right",
+          "same_line": true,
+          "max_dx": 200
+        }
+      },
+      {
+        "field": "date_from",
+        "region_hint": {
+          "pages": [
+            1
+          ],
+          "x_range": [
+            250.0,
+            450.0
+          ],
+          "y_range": [
+            100.0,
+            250.0
+          ]
+        },
+        "anchor_words": [
+          "Date",
+          "from"
+        ],
+        "y_tolerance": 10,
+        "pick": {
+          "direction": "right",
+          "same_line": true,
+          "max_dx": 150
+        }
+      },
+      {
+        "field": "invoice_date",
+        "region_hint": {
+          "pages": [
+            1
+          ],
+          "x_range": [
+            150.0,
+            400.0
+          ],
+          "y_range": [
+            100.0,
+            200.0
+          ]
+        },
+        "anchor_words": [
+          "INVOICE",
+          "Date"
+        ],
+        "y_tolerance": 10,
+        "pick": {
+          "direction": "right",
+          "same_line": true,
+          "max_dx": 100
+        }
+      },
+      {
+        "field": "invoice_number",
+        "region_hint": {
+          "pages": [
+            1
+          ],
+          "x_range": [
+            150.0,
+            400.0
+          ],
+          "y_range": [
+            100.0,
+            200.0
+          ]
+        },
+        "anchor_words": [
+          "INVOICE"
+        ],
+        "y_tolerance": 10,
+        "pick": {
+          "direction": "right",
+          "same_line": true,
+          "max_dx": 100
+        }
+      },
+      {
+        "field": "shipping_charges",
+        "region_hint": {
+          "pages": [
+            1
+          ],
+          "x_range": [
+            200.0,
+            500.0
+          ],
+          "y_range": [
+            400.0,
+            500.0
+          ]
+        },
+        "anchor_words": [
+          "SHIPPING",
+          "CHARGES"
+        ],
+        "y_tolerance": 10,
+        "pick": {
+          "direction": "right",
+          "same_line": true,
+          "max_dx": 100
+        }
+      },
+      {
+        "field": "summary_bill_number",
+        "region_hint": {
+          "pages": [
+            1
+          ],
+          "x_range": [
+            100.0,
+            300.0
+          ],
+          "y_range": [
+            500.0,
+            600.0
+          ]
+        },
+        "anchor_words": [
+          "BILL",
+          "NUMBER"
+        ],
+        "y_tolerance": 10,
+        "pick": {
+          "direction": "right",
+          "same_line": true,
+          "max_dx": 100
+        }
+      }
+    ]
+  }
+}

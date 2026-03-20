@@ -1,0 +1,182 @@
+You previously generated a layout JSON that has problems. Please fix it.
+
+=== STATIC VERIFICATION ISSUES ===
+  Strategy 4 [header] field 'tax': regex '^\$\d{1,3}(,\d{3})*(/\.\d+)?$' matches NO nearby tokens. Candidates: ['$7513.41', '$21.00', '$95927.41']. Stripped: ['7513.41', '21.00', '95927.41'].
+  Strategy 5: fields returned null: ['tax']
+
+=== MINI-EXTRACTION EVIDENCE (fields that returned null) ===
+The following required fields returned NULL. Token evidence near each anchor:
+
+  Field 'tax':
+    anchor.words = ['Tax']
+    pick.type    = first_match_below_anchor
+    pick.x_range = [686, 764]
+    validate.regex = '^\$\d{1,3}(,\d{3})*(/\.\d+)?$'
+    Anchor: 'Tax'  x=156-184  y=569-581
+    Nearby tokens (x+/-200, y+/-80):
+      'SKU-6682':  x=133-208  y=496-508  [ABOVE]
+      'Embedded':  x=274-353  y=496-508  [ABOVE]
+      'Subtotal':  x=156-216  y=546-558  [ABOVE]
+      'Shipping':  x=156-220  y=591-604  [BELOW]
+      'TOTAL':  x=156-209  y=614-627  [BELOW]
+
+=== YOUR PREVIOUS LAYOUT ===
+{
+  "name": "tax_layout",
+  "page_scope": {
+    "pages": [
+      1
+    ]
+  },
+  "fields": {
+    "tax": {
+      "anchor": {
+        "words": [
+          "Tax"
+        ],
+        "x_range": [
+          146,
+          194
+        ],
+        "any_y": true
+      },
+      "pick": {
+        "type": "first_match_below_anchor",
+        "x_range": [
+          686,
+          764
+        ],
+        "y_tolerance": 6,
+        "max_words_right": 2
+      },
+      "validate": {
+        "regex": "^\\$\\d{1,3}(,\\d{3})*(/\\.\\d+)?$"
+      }
+    }
+  },
+  "records": {
+    "type": "block_repeat",
+    "block_start": {
+      "anchor": {
+        "words": [
+          "Tax"
+        ],
+        "x_range": [
+          146,
+          194
+        ],
+        "any_y": true
+      },
+      "field": "tax",
+      "pick": {
+        "type": "first_match_below_anchor",
+        "x_range": [
+          686,
+          764
+        ],
+        "y_tolerance": 6,
+        "max_words_right": 2
+      }
+    },
+    "block_end": {
+      "anchor": {
+        "words": [
+          "TOTAL"
+        ],
+        "x_range": [
+          146,
+          209
+        ],
+        "any_y": true
+      }
+    },
+    "subrecords": {},
+    "fields": {}
+  }
+}
+
+=== ORIGINAL TASK ===
+You are extracting a single header field from a PDF document.
+
+The field "tax" was NOT extracted by the general header layout.
+Below is token evidence showing what is present on page(s) [1] near
+likely anchor words for this field.
+
+The following required fields returned NULL. Token evidence near each anchor:
+
+  Field 'tax':
+    anchor.words = ['Tax']
+    pick.type    = first_match_right_of_anchor
+    pick.x_range = [686, 754]
+    validate.regex = '^\$\d{1,3}(,\d{3})*(\.\d+)?$'
+    Anchor: 'Tax'  x=156-184  y=569-581
+    Nearby tokens (x+/-200, y+/-80):
+      'SKU-6682':  x=133-208  y=496-508  [ABOVE]
+      'Embedded':  x=274-353  y=496-508  [ABOVE]
+      'Subtotal':  x=156-216  y=546-558  [ABOVE]
+      'Shipping':  x=156-220  y=591-604  [BELOW]
+      'TOTAL':  x=156-209  y=614-627  [BELOW]
+
+Using ONLY the token evidence above, generate a layout JSON that extracts
+"tax".  The layout must cover page(s) [1].
+
+Rules:
+- Use an anchor word that ACTUALLY APPEARS in the token evidence.
+- If the value appears BELOW the anchor, use pick type "first_match_below_anchor".
+- If the value appears to the RIGHT of the anchor, use pick type "rightmost" or "first_match_right".
+- Set x_range and y_tolerance to match the exact token positions shown.
+- If the anchor word contains dots or special characters (e.g. "AMOUNT........."),
+  include those characters in the anchor words list.
+- Set validate.regex to match the expected format (date MM/DD/YYYY, dollar amount, etc).
+
+
+=== LAYOUT JSON SCHEMA ===
+Output ONE layout object (a single element of the "layouts" array):
+
+{
+  "name": "<descriptive_name>",
+  "page_scope": { "pages": [<page numbers>] },
+  "fields": {
+    "<field_name>": {
+      "anchor": { "words": ["WORD"], "x_range": [x1, x2], "any_y": true },
+      "pick": { "type": "<pick_type>", "x_range": [x1, x2], "y_tolerance": 6, "max_words_right": 2 },
+      "validate": { "regex": "^pattern$" }
+    }
+  },
+  "records": {
+    "type": "block_repeat",
+    "block_start": { "anchor": {...}, "field": "<id_field>", "pick": {...} },
+    "block_end": { "anchor": {...} },
+    "subrecords": {
+      "<name>": {
+        "type": "spatial_table_repeat",
+        "header_anchor": { "words": [...], "x_range": [0, 1000] },
+        "data_rows_below_header": { "max_rows": 20, "min_non_null_cols": 2,
+          "stop_when_row_contains": { "words": [...], "x_range": [...] } },
+        "columns": [
+          { "name": "<col>", "x_range": [x1, x2], "validate": { "regex": "..." } },
+          { "name": "<col>", "x_range": [x1, x2], "type": "join_all_in_range" }
+        ]
+      }
+    },
+    "fields": {
+      "<field>": { "collect_all": true, "anchor": {...}, "pick": {...}, "validate": {...} }
+    }
+  }
+}
+
+PICK TYPES: first_match_right_of_anchor | first_match_below_anchor |
+            first_match_left_of_anchor | collect_same_row_until_word |
+            collect_same_row_right_matching | collect_until_anchor_word
+
+RULES:
+- All coordinates normalised 0-1000. Add ~10px padding around token positions.
+- Every anchor word must appear verbatim in the token list shown.
+- Output ONLY the layout JSON object. No markdown. No explanation.
+
+
+Output ONLY the single layout JSON object. No markdown. No explanation.
+
+Output a corrected layout JSON that fixes all issues above.
+Use the token evidence to choose correct anchor words, x_ranges, pick types, regexes.
+Output ONLY the corrected layout JSON object. No markdown. No explanation.

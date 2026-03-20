@@ -1,0 +1,1265 @@
+{
+  "max_rounds": 3,
+  "min_coverage": 0.8,
+  "llm_provider": "openai",
+  "llm_model": "llama-3.3-70b-versatile",
+  "rounds": [
+    {
+      "round": 1,
+      "extractor_summary": {
+        "nested_field_count": 8,
+        "nested_field_names": [
+          "account_number",
+          "date_from",
+          "date_to",
+          "due_date",
+          "net_invoice_amount",
+          "shipping_charges",
+          "summary_bill_number",
+          "tax"
+        ],
+        "top_level_field_count": 8,
+        "top_level_field_names": [
+          "account_number",
+          "date_from",
+          "date_to",
+          "due_date",
+          "net_invoice_amount",
+          "shipping_charges",
+          "summary_bill_number",
+          "tax"
+        ],
+        "record_count": 39
+      },
+      "coverage": [
+        {
+          "field": "account_number",
+          "kind": "int",
+          "available": 1,
+          "extracted": 1,
+          "matched": 1,
+          "missing": 0,
+          "satisfied": true,
+          "available_candidates": [
+            "(7135182082)"
+          ],
+          "missing_candidates": []
+        },
+        {
+          "field": "date_from",
+          "kind": "date",
+          "available": 2,
+          "extracted": 1,
+          "matched": 1,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [
+            "01/01/2026",
+            "01/15/2026"
+          ],
+          "missing_candidates": [
+            "01/15/2026"
+          ]
+        },
+        {
+          "field": "date_to",
+          "kind": "date",
+          "available": 2,
+          "extracted": 1,
+          "matched": 1,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [
+            "01/01/2026",
+            "01/15/2026"
+          ],
+          "missing_candidates": [
+            "01/01/2026"
+          ]
+        },
+        {
+          "field": "description",
+          "kind": "text",
+          "available": 116,
+          "extracted": 116,
+          "matched": 116,
+          "missing": 0,
+          "satisfied": true,
+          "available_candidates": [
+            "Nipple,1/4\",1-1/2\",Galv",
+            "Glue Gun,Finger Trigger,",
+            "Disposable Carry-Out Foo",
+            "Glue Gun,Finger Trigger,",
+            "Hex Bushing, Malleable I",
+            "Hex Bushing,Malleable Ir",
+            "Nipple,1-1/4\".,Close,Gal",
+            "Abrasive Utility Roll, 2",
+            "Lubricant,11oz,Aerosol,1",
+            "LckPlg,Strt;30 A;Blk; Wh",
+            "BERNZOMATIC BERNZOMATIC 14.1oz TS4000T Propa Hand 1787",
+            "Silicone Fuse,250VAC,gls,Cyl,2A,0 Sealant,Clear,7",
+            "Nipple,2\",6\",Galvanized Glue Gun,Finger Trigger,",
+            "Nipple,1\",2\",Galvanized Absorbent Pad,Universal,",
+            "Cable HARRIS Tie,PK500 50/50 Solder Wire",
+            "Manual 2-Way Ball Valve,",
+            "Manual 2-Way Ball Valve,",
+            "Nipple,1/4\".,Close,Galv",
+            "Putty,Dark Gray,Strong S",
+            "Rust Preventative Spray",
+            "Contact Clnr,Aero Spray",
+            "Cable Tie,PK50",
+            "Nipple,1/8\".,5\".,Galv We",
+            "Rust Preventative Spray",
+            "T-Slot Nut,3/4\"-10,Steel",
+            "Hard Hat,Ratchet,13 oz",
+            "HexKeySt, L, 1 29/32 in",
+            "Battery Pack, 6 Ah, Li-I",
+            "Black,Tool Pouch,Polyest",
+            "Drill, 0.375 in, 1500 RP"
+          ],
+          "missing_candidates": []
+        },
+        {
+          "field": "due_date",
+          "kind": "date",
+          "available": 3,
+          "extracted": 1,
+          "matched": 1,
+          "missing": 2,
+          "satisfied": false,
+          "available_candidates": [
+            "03/16/2026",
+            "01/01/2026",
+            "01/15/2026"
+          ],
+          "missing_candidates": [
+            "01/01/2026",
+            "01/15/2026"
+          ]
+        },
+        {
+          "field": "inv_date",
+          "kind": "date",
+          "available": 58,
+          "extracted": 58,
+          "matched": 58,
+          "missing": 0,
+          "satisfied": true,
+          "available_candidates": [
+            "01/02/2026",
+            "01/02/2026",
+            "01/06/2026",
+            "01/02/2026",
+            "01/02/2026",
+            "01/02/2026",
+            "01/02/2026",
+            "01/02/2026",
+            "01/05/2026",
+            "01/06/2026",
+            "01/05/2026",
+            "01/05/2026",
+            "01/06/2026",
+            "01/07/2026",
+            "01/06/2026",
+            "01/06/2026",
+            "01/06/2026",
+            "01/06/2026",
+            "01/06/2026",
+            "01/07/2026",
+            "01/07/2026",
+            "01/07/2026",
+            "01/07/2026",
+            "01/07/2026",
+            "01/07/2026",
+            "01/08/2026",
+            "01/08/2026",
+            "01/09/2026",
+            "01/12/2026",
+            "01/09/2026"
+          ],
+          "missing_candidates": []
+        },
+        {
+          "field": "inv_tax",
+          "kind": "amount",
+          "available": 59,
+          "extracted": 59,
+          "matched": 59,
+          "missing": 0,
+          "satisfied": true,
+          "available_candidates": [
+            "3.71",
+            "14.97",
+            "33.00",
+            "9.15",
+            "69.73",
+            "217.23",
+            "71.02",
+            "63.89",
+            "19.89",
+            "1.25",
+            "20.09",
+            "84.34",
+            "35.43",
+            "66.32",
+            "2.14",
+            "61.14",
+            "13.12",
+            "51.81",
+            "39.74",
+            "39.74",
+            "36.51",
+            "50.72",
+            "18.21",
+            "26.52",
+            "36.68",
+            "8.87",
+            "71.37",
+            "71.47",
+            "168.19",
+            "15.97"
+          ],
+          "missing_candidates": []
+        },
+        {
+          "field": "invoice_number",
+          "kind": "id",
+          "available": 58,
+          "extracted": 58,
+          "matched": 58,
+          "missing": 0,
+          "satisfied": true,
+          "available_candidates": [
+            "9757329207",
+            "9757344131",
+            "9760400565",
+            "9757344149",
+            "9758035803",
+            "9757860797",
+            "9757860771",
+            "9757329215",
+            "9759296289",
+            "9760787169",
+            "9759731467",
+            "9759819650",
+            "9760400557",
+            "9762047133",
+            "9760869868",
+            "9760869884",
+            "9760787151",
+            "9760787177",
+            "9760787177",
+            "9762047141",
+            "9762477199",
+            "9762999036",
+            "9763120798",
+            "9762999069",
+            "9762999051",
+            "9764735313",
+            "9764733953",
+            "9766266226",
+            "9767461370",
+            "9766215256"
+          ],
+          "missing_candidates": []
+        },
+        {
+          "field": "item_number",
+          "kind": "id",
+          "available": 116,
+          "extracted": 116,
+          "matched": 116,
+          "missing": 0,
+          "satisfied": true,
+          "available_candidates": [
+            "6P757",
+            "24T316",
+            "845TN9",
+            "24T316",
+            "5P885",
+            "5P888",
+            "6P837",
+            "436F20",
+            "4LRF8",
+            "6A659",
+            "5UX34",
+            "53DA95",
+            "6P877",
+            "6P822",
+            "36J159",
+            "1CKD5",
+            "30C482",
+            "6P756",
+            "36FM02",
+            "5U705",
+            "1D262",
+            "36J169",
+            "5P995",
+            "5H903",
+            "2YJL7",
+            "788VN5",
+            "1FX42",
+            "52NA71",
+            "5MZL9",
+            "6AWL4"
+          ],
+          "missing_candidates": []
+        },
+        {
+          "field": "net_amount",
+          "kind": "amount",
+          "available": 58,
+          "extracted": 58,
+          "matched": 58,
+          "missing": 0,
+          "satisfied": true,
+          "available_candidates": [
+            "44.88",
+            "181.36",
+            "399.95",
+            "110.88",
+            "845.12",
+            "1,016.06",
+            "860.77",
+            "241.11",
+            "15.20",
+            "243.44",
+            "1,022.28",
+            "429.40",
+            "803.79",
+            "25.95",
+            "741.16",
+            "159.00",
+            "458.92",
+            "481.65",
+            "481.65",
+            "412.62",
+            "614.66",
+            "220.72",
+            "291.48",
+            "444.62",
+            "107.53",
+            "865.00",
+            "866.31",
+            "2,008.64",
+            "193.54",
+            "2,566.08"
+          ],
+          "missing_candidates": []
+        },
+        {
+          "field": "net_invoice_amount",
+          "kind": "amount",
+          "available": 0,
+          "extracted": 1,
+          "matched": 0,
+          "missing": 0,
+          "satisfied": true,
+          "available_candidates": [],
+          "missing_candidates": []
+        },
+        {
+          "field": "order_number",
+          "kind": "id",
+          "available": 58,
+          "extracted": 58,
+          "matched": 58,
+          "missing": 0,
+          "satisfied": true,
+          "available_candidates": [
+            "1567054158",
+            "1569071983",
+            "1569519759",
+            "1570600338",
+            "1571647339",
+            "1571614759",
+            "1571614774",
+            "1571647318",
+            "1571761251",
+            "1571761251",
+            "1571814038",
+            "1571826272",
+            "1571851496",
+            "1571851496",
+            "1571959003",
+            "1571959025",
+            "1571959023",
+            "1571959023",
+            "1571959023",
+            "1572037616",
+            "1571385989",
+            "1572141815",
+            "1572144277",
+            "1572149517",
+            "1571751780",
+            "1572260479",
+            "1572265674",
+            "1572378872",
+            "1572378872",
+            "1572378872"
+          ],
+          "missing_candidates": []
+        },
+        {
+          "field": "po_line_number",
+          "kind": "id",
+          "available": 116,
+          "extracted": 116,
+          "matched": 116,
+          "missing": 0,
+          "satisfied": true,
+          "available_candidates": [
+            "7",
+            "2",
+            "1",
+            "5",
+            "1",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "2",
+            "3",
+            "5",
+            "6",
+            "2",
+            "5",
+            "1",
+            "1",
+            "2",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "missing_candidates": []
+        },
+        {
+          "field": "po_number",
+          "kind": "id",
+          "available": 39,
+          "extracted": 39,
+          "matched": 39,
+          "missing": 0,
+          "satisfied": true,
+          "available_candidates": [
+            "461155",
+            "461951",
+            "462061",
+            "462497",
+            "462852",
+            "462854",
+            "462861",
+            "462863",
+            "462888",
+            "462890",
+            "462906",
+            "462914",
+            "462945",
+            "462946",
+            "462948",
+            "462959",
+            "462965",
+            "462992",
+            "463004",
+            "463006",
+            "463012",
+            "463036",
+            "463059",
+            "463081",
+            "463084",
+            "463087",
+            "463089",
+            "463114",
+            "463126",
+            "463140"
+          ],
+          "missing_candidates": []
+        },
+        {
+          "field": "quantity",
+          "kind": "int",
+          "available": 116,
+          "extracted": 116,
+          "matched": 116,
+          "missing": 0,
+          "satisfied": true,
+          "available_candidates": [
+            "12",
+            "8",
+            "5",
+            "6",
+            "8",
+            "6",
+            "10",
+            "4",
+            "12",
+            "10",
+            "72",
+            "12",
+            "6",
+            "60",
+            "4",
+            "4",
+            "1",
+            "20",
+            "8",
+            "8",
+            "8",
+            "16",
+            "14",
+            "8",
+            "50",
+            "20",
+            "11",
+            "1",
+            "11",
+            "2"
+          ],
+          "missing_candidates": []
+        },
+        {
+          "field": "shipping",
+          "kind": "text",
+          "available": 59,
+          "extracted": 59,
+          "matched": 59,
+          "missing": 0,
+          "satisfied": true,
+          "available_candidates": [
+            "0.00",
+            "0.00",
+            "0.00",
+            "0.00",
+            "0.00",
+            "55.00",
+            "0.00",
+            "63.89",
+            "0.00",
+            "0.00",
+            "0.00",
+            "0.00",
+            "0.00",
+            "0.00",
+            "0.00",
+            "0.00",
+            "0.00",
+            "169.00",
+            "0.00",
+            "0.00",
+            "30.00",
+            "0.00",
+            "0.00",
+            "30.00",
+            "0.00",
+            "0.00",
+            "0.00",
+            "0.00",
+            "30.00",
+            "0.00"
+          ],
+          "missing_candidates": []
+        },
+        {
+          "field": "shipping_charges",
+          "kind": "text",
+          "available": 25,
+          "extracted": 1,
+          "matched": 0,
+          "missing": 25,
+          "satisfied": false,
+          "available_candidates": [
+            "FINANCIAL/ACCOUNTING",
+            "CHANGES/QUESTIONS",
+            "***",
+            "FULL",
+            "THIS",
+            "COPY",
+            "OF",
+            "THE",
+            "Date",
+            "from",
+            "___________________________________________________________________________",
+            "01/01/2026",
+            "your",
+            "business!",
+            "NET",
+            "INVOICE",
+            "AMOUNT",
+            "SHIPPING",
+            "CHARGES",
+            "TAX",
+            "PLEASE",
+            "PAY",
+            "SUMMARY",
+            "BILL",
+            "________________"
+          ],
+          "missing_candidates": [
+            "FINANCIAL/ACCOUNTING",
+            "CHANGES/QUESTIONS",
+            "***",
+            "FULL",
+            "THIS",
+            "COPY",
+            "OF",
+            "THE",
+            "Date",
+            "from",
+            "___________________________________________________________________________",
+            "01/01/2026",
+            "your",
+            "business!",
+            "NET",
+            "INVOICE",
+            "AMOUNT",
+            "SHIPPING",
+            "CHARGES",
+            "TAX",
+            "PLEASE",
+            "PAY",
+            "SUMMARY",
+            "BILL",
+            "________________"
+          ]
+        },
+        {
+          "field": "summary_bill_number",
+          "kind": "id",
+          "available": 5,
+          "extracted": 1,
+          "matched": 0,
+          "missing": 5,
+          "satisfied": false,
+          "available_candidates": [
+            "CORP",
+            "RD",
+            "BILL",
+            "TO",
+            "ACCOUNT"
+          ],
+          "missing_candidates": [
+            "CORP",
+            "RD",
+            "BILL",
+            "TO",
+            "ACCOUNT"
+          ]
+        },
+        {
+          "field": "tax",
+          "kind": "amount",
+          "available": 0,
+          "extracted": 1,
+          "matched": 0,
+          "missing": 0,
+          "satisfied": true,
+          "available_candidates": [],
+          "missing_candidates": []
+        },
+        {
+          "field": "total_due",
+          "kind": "amount",
+          "available": 3,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 3,
+          "satisfied": false,
+          "available_candidates": [
+            "804433613",
+            "419267",
+            "7135182082"
+          ],
+          "missing_candidates": [
+            "804433613",
+            "419267",
+            "7135182082"
+          ]
+        },
+        {
+          "field": "total_invoice",
+          "kind": "amount",
+          "available": 59,
+          "extracted": 59,
+          "matched": 59,
+          "missing": 0,
+          "satisfied": true,
+          "available_candidates": [
+            "48.59",
+            "196.33",
+            "432.95",
+            "120.03",
+            "914.85",
+            "1,159.44",
+            "931.79",
+            "255.56",
+            "261.00",
+            "16.45",
+            "263.53",
+            "1,106.62",
+            "464.83",
+            "870.11",
+            "28.09",
+            "802.30",
+            "172.12",
+            "679.73",
+            "521.39",
+            "521.39",
+            "479.13",
+            "665.38",
+            "238.93",
+            "348.00",
+            "481.30",
+            "116.40",
+            "936.37",
+            "937.78",
+            "2,206.83",
+            "209.51"
+          ],
+          "missing_candidates": []
+        },
+        {
+          "field": "total_price",
+          "kind": "amount",
+          "available": 65,
+          "extracted": 65,
+          "matched": 65,
+          "missing": 0,
+          "satisfied": true,
+          "available_candidates": [
+            "44.88",
+            "181.36",
+            "399.95",
+            "110.88",
+            "34.88",
+            "38.28",
+            "62.10",
+            "201.44",
+            "75.12",
+            "433.30",
+            "581.04",
+            "103.80",
+            "128.82",
+            "44.40",
+            "164.92",
+            "255.56",
+            "241.11",
+            "15.20",
+            "243.44",
+            "72.56",
+            "135.52",
+            "188.16",
+            "135.66",
+            "68.88",
+            "421.50",
+            "429.40",
+            "61.05",
+            "169.00",
+            "109.78",
+            "463.96"
+          ],
+          "missing_candidates": []
+        },
+        {
+          "field": "unit_price",
+          "kind": "amount",
+          "available": 116,
+          "extracted": 116,
+          "matched": 116,
+          "missing": 0,
+          "satisfied": true,
+          "available_candidates": [
+            "3.74",
+            "22.67",
+            "79.99",
+            "18.48",
+            "4.36",
+            "6.38",
+            "6.21",
+            "50.36",
+            "6.26",
+            "43.33",
+            "60.45",
+            "8.65",
+            "21.47",
+            "30.19",
+            "41.23",
+            "63.89",
+            "241.11",
+            "0.76",
+            "30.43",
+            "9.07",
+            "16.94",
+            "11.76",
+            "9.69",
+            "8.61",
+            "8.43",
+            "21.47",
+            "5.55",
+            "169.00",
+            "9.98",
+            "231.98"
+          ],
+          "missing_candidates": []
+        }
+      ],
+      "failing_fields": [
+        "date_from",
+        "date_to",
+        "due_date",
+        "shipping_charges",
+        "summary_bill_number",
+        "total_due"
+      ],
+      "llm_patch": {
+        "patch": [
+          {
+            "field": "date_from",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                290.0,
+                450.0
+              ],
+              "y_range": [
+                140.0,
+                200.0
+              ]
+            },
+            "anchor_words": [
+              "Date",
+              "from"
+            ],
+            "y_tolerance": 10,
+            "pick": {
+              "direction": "right",
+              "same_line": true,
+              "max_dx": 200
+            }
+          },
+          {
+            "field": "date_to",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                380.0,
+                520.0
+              ],
+              "y_range": [
+                140.0,
+                200.0
+              ]
+            },
+            "anchor_words": [
+              "Date",
+              "to"
+            ],
+            "y_tolerance": 10,
+            "pick": {
+              "direction": "right",
+              "same_line": true,
+              "max_dx": 200
+            }
+          },
+          {
+            "field": "due_date",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                490.0,
+                620.0
+              ],
+              "y_range": [
+                880.0,
+                920.0
+              ]
+            },
+            "anchor_words": [
+              "FULL",
+              "SUMMARY",
+              "BILL",
+              "DUE"
+            ],
+            "y_tolerance": 10,
+            "pick": {
+              "direction": "right",
+              "same_line": true,
+              "max_dx": 150
+            }
+          },
+          {
+            "field": "shipping_charges",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                620.0,
+                720.0
+              ],
+              "y_range": [
+                440.0,
+                470.0
+              ]
+            },
+            "anchor_words": [
+              "SHIPPING",
+              "CHARGES"
+            ],
+            "y_tolerance": 10,
+            "pick": {
+              "direction": "right",
+              "same_line": true,
+              "max_dx": 100
+            }
+          },
+          {
+            "field": "summary_bill_number",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                580.0,
+                680.0
+              ],
+              "y_range": [
+                70.0,
+                110.0
+              ]
+            },
+            "anchor_words": [
+              "F.E.I."
+            ],
+            "y_tolerance": 10,
+            "pick": {
+              "direction": "right",
+              "same_line": true,
+              "max_dx": 100
+            }
+          },
+          {
+            "field": "total_due",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                520.0,
+                620.0
+              ],
+              "y_range": [
+                500.0,
+                530.0
+              ]
+            },
+            "anchor_words": [
+              "PLEASE",
+              "PAY",
+              "THIS",
+              "AMOUNT"
+            ],
+            "y_tolerance": 10,
+            "pick": {
+              "direction": "right",
+              "same_line": true,
+              "max_dx": 150
+            }
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "extractor_summary": {
+        "nested_field_count": 6,
+        "nested_field_names": [
+          "account_number",
+          "date_from",
+          "date_to",
+          "net_invoice_amount",
+          "summary_bill_number",
+          "tax"
+        ],
+        "top_level_field_count": 6,
+        "top_level_field_names": [
+          "account_number",
+          "date_from",
+          "date_to",
+          "net_invoice_amount",
+          "summary_bill_number",
+          "tax"
+        ],
+        "record_count": 39
+      },
+      "coverage": [
+        {
+          "field": "date_from",
+          "kind": "date",
+          "available": 2,
+          "extracted": 1,
+          "matched": 1,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [
+            "01/01/2026",
+            "01/15/2026"
+          ],
+          "missing_candidates": [
+            "01/15/2026"
+          ]
+        },
+        {
+          "field": "date_to",
+          "kind": "date",
+          "available": 1,
+          "extracted": 1,
+          "matched": 1,
+          "missing": 0,
+          "satisfied": true,
+          "available_candidates": [
+            "01/15/2026"
+          ],
+          "missing_candidates": []
+        },
+        {
+          "field": "due_date",
+          "kind": "date",
+          "available": 1,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [
+            "03/16/2026"
+          ],
+          "missing_candidates": [
+            "03/16/2026"
+          ]
+        },
+        {
+          "field": "shipping_charges",
+          "kind": "text",
+          "available": 1,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [
+            "595.10"
+          ],
+          "missing_candidates": [
+            "595.10"
+          ]
+        },
+        {
+          "field": "summary_bill_number",
+          "kind": "id",
+          "available": 1,
+          "extracted": 1,
+          "matched": 1,
+          "missing": 0,
+          "satisfied": true,
+          "available_candidates": [
+            "#36-1150280"
+          ],
+          "missing_candidates": []
+        },
+        {
+          "field": "total_due",
+          "kind": "amount",
+          "available": 0,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 0,
+          "satisfied": true,
+          "available_candidates": [],
+          "missing_candidates": []
+        }
+      ],
+      "failing_fields": [
+        "date_from",
+        "due_date",
+        "shipping_charges"
+      ],
+      "llm_patch": {
+        "patch": [
+          {
+            "field": "date_from",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                290.0,
+                450.0
+              ],
+              "y_range": [
+                140.0,
+                220.0
+              ]
+            },
+            "anchor_words": [
+              "Date",
+              "from"
+            ],
+            "y_tolerance": 8,
+            "pick": {
+              "direction": "right",
+              "same_line": true,
+              "max_dx": 250
+            }
+          },
+          {
+            "field": "due_date",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                450.0,
+                620.0
+              ],
+              "y_range": [
+                880.0,
+                920.0
+              ]
+            },
+            "anchor_words": [
+              "BILL",
+              "DUE"
+            ],
+            "y_tolerance": 8,
+            "pick": {
+              "direction": "right",
+              "same_line": true,
+              "max_dx": 200
+            }
+          },
+          {
+            "field": "shipping_charges",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                620.0,
+                720.0
+              ],
+              "y_range": [
+                440.0,
+                470.0
+              ]
+            },
+            "anchor_words": [
+              "SHIPPING",
+              "CHARGES"
+            ],
+            "y_tolerance": 8,
+            "pick": {
+              "direction": "right",
+              "same_line": false,
+              "max_dx": 150
+            }
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "extractor_summary": {
+        "nested_field_count": 6,
+        "nested_field_names": [
+          "account_number",
+          "date_from",
+          "date_to",
+          "net_invoice_amount",
+          "summary_bill_number",
+          "tax"
+        ],
+        "top_level_field_count": 6,
+        "top_level_field_names": [
+          "account_number",
+          "date_from",
+          "date_to",
+          "net_invoice_amount",
+          "summary_bill_number",
+          "tax"
+        ],
+        "record_count": 39
+      },
+      "coverage": [
+        {
+          "field": "date_from",
+          "kind": "date",
+          "available": 2,
+          "extracted": 1,
+          "matched": 1,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [
+            "01/01/2026",
+            "01/15/2026"
+          ],
+          "missing_candidates": [
+            "01/15/2026"
+          ]
+        },
+        {
+          "field": "due_date",
+          "kind": "date",
+          "available": 1,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [
+            "03/16/2026"
+          ],
+          "missing_candidates": [
+            "03/16/2026"
+          ]
+        },
+        {
+          "field": "shipping_charges",
+          "kind": "text",
+          "available": 1,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [
+            "595.10"
+          ],
+          "missing_candidates": [
+            "595.10"
+          ]
+        }
+      ],
+      "failing_fields": [
+        "date_from",
+        "due_date",
+        "shipping_charges"
+      ]
+    }
+  ],
+  "final_missing_fields": [
+    "date_from",
+    "due_date",
+    "shipping_charges"
+  ]
+}

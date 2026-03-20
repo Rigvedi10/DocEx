@@ -1,0 +1,99 @@
+{
+  "profile_id": "GP_xlsx_records",
+  "layouts": [
+    {
+      "name": "line_items",
+      "page_scope": {
+        "pages": [
+          1,
+          2
+        ]
+      },
+      "records": {
+        "type": "block_repeat",
+        "block_start": {
+          "anchor": {
+            "words": [
+              "PO"
+            ],
+            "any_y": true
+          }
+        },
+        "block_end": {
+          "anchor": {
+            "words": [
+              "TOTAL"
+            ],
+            "any_y": true
+          }
+        },
+        "subrecords": {
+          "items": {
+            "type": "spatial_table_repeat",
+            "header_anchor": {
+              "words": [
+                "PO"
+              ],
+              "any_y": true
+            },
+            "columns": [
+              {
+                "name": "PO#",
+                "x_range": [
+                  49,
+                  80
+                ]
+              },
+              {
+                "name": "Item#",
+                "x_range": [
+                  155,
+                  200
+                ]
+              },
+              {
+                "name": "Description",
+                "x_range": [
+                  200,
+                  294
+                ]
+              },
+              {
+                "name": "OZ",
+                "x_range": [
+                  270,
+                  294
+                ]
+              },
+              {
+                "name": "QTY(PCS)",
+                "x_range": [
+                  484,
+                  494
+                ]
+              },
+              {
+                "name": "Price(USD)",
+                "x_range": [
+                  526,
+                  546
+                ]
+              },
+              {
+                "name": "Amount(USD)",
+                "x_range": [
+                  671,
+                  699
+                ]
+              }
+            ],
+            "data_rows_below_header": {
+              "max_rows": 100,
+              "min_non_null_cols": 2
+            }
+          }
+        }
+      }
+    }
+  ]
+}

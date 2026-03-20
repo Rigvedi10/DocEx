@@ -1,0 +1,265 @@
+{
+  "profile_id": "doc_plan_f",
+  "layouts": [
+    {
+      "name": "summary_bill",
+      "page_scope": {
+        "pages": [
+          1
+        ]
+      },
+      "fields": {
+        "bill_to": {
+          "anchor": {
+            "words": [
+              "BILL",
+              "TO:"
+            ],
+            "x_range": [
+              537,
+              612
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              612,
+              1000
+            ],
+            "y_tolerance": 8,
+            "max_words_right": 10
+          }
+        },
+        "invoice_date": {
+          "anchor": {
+            "words": [
+              "INVOICE",
+              "Date"
+            ],
+            "x_range": [
+              176,
+              326
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_below_anchor",
+            "x_range": [
+              293,
+              357
+            ],
+            "y_tolerance": 8
+          }
+        },
+        "invoice_total": {
+          "anchor": {
+            "words": [
+              "NET",
+              "INVOICE",
+              "AMOUNT"
+            ],
+            "x_range": [
+              232,
+              372
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              500,
+              1000
+            ],
+            "y_tolerance": 8
+          }
+        },
+        "shipping_charges": {
+          "anchor": {
+            "words": [
+              "SHIPPING",
+              "CHARGES"
+            ],
+            "x_range": [
+              232,
+              360
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              500,
+              1000
+            ],
+            "y_tolerance": 8
+          }
+        },
+        "tax_amount": {
+          "anchor": {
+            "words": [
+              "TAX"
+            ],
+            "x_range": [
+              232,
+              258
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              500,
+              1000
+            ],
+            "y_tolerance": 8
+          }
+        },
+        "account_number": {
+          "anchor": {
+            "words": [
+              "ACCOUNT",
+              "NUMBER"
+            ],
+            "x_range": [
+              580,
+              643
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              400,
+              1000
+            ],
+            "y_tolerance": 8
+          }
+        }
+      },
+      "records": {
+        "type": "block_repeat",
+        "block_start": {
+          "anchor": {
+            "words": [
+              "PO",
+              "LINE#"
+            ],
+            "x_range": [
+              17,
+              63
+            ],
+            "any_y": true
+          },
+          "field": "po_line",
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "y_tolerance": 8
+          }
+        },
+        "block_end": {
+          "anchor": {
+            "words": [
+              "__"
+            ],
+            "x_range": [
+              17,
+              929
+            ],
+            "any_y": true
+          }
+        },
+        "subrecords": {
+          "po_details": {
+            "type": "spatial_table_repeat",
+            "header_anchor": {
+              "words": [
+                "PO",
+                "LINE#"
+              ],
+              "x_range": [
+                17,
+                63
+              ],
+              "any_y": true
+            },
+            "data_rows_below_header": {
+              "max_rows": 10,
+              "min_non_null_cols": 2,
+              "stop_when_row_contains": {
+                "words": [
+                  "__"
+                ],
+                "x_range": [
+                  17,
+                  929
+                ]
+              }
+            },
+            "columns": [
+              {
+                "name": "po_number",
+                "x_range": [
+                  17,
+                  77
+                ]
+              },
+              {
+                "name": "quantity",
+                "x_range": [
+                  111,
+                  162
+                ]
+              },
+              {
+                "name": "item_number",
+                "x_range": [
+                  214,
+                  244
+                ]
+              },
+              {
+                "name": "description",
+                "x_range": [
+                  329,
+                  398
+                ]
+              },
+              {
+                "name": "unit_price",
+                "x_range": [
+                  746,
+                  777
+                ],
+                "type": "join_all_in_range"
+              }
+            ]
+          }
+        },
+        "fields": {
+          "po_number": {
+            "anchor": {
+              "words": [
+                "PO",
+                "LINE#"
+              ],
+              "x_range": [
+                17,
+                63
+              ],
+              "any_y": true
+            },
+            "pick": {
+              "type": "first_match_right_of_anchor",
+              "x_range": [
+                400,
+                1000
+              ],
+              "y_tolerance": 8
+            }
+          }
+        }
+      }
+    }
+  ]
+}

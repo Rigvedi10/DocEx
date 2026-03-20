@@ -1,0 +1,26 @@
+{
+  "batches": [
+    {
+      "batch": 1,
+      "strategies": [
+        "A",
+        "B"
+      ],
+      "batch_ptok": 4201,
+      "batch_ctok": 2266,
+      "batch_time_s": 5.4,
+      "extract_time_s": 0.2,
+      "headers": "8/8",
+      "records": 1,
+      "invoice_rows": 0,
+      "line_items": 0,
+      "n_added": 11,
+      "sufficient": true
+    }
+  ],
+  "batches_run": 1,
+  "plans_skipped": 4,
+  "total_ptok": 4201,
+  "total_ctok": 2266,
+  "total_time_s": 5.6
+}

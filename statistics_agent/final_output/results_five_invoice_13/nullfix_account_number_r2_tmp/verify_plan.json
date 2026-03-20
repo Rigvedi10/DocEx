@@ -1,0 +1,39 @@
+{
+  "profile_id": "chunkedplusa_verify",
+  "layouts": [
+    {
+      "name": "account_number_layout",
+      "page_scope": {
+        "pages": [
+          1
+        ]
+      },
+      "fields": {
+        "account_number": {
+          "anchor": {
+            "words": [
+              "Account"
+            ],
+            "x_range": [
+              789,
+              858
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_below_anchor",
+            "x_range": [
+              694,
+              786
+            ],
+            "y_tolerance": 40,
+            "max_words_right": 1
+          },
+          "validate": {
+            "regex": "^\\d+$"
+          }
+        }
+      }
+    }
+  ]
+}

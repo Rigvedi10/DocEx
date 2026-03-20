@@ -1,0 +1,239 @@
+{
+  "profile_id": "GP_xlsx_plan_c",
+  "layouts": [
+    {
+      "name": "header_region",
+      "page_scope": {
+        "pages": [
+          1
+        ]
+      },
+      "fields": {
+        "company_name": {
+          "anchor": {
+            "words": [
+              "金荣发展有限公司"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              580,
+              700
+            ]
+          }
+        },
+        "company_name_english": {
+          "anchor": {
+            "words": [
+              "GOLD",
+              "PROUD",
+              "DEVELOPMENT",
+              "LTD."
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              638,
+              760
+            ]
+          }
+        },
+        "address": {
+          "anchor": {
+            "words": [
+              "Unit",
+              "10,",
+              "5/F,"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              256,
+              440
+            ]
+          }
+        },
+        "phone_number": {
+          "anchor": {
+            "words": [
+              "Tel:"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              603,
+              650
+            ]
+          }
+        },
+        "fax_number": {
+          "anchor": {
+            "words": [
+              "Fax:"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              725,
+              770
+            ]
+          }
+        },
+        "email": {
+          "anchor": {
+            "words": [
+              "wesley@gpd.com.hk"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              602,
+              680
+            ]
+          }
+        },
+        "invoice_number": {
+          "anchor": {
+            "words": [
+              "INV",
+              "NO.:"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              640,
+              730
+            ]
+          }
+        },
+        "date": {
+          "anchor": {
+            "words": [
+              "Date:"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              724,
+              780
+            ]
+          }
+        },
+        "bill_to": {
+          "anchor": {
+            "words": [
+              "To:"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              175,
+              300
+            ]
+          }
+        },
+        "bill_to_address": {
+          "anchor": {
+            "words": [
+              "777",
+              "Igloo",
+              "Road"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              253,
+              380
+            ]
+          }
+        },
+        "po_number": {
+          "anchor": {
+            "words": [
+              "PO",
+              "NO.:"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              641,
+              730
+            ]
+          }
+        },
+        "payment_term": {
+          "anchor": {
+            "words": [
+              "Payment",
+              "Term:"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              657,
+              720
+            ]
+          }
+        },
+        "country_of_origin": {
+          "anchor": {
+            "words": [
+              "Country",
+              "of",
+              "Origin:"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              657,
+              730
+            ]
+          }
+        },
+        "sale_term": {
+          "anchor": {
+            "words": [
+              "Term",
+              "of",
+              "Sale:"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              657,
+              730
+            ]
+          }
+        },
+        "total": {
+          "anchor": {
+            "words": [
+              "TOTAL:"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              287,
+              380
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

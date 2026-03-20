@@ -1,0 +1,59 @@
+========================================================================
+  COMPARISON vs results_grainger.json
+========================================================================
+
+1. HEADER FIELD VALUES (reference vs extracted)
+------------------------------------------------------------------------
+  Field                             Reference          plan_a          plan_b          plan_c          MERGED
+  -----------------------------------------------------------------------------------------------------------
+  account_number                    804433613         MISSING         MISSING         MISSING         MISSING
+  date_from                        01/01/2026         MISSING           MATCH           MATCH           MATCH
+  date_to                          01/15/2026         MISSING           MATCH           MATCH           MATCH
+  due_date                         03/16/2026         MISSING         MISSING         MISSING         MISSING
+  net_invoice_amount                30,707.60         MISSING         MISSING          595.10          595.10
+  shipping_charges                     595.10         MISSING         MISSING        2,575.42        2,575.42
+  tax                                2,575.42         MISSING         MISSING       33,878.12       33,878.12
+  total_due                         33,878.12         MISSING         MISSING         MISSING         MISSING
+  -----------------------------------------------------------------------------------------------------------
+  Extracted / ref                           8            0/8              2/8              5/8              5/8  
+  Exact matches                                          0/8              2/8              2/8              2/8  
+
+
+2. RECORD / SUBRECORD FIELD PRESENCE
+------------------------------------------------------------------------
+  Field                           In ref?       In plan_a       In plan_b       In plan_c       In MERGED
+  -------------------------------------------------------------------------------------------------------
+  description                         YES              NO              NO              NO              NO
+  inv_date                            YES              NO              NO              NO              NO
+  inv_tax                             YES              NO              NO              NO              NO
+  invoice_number                      YES              NO              NO              NO              NO
+  item_number                         YES              NO              NO              NO              NO
+  net_amount                          YES              NO              NO              NO              NO
+  order_number                        YES              NO              NO              NO              NO
+  po_line_number                      YES              NO              NO              NO              NO
+  po_number                           YES              NO              NO              NO              NO
+  po_total_invoice                    YES              NO              NO              NO              NO
+  po_total_net                        YES              NO              NO              NO              NO
+  po_total_shipping                   YES              NO              NO              NO              NO
+  po_total_tax                        YES              NO              NO              NO              NO
+  quantity                            YES              NO              NO              NO              NO
+  shipping                            YES              NO              NO              NO              NO
+  total_invoice                       YES              NO              NO              NO              NO
+  total_price                         YES              NO              NO              NO              NO
+  unit_price                          YES              NO              NO              NO              NO
+
+
+3. RECORD COUNT
+------------------------------------------------------------------------
+  Records                              41               0               0               0               0
+  invoice_rows rows                    55               0               0               0               0
+  line_items rows                     111               0               0               0               0
+
+
+4. EXTRA FIELDS (extracted but not in reference)
+------------------------------------------------------------------------
+  plan_b: ['summary_bill_number']
+  plan_c: ['summary_bill_number']
+  MERGED: ['summary_bill_number']
+
+========================================================================

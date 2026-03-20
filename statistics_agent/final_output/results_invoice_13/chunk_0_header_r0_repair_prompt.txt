@@ -1,0 +1,478 @@
+You previously generated a layout JSON that has problems. Please fix it.
+
+=== STATIC VERIFICATION ISSUES (auto-detected) ===
+  Strategy 1 [header] field 'date_to': anchor word 'Due' NOT in token list (closest token: 'due')
+  Strategy 4 [header] field 'total_due': regex '^\$\d{1,3}(,\d{3})*\.\d{2}$' matches NO nearby tokens. Candidates found: ['$95927.41', '121000358', '|', 'All']. Stripped versions: ['95927.41', '121000358', '', 'All']. Suggest: loosen regex or strip wrappers in the pick logic.
+  Strategy 5: fields returned null after extraction: ['date_from', 'date_to', 'account_number', 'tax', 'total_due']
+
+=== MINI-EXTRACTION EVIDENCE (values that returned null) ===
+The following required fields returned NULL. Here is the token evidence showing what is actually in the document near each anchor:
+
+  Field 'date_from':
+    anchor.words = ['Invoice', 'Date']
+    pick.type    = first_match_below_anchor
+    pick.x_range = [393, 492]
+    validate.regex = '^\d{4}-\d{2}-\d{2}$'
+    Anchor token found: 'Invoice'  x=145-196  y=173-186
+    Nearby tokens (within x+/-200, y+/-80):
+      '2355':  x=127-163  y=136-149  [ABOVE]
+      'W':  x=168-183  y=136-149  [ABOVE]
+      'Chandler':  x=188-254  y=136-149  [ABOVE]
+      'Blvd,':  x=259-295  y=136-149  [ABOVE]
+      'Chandler':  x=300-366  y=136-149  [ABOVE]
+      'Number':  x=201-259  y=173-186  [RIGHT]
+      'Customer':  x=145-215  y=219-231  [BELOW]
+      'Ship':  x=145-177  y=241-254  [BELOW]
+      'To':  x=182-201  y=241-254  [BELOW]
+
+  Field 'date_to':
+    anchor.words = ['Date', 'Due']
+    pick.type    = first_match_below_anchor
+    pick.x_range = [393, 492]
+    validate.regex = '^\d{4}-\d{2}-\d{2}$'
+    Anchor token found: 'Date'  x=201-235  y=196-208
+    Nearby tokens (within x+/-200, y+/-80):
+      '2355':  x=127-163  y=136-149  [ABOVE]
+      'W':  x=168-183  y=136-149  [ABOVE]
+      'Chandler':  x=188-254  y=136-149  [ABOVE]
+      'Blvd,':  x=259-295  y=136-149  [ABOVE]
+      'Chandler':  x=300-366  y=136-149  [ABOVE]
+      'AZ':  x=370-391  y=136-149  [ABOVE]
+      'Invoice':  x=145-196  y=173-186  [ABOVE]
+      'Number':  x=201-259  y=173-186  [ABOVE]
+      'Invoice':  x=145-196  y=196-208  [LEFT]
+      'Customer':  x=145-215  y=219-231  [BELOW]
+      'Ship':  x=145-177  y=241-254  [BELOW]
+      'To':  x=182-201  y=241-254  [BELOW]
+      'San':  x=403-432  y=241-254  [BELOW]
+      'Purchase':  x=145-214  y=264-277  [BELOW]
+      'Order':  x=218-260  y=264-277  [BELOW]
+
+  Field 'account_number':
+    anchor.words = ['Account']
+    pick.type    = first_match_below_anchor
+    pick.x_range = [319, 358]
+    validate.regex = '^\d+$'
+    Anchor token found: 'Account'  x=799-858  y=651-664
+    Nearby tokens (within x+/-200, y+/-80):
+      '$21.00':  x=686-736  y=591-604  [ABOVE]
+      '$95927.41':  x=686-763  y=614-627  [ABOVE]
+      '|':  x=634-639  y=651-664  [LEFT]
+      'Routing':  x=643-699  y=651-664  [LEFT]
+      '121000358':  x=704-786  y=651-664  [LEFT]
+      '|':  x=790-794  y=651-664  [LEFT]
+      'charges.':  x=640-703  y=681-694  [BELOW]
+      'All':  x=707-725  y=681-694  [BELOW]
+      'goods':  x=730-774  y=681-694  [BELOW]
+      'subject':  x=779-831  y=681-694  [BELOW]
+      'to':  x=835-849  y=681-694  [BELOW]
+
+  Field 'tax':
+    anchor.words = ['Tax']
+    pick.type    = first_match_right_of_anchor
+    pick.x_range = [686, 754]
+    validate.regex = '^\$\d{1,3}(,\d{3})*\.\d{2}$'
+    Anchor token found: 'Tax'  x=156-184  y=569-581
+    Nearby tokens (within x+/-200, y+/-80):
+      'SKU-6682':  x=133-208  y=496-508  [ABOVE]
+      'Embedded':  x=274-353  y=496-508  [ABOVE]
+      'Subtotal':  x=156-216  y=546-558  [ABOVE]
+      'Shipping':  x=156-220  y=591-604  [BELOW]
+      'TOTAL':  x=156-209  y=614-627  [BELOW]
+
+  Field 'total_due':
+    anchor.words = ['TOTAL']
+    pick.type    = first_match_right_of_anchor
+    pick.x_range = [686, 763]
+    validate.regex = '^\$\d{1,3}(,\d{3})*\.\d{2}$'
+    Anchor token found: 'TOTAL'  x=156-209  y=614-627
+    Nearby tokens (within x+/-200, y+/-80):
+      'Subtotal':  x=156-216  y=546-558  [ABOVE]
+      'Tax':  x=156-184  y=569-581  [ABOVE]
+      'Shipping':  x=156-220  y=591-604  [ABOVE]
+      'Remittance:':  x=127-214  y=651-664  [BELOW]
+      'ACH':  x=219-253  y=651-664  [BELOW]
+      'Bank':  x=258-295  y=651-664  [BELOW]
+      'Transfer':  x=299-360  y=651-664  [BELOW]
+      '|':  x=365-369  y=651-664  [BELOW]
+      '98765432':  x=127-200  y=666-679  [BELOW]
+      'Terms:':  x=127-178  y=681-694  [BELOW]
+      'Payment':  x=182-247  y=681-694  [BELOW]
+      'due':  x=251-279  y=681-694  [BELOW]
+      'within':  x=283-325  y=681-694  [BELOW]
+      '30':  x=329-348  y=681-694  [BELOW]
+      'days.':  x=352-391  y=681-694  [BELOW]
+
+=== YOUR PREVIOUS LAYOUT (needs fixing) ===
+{
+  "name": "invoice_header",
+  "page_scope": {
+    "pages": [
+      1
+    ]
+  },
+  "fields": {
+    "summary_bill_number": {
+      "anchor": {
+        "words": [
+          "Invoice",
+          "Number"
+        ],
+        "x_range": [
+          145,
+          259
+        ],
+        "any_y": true
+      },
+      "pick": {
+        "type": "first_match_right_of_anchor",
+        "x_range": [
+          403,
+          485
+        ],
+        "y_tolerance": 6,
+        "max_words_right": 1
+      },
+      "validate": {
+        "regex": "^INV\\d+$"
+      }
+    },
+    "date_from": {
+      "anchor": {
+        "words": [
+          "Invoice",
+          "Date"
+        ],
+        "x_range": [
+          145,
+          235
+        ],
+        "any_y": true
+      },
+      "pick": {
+        "type": "first_match_below_anchor",
+        "x_range": [
+          393,
+          492
+        ],
+        "max_words_right": 1
+      },
+      "validate": {
+        "regex": "^\\d{4}-\\d{2}-\\d{2}$"
+      }
+    },
+    "date_to": {
+      "anchor": {
+        "words": [
+          "Due",
+          "Date"
+        ],
+        "x_range": [
+          196,
+          428
+        ],
+        "any_y": false
+      },
+      "pick": {
+        "type": "first_match_below_anchor",
+        "x_range": [
+          393,
+          492
+        ],
+        "max_words_right": 1
+      },
+      "validate": {
+        "regex": "^\\d{4}-\\d{2}-\\d{2}$"
+      }
+    },
+    "account_number": {
+      "anchor": {
+        "words": [
+          "Account"
+        ],
+        "x_range": [
+          799,
+          858
+        ],
+        "any_y": true
+      },
+      "pick": {
+        "type": "first_match_below_anchor",
+        "x_range": [
+          319,
+          358
+        ],
+        "max_words_right": 1
+      },
+      "validate": {
+        "regex": "^\\d+$"
+      }
+    },
+    "net_invoice_amount": {
+      "anchor": {
+        "words": [
+          "Net"
+        ],
+        "x_range": [
+          403,
+          429
+        ],
+        "any_y": true
+      },
+      "pick": {
+        "type": "first_match_right_of_anchor",
+        "x_range": [
+          433,
+          452
+        ],
+        "y_tolerance": 6,
+        "max_words_right": 1
+      },
+      "validate": {
+        "regex": "^\\d+$"
+      }
+    },
+    "shipping_charges": {
+      "anchor": {
+        "words": [
+          "Shipping"
+        ],
+        "x_range": [
+          156,
+          220
+        ],
+        "any_y": true
+      },
+      "pick": {
+        "type": "first_match_right_of_anchor",
+        "x_range": [
+          686,
+          736
+        ],
+        "y_tolerance": 6,
+        "max_words_right": 1
+      },
+      "validate": {
+        "regex": "^\\$\\d{1,3}(,\\d{3})*\\.\\d{2}$"
+      }
+    },
+    "tax": {
+      "anchor": {
+        "words": [
+          "Tax"
+        ],
+        "x_range": [
+          156,
+          184
+        ],
+        "any_y": true
+      },
+      "pick": {
+        "type": "first_match_right_of_anchor",
+        "x_range": [
+          686,
+          754
+
+
+=== ORIGINAL TASK ===
+You are an expert document extraction engineer writing ONE layout JSON object.
+
+
+=== LAYOUT JSON SCHEMA ===
+Output ONE layout object (a single element of the "layouts" array):
+
+{
+  "name": "<descriptive_name>",
+  "page_scope": { "pages": [<page numbers>] },
+  "fields": {
+    "<field_name>": {
+      "anchor": { "words": ["WORD"], "x_range": [x1, x2], "any_y": true },
+      "pick": { "type": "<pick_type>", "x_range": [x1, x2], "y_tolerance": 6, "max_words_right": 2 },
+      "validate": { "regex": "^pattern$" }
+    }
+  },
+  "records": {
+    "type": "block_repeat",
+    "block_start": { "anchor": {...}, "field": "<id_field>", "pick": {...} },
+    "block_end": { "anchor": {...} },
+    "subrecords": {
+      "<name>": {
+        "type": "spatial_table_repeat",
+        "header_anchor": { "words": [...], "x_range": [0, 1000] },
+        "data_rows_below_header": { "max_rows": 20, "min_non_null_cols": 2,
+          "stop_when_row_contains": { "words": [...], "x_range": [...] } },
+        "columns": [
+          { "name": "<col>", "x_range": [x1, x2], "validate": { "regex": "..." } },
+          { "name": "<col>", "x_range": [x1, x2], "type": "join_all_in_range" }
+        ]
+      }
+    },
+    "fields": {
+      "<field>": { "collect_all": true, "anchor": {...}, "pick": {...}, "validate": {...} }
+    }
+  }
+}
+
+PICK TYPES: first_match_right_of_anchor | first_match_below_anchor |
+            first_match_left_of_anchor | collect_same_row_until_word |
+            collect_same_row_right_matching | collect_until_anchor_word
+
+RULES:
+- All coordinates normalised 0-1000. Add ~10px padding around token positions.
+- Every anchor word must appear verbatim in the token list shown.
+- Output ONLY the layout JSON object. No markdown. No explanation.
+
+
+=== DOCUMENT TOKENS (pages [1]) ===
+
+--- PAGE 1  (image 1700x2200 px, coords 0-1000) ---
+  Microchip                                 x= 384- 523  y= 103- 125
+  Direct                                    x= 531- 615  y= 103- 125
+  2355                                      x= 127- 163  y= 136- 149
+  W                                         x= 168- 183  y= 136- 149
+  Chandler                                  x= 188- 254  y= 136- 149
+  Blvd,                                     x= 259- 295  y= 136- 149
+  Chandler                                  x= 300- 366  y= 136- 149
+  AZ                                        x= 370- 391  y= 136- 149
+  Invoice                                   x= 145- 196  y= 173- 186
+  Number                                    x= 201- 259  y= 173- 186
+  INV318528                                 x= 403- 485  y= 173- 186
+  Invoice                                   x= 145- 196  y= 196- 208
+  Date                                      x= 201- 235  y= 196- 208
+  2026-01-06                                x= 403- 487  y= 196- 208
+  Customer                                  x= 145- 215  y= 219- 231
+  NanoFab                                   x= 403- 471  y= 219- 231
+  Technologies                              x= 475- 572  y= 219- 231
+  Ship                                      x= 145- 177  y= 241- 254
+  To                                        x= 182- 201  y= 241- 254
+  San                                       x= 403- 432  y= 241- 254
+  Jose                                      x= 437- 472  y= 241- 254
+  CA                                        x= 476- 499  y= 241- 254
+  Purchase                                  x= 145- 214  y= 264- 277
+  Order                                     x= 218- 260  y= 264- 277
+  PO658242                                  x= 403- 482  y= 264- 277
+  Payment                                   x= 145- 209  y= 287- 299
+  Terms                                     x= 214- 260  y= 287- 299
+  Net                                       x= 403- 429  y= 287- 299
+  30                                        x= 433- 452  y= 287- 299
+  Item                                      x= 133- 165  y= 337- 349
+  Description                               x= 274- 356  y= 337- 349
+  Qty                                       x= 556- 582  y= 337- 349
+  Unit                                      x= 639- 668  y= 337- 349
+  Price                                     x= 672- 710  y= 337- 349
+  Line                                      x= 756- 787  y= 337- 349
+  Total                                     x= 792- 828  y= 337- 349
+  SKU-3591                                  x= 133- 208  y= 359- 372
+  FPGA                                      x= 274- 319  y= 359- 372
+  Controller                                x= 323- 394  y= 359- 372
+  Board                                     x= 398- 442  y= 359- 372
+  17                                        x= 556- 575  y= 359- 372
+  $714.00                                   x= 639- 698  y= 359- 372
+  $12138.00                                 x= 756- 834  y= 359- 372
+  SKU-7078                                  x= 133- 208  y= 382- 395
+  Memory                                    x= 274- 333  y= 382- 395
+  Module                                    x= 338- 391  y= 382- 395
+  DDR5                                      x= 396- 440  y= 382- 395
+  18                                        x= 556- 575  y= 382- 395
+  $1187.00                                  x= 639- 707  y= 382- 395
+  $21366.00                                 x= 756- 834  y= 382- 395
+  SKU-9337                                  x= 133- 208  y= 405- 418
+  Embedded                                  x= 274- 353  y= 405- 418
+  ARM                                       x= 358- 394  y= 405- 418
+  Processor                                 x= 398- 472  y= 405- 418
+  18                                        x= 556- 575  y= 405- 418
+  $208.00                                   x= 639- 698  y= 405- 418
+  $3744.00                                  x= 756- 825  y= 405- 418
+  SKU-7801                                  x= 133- 208  y= 428- 440
+  Voltage                                   x= 274- 329  y= 428- 440
+  Regulator                                 x= 334- 405  y= 428- 440
+  20                                        x= 556- 575  y= 428- 440
+  $1128.00                                  x= 639- 707  y= 428- 440
+  $22560.00                                 x= 756- 834  y= 428- 440
+  SKU-2778                                  x= 133- 208  y= 450- 463
+  FPGA                                      x= 274- 319  y= 450- 463
+  Controller                                x= 323- 394  y= 450- 463
+  Board                                     x= 398- 442  y= 450- 463
+  9                                         x= 556- 565  y= 450- 463
+  $599.00                                   x= 639- 698  y= 450- 463
+  $5391.00                                  x= 756- 825  y= 450- 463
+  SKU-5553                                  x= 133- 208  y= 473- 486
+  Voltage                                   x= 274- 329  y= 473- 486
+  Regulator                                 x= 334- 405  y= 473- 486
+  27                                        x= 556- 575  y= 473- 486
+  $856.00                                   x= 639- 698  y= 473- 486
+  $23112.00                                 x= 756- 834  y= 473- 486
+  SKU-6682                                  x= 133- 208  y= 496- 508
+  Embedded                                  x= 274- 353  y= 496- 508
+  ARM                                       x= 358- 394  y= 496- 508
+  Processor                                 x= 398- 472  y= 496- 508
+  1                                         x= 556- 565  y= 496- 508
+  $82.00                                    x= 639- 689  y= 496- 508
+  $82.00                                    x= 756- 806  y= 496- 508
+  Subtotal                                  x= 156- 216  y= 546- 558
+  $88393.00                                 x= 686- 763  y= 546- 558
+  Tax                                       x= 156- 184  y= 569- 581
+  $7513.41                                  x= 686- 754  y= 569- 581
+  Shipping                                  x= 156- 220  y= 591- 604
+  $21.00                                    x= 686- 736  y= 591- 604
+  TOTAL                                     x= 156- 209  y= 614- 627
+  $95927.41                                 x= 686- 763  y= 614- 627
+  Remittance:                               x= 127- 214  y= 651- 664
+  ACH                                       x= 219- 253  y= 651- 664
+  Bank                                      x= 258- 295  y= 651- 664
+  Transfer                                  x= 299- 360  y= 651- 664
+  |                                         x= 365- 369  y= 651- 664
+  Bank:                                     x= 374- 415  y= 651- 664
+  Silicon                                   x= 420- 468  y= 651- 664
+  Valley                                    x= 473- 517  y= 651- 664
+  Business                                  x= 522- 588  y= 651- 664
+  Bank                                      x= 593- 630  y= 651- 664
+  |                                         x= 634- 639  y= 651- 664
+  Routing                                   x= 643- 699  y= 651- 664
+  121000358                                 x= 704- 786  y= 651- 664
+  |                                         x= 790- 794  y= 651- 664
+  Account                                   x= 799- 858  y= 651- 664
+  98765432                                  x= 127- 200  y= 666- 679
+  Terms:                                    x= 127- 178  y= 681- 694
+  Payment                                   x= 182- 247  y= 681- 694
+  due                                       x= 251- 279  y= 681- 694
+  within                                    x= 283- 325  y= 681- 694
+  30                                        x= 329- 348  y= 681- 694
+  days.                                     x= 352- 391  y= 681- 694
+  Late                                      x= 396- 428  y= 681- 694
+  payments                                  x= 432- 503  y= 681- 694
+  may                                       x= 507- 538  y= 681- 694
+  incur                                     x= 543- 578  y= 681- 694
+  finance                                   x= 583- 636  y= 681- 694
+  charges.                                  x= 640- 703  y= 681- 694
+  All                                       x= 707- 725  y= 681- 694
+  goods                                     x= 730- 774  y= 681- 694
+  subject                                   x= 779- 831  y= 681- 694
+  to                                        x= 835- 849  y= 681- 694
+  vendor                                    x= 127- 177  y= 697- 709
+  warranty                                  x= 181- 244  y= 697- 709
+  terms.                                    x= 249- 294  y= 697- 709
+
+=== YOUR TASK ===
+Write ONE layout object that extracts HEADER fields from pages [1].
+
+Set page_scope to: {"pages": [1]}
+Include a "fields" section with these fields (do NOT include "records"):
+  - summary_bill_number
+  - date_from
+  - date_to
+  - account_number
+  - net_invoice_amount
+  - shipping_charges
+  - tax
+  - total_due
+  - due_date
+
+- For each field, find the label token in the token list and set anchor.words + anchor.x_range.
+- Set pick.x_range to capture only the value, not neighbouring tokens.
+- Add validate.regex wherever the value format is predictable.
+- Output ONLY the layout JSON object.
+
+Now output a corrected layout JSON that fixes all the issues above.
+Use the token evidence to choose correct anchor words, x_ranges, pick types, and regexes.
+Output ONLY the corrected layout JSON object. No markdown. No explanation.

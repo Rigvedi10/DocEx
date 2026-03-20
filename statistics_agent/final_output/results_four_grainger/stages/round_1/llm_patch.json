@@ -1,0 +1,159 @@
+{
+  "patch": [
+    {
+      "field": "bill_to",
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          500.0,
+          700.0
+        ],
+        "y_range": [
+          200.0,
+          400.0
+        ]
+      },
+      "anchor_words": [
+        "BILL",
+        "TO"
+      ],
+      "y_tolerance": 10,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 200
+      }
+    },
+    {
+      "field": "date_from",
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          250.0,
+          450.0
+        ],
+        "y_range": [
+          100.0,
+          250.0
+        ]
+      },
+      "anchor_words": [
+        "Date",
+        "from"
+      ],
+      "y_tolerance": 10,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 150
+      }
+    },
+    {
+      "field": "invoice_date",
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          150.0,
+          400.0
+        ],
+        "y_range": [
+          100.0,
+          200.0
+        ]
+      },
+      "anchor_words": [
+        "INVOICE",
+        "Date"
+      ],
+      "y_tolerance": 10,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 100
+      }
+    },
+    {
+      "field": "invoice_number",
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          150.0,
+          400.0
+        ],
+        "y_range": [
+          100.0,
+          200.0
+        ]
+      },
+      "anchor_words": [
+        "INVOICE"
+      ],
+      "y_tolerance": 10,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 100
+      }
+    },
+    {
+      "field": "shipping_charges",
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          200.0,
+          500.0
+        ],
+        "y_range": [
+          400.0,
+          500.0
+        ]
+      },
+      "anchor_words": [
+        "SHIPPING",
+        "CHARGES"
+      ],
+      "y_tolerance": 10,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 100
+      }
+    },
+    {
+      "field": "summary_bill_number",
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          100.0,
+          300.0
+        ],
+        "y_range": [
+          500.0,
+          600.0
+        ]
+      },
+      "anchor_words": [
+        "BILL",
+        "NUMBER"
+      ],
+      "y_tolerance": 10,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 100
+      }
+    }
+  ]
+}

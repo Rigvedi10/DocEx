@@ -1,0 +1,38 @@
+========================================================================
+  COMPARISON vs result_grainger.json
+========================================================================
+
+1. HEADER FIELD VALUES
+------------------------------------------------------------------------
+  Field                                   Reference           Extracted  Match
+  ----------------------------------------------------------------------
+  account_number                          804433613           121000358  DIFF
+  date_from                              01/01/2026             MISSING  
+  date_to                                01/15/2026             MISSING  
+  due_date                               03/16/2026                  30  DIFF
+  net_invoice_amount                      30,707.60                  30  DIFF
+  shipping_charges                           595.10              $21.00  DIFF
+  tax                                      2,575.42             MISSING  
+  total_due                               33,878.12             MISSING  
+  ----------------------------------------------------------------------
+  Extracted: 4/8   Exact matches: 0/8
+
+
+2. RECORD / SUBTABLE COUNTS
+------------------------------------------------------------------------
+  Item                            Reference   Extracted  Match
+  -------------------------------------------------------
+  Records (PO blocks)                    41           0  
+    invoice_rows rows                    55           0  
+    line_items rows                     111           0  
+
+
+3. RECORD FIELD PRESENCE
+------------------------------------------------------------------------
+  po_number                            in ref: YES   extracted: NO
+  po_total_invoice                     in ref: YES   extracted: NO
+  po_total_net                         in ref: YES   extracted: NO
+  po_total_shipping                    in ref: YES   extracted: NO
+  po_total_tax                         in ref: YES   extracted: NO
+
+========================================================================

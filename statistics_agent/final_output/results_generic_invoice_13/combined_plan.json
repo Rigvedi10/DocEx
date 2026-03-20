@@ -1,0 +1,469 @@
+{
+  "profile_id": "invoice_13_chunkedplusa_v1",
+  "layouts": [
+    {
+      "name": "invoice_header",
+      "page_scope": {
+        "pages": [
+          1
+        ]
+      },
+      "fields": {
+        "summary_bill_number": {
+          "anchor": {
+            "words": [
+              "Invoice",
+              "Number"
+            ],
+            "x_range": [
+              145,
+              259
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              403,
+              485
+            ],
+            "y_tolerance": 6,
+            "max_words_right": 1
+          },
+          "validate": {
+            "regex": "^INV\\d+$"
+          }
+        },
+        "date_from": {
+          "anchor": {
+            "words": [
+              "Invoice",
+              "Date"
+            ],
+            "x_range": [
+              145,
+              235
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_below_anchor",
+            "x_range": [
+              403,
+              487
+            ],
+            "max_words_right": 1
+          },
+          "validate": {
+            "regex": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        },
+        "date_to": {
+          "anchor": {
+            "words": [
+              "Terms:"
+            ],
+            "x_range": [
+              127,
+              178
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              329,
+              348
+            ],
+            "max_words_right": 1
+          },
+          "validate": {
+            "regex": "^\\d+$"
+          }
+        },
+        "account_number": {
+          "anchor": {
+            "words": [
+              "Account"
+            ],
+            "x_range": [
+              799,
+              858
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_below_anchor",
+            "x_range": [
+              319,
+              358
+            ],
+            "max_words_right": 1
+          },
+          "validate": {
+            "regex": "^\\d+$"
+          }
+        },
+        "net_invoice_amount": {
+          "anchor": {
+            "words": [
+              "Net"
+            ],
+            "x_range": [
+              403,
+              429
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              433,
+              452
+            ],
+            "y_tolerance": 6,
+            "max_words_right": 1
+          },
+          "validate": {
+            "regex": "^\\d+$"
+          }
+        },
+        "shipping_charges": {
+          "anchor": {
+            "words": [
+              "Shipping"
+            ],
+            "x_range": [
+              156,
+              220
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              686,
+              736
+            ],
+            "y_tolerance": 6,
+            "max_words_right": 1
+          },
+          "validate": {
+            "regex": "^\\$\\d{1,3}(,\\d{3})*\\.\\d{2}$"
+          }
+        },
+        "tax": {
+          "anchor": {
+            "words": [
+              "Tax"
+            ],
+            "x_range": [
+              156,
+              184
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              686,
+              754
+            ],
+            "y_tolerance": 6,
+            "max_words_right": 1
+          },
+          "validate": {
+            "regex": "^\\$\\d{1,3}(,\\d{3})*\\.\\d{2}$"
+          }
+        },
+        "total_due": {
+          "anchor": {
+            "words": [
+              "TOTAL"
+            ],
+            "x_range": [
+              156,
+              209
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              686,
+              763
+            ],
+            "y_tolerance": 6,
+            "max_words_right": 1
+          },
+          "validate": {
+            "regex": "^\\$\\d{1,3}(,\\d{3})*\\.\\d{2}$"
+          }
+        },
+        "due_date": {
+          "anchor": {
+            "words": [
+              "Payment",
+              "due"
+            ],
+            "x_range": [
+              140,
+              279
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              329,
+              348
+            ],
+            "max_words_right": 1
+          },
+          "validate": {
+            "regex": "^\\d+$"
+          }
+        }
+      }
+    },
+    {
+      "name": "nullfix_date_from",
+      "page_scope": {
+        "pages": [
+          1
+        ]
+      },
+      "fields": {
+        "date_from": {
+          "anchor": {
+            "words": [
+              "Invoice"
+            ],
+            "x_range": [
+              135,
+              196
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_below_anchor",
+            "x_range": [
+              403,
+              487
+            ],
+            "y_tolerance": 6,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        }
+      },
+      "records": {
+        "type": "block_repeat",
+        "block_start": {
+          "anchor": {
+            "words": [
+              "Invoice"
+            ],
+            "x_range": [
+              135,
+              196
+            ],
+            "any_y": true
+          },
+          "field": "date_from",
+          "pick": {
+            "type": "first_match_below_anchor",
+            "x_range": [
+              403,
+              487
+            ],
+            "y_tolerance": 6,
+            "max_words_right": 2
+          }
+        },
+        "block_end": {
+          "anchor": {
+            "words": [
+              "Ship"
+            ],
+            "x_range": [
+              135,
+              177
+            ],
+            "any_y": true
+          }
+        },
+        "subrecords": {
+          "date_from_subrecord": {
+            "type": "spatial_table_repeat",
+            "header_anchor": {
+              "words": [
+                "Invoice"
+              ],
+              "x_range": [
+                0,
+                1000
+              ]
+            },
+            "data_rows_below_header": {
+              "max_rows": 20,
+              "min_non_null_cols": 2,
+              "stop_when_row_contains": {
+                "words": [
+                  "Ship"
+                ],
+                "x_range": [
+                  135,
+                  177
+                ]
+              }
+            },
+            "columns": [
+              {
+                "name": "date_from",
+                "x_range": [
+                  403,
+                  487
+                ],
+                "validate": {
+                  "regex": "^\\d{4}-\\d{2}-\\d{2}$"
+                }
+              }
+            ]
+          }
+        },
+        "fields": {
+          "date_from": {
+            "collect_all": true,
+            "anchor": {
+              "words": [
+                "Invoice"
+              ],
+              "x_range": [
+                135,
+                196
+              ],
+              "any_y": true
+            },
+            "pick": {
+              "type": "first_match_below_anchor",
+              "x_range": [
+                403,
+                487
+              ],
+              "y_tolerance": 6,
+              "max_words_right": 2
+            },
+            "validate": {
+              "regex": "^\\d{4}-\\d{2}-\\d{2}$"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "nullfix_account_number",
+      "page_scope": {
+        "pages": [
+          1
+        ]
+      },
+      "fields": {
+        "account_number": {
+          "anchor": {
+            "words": [
+              "Account"
+            ],
+            "x_range": [
+              789,
+              858
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_below_anchor",
+            "x_range": [
+              694,
+              796
+            ],
+            "y_tolerance": 40,
+            "max_words_right": 1
+          },
+          "validate": {
+            "regex": "^\\d+$"
+          }
+        }
+      }
+    },
+    {
+      "name": "nullfix_tax",
+      "page_scope": {
+        "pages": [
+          1
+        ]
+      },
+      "fields": {
+        "tax": {
+          "anchor": {
+            "words": [
+              "Tax"
+            ],
+            "x_range": [
+              146,
+              194
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              200,
+              800
+            ],
+            "y_tolerance": 10,
+            "max_words_right": 5
+          },
+          "validate": {
+            "regex": "^\\$\\d{1,3}(,\\d{3})*\\.\\d{2}$"
+          }
+        }
+      }
+    },
+    {
+      "name": "nullfix_total_due",
+      "page_scope": {
+        "pages": [
+          1
+        ]
+      },
+      "fields": {
+        "total_due": {
+          "anchor": {
+            "words": [
+              "TOTAL"
+            ],
+            "x_range": [
+              150,
+              210
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              210,
+              400
+            ],
+            "y_tolerance": 10,
+            "max_words_right": 5
+          },
+          "validate": {
+            "regex": "^\\$\\d{1,3}(,\\d{3})*\\.\\d{2}$"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+```json
+{
+  "name": "header_summary_fields",
+  "page_scope": {
+    "pages": [
+      1
+    ]
+  },
+  "fields": {
+    "invoice_number": {
+      "anchor": {
+        "words": [
+          "INV",
+          "NO.:"
+        ],
+        "x_range": [
+          620,
+          680
+        ],
+        "any_y": true
+      },
+      "pick": {
+        "type": "first_match_right_of_anchor",
+        "x_range": [
+          640,
+          750
+        ],
+        "y_tolerance": 10,
+        "max_words_right": 2
+      },
+      "validate": {
+        "regex": "^\\w{2}-\\w{3}/\\d{4}$"
+      }
+    },
+    "date": {
+      "anchor": {
+        "words": [
+          "Date:"
+        ],
+        "x_range": [
+          630,
+          680
+        ],
+        "any_y": true
+      },
+      "pick": {
+        "type": "first_match_right_of_anchor",
+        "x_range": [
+          640,
+          780
+        ],
+        "y_tolerance": 10,
+        "max_words_right": 2
+      },
+      "validate": {
+        "regex": "^\\d{4}.\\d{2}.\\d{2}$"
+      }
+    },
+    "ship_to": {
+      "anchor": {
+        "words": [
+          "To:"
+        ],
+        "x_range": [
+          150,
+          200
+        ],
+        "any_y": true
+      },
+      "pick": {
+        "type": "first_match_right_of_anchor",
+        "x_range": [
+          160,
+          400
+        ],
+        "y_tolerance": 10,
+        "max_words_right": 5
+      },
+      "validate": {
+        "regex": "^[a-zA-Z ]+$"
+      }
+    },
+    "ship_to_address": {
+      "anchor": {
+        "words": [
+          "KATY,TX"
+        ],
+        "x_range": [
+          180,
+          250
+        ],
+        "any_y": true
+      },
+      "pick": {
+        "type": "first_match_right_of_anchor",
+        "x_range": [
+          190,
+          500
+        ],
+        "y_tolerance": 10,
+        "max_words_right": 5
+      },
+      "validate": {
+        "regex": "^[a-zA-Z0-9, ]+$"
+      }
+    },
+    "country_of_origin": {
+      "anchor": {
+        "words": [
+          "Country",
+          "of",
+          "Origin:"
+        ],
+        "x_range": [
+          570,
+          660
+        ],
+        "any_y": true
+      },
+      "pick": {
+        "type": "first_match_right_of_anchor",
+        "x_range": [
+          670,
+          750
+        ],
+        "y_tolerance": 10,
+        "max_words_right": 2
+      },
+      "validate": {
+        "regex": "^[a-zA-Z ]+$"
+      }
+    },
+    "payment_term": {
+      "anchor": {
+        "words": [
+          "Payment",
+          "Term:"
+        ],
+        "x_range": [
+          580,
+          650
+        ],
+        "any_y": true
+      },
+      "pick": {
+        "type": "first_match_right_of_anchor",
+        "x_range": [
+          660,
+          750
+        ],
+        "y_tolerance": 10,
+        "max_words_right": 2
+      },
+      "validate": {
+        "regex": "^[a-zA-Z0-9/ ]+$"
+      }
+    }
+  }
+}
+```

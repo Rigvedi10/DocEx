@@ -1,0 +1,1707 @@
+{
+  "profile_id": "doc_plan_a",
+  "layouts": [
+    {
+      "name": "header",
+      "page_scope": {
+        "pages": [
+          1
+        ]
+      },
+      "fields": {
+        "bill_to": {
+          "anchor": {
+            "words": [
+              "BILL",
+              "TO:"
+            ],
+            "x_range": [
+              581,
+              612
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              581,
+              612
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\w+$"
+          }
+        },
+        "summary_bill": {
+          "anchor": {
+            "words": [
+              "SUMMARY",
+              "BILL"
+            ],
+            "x_range": [
+              523,
+              588
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              523,
+              588
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\w+$"
+          }
+        },
+        "invoice_date": {
+          "anchor": {
+            "words": [
+              "DATE",
+              "from"
+            ],
+            "x_range": [
+              330,
+              364
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              330,
+              364
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^(\\d{1,2}/\\d{1,2}/\\d{4})$"
+          }
+        },
+        "invoice_to": {
+          "anchor": {
+            "words": [
+              "TO:",
+              "CUSTOMER"
+            ],
+            "x_range": [
+              644,
+              717
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              644,
+              717
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\w+$"
+          }
+        },
+        "due_date": {
+          "anchor": {
+            "words": [
+              "DUE",
+              "ON"
+            ],
+            "x_range": [
+              540,
+              566
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              540,
+              566
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^(\\d{1,2}/\\d{1,2}/\\d{4})$"
+          }
+        },
+        "amount_due": {
+          "anchor": {
+            "words": [
+              "AMOUNT",
+              "$"
+            ],
+            "x_range": [
+              555,
+              562
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              555,
+              562
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}$"
+          }
+        },
+        "shipping_charges": {
+          "anchor": {
+            "words": [
+              "SHIPPING",
+              "CHARGES"
+            ],
+            "x_range": [
+              232,
+              293
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              232,
+              293
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}$"
+          }
+        },
+        "tax_amount": {
+          "anchor": {
+            "words": [
+              "TAX",
+              "$"
+            ],
+            "x_range": [
+              555,
+              562
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              555,
+              562
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}$"
+          }
+        },
+        "total_amount": {
+          "anchor": {
+            "words": [
+              "TOTAL",
+              "INVOICE"
+            ],
+            "x_range": [
+              886,
+              928
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              886,
+              928
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}$"
+          }
+        },
+        "purchase_order": {
+          "anchor": {
+            "words": [
+              "PURCHASE",
+              "ORDER"
+            ],
+            "x_range": [
+              77,
+              113
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              77,
+              113
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\d{1,6}$"
+          }
+        },
+        "department": {
+          "anchor": {
+            "words": [
+              "DEPARTMENT:"
+            ],
+            "x_range": [
+              173,
+              247
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              173,
+              247
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\w+$"
+          }
+        },
+        "account_number": {
+          "anchor": {
+            "words": [
+              "ACCOUNT",
+              "#"
+            ],
+            "x_range": [
+              71,
+              76
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              71,
+              76
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\d{1,6}$"
+          }
+        },
+        "invoice_number": {
+          "anchor": {
+            "words": [
+              "INVOICE",
+              "#"
+            ],
+            "x_range": [
+              151,
+              157
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              151,
+              157
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\d{1,6}$"
+          }
+        },
+        "date": {
+          "anchor": {
+            "words": [
+              "DATE"
+            ],
+            "x_range": [
+              216,
+              244
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              216,
+              244
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^(\\d{1,2}/\\d{1,2}/\\d{4})$"
+          }
+        },
+        "net_amount": {
+          "anchor": {
+            "words": [
+              "NET",
+              "AMOUNT"
+            ],
+            "x_range": [
+              498,
+              518
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              498,
+              518
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}$"
+          }
+        },
+        "shipping": {
+          "anchor": {
+            "words": [
+              "SHIPPING"
+            ],
+            "x_range": [
+              632,
+              680
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              632,
+              680
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}$"
+          }
+        },
+        "tax": {
+          "anchor": {
+            "words": [
+              "TAX"
+            ],
+            "x_range": [
+              775,
+              795
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              775,
+              795
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}$"
+          }
+        },
+        "total": {
+          "anchor": {
+            "words": [
+              "TOTAL"
+            ],
+            "x_range": [
+              850,
+              883
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              850,
+              883
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}$"
+          }
+        },
+        "po_number": {
+          "anchor": {
+            "words": [
+              "PO#"
+            ],
+            "x_range": [
+              43,
+              77
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              43,
+              77
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\d{1,6}$"
+          }
+        },
+        "caller": {
+          "anchor": {
+            "words": [
+              "CALLER:"
+            ],
+            "x_range": [
+              218,
+              260
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              218,
+              260
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\w+$"
+          }
+        },
+        "release_number": {
+          "anchor": {
+            "words": [
+              "RELEASE#"
+            ],
+            "x_range": [
+              236,
+              291
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              236,
+              291
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\d{1,6}$"
+          }
+        },
+        "line_item": {
+          "anchor": {
+            "words": [
+              "PO",
+              "LINE#"
+            ],
+            "x_range": [
+              35,
+              63
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              35,
+              63
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\d{1,6}$"
+          }
+        },
+        "quantity": {
+          "anchor": {
+            "words": [
+              "QUANTITY"
+            ],
+            "x_range": [
+              111,
+              162
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              111,
+              162
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\d{1,6}$"
+          }
+        },
+        "item_number": {
+          "anchor": {
+            "words": [
+              "ITEM#"
+            ],
+            "x_range": [
+              214,
+              244
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              214,
+              244
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\d{1,6}$"
+          }
+        },
+        "description": {
+          "anchor": {
+            "words": [
+              "DESCRIPTION"
+            ],
+            "x_range": [
+              329,
+              398
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              329,
+              398
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\w+$"
+          }
+        },
+        "customer": {
+          "anchor": {
+            "words": [
+              "CUST"
+            ],
+            "x_range": [
+              533,
+              561
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              533,
+              561
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\w+$"
+          }
+        },
+        "material_number": {
+          "anchor": {
+            "words": [
+              "MATL#"
+            ],
+            "x_range": [
+              564,
+              597
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              564,
+              597
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\d{1,6}$"
+          }
+        },
+        "unit": {
+          "anchor": {
+            "words": [
+              "UNIT"
+            ],
+            "x_range": [
+              720,
+              743
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              720,
+              743
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\w+$"
+          }
+        },
+        "price": {
+          "anchor": {
+            "words": [
+              "PRICE"
+            ],
+            "x_range": [
+              746,
+              777
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              746,
+              777
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}$"
+          }
+        },
+        "total_price": {
+          "anchor": {
+            "words": [
+              "TOTAL",
+              "PRICE"
+            ],
+            "x_range": [
+              868,
+              899
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              868,
+              899
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}$"
+          }
+        },
+        "item_number_2": {
+          "anchor": {
+            "words": [
+              "2",
+              "8"
+            ],
+            "x_range": [
+              17,
+              23
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              17,
+              23
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\d{1,6}$"
+          }
+        },
+        "item_description": {
+          "anchor": {
+            "words": [
+              "Glue",
+              "Gun,"
+            ],
+            "x_range": [
+              332,
+              353
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              332,
+              353
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\w+$"
+          }
+        },
+        "item_unit": {
+          "anchor": {
+            "words": [
+              "EA"
+            ],
+            "x_range": [
+              216,
+              229
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              216,
+              229
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\w+$"
+          }
+        },
+        "item_rop": {
+          "anchor": {
+            "words": [
+              "ROP"
+            ],
+            "x_range": [
+              232,
+              254
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              232,
+              254
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\w+$"
+          }
+        },
+        "item_nipple": {
+          "anchor": {
+            "words": [
+              "NIPPLE"
+            ],
+            "x_range": [
+              283,
+              319
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              283,
+              319
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\w+$"
+          }
+        },
+        "item_size": {
+          "anchor": {
+            "words": [
+              "1/4X1"
+            ],
+            "x_range": [
+              322,
+              349
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              322,
+              349
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\w+$"
+          }
+        },
+        "item_material": {
+          "anchor": {
+            "words": [
+              "GALV"
+            ],
+            "x_range": [
+              368,
+              376
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              368,
+              376
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\w+$"
+          }
+        },
+        "item_weld": {
+          "anchor": {
+            "words": [
+              "WELD"
+            ],
+            "x_range": [
+              39,
+              69
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              39,
+              69
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\w+$"
+          }
+        },
+        "item_steel": {
+          "anchor": {
+            "words": [
+              "STEEL"
+            ],
+            "x_range": [
+              71,
+              103
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              71,
+              103
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\w+$"
+          }
+        },
+        "item_aluminum": {
+          "anchor": {
+            "words": [
+              "ALV"
+            ],
+            "x_range": [
+              17,
+              37
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              17,
+              37
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\w+$"
+          }
+        },
+        "item_delivery": {
+          "anchor": {
+            "words": [
+              "Delivery"
+            ],
+            "x_range": [
+              17,
+              54
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              17,
+              54
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\w+$"
+          }
+        },
+        "item_tracking": {
+          "anchor": {
+            "words": [
+              "TRACKING"
+            ],
+            "x_range": [
+              163,
+              216
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              163,
+              216
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\w+$"
+          }
+        },
+        "item_ship_to": {
+          "anchor": {
+            "words": [
+              "SHIP",
+              "TO:"
+            ],
+            "x_range": [
+              44,
+              61
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              44,
+              61
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\w+$"
+          }
+        },
+        "item_igloo": {
+          "anchor": {
+            "words": [
+              "IGLOO"
+            ],
+            "x_range": [
+              63,
+              96
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              63,
+              96
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\w+$"
+          }
+        },
+        "item_tool": {
+          "anchor": {
+            "words": [
+              "TOOL"
+            ],
+            "x_range": [
+              98,
+              126
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              98,
+              126
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\w+$"
+          }
+        },
+        "item_crib": {
+          "anchor": {
+            "words": [
+              "CRIB"
+            ],
+            "x_range": [
+              129,
+              153
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              129,
+              153
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\w+$"
+          }
+        },
+        "item_katy": {
+          "anchor": {
+            "words": [
+              "KATY"
+            ],
+            "x_range": [
+              244,
+              271
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              244,
+              271
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\w+$"
+          }
+        },
+        "item_tx": {
+          "anchor": {
+            "words": [
+              "TX"
+            ],
+            "x_range": [
+              279,
+              292
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              279,
+              292
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\w+$"
+          }
+        },
+        "item_po_number": {
+          "anchor": {
+            "words": [
+              "PO#"
+            ],
+            "x_range": [
+              43,
+              77
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              43,
+              77
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\d{1,6}$"
+          }
+        },
+        "item_caller": {
+          "anchor": {
+            "words": [
+              "CALLER:"
+            ],
+            "x_range": [
+              218,
+              260
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              218,
+              260
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\w+$"
+          }
+        },
+        "item_release_number": {
+          "anchor": {
+            "words": [
+              "RELEASE#"
+            ],
+            "x_range": [
+              236,
+              291
+            ],
+            "any_y": true
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              236,
+              291
+            ],
+            "y_tolerance": 5,
+            "max_words_right": 2
+          },
+          "validate": {
+            "regex": "^\\d{1,6}$"
+          }
+        }
+      },
+      "records": {
+        "type": "block_repeat",
+        "block_start": {
+          "anchor": {
+            "words": [
+              "PURCHASE",
+              "ORDER"
+            ],
+            "x_range": [
+              77,
+              113
+            ],
+            "any_y": true
+          },
+          "field": "purchase_order",
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "y_tolerance": 5,
+            "max_words_right": 2
+          }
+        },
+        "block_end": {
+          "anchor": {
+            "words": [
+              "TOTAL",
+              "FOR"
+            ],
+            "x_range": [
+              143,
+              165
+            ],
+            "any_y": true
+          }
+        },
+        "subrecords": {
+          "line_items": {
+            "type": "spatial_table_repeat",
+            "header_anchor": {
+              "words": [
+                "PO",
+                "LINE#"
+              ],
+              "x_range": [
+                35,
+                63
+              ]
+            },
+            "data_rows_below_header": {
+              "max_rows": 30,
+              "min_non_null_cols": 2,
+              "stop_when_row_contains": {
+                "words": [
+                  "TOTAL",
+                  "FOR"
+                ],
+                "x_range": [
+                  143,
+                  165
+                ]
+              }
+            },
+            "columns": [
+              {
+                "name": "line_item",
+                "x_range": [
+                  35,
+                  63
+                ],
+                "validate": {
+                  "regex": "^\\d{1,6}$"
+                }
+              },
+              {
+                "name": "quantity",
+                "x_range": [
+                  111,
+                  162
+                ],
+                "validate": {
+                  "regex": "^\\d{1,6}$"
+                }
+              },
+              {
+                "name": "item_number",
+                "x_range": [
+                  214,
+                  244
+                ],
+                "validate": {
+                  "regex": "^\\d{1,6}$"
+                }
+              },
+              {
+                "name": "description",
+                "x_range": [
+                  329,
+                  398
+                ],
+                "validate": {
+                  "regex": "^\\w+$"
+                }
+              },
+              {
+                "name": "customer",
+                "x_range": [
+                  533,
+                  561
+                ],
+                "validate": {
+                  "regex": "^\\w+$"
+                }
+              },
+              {
+                "name": "material_number",
+                "x_range": [
+                  564,
+                  597
+                ],
+                "validate": {
+                  "regex": "^\\d{1,6}$"
+                }
+              },
+              {
+                "name": "unit",
+                "x_range": [
+                  720,
+                  743
+                ],
+                "validate": {
+                  "regex": "^\\w+$"
+                }
+              },
+              {
+                "name": "price",
+                "x_range": [
+                  746,
+                  777
+                ],
+                "validate": {
+                  "regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}$"
+                }
+              },
+              {
+                "name": "total_price",
+                "x_range": [
+                  868,
+                  899
+                ],
+                "validate": {
+                  "regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}$"
+                }
+              }
+            ]
+          }
+        },
+        "fields": {
+          "purchase_order": {
+            "anchor": {
+              "words": [
+                "PURCHASE",
+                "ORDER"
+              ],
+              "x_range": [
+                77,
+                113
+              ],
+              "any_y": true
+            },
+            "pick": {
+              "type": "first_match_right_of_anchor",
+              "x_range": [
+                77,
+                113
+              ],
+              "y_tolerance": 5,
+              "max_words_right": 2
+            },
+            "validate": {
+              "regex": "^\\d{1,6}$"
+            }
+          },
+          "department": {
+            "anchor": {
+              "words": [
+                "DEPARTMENT:"
+              ],
+              "x_range": [
+                173,
+                247
+              ],
+              "any_y": true
+            },
+            "pick": {
+              "type": "first_match_right_of_anchor",
+              "x_range": [
+                173,
+                247
+              ],
+              "y_tolerance": 5,
+              "max_words_right": 2
+            },
+            "validate": {
+              "regex": "^\\w+$"
+            }
+          },
+          "account_number": {
+            "anchor": {
+              "words": [
+                "ACCOUNT",
+                "#"
+              ],
+              "x_range": [
+                71,
+                76
+              ],
+              "any_y": true
+            },
+            "pick": {
+              "type": "first_match_right_of_anchor",
+              "x_range": [
+                71,
+                76
+              ],
+              "y_tolerance": 5,
+              "max_words_right": 2
+            },
+            "validate": {
+              "regex": "^\\d{1,6}$"
+            }
+          },
+          "invoice_number": {
+            "anchor": {
+              "words": [
+                "INVOICE",
+                "#"
+              ],
+              "x_range": [
+                151,
+                157
+              ],
+              "any_y": true
+            },
+            "pick": {
+              "type": "first_match_right_of_anchor",
+              "x_range": [
+                151,
+                157
+              ],
+              "y_tolerance": 5,
+              "max_words_right": 2
+            },
+            "validate": {
+              "regex": "^\\d{1,6}$"
+            }
+          },
+          "date": {
+            "anchor": {
+              "words": [
+                "DATE"
+              ],
+              "x_range": [
+                216,
+                244
+              ],
+              "any_y": true
+            },
+            "pick": {
+              "type": "first_match_right_of_anchor",
+              "x_range": [
+                216,
+                244
+              ],
+              "y_tolerance": 5,
+              "max_words_right": 2
+            },
+            "validate": {
+              "regex": "^(\\d{1,2}/\\d{1,2}/\\d{4})$"
+            }
+          },
+          "net_amount": {
+            "anchor": {
+              "words": [
+                "NET",
+                "AMOUNT"
+              ],
+              "x_range": [
+                498,
+                518
+              ],
+              "any_y": true
+            },
+            "pick": {
+              "type": "first_match_right_of_anchor",
+              "x_range": [
+                498,
+                518
+              ],
+              "y_tolerance": 5,
+              "max_words_right": 2
+            },
+            "validate": {
+              "regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}$"
+            }
+          },
+          "shipping": {
+            "anchor": {
+              "words": [
+                "SHIPPING"
+              ],
+              "x_range": [
+                632,
+                680
+              ],
+              "any_y": true
+            },
+            "pick": {
+              "type": "first_match_right_of_anchor",
+              "x_range": [
+                632,
+                680
+              ],
+              "y_tolerance": 5,
+              "max_words_right": 2
+            },
+            "validate": {
+              "regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}$"
+            }
+          },
+          "tax": {
+            "anchor": {
+              "words": [
+                "TAX"
+              ],
+              "x_range": [
+                775,
+                795
+              ],
+              "any_y": true
+            },
+            "pick": {
+              "type": "first_match_right_of_anchor",
+              "x_range": [
+                775,
+                795
+              ],
+              "y_tolerance": 5,
+              "max_words_right": 2
+            },
+            "validate": {
+              "regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}$"
+            }
+          },
+          "total": {
+            "anchor": {
+              "words": [
+                "TOTAL"
+              ],
+              "x_range": [
+                850,
+                883
+              ],
+              "any_y": true
+            },
+            "pick": {
+              "type": "first_match_right_of_anchor",
+              "x_range": [
+                850,
+                883
+              ],
+              "y_tolerance": 5,
+              "max_words_right": 2
+            },
+            "validate": {
+              "regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}$"
+            }
+          },
+          "po_number": {
+            "anchor": {
+              "words": [
+                "PO#"
+              ],
+              "x_range": [
+                43,
+                77
+              ],
+              "any_y": true
+            },
+            "pick": {
+              "type": "first_match_right_of_anchor",
+              "x_range": [
+                43,
+                77
+              ],
+              "y_tolerance": 5,
+              "max_words_right": 2
+            },
+            "validate": {
+              "regex": "^\\d{1,6}$"
+            }
+          },
+          "caller": {
+            "anchor": {
+              "words": [
+                "CALLER:"
+              ],
+              "x_range": [
+                218,
+                260
+              ],
+              "any_y": true
+            },
+            "pick": {
+              "type": "first_match_right_of_anchor",
+              "x_range": [
+                218,
+                260
+              ],
+              "y_tolerance": 5,
+              "max_words_right": 2
+            },
+            "validate": {
+              "regex": "^\\w+$"
+            }
+          },
+          "release_number": {
+            "anchor": {
+              "words": [
+                "RELEASE#"
+              ],
+              "x_range": [
+                236,
+                291
+              ],
+              "any_y": true
+            },
+            "pick": {
+              "type": "first_match_right_of_anchor",
+              "x_range": [
+                236,
+                291
+              ],
+              "y_tolerance": 5,
+              "max_words_right": 2
+            },
+            "validate": {
+              "regex": "^\\d{1,6}$"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

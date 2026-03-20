@@ -1,0 +1,22 @@
+{
+  "profile_id": "invoice_13_chunkedplusa_v1",
+  "fields": {
+    "date_to": "30",
+    "net_invoice_amount": "30",
+    "due_date": "30",
+    "date_from": "2026-01-06"
+  },
+  "records": [
+    {
+      "date_from_subrecord": []
+    },
+    {
+      "date_from": "NanoFab",
+      "date_from_subrecord": []
+    }
+  ],
+  "date_to": "30",
+  "net_invoice_amount": "30",
+  "due_date": "30",
+  "date_from": "2026-01-06"
+}

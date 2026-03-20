@@ -1,0 +1,308 @@
+{
+  "profile_id": "GP_xlsx_plan_d",
+  "layouts": [
+    {
+      "name": "header",
+      "page_scope": "header",
+      "fields": {
+        "date": {
+          "anchor": {
+            "words": [
+              "Date:",
+              "2025",
+              "12",
+              "30"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              640,
+              1000
+            ],
+            "y_tolerance": 8
+          }
+        },
+        "invoice_number": {
+          "anchor": {
+            "words": [
+              "INV",
+              "NO.",
+              "GP-204/2025"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              640,
+              1000
+            ],
+            "y_tolerance": 8
+          }
+        },
+        "bill_to": {
+          "anchor": {
+            "words": [
+              "To:",
+              "Igloo",
+              "Products"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              180,
+              500
+            ],
+            "y_tolerance": 8
+          }
+        },
+        "ship_to": {
+          "anchor": {
+            "words": [
+              "777",
+              "Igloo",
+              "Road"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              200,
+              500
+            ],
+            "y_tolerance": 8
+          }
+        },
+        "po_number": {
+          "anchor": {
+            "words": [
+              "PO",
+              "NO.",
+              "460483/460484/460487"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              630,
+              1000
+            ],
+            "y_tolerance": 8
+          }
+        },
+        "payment_term": {
+          "anchor": {
+            "words": [
+              "Term:",
+              "T/T",
+              "60"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              630,
+              1000
+            ],
+            "y_tolerance": 8
+          }
+        },
+        "origin": {
+          "anchor": {
+            "words": [
+              "Origin:",
+              "China"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              630,
+              1000
+            ],
+            "y_tolerance": 8
+          }
+        },
+        "sale_term": {
+          "anchor": {
+            "words": [
+              "Sale:",
+              "FOB",
+              "SHENZHEN"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              630,
+              1000
+            ],
+            "y_tolerance": 8
+          }
+        },
+        "total": {
+          "anchor": {
+            "words": [
+              "TOTAL:",
+              "192780"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              290,
+              1000
+            ],
+            "y_tolerance": 8
+          }
+        },
+        "shipping_marks": {
+          "anchor": {
+            "words": [
+              "Shipping",
+              "Marks:",
+              "PO"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              200,
+              1000
+            ],
+            "y_tolerance": 8
+          }
+        },
+        "upc": {
+          "anchor": {
+            "words": [
+              "UPC:"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              140,
+              1000
+            ],
+            "y_tolerance": 8
+          }
+        },
+        "qty": {
+          "anchor": {
+            "words": [
+              "QTY:"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              160,
+              1000
+            ],
+            "y_tolerance": 8
+          }
+        },
+        "volume": {
+          "anchor": {
+            "words": [
+              "VOLUME:"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              140,
+              1000
+            ],
+            "y_tolerance": 8
+          }
+        },
+        "tracking": {
+          "anchor": {
+            "words": [
+              "TRACKING:"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              170,
+              1000
+            ],
+            "y_tolerance": 8
+          }
+        },
+        "name": {
+          "anchor": {
+            "words": [
+              "Name:",
+              "HANG",
+              "SENG"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              200,
+              1000
+            ],
+            "y_tolerance": 8
+          }
+        },
+        "account": {
+          "anchor": {
+            "words": [
+              "Account:",
+              "GOLD",
+              "PROUD"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              200,
+              1000
+            ],
+            "y_tolerance": 8
+          }
+        },
+        "account_number": {
+          "anchor": {
+            "words": [
+              "Account",
+              "NO.:",
+              "263-118887-201"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              180,
+              1000
+            ],
+            "y_tolerance": 8
+          }
+        },
+        "swift_code": {
+          "anchor": {
+            "words": [
+              "Swift",
+              "Code:",
+              "HASEHKHH"
+            ]
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": [
+              160,
+              1000
+            ],
+            "y_tolerance": 8
+          }
+        }
+      }
+    }
+  ]
+}

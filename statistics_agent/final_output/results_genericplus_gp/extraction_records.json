@@ -1,0 +1,19 @@
+{
+  "profile_id": "GP_xlsx_chunkedplusa_v1",
+  "fields": {
+    "ship_to": "Igloo",
+    "ship_to_address": "77494",
+    "payment_term": "T/T"
+  },
+  "records": [
+    {
+      "invoice_to": [
+        "Igloo"
+      ],
+      "invoice_header": []
+    }
+  ],
+  "ship_to": "Igloo",
+  "ship_to_address": "77494",
+  "payment_term": "T/T"
+}

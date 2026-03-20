@@ -1,0 +1,24 @@
+{
+  "profile_id": "invoice_13_chunkedplusa_v1",
+  "fields": {
+    "summary_bill_number": "INV318528",
+    "shipping_charges": "$21.00",
+    "date_to": "2026-01-06",
+    "due_date": "30",
+    "invoice_number": "INV318528",
+    "invoice_date": "2026-01-06",
+    "street_address": "Chandler",
+    "street": "Number"
+  },
+  "records": [
+    {}
+  ],
+  "summary_bill_number": "INV318528",
+  "shipping_charges": "$21.00",
+  "date_to": "2026-01-06",
+  "due_date": "30",
+  "invoice_number": "INV318528",
+  "invoice_date": "2026-01-06",
+  "street_address": "Chandler",
+  "street": "Number"
+}

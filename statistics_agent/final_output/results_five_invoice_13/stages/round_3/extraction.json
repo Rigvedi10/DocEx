@@ -1,0 +1,12 @@
+{
+  "profile_id": "invoice_13_chunkedplusa_v1",
+  "fields": {
+    "date_to": "2026-01-06",
+    "due_date": "30"
+  },
+  "records": [
+    {}
+  ],
+  "date_to": "2026-01-06",
+  "due_date": "30"
+}

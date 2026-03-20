@@ -1,0 +1,32 @@
+{
+  "profile_id": "GP_xlsx_chunkedplusa_v1",
+  "fields": {
+    "ship_to": "Igloo",
+    "ship_to_address": "77494",
+    "country_of_origin": "depend",
+    "payment_term": "T/T",
+    "address": "5/F,",
+    "tel": "852",
+    "fax": "852",
+    "bill_to": "Igloo",
+    "sale_term": "FOB"
+  },
+  "records": [
+    {
+      "departure": "SHENZHEN,",
+      "shipment_details": [],
+      "departure_port": [
+        "CHINA"
+      ]
+    }
+  ],
+  "ship_to": "Igloo",
+  "ship_to_address": "77494",
+  "country_of_origin": "depend",
+  "payment_term": "T/T",
+  "address": "5/F,",
+  "tel": "(852)",
+  "fax": "(852)",
+  "bill_to": "Igloo",
+  "sale_term": "FOB"
+}

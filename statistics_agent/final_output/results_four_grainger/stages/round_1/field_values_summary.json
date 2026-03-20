@@ -1,0 +1,440 @@
+{
+  "round": 1,
+  "fields": {
+    "account_number": {
+      "extracted_values": [
+        "(804433613)"
+      ],
+      "satisfied": true,
+      "validate_regex": "^\\d{6,12}$"
+    },
+    "bill_to": {
+      "extracted_values": [
+        "THE"
+      ],
+      "satisfied": false,
+      "validate_regex": ""
+    },
+    "date_from": {
+      "extracted_values": [
+        "01/01/2026"
+      ],
+      "satisfied": false,
+      "validate_regex": "^\\d{2}/\\d{2}/\\d{4}$"
+    },
+    "date_to": {
+      "extracted_values": [
+        "01/15/2026"
+      ],
+      "satisfied": true,
+      "validate_regex": "^\\d{2}/\\d{2}/\\d{4}$"
+    },
+    "description": {
+      "extracted_values": [
+        "Nipple,1/4\",1-1/2\",Galv",
+        "Glue Gun,Finger Trigger,",
+        "Disposable Carry-Out Foo",
+        "Glue Gun,Finger Trigger,",
+        "Hex Bushing, Malleable I",
+        "Hex Bushing,Malleable Ir",
+        "Nipple,1-1/4\".,Close,Gal",
+        "Abrasive Utility Roll, 2",
+        "Lubricant,11oz,Aerosol,1",
+        "LckPlg,Strt;30 A;Blk; Wh",
+        "BERNZOMATIC BERNZOMATIC 14.1oz TS4000T Propa Hand 1787",
+        "Silicone Fuse,250VAC,gls,Cyl,2A,0 Sealant,Clear,7",
+        "Nipple,2\",6\",Galvanized Glue Gun,Finger Trigger,",
+        "Nipple,1\",2\",Galvanized Absorbent Pad,Universal,",
+        "Cable HARRIS Tie,PK500 50/50 Solder Wire",
+        "Manual 2-Way Ball Valve,",
+        "Manual 2-Way Ball Valve,",
+        "Nipple,1/4\".,Close,Galv",
+        "Putty,Dark Gray,Strong S",
+        "Rust Preventative Spray"
+      ],
+      "satisfied": true,
+      "validate_regex": ""
+    },
+    "due_date": {
+      "extracted_values": [
+        "03/16/2026"
+      ],
+      "satisfied": true,
+      "validate_regex": "^\\d{2}/\\d{2}/\\d{4}$"
+    },
+    "inv_date": {
+      "extracted_values": [
+        "01/02/2026",
+        "01/02/2026",
+        "01/06/2026",
+        "01/02/2026",
+        "01/02/2026",
+        "01/02/2026",
+        "01/02/2026",
+        "01/02/2026",
+        "01/05/2026",
+        "01/06/2026",
+        "01/05/2026",
+        "01/05/2026",
+        "01/06/2026",
+        "01/07/2026",
+        "01/06/2026",
+        "01/06/2026",
+        "01/06/2026",
+        "01/06/2026",
+        "01/06/2026",
+        "01/06/2026"
+      ],
+      "satisfied": true,
+      "validate_regex": "^\\d{2}/\\d{2}/\\d{4}$"
+    },
+    "inv_tax": {
+      "extracted_values": [
+        "3.71",
+        "14.97",
+        "33.00",
+        "9.15",
+        "69.73",
+        "217.23",
+        "71.02",
+        "63.89",
+        "19.89",
+        "1.25",
+        "20.09",
+        "84.34",
+        "35.43",
+        "66.32",
+        "2.14",
+        "144.47",
+        "0.00",
+        "61.14",
+        "13.12",
+        "51.81"
+      ],
+      "satisfied": true,
+      "validate_regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}-?$"
+    },
+    "invoice_date": {
+      "extracted_values": [],
+      "satisfied": false,
+      "validate_regex": "^\\d{1,2}/\\d{1,2}/\\d{4}$"
+    },
+    "invoice_number": {
+      "extracted_values": [
+        "Date"
+      ],
+      "satisfied": false,
+      "validate_regex": ""
+    },
+    "invoice_total": {
+      "extracted_values": [
+        "$"
+      ],
+      "satisfied": true,
+      "validate_regex": ""
+    },
+    "item_number": {
+      "extracted_values": [
+        "6P757",
+        "24T316",
+        "845TN9",
+        "24T316",
+        "5P885",
+        "5P888",
+        "6P837",
+        "436F20",
+        "4LRF8",
+        "6A659",
+        "5UX34",
+        "53DA95",
+        "6P877",
+        "6P822",
+        "36J159",
+        "1CKD5",
+        "30C482",
+        "6P756",
+        "36FM02",
+        "5U705"
+      ],
+      "satisfied": true,
+      "validate_regex": "^[A-Z0-9]{4,8}$"
+    },
+    "net_amount": {
+      "extracted_values": [
+        "44.88",
+        "181.36",
+        "399.95",
+        "110.88",
+        "845.12",
+        "1,016.06",
+        "860.77",
+        "241.11",
+        "15.20",
+        "243.44",
+        "1,022.28",
+        "429.40",
+        "803.79",
+        "25.95",
+        "1,750.87",
+        "87.30",
+        "741.16",
+        "159.00",
+        "458.92",
+        "481.65"
+      ],
+      "satisfied": true,
+      "validate_regex": "^\\$?\\d{1,3}(,\\d{3})*(\\.\\d+)?$"
+    },
+    "net_invoice_amount": {
+      "extracted_values": [
+        "30,707.60"
+      ],
+      "satisfied": true,
+      "validate_regex": "^\\$?\\d{1,3}(,\\d{3})*(\\.\\d+)?$"
+    },
+    "order_number": {
+      "extracted_values": [
+        "1567054158",
+        "1569071983",
+        "1569519759",
+        "1570600338",
+        "1571647339",
+        "1571614759",
+        "1571614774",
+        "1571647318",
+        "1571761251",
+        "1571761251",
+        "1571814038",
+        "1571826272",
+        "1571851496",
+        "1571851496",
+        "1571958102",
+        "1571958102",
+        "1571959003",
+        "1571959025",
+        "1571959023",
+        "1571959023"
+      ],
+      "satisfied": true,
+      "validate_regex": "^\\d{8,12}$"
+    },
+    "po_line_number": {
+      "extracted_values": [
+        "7",
+        "2",
+        "1",
+        "5",
+        "1",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "2",
+        "3",
+        "5",
+        "6",
+        "2",
+        "5",
+        "1",
+        "1",
+        "2",
+        "1"
+      ],
+      "satisfied": true,
+      "validate_regex": "^\\d{1,2}$"
+    },
+    "po_number": {
+      "extracted_values": [
+        "461155",
+        "461951",
+        "462061",
+        "462497",
+        "462852",
+        "462854",
+        "462861",
+        "462863",
+        "462888",
+        "462890",
+        "462906",
+        "462914",
+        "462940",
+        "462945",
+        "462946",
+        "462948",
+        "462959",
+        "462965",
+        "462992",
+        "463004"
+      ],
+      "satisfied": true,
+      "validate_regex": "^\\d{4,10}$"
+    },
+    "quantity": {
+      "extracted_values": [
+        "12",
+        "8",
+        "5",
+        "6",
+        "8",
+        "6",
+        "10",
+        "4",
+        "12",
+        "10",
+        "72",
+        "12",
+        "6",
+        "60",
+        "4",
+        "4",
+        "1",
+        "20",
+        "8",
+        "8"
+      ],
+      "satisfied": true,
+      "validate_regex": "^\\d{1,4}$"
+    },
+    "shipping": {
+      "extracted_values": [
+        "0.00",
+        "0.00",
+        "0.00",
+        "0.00",
+        "0.00",
+        "55.00",
+        "0.00",
+        "63.89",
+        "0.00",
+        "0.00",
+        "0.00",
+        "0.00",
+        "0.00",
+        "0.00",
+        "0.00",
+        "0.00",
+        "0.00",
+        "0.00",
+        "0.00",
+        "169.00"
+      ],
+      "satisfied": true,
+      "validate_regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}$"
+    },
+    "shipping_charges": {
+      "extracted_values": [
+        "595.10"
+      ],
+      "satisfied": false,
+      "validate_regex": "^\\$?\\d{1,3}(,\\d{3})*(\\.\\d+)?$"
+    },
+    "summary_bill_number": {
+      "extracted_values": [],
+      "satisfied": false,
+      "validate_regex": ""
+    },
+    "tax": {
+      "extracted_values": [
+        "2,575.42"
+      ],
+      "satisfied": true,
+      "validate_regex": "^\\$?\\d{1,3}(,\\d{3})*(\\.\\d+)?$"
+    },
+    "tax_amount": {
+      "extracted_values": [],
+      "satisfied": true,
+      "validate_regex": "^\\$?\\d{1,3}(,\\d{3})*(\\.\\d+)?$"
+    },
+    "total_amount": {
+      "extracted_values": [],
+      "satisfied": true,
+      "validate_regex": "^\\$?\\d{1,3}(,\\d{3})*(\\.\\d+)?$"
+    },
+    "total_due": {
+      "extracted_values": [
+        "33,878.12"
+      ],
+      "satisfied": true,
+      "validate_regex": "^\\$?\\d{1,3}(,\\d{3})*(\\.\\d+)?$"
+    },
+    "total_invoice": {
+      "extracted_values": [
+        "48.59",
+        "196.33",
+        "432.95",
+        "120.03",
+        "914.85",
+        "1,159.44",
+        "931.79",
+        "255.56",
+        "261.00",
+        "16.45",
+        "263.53",
+        "1,106.62",
+        "464.83",
+        "870.11",
+        "28.09",
+        "1,895.34",
+        "87.30",
+        "802.30",
+        "172.12",
+        "679.73"
+      ],
+      "satisfied": true,
+      "validate_regex": "^\\d{1,3}(?:,\\d{3})*\\.\\d{2}-?$"
+    },
+    "total_price": {
+      "extracted_values": [
+        "44.88",
+        "181.36",
+        "399.95",
+        "110.88",
+        "34.88",
+        "38.28",
+        "62.10",
+        "201.44",
+        "75.12",
+        "433.30",
+        "581.04",
+        "103.80",
+        "128.82",
+        "44.40",
+        "164.92",
+        "255.56",
+        "241.11",
+        "15.20",
+        "243.44",
+        "72.56"
+      ],
+      "satisfied": true,
+      "validate_regex": "^\\d{1,7}\\.\\d{2}$"
+    },
+    "unit_price": {
+      "extracted_values": [
+        "3.74",
+        "22.67",
+        "79.99",
+        "18.48",
+        "4.36",
+        "6.38",
+        "6.21",
+        "50.36",
+        "6.26",
+        "43.33",
+        "60.45",
+        "8.65",
+        "21.47",
+        "30.19",
+        "41.23",
+        "63.89",
+        "241.11",
+        "0.76",
+        "30.43",
+        "9.07"
+      ],
+      "satisfied": true,
+      "validate_regex": "^\\d{1,5}\\.\\d{2}$"
+    }
+  }
+}

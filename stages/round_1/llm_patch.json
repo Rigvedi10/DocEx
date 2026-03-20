@@ -1,0 +1,174 @@
+{
+  "patch": [
+    {
+      "field": "date_from",
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          293.0,
+          364.0
+        ],
+        "y_range": [
+          175.0,
+          195.0
+        ]
+      },
+      "anchor_words": [
+        "Date",
+        "from"
+      ],
+      "y_tolerance": 8
+    },
+    {
+      "field": "date_to",
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          383.0,
+          446.0
+        ],
+        "y_range": [
+          178.0,
+          194.0
+        ]
+      },
+      "anchor_words": [
+        "Date",
+        "to"
+      ],
+      "y_tolerance": 8
+    },
+    {
+      "field": "due_date",
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          571.0,
+          660.0
+        ],
+        "y_range": [
+          890.0,
+          913.0
+        ]
+      },
+      "anchor_words": [
+        "DUE",
+        "ON"
+      ],
+      "y_tolerance": 5
+    },
+    {
+      "field": "net_invoice_amount",
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          232.0,
+          335.0
+        ],
+        "y_range": [
+          419.0,
+          436.0
+        ]
+      },
+      "anchor_words": [
+        "NET",
+        "INVOICE",
+        "AMOUNT"
+      ],
+      "y_tolerance": 8
+    },
+    {
+      "field": "shipping_charges",
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          232.0,
+          360.0
+        ],
+        "y_range": [
+          449.0,
+          465.0
+        ]
+      },
+      "anchor_words": [
+        "SHIPPING",
+        "CHARGES"
+      ],
+      "y_tolerance": 8
+    },
+    {
+      "field": "summary_bill_number",
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          0.0,
+          40.0
+        ],
+        "y_range": [
+          140.0,
+          163.0
+        ]
+      },
+      "anchor_words": [
+        "SUMMARY",
+        "BILL",
+        "INVOICE"
+      ],
+      "y_tolerance": 8
+    },
+    {
+      "field": "tax",
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          232.0,
+          258.0
+        ],
+        "y_range": [
+          478.0,
+          495.0
+        ]
+      },
+      "anchor_words": [
+        "TAX"
+      ],
+      "y_tolerance": 8
+    },
+    {
+      "field": "total_due",
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          642.0,
+          698.0
+        ],
+        "y_range": [
+          508.0,
+          524.0
+        ]
+      },
+      "anchor_words": [
+        "PLEASE",
+        "PAY",
+        "THIS"
+      ],
+      "y_tolerance": 8
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "profile_id": "chunkedplus_verify",
+  "fields": {
+    "summary_bill_number": "INV318528",
+    "account_number": "121000358",
+    "net_invoice_amount": "30",
+    "shipping_charges": "$21.00",
+    "due_date": "30"
+  },
+  "records": [],
+  "summary_bill_number": "INV318528",
+  "account_number": "121000358",
+  "net_invoice_amount": "30",
+  "shipping_charges": "$21.00",
+  "due_date": "30"
+}

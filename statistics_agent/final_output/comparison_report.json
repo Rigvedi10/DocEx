@@ -1,0 +1,166 @@
+{
+  "model": "llama-3.3-70b-versatile",
+  "tokens_path": "statistics_agent/final_output/results_grainger/grainger_tokens/tokens.json",
+  "strategies": [
+    {
+      "strategy": "A",
+      "name": "anchor-right",
+      "prompt_chars": 28243,
+      "prompt_tokens": 8008,
+      "completion_tokens": 869,
+      "llm_elapsed_s": 3.63,
+      "extract_elapsed_s": 2.23,
+      "plan_fields": 12,
+      "matched": 2,
+      "total": 8,
+      "field_values": {
+        "account_number": "804433613",
+        "tax": null,
+        "shipping_charges": null,
+        "date_to": null,
+        "total_due": null,
+        "date_from": null,
+        "due_date": null,
+        "net_invoice_amount": "30,707.60"
+      },
+      "error": null
+    },
+    {
+      "strategy": "B",
+      "name": "anchor-below",
+      "prompt_chars": 28391,
+      "prompt_tokens": 8041,
+      "completion_tokens": 792,
+      "llm_elapsed_s": 3.41,
+      "extract_elapsed_s": 2.19,
+      "plan_fields": 10,
+      "matched": 3,
+      "total": 8,
+      "field_values": {
+        "account_number": "804433613",
+        "tax": null,
+        "shipping_charges": null,
+        "date_to": "01/15/2026",
+        "total_due": null,
+        "date_from": "01/01/2026",
+        "due_date": null,
+        "net_invoice_amount": "$"
+      },
+      "error": null
+    },
+    {
+      "strategy": "C",
+      "name": "spatial-zone",
+      "prompt_chars": 28424,
+      "prompt_tokens": 8043,
+      "completion_tokens": 791,
+      "llm_elapsed_s": 3.17,
+      "extract_elapsed_s": 2.16,
+      "plan_fields": 12,
+      "matched": 2,
+      "total": 8,
+      "field_values": {
+        "account_number": "804433613",
+        "tax": null,
+        "shipping_charges": null,
+        "date_to": null,
+        "total_due": null,
+        "date_from": null,
+        "due_date": null,
+        "net_invoice_amount": "30,707.60"
+      },
+      "error": null
+    },
+    {
+      "strategy": "D",
+      "name": "multi-word-phrase-anchor",
+      "prompt_chars": 29208,
+      "prompt_tokens": 8230,
+      "completion_tokens": 743,
+      "llm_elapsed_s": 3.13,
+      "extract_elapsed_s": 2.06,
+      "plan_fields": 10,
+      "matched": 1,
+      "total": 8,
+      "field_values": {
+        "account_number": null,
+        "tax": null,
+        "shipping_charges": null,
+        "date_to": null,
+        "total_due": null,
+        "date_from": null,
+        "due_date": null,
+        "net_invoice_amount": "30,707.60"
+      },
+      "error": null
+    },
+    {
+      "strategy": "E",
+      "name": "address-block-extraction",
+      "prompt_chars": 29318,
+      "prompt_tokens": 8235,
+      "completion_tokens": 797,
+      "llm_elapsed_s": 3.54,
+      "extract_elapsed_s": 2.12,
+      "plan_fields": 10,
+      "matched": 1,
+      "total": 8,
+      "field_values": {
+        "account_number": "804433613",
+        "tax": null,
+        "shipping_charges": null,
+        "date_to": null,
+        "total_due": null,
+        "date_from": null,
+        "due_date": null,
+        "net_invoice_amount": "$"
+      },
+      "error": null
+    },
+    {
+      "strategy": "F",
+      "name": "right-half-zone-pick",
+      "prompt_chars": 29265,
+      "prompt_tokens": 8268,
+      "completion_tokens": 810,
+      "llm_elapsed_s": 3.19,
+      "extract_elapsed_s": 2.09,
+      "plan_fields": 10,
+      "matched": 2,
+      "total": 8,
+      "field_values": {
+        "account_number": "804433613",
+        "tax": null,
+        "shipping_charges": null,
+        "date_to": "01/01/2026",
+        "total_due": null,
+        "date_from": "01/01/2026",
+        "due_date": null,
+        "net_invoice_amount": "$"
+      },
+      "error": null
+    }
+  ],
+  "merged": {
+    "n_overrides": 1,
+    "extract_elapsed_s": 3.18,
+    "matched": 8,
+    "total": 8,
+    "field_values": {
+      "account_number": "804433613",
+      "tax": "2,575.42",
+      "shipping_charges": "595.10",
+      "date_to": "01/15/2026",
+      "total_due": "33,878.12",
+      "date_from": "01/01/2026",
+      "due_date": "03/16/2026",
+      "net_invoice_amount": "30,707.60"
+    },
+    "records": 42,
+    "ref_records": 41,
+    "invoice_rows": 56,
+    "ref_invoice_rows": 55,
+    "line_items": 113,
+    "ref_line_items": 111
+  }
+}

@@ -1,0 +1,765 @@
+{
+  "profile_id": "GP_xlsx_chunkedplusa_v1",
+  "fields": {
+    "ship_to": "Igloo",
+    "ship_to_address": "77494",
+    "payment_term": "T/T",
+    "shipping_marks": "460483/460484/460487…",
+    "made_in": "CHINA",
+    "bank_name": "HANG",
+    "account_name": "GOLD",
+    "account_number": "263-118887-201",
+    "swift_code": "HASEHKHH",
+    "item_description": "B02681W1",
+    "quantity": "6120",
+    "amount": "126.67"
+  },
+  "records": [
+    {
+      "invoice_to": [
+        "Igloo"
+      ],
+      "invoice_header": []
+    },
+    {
+      "items": [
+        {
+          "PO#": null,
+          "Item#": "UNITED",
+          "Description": "UNITED",
+          "OZ": null,
+          "QTY(PCS)": null,
+          "Price(USD)": null,
+          "Amount(USD)": "T/T"
+        },
+        {
+          "PO#": null,
+          "Item#": "from",
+          "Description": "SHENZHEN,",
+          "OZ": "to",
+          "QTY(PCS)": null,
+          "Price(USD)": null,
+          "Amount(USD)": "FOB"
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "PO#": null,
+          "Item#": "B02681W1",
+          "Description": "B02681W1",
+          "OZ": "OZ",
+          "QTY(PCS)": null,
+          "Price(USD)": null,
+          "Amount(USD)": "0.8480"
+        },
+        {
+          "PO#": null,
+          "Item#": "V02678W1",
+          "Description": "V02678W1",
+          "OZ": "OZ",
+          "QTY(PCS)": null,
+          "Price(USD)": null,
+          "Amount(USD)": "0.4570"
+        },
+        {
+          "PO#": null,
+          "Item#": "V02679W1",
+          "Description": "V02679W1",
+          "OZ": "OZ",
+          "QTY(PCS)": null,
+          "Price(USD)": null,
+          "Amount(USD)": "0.2716"
+        },
+        {
+          "PO#": null,
+          "Item#": "V03520W1",
+          "Description": "V03520W1",
+          "OZ": "OZ",
+          "QTY(PCS)": null,
+          "Price(USD)": null,
+          "Amount(USD)": "0.3770"
+        },
+        {
+          "PO#": null,
+          "Item#": "V03736W1",
+          "Description": "V03736W1",
+          "OZ": "OZ",
+          "QTY(PCS)": null,
+          "Price(USD)": null,
+          "Amount(USD)": "0.3986"
+        },
+        {
+          "PO#": null,
+          "Item#": "V51560W1",
+          "Description": "V51560W1",
+          "OZ": "OZ",
+          "QTY(PCS)": null,
+          "Price(USD)": null,
+          "Amount(USD)": "0.5020"
+        },
+        {
+          "PO#": null,
+          "Item#": "B02681W1",
+          "Description": "B02681W1",
+          "OZ": "OZ",
+          "QTY(PCS)": null,
+          "Price(USD)": null,
+          "Amount(USD)": "0.8480"
+        },
+        {
+          "PO#": null,
+          "Item#": "V02678W1",
+          "Description": "V02678W1",
+          "OZ": "OZ",
+          "QTY(PCS)": null,
+          "Price(USD)": null,
+          "Amount(USD)": "0.4570"
+        },
+        {
+          "PO#": null,
+          "Item#": "V02679W1",
+          "Description": "V02679W1",
+          "OZ": "OZ",
+          "QTY(PCS)": null,
+          "Price(USD)": null,
+          "Amount(USD)": "0.2716"
+        },
+        {
+          "PO#": null,
+          "Item#": "V03520W1",
+          "Description": "V03520W1",
+          "OZ": "OZ",
+          "QTY(PCS)": null,
+          "Price(USD)": null,
+          "Amount(USD)": "0.3770"
+        },
+        {
+          "PO#": null,
+          "Item#": "V03736W1",
+          "Description": "V03736W1",
+          "OZ": "OZ",
+          "QTY(PCS)": null,
+          "Price(USD)": null,
+          "Amount(USD)": "0.3986"
+        },
+        {
+          "PO#": null,
+          "Item#": "V51560W1",
+          "Description": "V51560W1",
+          "OZ": "OZ",
+          "QTY(PCS)": null,
+          "Price(USD)": null,
+          "Amount(USD)": "0.5020"
+        },
+        {
+          "PO#": null,
+          "Item#": "B02681W1",
+          "Description": "B02681W1",
+          "OZ": "OZ",
+          "QTY(PCS)": null,
+          "Price(USD)": null,
+          "Amount(USD)": "0.8480"
+        },
+        {
+          "PO#": null,
+          "Item#": "V02678W1",
+          "Description": "V02678W1",
+          "OZ": "OZ",
+          "QTY(PCS)": null,
+          "Price(USD)": null,
+          "Amount(USD)": "0.4570"
+        },
+        {
+          "PO#": null,
+          "Item#": "V02679W1",
+          "Description": "V02679W1",
+          "OZ": "OZ",
+          "QTY(PCS)": null,
+          "Price(USD)": null,
+          "Amount(USD)": "0.2716"
+        },
+        {
+          "PO#": null,
+          "Item#": "V03736W1",
+          "Description": "V03736W1",
+          "OZ": "OZ",
+          "QTY(PCS)": null,
+          "Price(USD)": null,
+          "Amount(USD)": "0.3986"
+        },
+        {
+          "PO#": null,
+          "Item#": "V51560W1",
+          "Description": "V51560W1",
+          "OZ": "OZ",
+          "QTY(PCS)": null,
+          "Price(USD)": null,
+          "Amount(USD)": "0.5020"
+        },
+        {
+          "PO#": null,
+          "Item#": "B02681W1",
+          "Description": "B02681W1",
+          "OZ": "OZ",
+          "QTY(PCS)": null,
+          "Price(USD)": null,
+          "Amount(USD)": "0.8480"
+        },
+        {
+          "PO#": null,
+          "Item#": "V02678W1",
+          "Description": "V02678W1",
+          "OZ": "OZ",
+          "QTY(PCS)": null,
+          "Price(USD)": null,
+          "Amount(USD)": "0.4570"
+        },
+        {
+          "PO#": null,
+          "Item#": "V02679W1",
+          "Description": "V02679W1",
+          "OZ": "OZ",
+          "QTY(PCS)": null,
+          "Price(USD)": null,
+          "Amount(USD)": "0.2716"
+        },
+        {
+          "PO#": null,
+          "Item#": "V03520W1",
+          "Description": "V03520W1",
+          "OZ": "OZ",
+          "QTY(PCS)": null,
+          "Price(USD)": null,
+          "Amount(USD)": "0.3770"
+        },
+        {
+          "PO#": null,
+          "Item#": "V03736W1",
+          "Description": "V03736W1",
+          "OZ": "OZ",
+          "QTY(PCS)": null,
+          "Price(USD)": null,
+          "Amount(USD)": "0.3986"
+        },
+        {
+          "PO#": null,
+          "Item#": "V51560W1",
+          "Description": "V51560W1",
+          "OZ": "OZ",
+          "QTY(PCS)": null,
+          "Price(USD)": null,
+          "Amount(USD)": "0.5020"
+        },
+        {
+          "PO#": null,
+          "Item#": "B02681W1",
+          "Description": "B02681W1",
+          "OZ": "OZ",
+          "QTY(PCS)": null,
+          "Price(USD)": null,
+          "Amount(USD)": "0.8480"
+        },
+        {
+          "PO#": null,
+          "Item#": "V02678W1",
+          "Description": "V02678W1",
+          "OZ": "OZ",
+          "QTY(PCS)": null,
+          "Price(USD)": null,
+          "Amount(USD)": "0.4570"
+        },
+        {
+          "PO#": null,
+          "Item#": "V02679W1",
+          "Description": "V02679W1",
+          "OZ": "OZ",
+          "QTY(PCS)": null,
+          "Price(USD)": null,
+          "Amount(USD)": "0.2716"
+        },
+        {
+          "PO#": null,
+          "Item#": "V03520W1",
+          "Description": "V03520W1",
+          "OZ": "OZ",
+          "QTY(PCS)": null,
+          "Price(USD)": null,
+          "Amount(USD)": "0.3770"
+        },
+        {
+          "PO#": null,
+          "Item#": "V03736W1",
+          "Description": "V03736W1",
+          "OZ": "OZ",
+          "QTY(PCS)": null,
+          "Price(USD)": null,
+          "Amount(USD)": "0.3986"
+        },
+        {
+          "PO#": null,
+          "Item#": "V51560W1",
+          "Description": "V51560W1",
+          "OZ": "OZ",
+          "QTY(PCS)": null,
+          "Price(USD)": null,
+          "Amount(USD)": "0.5020"
+        },
+        {
+          "PO#": null,
+          "Item#": null,
+          "Description": "TOTAL:",
+          "OZ": "TOTAL:",
+          "QTY(PCS)": null,
+          "Price(USD)": null,
+          "Amount(USD)": null
+        }
+      ]
+    },
+    {
+      "items": []
+    },
+    {
+      "items": [
+        {
+          "PO#": null,
+          "Item#": "14",
+          "Description": null,
+          "OZ": null,
+          "QTY(PCS)": null,
+          "Price(USD)": null,
+          "Amount(USD)": "Name:CMA"
+        },
+        {
+          "PO#": null,
+          "Item#": "Name:",
+          "Description": "HANG",
+          "OZ": "LTD.",
+          "QTY(PCS)": null,
+          "Price(USD)": null,
+          "Amount(USD)": null
+        },
+        {
+          "PO#": null,
+          "Item#": "Account:",
+          "Description": "GOLD",
+          "OZ": "DEVELOPMENT",
+          "QTY(PCS)": null,
+          "Price(USD)": null,
+          "Amount(USD)": null
+        },
+        {
+          "PO#": null,
+          "Item#": "NO.:",
+          "Description": "263-118887-201",
+          "OZ": null,
+          "QTY(PCS)": null,
+          "Price(USD)": null,
+          "Amount(USD)": null
+        },
+        {
+          "PO#": null,
+          "Item#": "Code:",
+          "Description": "HASEHKHH",
+          "OZ": null,
+          "QTY(PCS)": null,
+          "Price(USD)": null,
+          "Amount(USD)": null
+        },
+        {
+          "PO#": null,
+          "Item#": null,
+          "Description": null,
+          "OZ": null,
+          "QTY(PCS)": "金荣发展有限公司",
+          "Price(USD)": "金荣发展有限公司",
+          "Amount(USD)": null
+        },
+        {
+          "PO#": null,
+          "Item#": null,
+          "Description": null,
+          "OZ": null,
+          "QTY(PCS)": "DEVELOPMENT",
+          "Price(USD)": "DEVELOPMENT",
+          "Amount(USD)": null
+        },
+        {
+          "PO#": null,
+          "Item#": null,
+          "Description": "Unit",
+          "OZ": "10,",
+          "QTY(PCS)": "Kowloon,",
+          "Price(USD)": "Hongkong",
+          "Amount(USD)": "Fax:"
+        },
+        {
+          "PO#": null,
+          "Item#": null,
+          "Description": null,
+          "OZ": null,
+          "QTY(PCS)": "/",
+          "Price(USD)": "wesley@gpd.com.hk",
+          "Amount(USD)": null
+        },
+        {
+          "PO#": null,
+          "Item#": null,
+          "Description": null,
+          "OZ": null,
+          "QTY(PCS)": "PACKING",
+          "Price(USD)": "LIST",
+          "Amount(USD)": null
+        },
+        {
+          "PO#": "To:",
+          "Item#": "Igloo",
+          "Description": "Products",
+          "OZ": "CENTRAL",
+          "QTY(PCS)": null,
+          "Price(USD)": null,
+          "Amount(USD)": null
+        },
+        {
+          "PO#": null,
+          "Item#": "777",
+          "Description": "Road",
+          "OZ": null,
+          "QTY(PCS)": null,
+          "Price(USD)": null,
+          "Amount(USD)": null
+        },
+        {
+          "PO#": null,
+          "Item#": "KATY,TX",
+          "Description": "77494",
+          "OZ": null,
+          "QTY(PCS)": null,
+          "Price(USD)": null,
+          "Amount(USD)": null
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "PO#": null,
+          "Item#": "UNITED",
+          "Description": "STATES",
+          "OZ": null,
+          "QTY(PCS)": null,
+          "Price(USD)": null,
+          "Amount(USD)": "Payment"
+        },
+        {
+          "PO#": "Depart",
+          "Item#": "CHINA",
+          "Description": "WCA",
+          "OZ": null,
+          "QTY(PCS)": null,
+          "Price(USD)": null,
+          "Amount(USD)": "Term"
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "PO#": "460483",
+          "Item#": "B02681W1",
+          "Description": "70265079",
+          "OZ": "64",
+          "QTY(PCS)": "12",
+          "Price(USD)": "3264",
+          "Amount(USD)": "924.80"
+        },
+        {
+          "PO#": "460483",
+          "Item#": "V02678W1",
+          "Description": "70266613",
+          "OZ": "28",
+          "QTY(PCS)": "12",
+          "Price(USD)": "6408",
+          "Amount(USD)": "955.86"
+        },
+        {
+          "PO#": "460483",
+          "Item#": "V02679W1",
+          "Description": "70266641",
+          "OZ": "16",
+          "QTY(PCS)": "12",
+          "Price(USD)": "8880",
+          "Amount(USD)": "962.00"
+        },
+        {
+          "PO#": "460483",
+          "Item#": "V03520W1",
+          "Description": "75094357",
+          "OZ": "25",
+          "QTY(PCS)": "12",
+          "Price(USD)": "1800",
+          "Amount(USD)": "204.00"
+        },
+        {
+          "PO#": "460483",
+          "Item#": "V03736W1",
+          "Description": "75094361",
+          "OZ": "16",
+          "QTY(PCS)": "24",
+          "Price(USD)": "1008",
+          "Amount(USD)": "88.20"
+        },
+        {
+          "PO#": "460483",
+          "Item#": "V51560W1",
+          "Description": "70238826",
+          "OZ": "24",
+          "QTY(PCS)": "16",
+          "Price(USD)": "12000",
+          "Amount(USD)": "1612.50"
+        },
+        {
+          "PO#": "460484",
+          "Item#": "B02681W1",
+          "Description": "70261242",
+          "OZ": "64",
+          "QTY(PCS)": "12",
+          "Price(USD)": "6120",
+          "Amount(USD)": "1734.00"
+        },
+        {
+          "PO#": "460484",
+          "Item#": "V02678W1",
+          "Description": "70264029",
+          "OZ": "28",
+          "QTY(PCS)": "12",
+          "Price(USD)": "5604",
+          "Amount(USD)": "835.93"
+        },
+        {
+          "PO#": "460484",
+          "Item#": "V02679W1",
+          "Description": "70264461",
+          "OZ": "16",
+          "QTY(PCS)": "12",
+          "Price(USD)": "4320",
+          "Amount(USD)": "468.00"
+        },
+        {
+          "PO#": "460484",
+          "Item#": "V03520W1",
+          "Description": "75094352",
+          "OZ": "25",
+          "QTY(PCS)": "12",
+          "Price(USD)": "336",
+          "Amount(USD)": "38.08"
+        },
+        {
+          "PO#": "460484",
+          "Item#": "V03736W1",
+          "Description": "75094356",
+          "OZ": "16",
+          "QTY(PCS)": "24",
+          "Price(USD)": "1200",
+          "Amount(USD)": "105.00"
+        },
+        {
+          "PO#": "460484",
+          "Item#": "V51560W1",
+          "Description": "70238743",
+          "OZ": "24",
+          "QTY(PCS)": "16",
+          "Price(USD)": "9936",
+          "Amount(USD)": "1335.15"
+        },
+        {
+          "PO#": null,
+          "Item#": null,
+          "Description": "CFS",
+          "OZ": "CFS",
+          "QTY(PCS)": null,
+          "Price(USD)": null,
+          "Amount(USD)": null
+        },
+        {
+          "PO#": "460487",
+          "Item#": "B02681W1",
+          "Description": "70267430",
+          "OZ": "64",
+          "QTY(PCS)": "12",
+          "Price(USD)": "288",
+          "Amount(USD)": "81.60"
+        },
+        {
+          "PO#": "460487",
+          "Item#": "V02678W1",
+          "Description": "70272287",
+          "OZ": "28",
+          "QTY(PCS)": "12",
+          "Price(USD)": "3804",
+          "Amount(USD)": "595.96"
+        },
+        {
+          "PO#": "460487",
+          "Item#": "V02679W1",
+          "Description": "70272588",
+          "OZ": "16",
+          "QTY(PCS)": "12",
+          "Price(USD)": "5856",
+          "Amount(USD)": "610.00"
+        },
+        {
+          "PO#": "460487",
+          "Item#": "V03736W1",
+          "Description": "75094351",
+          "OZ": "16",
+          "QTY(PCS)": "24",
+          "Price(USD)": "1392",
+          "Amount(USD)": "120.64"
+        },
+        {
+          "PO#": "460487",
+          "Item#": "V51560W1",
+          "Description": "70238711",
+          "OZ": "24",
+          "QTY(PCS)": "16",
+          "Price(USD)": "20000",
+          "Amount(USD)": "2625.00"
+        },
+        {
+          "PO#": "460488",
+          "Item#": "B02681W1",
+          "Description": "70256711",
+          "OZ": "64",
+          "QTY(PCS)": "12",
+          "Price(USD)": "4740",
+          "Amount(USD)": "1343.00"
+        },
+        {
+          "PO#": "460488",
+          "Item#": "V02678W1",
+          "Description": "70259004",
+          "OZ": "28",
+          "QTY(PCS)": "12",
+          "Price(USD)": "10644",
+          "Amount(USD)": "1587.73"
+        },
+        {
+          "PO#": "460488",
+          "Item#": "V02679W1",
+          "Description": "70259014",
+          "OZ": "16",
+          "QTY(PCS)": "12",
+          "Price(USD)": "14820",
+          "Amount(USD)": "1605.50"
+        },
+        {
+          "PO#": "460488",
+          "Item#": "V03520W1",
+          "Description": "75094362",
+          "OZ": "25",
+          "QTY(PCS)": "12",
+          "Price(USD)": "4392",
+          "Amount(USD)": "497.76"
+        },
+        {
+          "PO#": "460488",
+          "Item#": "V03736W1",
+          "Description": "75094366",
+          "OZ": "16",
+          "QTY(PCS)": "24",
+          "Price(USD)": "1656",
+          "Amount(USD)": "144.90"
+        },
+        {
+          "PO#": "460488",
+          "Item#": "V51560W1",
+          "Description": "70238845",
+          "OZ": "24",
+          "QTY(PCS)": "16",
+          "Price(USD)": "25600",
+          "Amount(USD)": "3440.00"
+        },
+        {
+          "PO#": "460489",
+          "Item#": "B02681W1",
+          "Description": "70259028",
+          "OZ": "64",
+          "QTY(PCS)": "12",
+          "Price(USD)": "420",
+          "Amount(USD)": "119.00"
+        },
+        {
+          "PO#": "460489",
+          "Item#": "V02678W1",
+          "Description": "70261040",
+          "OZ": "28",
+          "QTY(PCS)": "12",
+          "Price(USD)": "936",
+          "Amount(USD)": "139.62"
+        },
+        {
+          "PO#": "460489",
+          "Item#": "V02679W1",
+          "Description": "70261062",
+          "OZ": "16",
+          "QTY(PCS)": "12",
+          "Price(USD)": "7176",
+          "Amount(USD)": "777.40"
+        },
+        {
+          "PO#": "460489",
+          "Item#": "V03520W1",
+          "Description": "75094342",
+          "OZ": "25",
+          "QTY(PCS)": "12",
+          "Price(USD)": "5532",
+          "Amount(USD)": "626.96"
+        },
+        {
+          "PO#": "460489",
+          "Item#": "V03736W1",
+          "Description": "75094346",
+          "OZ": "16",
+          "QTY(PCS)": "24",
+          "Price(USD)": "648",
+          "Amount(USD)": "56.70"
+        },
+        {
+          "PO#": "460489",
+          "Item#": "V51560W1",
+          "Description": "70238710",
+          "OZ": "24",
+          "QTY(PCS)": "16",
+          "Price(USD)": "24000",
+          "Amount(USD)": "3225.00"
+        },
+        {
+          "PO#": null,
+          "Item#": null,
+          "Description": null,
+          "OZ": null,
+          "QTY(PCS)": null,
+          "Price(USD)": "192780",
+          "Amount(USD)": "26860.29"
+        }
+      ]
+    },
+    {
+      "items": []
+    }
+  ],
+  "ship_to": "Igloo",
+  "ship_to_address": "77494",
+  "payment_term": "T/T",
+  "shipping_marks": "460483/460484/460487…",
+  "made_in": "CHINA",
+  "bank_name": "HANG",
+  "account_name": "GOLD",
+  "account_number": "263-118887-201",
+  "swift_code": "HASEHKHH",
+  "item_description": "B02681W1",
+  "quantity": "6120",
+  "amount": "126.67"
+}

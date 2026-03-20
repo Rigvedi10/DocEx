@@ -1,0 +1,16 @@
+{
+  "profile_id": "test",
+  "fields": {
+    "bill_to": "",
+    "date_from": "01/01/2026",
+    "date_to": "01/15/2026",
+    "total_due": "$",
+    "account_number": "804433613"
+  },
+  "records": [],
+  "bill_to": "",
+  "date_from": "01/01/2026",
+  "date_to": "01/15/2026",
+  "total_due": "$",
+  "account_number": "804433613"
+}

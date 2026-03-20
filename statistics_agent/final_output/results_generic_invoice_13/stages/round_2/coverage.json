@@ -1,0 +1,98 @@
+{
+  "round": 2,
+  "total_fields": 9,
+  "locked_count": 4,
+  "satisfied_count": 4,
+  "failing_fields": [
+    "account_number",
+    "shipping_charges",
+    "summary_bill_number",
+    "tax",
+    "total_due"
+  ],
+  "coverage": [
+    {
+      "field": "account_number",
+      "kind": "int",
+      "available": 4,
+      "extracted": 0,
+      "matched": 0,
+      "missing": 4,
+      "satisfied": false,
+      "available_candidates": [
+        "Total",
+        "Account",
+        "subject",
+        "to"
+      ],
+      "missing_candidates": [
+        "Total",
+        "Account",
+        "subject",
+        "to"
+      ]
+    },
+    {
+      "field": "shipping_charges",
+      "kind": "text",
+      "available": 1,
+      "extracted": 0,
+      "matched": 0,
+      "missing": 1,
+      "satisfied": false,
+      "available_candidates": [
+        "Shipping"
+      ],
+      "missing_candidates": [
+        "Shipping"
+      ]
+    },
+    {
+      "field": "summary_bill_number",
+      "kind": "id",
+      "available": 2,
+      "extracted": 0,
+      "matched": 0,
+      "missing": 2,
+      "satisfied": false,
+      "available_candidates": [
+        "Number",
+        "Date"
+      ],
+      "missing_candidates": [
+        "Number",
+        "Date"
+      ]
+    },
+    {
+      "field": "tax",
+      "kind": "amount",
+      "available": 1,
+      "extracted": 0,
+      "matched": 0,
+      "missing": 1,
+      "satisfied": false,
+      "available_candidates": [
+        "98765432"
+      ],
+      "missing_candidates": [
+        "98765432"
+      ]
+    },
+    {
+      "field": "total_due",
+      "kind": "amount",
+      "available": 1,
+      "extracted": 0,
+      "matched": 0,
+      "missing": 1,
+      "satisfied": false,
+      "available_candidates": [
+        "98765432"
+      ],
+      "missing_candidates": [
+        "98765432"
+      ]
+    }
+  ]
+}

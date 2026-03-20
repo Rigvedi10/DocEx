@@ -1,0 +1,67 @@
+{
+  "table_start_y": 72,
+  "header_end_y": 71,
+  "modal_row_gap": 11,
+  "table_row_count": 54,
+  "colon_tokens": [
+    "Tel:",
+    "Fax:",
+    "To:",
+    "Term:",
+    "Origin:",
+    "Sale:",
+    "TOTAL:",
+    "Marks:",
+    "UPC:",
+    "QTY:",
+    "VOLUME:",
+    "TRACKING:",
+    "Name:",
+    "Account:",
+    "NO.:",
+    "Code:"
+  ],
+  "table_words_sample": [
+    "#",
+    "-",
+    "0.2716",
+    "0.3770",
+    "0.3986",
+    "0.4570",
+    "0.5020",
+    "0.8480",
+    "12P",
+    "16",
+    "16P",
+    "24",
+    "25",
+    "28",
+    "460483",
+    "460484",
+    "460487",
+    "460488",
+    "460489",
+    "64",
+    "ABSORB",
+    "B02681W1",
+    "BLISS",
+    "BTL",
+    "Bank",
+    "CASE",
+    "CHINA",
+    "CHUG",
+    "CLIP",
+    "CLIPSTRIP"
+  ],
+  "col_type_hints": [
+    {
+      "name": "Unit",
+      "x_range": [
+        180,
+        223
+      ],
+      "regex": "^\\d+(\\.\\d+)?$",
+      "description": "integer quantity"
+    }
+  ]
+}

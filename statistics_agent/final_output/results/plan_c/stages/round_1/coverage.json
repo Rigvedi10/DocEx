@@ -1,0 +1,441 @@
+{
+  "round": 1,
+  "total_fields": 23,
+  "locked_count": 4,
+  "satisfied_count": 4,
+  "failing_fields": [
+    "account_number",
+    "description",
+    "inv_date",
+    "inv_tax",
+    "invoice_number",
+    "item_number",
+    "net_amount",
+    "net_invoice_amount",
+    "order_number",
+    "po_line_number",
+    "po_number",
+    "quantity",
+    "shipping",
+    "shipping_charges",
+    "summary_bill_number",
+    "total_due",
+    "total_invoice",
+    "total_price",
+    "unit_price"
+  ],
+  "coverage": [
+    {
+      "field": "account_number",
+      "kind": "int",
+      "available": 15,
+      "extracted": 0,
+      "matched": 0,
+      "missing": 15,
+      "satisfied": false,
+      "available_candidates": [
+        "BILL",
+        "IGLOO",
+        "CORP",
+        "RUTH",
+        "ACCOUNTS",
+        "777",
+        "KATY",
+        "TX",
+        "SUMMARY",
+        "TO",
+        "ON",
+        "PAYMENT",
+        "64141-6267",
+        "ADVICE",
+        "YOUR"
+      ],
+      "missing_candidates": [
+        "BILL",
+        "IGLOO",
+        "CORP",
+        "RUTH",
+        "ACCOUNTS",
+        "777",
+        "KATY",
+        "TX",
+        "SUMMARY",
+        "TO",
+        "ON",
+        "PAYMENT",
+        "64141-6267",
+        "ADVICE",
+        "YOUR"
+      ]
+    },
+    {
+      "field": "date_from",
+      "kind": "date",
+      "available": 0,
+      "extracted": 1,
+      "matched": 0,
+      "missing": 0,
+      "satisfied": true,
+      "available_candidates": [],
+      "missing_candidates": []
+    },
+    {
+      "field": "date_to",
+      "kind": "date",
+      "available": 0,
+      "extracted": 1,
+      "matched": 0,
+      "missing": 0,
+      "satisfied": true,
+      "available_candidates": [],
+      "missing_candidates": []
+    },
+    {
+      "field": "description",
+      "kind": "text",
+      "available": 0,
+      "extracted": 0,
+      "matched": 0,
+      "missing": 1,
+      "satisfied": false,
+      "available_candidates": [],
+      "missing_candidates": [
+        "description"
+      ]
+    },
+    {
+      "field": "due_date",
+      "kind": "date",
+      "available": 0,
+      "extracted": 0,
+      "matched": 0,
+      "missing": 0,
+      "satisfied": true,
+      "available_candidates": [],
+      "missing_candidates": []
+    },
+    {
+      "field": "inv_date",
+      "kind": "date",
+      "available": 0,
+      "extracted": 0,
+      "matched": 0,
+      "missing": 1,
+      "satisfied": false,
+      "available_candidates": [],
+      "missing_candidates": [
+        "inv_date"
+      ]
+    },
+    {
+      "field": "inv_tax",
+      "kind": "amount",
+      "available": 0,
+      "extracted": 0,
+      "matched": 0,
+      "missing": 1,
+      "satisfied": false,
+      "available_candidates": [],
+      "missing_candidates": [
+        "inv_tax"
+      ]
+    },
+    {
+      "field": "invoice_number",
+      "kind": "id",
+      "available": 0,
+      "extracted": 0,
+      "matched": 0,
+      "missing": 1,
+      "satisfied": false,
+      "available_candidates": [],
+      "missing_candidates": [
+        "invoice_number"
+      ]
+    },
+    {
+      "field": "item_number",
+      "kind": "id",
+      "available": 0,
+      "extracted": 0,
+      "matched": 0,
+      "missing": 1,
+      "satisfied": false,
+      "available_candidates": [],
+      "missing_candidates": [
+        "item_number"
+      ]
+    },
+    {
+      "field": "net_amount",
+      "kind": "amount",
+      "available": 0,
+      "extracted": 0,
+      "matched": 0,
+      "missing": 1,
+      "satisfied": false,
+      "available_candidates": [],
+      "missing_candidates": [
+        "net_amount"
+      ]
+    },
+    {
+      "field": "net_invoice_amount",
+      "kind": "amount",
+      "available": 2,
+      "extracted": 1,
+      "matched": 0,
+      "missing": 2,
+      "satisfied": false,
+      "available_candidates": [
+        "804433613",
+        "419267"
+      ],
+      "missing_candidates": [
+        "804433613",
+        "419267"
+      ]
+    },
+    {
+      "field": "order_number",
+      "kind": "id",
+      "available": 0,
+      "extracted": 0,
+      "matched": 0,
+      "missing": 1,
+      "satisfied": false,
+      "available_candidates": [],
+      "missing_candidates": [
+        "order_number"
+      ]
+    },
+    {
+      "field": "po_line_number",
+      "kind": "id",
+      "available": 0,
+      "extracted": 0,
+      "matched": 0,
+      "missing": 1,
+      "satisfied": false,
+      "available_candidates": [],
+      "missing_candidates": [
+        "po_line_number"
+      ]
+    },
+    {
+      "field": "po_number",
+      "kind": "id",
+      "available": 0,
+      "extracted": 0,
+      "matched": 0,
+      "missing": 1,
+      "satisfied": false,
+      "available_candidates": [],
+      "missing_candidates": [
+        "po_number"
+      ]
+    },
+    {
+      "field": "quantity",
+      "kind": "int",
+      "available": 0,
+      "extracted": 0,
+      "matched": 0,
+      "missing": 1,
+      "satisfied": false,
+      "available_candidates": [],
+      "missing_candidates": [
+        "quantity"
+      ]
+    },
+    {
+      "field": "shipping",
+      "kind": "text",
+      "available": 0,
+      "extracted": 0,
+      "matched": 0,
+      "missing": 1,
+      "satisfied": false,
+      "available_candidates": [],
+      "missing_candidates": [
+        "shipping"
+      ]
+    },
+    {
+      "field": "shipping_charges",
+      "kind": "text",
+      "available": 25,
+      "extracted": 1,
+      "matched": 0,
+      "missing": 25,
+      "satisfied": false,
+      "available_candidates": [
+        "FINANCIAL/ACCOUNTING",
+        "CHANGES/QUESTIONS",
+        "***",
+        "FULL",
+        "THIS",
+        "COPY",
+        "OF",
+        "THE",
+        "Date",
+        "from",
+        "___________________________________________________________________________",
+        "01/01/2026",
+        "your",
+        "business!",
+        "NET",
+        "INVOICE",
+        "AMOUNT",
+        "SHIPPING",
+        "CHARGES",
+        "TAX",
+        "PLEASE",
+        "PAY",
+        "SUMMARY",
+        "BILL",
+        "________________"
+      ],
+      "missing_candidates": [
+        "FINANCIAL/ACCOUNTING",
+        "CHANGES/QUESTIONS",
+        "***",
+        "FULL",
+        "THIS",
+        "COPY",
+        "OF",
+        "THE",
+        "Date",
+        "from",
+        "___________________________________________________________________________",
+        "01/01/2026",
+        "your",
+        "business!",
+        "NET",
+        "INVOICE",
+        "AMOUNT",
+        "SHIPPING",
+        "CHARGES",
+        "TAX",
+        "PLEASE",
+        "PAY",
+        "SUMMARY",
+        "BILL",
+        "________________"
+      ]
+    },
+    {
+      "field": "summary_bill_number",
+      "kind": "id",
+      "available": 18,
+      "extracted": 1,
+      "matched": 1,
+      "missing": 17,
+      "satisfied": false,
+      "available_candidates": [
+        "PLEASE",
+        "DIRECT",
+        "RETURN",
+        "THIS",
+        "SUMMARY",
+        "BILL",
+        "INVOICE",
+        "7135182082",
+        "We",
+        "at",
+        "Grainger",
+        "appreciate",
+        "your",
+        "NET",
+        "TAX",
+        "INCLUDE",
+        "CHECK",
+        "NUMBER"
+      ],
+      "missing_candidates": [
+        "PLEASE",
+        "DIRECT",
+        "RETURN",
+        "THIS",
+        "SUMMARY",
+        "BILL",
+        "INVOICE",
+        "We",
+        "at",
+        "Grainger",
+        "appreciate",
+        "your",
+        "NET",
+        "TAX",
+        "INCLUDE",
+        "CHECK",
+        "NUMBER"
+      ]
+    },
+    {
+      "field": "tax",
+      "kind": "amount",
+      "available": 0,
+      "extracted": 1,
+      "matched": 0,
+      "missing": 0,
+      "satisfied": true,
+      "available_candidates": [],
+      "missing_candidates": []
+    },
+    {
+      "field": "total_due",
+      "kind": "amount",
+      "available": 1,
+      "extracted": 0,
+      "matched": 0,
+      "missing": 1,
+      "satisfied": false,
+      "available_candidates": [
+        "31"
+      ],
+      "missing_candidates": [
+        "31"
+      ]
+    },
+    {
+      "field": "total_invoice",
+      "kind": "amount",
+      "available": 0,
+      "extracted": 0,
+      "matched": 0,
+      "missing": 1,
+      "satisfied": false,
+      "available_candidates": [],
+      "missing_candidates": [
+        "total_invoice"
+      ]
+    },
+    {
+      "field": "total_price",
+      "kind": "amount",
+      "available": 0,
+      "extracted": 0,
+      "matched": 0,
+      "missing": 1,
+      "satisfied": false,
+      "available_candidates": [],
+      "missing_candidates": [
+        "total_price"
+      ]
+    },
+    {
+      "field": "unit_price",
+      "kind": "amount",
+      "available": 0,
+      "extracted": 0,
+      "matched": 0,
+      "missing": 1,
+      "satisfied": false,
+      "available_candidates": [],
+      "missing_candidates": [
+        "unit_price"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "profile_id": "grainger_tokens_plan_c",
+  "fields": {
+    "date_from": "01/01/2026",
+    "date_to": "01/15/2026",
+    "tax": "33,878.12"
+  },
+  "records": [],
+  "date_from": "01/01/2026",
+  "date_to": "01/15/2026",
+  "tax": "33,878.12"
+}

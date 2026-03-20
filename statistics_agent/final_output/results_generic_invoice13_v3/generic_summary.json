@@ -1,0 +1,43 @@
+{
+  "batches": [
+    {
+      "batch": 1,
+      "strategies": [
+        "A",
+        "B"
+      ],
+      "batch_ptok": 4201,
+      "batch_ctok": 2166,
+      "batch_time_s": 5.9,
+      "extract_time_s": 0.1,
+      "headers": "14/14",
+      "records": 1,
+      "invoice_rows": 0,
+      "line_items": 0,
+      "n_added": 10,
+      "sufficient": false
+    },
+    {
+      "batch": 2,
+      "strategies": [
+        "C",
+        "D"
+      ],
+      "batch_ptok": 3865,
+      "batch_ctok": 2374,
+      "batch_time_s": 6.6,
+      "extract_time_s": 0.1,
+      "headers": "14/14",
+      "records": 1,
+      "invoice_rows": 0,
+      "line_items": 0,
+      "n_added": 0,
+      "sufficient": true
+    }
+  ],
+  "batches_run": 2,
+  "plans_skipped": 2,
+  "total_ptok": 10073,
+  "total_ctok": 4844,
+  "total_time_s": 14.1
+}

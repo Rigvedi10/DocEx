@@ -1,0 +1,39 @@
+```
+{
+  "name": "invoice_details",
+  "page_scope": { "pages": [2] },
+  "records": {
+    "type": "block_repeat",
+    "block_start": { 
+      "anchor": { "words": ["To:"], "x_range": [40, 70], "any_y": true },
+      "field": "invoice_to",
+      "pick": { "type": "first_match_right_of_anchor", "x_range": [50, 250], "y_tolerance": 6, "max_words_right": 5 }
+    },
+    "block_end": { 
+      "anchor": { "words": ["Country", "of", "Origin:"], "x_range": [650, 750], "any_y": true } 
+    },
+    "subrecords": {
+      "invoice_header": {
+        "type": "spatial_table_repeat",
+        "header_anchor": { "words": ["INV", "NO."], "x_range": [700, 750] },
+        "data_rows_below_header": { "max_rows": 5, "min_non_null_cols": 2,
+          "stop_when_row_contains": { "words": ["Payment", "Term:"], "x_range": [650, 750] } },
+        "columns": [
+          { "name": "invoice_number", "x_range": [720, 820], "validate": { "regex": "^\\w+-\\w+$" } },
+          { "name": "date", "x_range": [700, 800], "type": "join_all_in_range" }
+        ]
+      }
+    },
+    "fields": {
+      "invoice_to": { "collect_all": true, "anchor": { "words": ["To:"], "x_range": [40, 70], "any_y": true }, 
+                       "pick": { "type": "first_match_right_of_anchor", "x_range": [50, 250], "y_tolerance": 6, "max_words_right": 5 }, 
+                       "validate": { "regex": "^\\w+$" } 
+                      },
+      "po_number": { "collect_all": true, "anchor": { "words": ["PO"], "x_range": [700, 730], "any_y": true }, 
+                    "pick": { "type": "first_match_right_of_anchor", "x_range": [710, 850], "y_tolerance": 6, "max_words_right": 10 }, 
+                    "validate": { "regex": "^\\d+$" } 
+                   }
+    }
+  }
+}
+```

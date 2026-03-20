@@ -1,0 +1,111 @@
+{
+  "patch": [
+    {
+      "field": "date_from",
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          290.0,
+          370.0
+        ],
+        "y_range": [
+          140.0,
+          200.0
+        ]
+      },
+      "anchor_words": [
+        "Date",
+        "from"
+      ],
+      "y_tolerance": 5,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 100
+      }
+    },
+    {
+      "field": "shipping_charges",
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          230.0,
+          370.0
+        ],
+        "y_range": [
+          440.0,
+          470.0
+        ]
+      },
+      "anchor_words": [
+        "SHIPPING",
+        "CHARGES"
+      ],
+      "y_tolerance": 5,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 150
+      }
+    },
+    {
+      "field": "summary_bill_number",
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          360.0,
+          450.0
+        ],
+        "y_range": [
+          560.0,
+          590.0
+        ]
+      },
+      "anchor_words": [
+        "SUMMARY",
+        "BILL",
+        "NUMBER"
+      ],
+      "y_tolerance": 5,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 100
+      }
+    },
+    {
+      "field": "total_due",
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          540.0,
+          620.0
+        ],
+        "y_range": [
+          500.0,
+          530.0
+        ]
+      },
+      "anchor_words": [
+        "PLEASE",
+        "PAY",
+        "THIS",
+        "AMOUNT"
+      ],
+      "y_tolerance": 5,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 100
+      }
+    }
+  ]
+}

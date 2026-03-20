@@ -1,0 +1,15 @@
+{
+  "batches": [],
+  "batches_run": 0,
+  "plans_skipped": 6,
+  "total_ptok": 0,
+  "total_ctok": 0,
+  "total_time_s": 0.0,
+  "signals": {
+    "table_start_y": 72,
+    "modal_row_gap": 11,
+    "colon_count": 16,
+    "table_word_count": 57,
+    "col_type_hints": 1
+  }
+}

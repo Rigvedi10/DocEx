@@ -1,0 +1,2101 @@
+{
+  "max_rounds": 3,
+  "min_coverage": 0.95,
+  "llm_provider": "openai",
+  "llm_model": "llama-3.3-70b-versatile",
+  "rounds": [
+    {
+      "round": 1,
+      "extractor_summary": {
+        "nested_field_count": 0,
+        "nested_field_names": [],
+        "top_level_field_count": 0,
+        "top_level_field_names": [],
+        "record_count": 0
+      },
+      "coverage": [
+        {
+          "field": "account_number",
+          "kind": "int",
+          "available": 2,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 2,
+          "satisfied": false,
+          "available_candidates": [
+            "We",
+            "at"
+          ],
+          "missing_candidates": [
+            "We",
+            "at"
+          ]
+        },
+        {
+          "field": "date_from",
+          "kind": "date",
+          "available": 1,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [
+            "01/01/2026"
+          ],
+          "missing_candidates": [
+            "01/01/2026"
+          ]
+        },
+        {
+          "field": "date_to",
+          "kind": "date",
+          "available": 1,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [
+            "01/15/2026"
+          ],
+          "missing_candidates": [
+            "01/15/2026"
+          ]
+        },
+        {
+          "field": "description",
+          "kind": "text",
+          "available": 0,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [],
+          "missing_candidates": [
+            "description"
+          ]
+        },
+        {
+          "field": "due_date",
+          "kind": "date",
+          "available": 1,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [
+            "03/16/2026"
+          ],
+          "missing_candidates": [
+            "03/16/2026"
+          ]
+        },
+        {
+          "field": "inv_date",
+          "kind": "date",
+          "available": 0,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [],
+          "missing_candidates": [
+            "inv_date"
+          ]
+        },
+        {
+          "field": "inv_tax",
+          "kind": "amount",
+          "available": 0,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [],
+          "missing_candidates": [
+            "inv_tax"
+          ]
+        },
+        {
+          "field": "invoice_number",
+          "kind": "id",
+          "available": 0,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [],
+          "missing_candidates": [
+            "invoice_number"
+          ]
+        },
+        {
+          "field": "item_number",
+          "kind": "id",
+          "available": 0,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [],
+          "missing_candidates": [
+            "item_number"
+          ]
+        },
+        {
+          "field": "net_amount",
+          "kind": "amount",
+          "available": 0,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [],
+          "missing_candidates": [
+            "net_amount"
+          ]
+        },
+        {
+          "field": "net_invoice_amount",
+          "kind": "amount",
+          "available": 2,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 2,
+          "satisfied": false,
+          "available_candidates": [
+            "777",
+            "77494"
+          ],
+          "missing_candidates": [
+            "777",
+            "77494"
+          ]
+        },
+        {
+          "field": "order_number",
+          "kind": "id",
+          "available": 0,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [],
+          "missing_candidates": [
+            "order_number"
+          ]
+        },
+        {
+          "field": "po_line_number",
+          "kind": "id",
+          "available": 0,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [],
+          "missing_candidates": [
+            "po_line_number"
+          ]
+        },
+        {
+          "field": "po_number",
+          "kind": "id",
+          "available": 0,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [],
+          "missing_candidates": [
+            "po_number"
+          ]
+        },
+        {
+          "field": "quantity",
+          "kind": "int",
+          "available": 0,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [],
+          "missing_candidates": [
+            "quantity"
+          ]
+        },
+        {
+          "field": "shipping",
+          "kind": "text",
+          "available": 0,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [],
+          "missing_candidates": [
+            "shipping"
+          ]
+        },
+        {
+          "field": "shipping_charges",
+          "kind": "text",
+          "available": 16,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 16,
+          "satisfied": false,
+          "available_candidates": [
+            "PAYABLE",
+            "TO",
+            "CUSTOMER",
+            "SERVICE.",
+            "THE",
+            "EMAIL",
+            "ADDRESS",
+            "LISTED",
+            "***",
+            "#36-1150280",
+            "30,707.60",
+            "595.10",
+            "2,575.42",
+            "33,878.12",
+            "NUMBER",
+            "(804433613)"
+          ],
+          "missing_candidates": [
+            "PAYABLE",
+            "TO",
+            "CUSTOMER",
+            "SERVICE.",
+            "THE",
+            "EMAIL",
+            "ADDRESS",
+            "LISTED",
+            "***",
+            "#36-1150280",
+            "30,707.60",
+            "595.10",
+            "2,575.42",
+            "33,878.12",
+            "NUMBER",
+            "(804433613)"
+          ]
+        },
+        {
+          "field": "summary_bill_number",
+          "kind": "id",
+          "available": 18,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 18,
+          "satisfied": false,
+          "available_candidates": [
+            "PLEASE",
+            "DIRECT",
+            "RETURN",
+            "THIS",
+            "SUMMARY",
+            "BILL",
+            "INVOICE",
+            "7135182082",
+            "We",
+            "at",
+            "Grainger",
+            "appreciate",
+            "your",
+            "NET",
+            "TAX",
+            "INCLUDE",
+            "CHECK",
+            "NUMBER"
+          ],
+          "missing_candidates": [
+            "PLEASE",
+            "DIRECT",
+            "RETURN",
+            "THIS",
+            "SUMMARY",
+            "BILL",
+            "INVOICE",
+            "7135182082",
+            "We",
+            "at",
+            "Grainger",
+            "appreciate",
+            "your",
+            "NET",
+            "TAX",
+            "INCLUDE",
+            "CHECK",
+            "NUMBER"
+          ]
+        },
+        {
+          "field": "tax",
+          "kind": "amount",
+          "available": 0,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 0,
+          "satisfied": true,
+          "available_candidates": [],
+          "missing_candidates": []
+        },
+        {
+          "field": "total_due",
+          "kind": "amount",
+          "available": 2,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 2,
+          "satisfied": false,
+          "available_candidates": [
+            "1",
+            "31"
+          ],
+          "missing_candidates": [
+            "1",
+            "31"
+          ]
+        },
+        {
+          "field": "total_invoice",
+          "kind": "amount",
+          "available": 0,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [],
+          "missing_candidates": [
+            "total_invoice"
+          ]
+        },
+        {
+          "field": "total_price",
+          "kind": "amount",
+          "available": 0,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [],
+          "missing_candidates": [
+            "total_price"
+          ]
+        },
+        {
+          "field": "unit_price",
+          "kind": "amount",
+          "available": 0,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [],
+          "missing_candidates": [
+            "unit_price"
+          ]
+        }
+      ],
+      "failing_fields": [
+        "account_number",
+        "date_from",
+        "date_to",
+        "description",
+        "due_date",
+        "inv_date",
+        "inv_tax",
+        "invoice_number",
+        "item_number",
+        "net_amount",
+        "net_invoice_amount",
+        "order_number",
+        "po_line_number",
+        "po_number",
+        "quantity",
+        "shipping",
+        "shipping_charges",
+        "summary_bill_number",
+        "total_due",
+        "total_invoice",
+        "total_price",
+        "unit_price"
+      ],
+      "llm_patch": {
+        "patch": [
+          {
+            "field": "account_number",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                580.0,
+                700.0
+              ],
+              "y_range": [
+                560.0,
+                600.0
+              ]
+            },
+            "anchor_words": [
+              "ACCOUNT",
+              "NUMBER"
+            ],
+            "y_tolerance": 8,
+            "pick": {
+              "direction": "right",
+              "same_line": true,
+              "max_dx": 150
+            }
+          },
+          {
+            "field": "date_from",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                290.0,
+                370.0
+              ],
+              "y_range": [
+                140.0,
+                180.0
+              ]
+            },
+            "anchor_words": [
+              "Date",
+              "from"
+            ],
+            "y_tolerance": 8,
+            "pick": {
+              "direction": "right",
+              "same_line": true,
+              "max_dx": 100
+            }
+          },
+          {
+            "field": "date_to",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                390.0,
+                470.0
+              ],
+              "y_range": [
+                140.0,
+                180.0
+              ]
+            },
+            "anchor_words": [
+              "Date",
+              "to"
+            ],
+            "y_tolerance": 8,
+            "pick": {
+              "direction": "right",
+              "same_line": true,
+              "max_dx": 100
+            }
+          },
+          {
+            "field": "description",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                270.0,
+                680.0
+              ],
+              "y_range": [
+                420.0,
+                520.0
+              ]
+            },
+            "anchor_words": [
+              "DESCRIPTION"
+            ],
+            "y_tolerance": 8,
+            "pick": {
+              "direction": "right",
+              "same_line": false,
+              "max_dx": 200
+            }
+          },
+          {
+            "field": "due_date",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                540.0,
+                620.0
+              ],
+              "y_range": [
+                880.0,
+                920.0
+              ]
+            },
+            "anchor_words": [
+              "DUE",
+              "ON"
+            ],
+            "y_tolerance": 8,
+            "pick": {
+              "direction": "right",
+              "same_line": true,
+              "max_dx": 100
+            }
+          },
+          {
+            "field": "inv_date",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                185.0,
+                290.0
+              ],
+              "y_range": [
+                140.0,
+                180.0
+              ]
+            },
+            "anchor_words": [
+              "INVOICE",
+              "DATE"
+            ],
+            "y_tolerance": 8,
+            "pick": {
+              "direction": "right",
+              "same_line": true,
+              "max_dx": 100
+            }
+          },
+          {
+            "field": "inv_tax",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                760.0,
+                840.0
+              ],
+              "y_range": [
+                480.0,
+                520.0
+              ]
+            },
+            "anchor_words": [
+              "TAX"
+            ],
+            "y_tolerance": 8,
+            "pick": {
+              "direction": "right",
+              "same_line": true,
+              "max_dx": 100
+            }
+          },
+          {
+            "field": "invoice_number",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                100.0,
+                190.0
+              ],
+              "y_range": [
+                140.0,
+                180.0
+              ]
+            },
+            "anchor_words": [
+              "INVOICE",
+              "NUMBER"
+            ],
+            "y_tolerance": 8,
+            "pick": {
+              "direction": "right",
+              "same_line": true,
+              "max_dx": 100
+            }
+          },
+          {
+            "field": "item_number",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                200.0,
+                270.0
+              ],
+              "y_range": [
+                420.0,
+                520.0
+              ]
+            },
+            "anchor_words": [
+              "ITEM",
+              "NUMBER"
+            ],
+            "y_tolerance": 8,
+            "pick": {
+              "direction": "right",
+              "same_line": true,
+              "max_dx": 100
+            }
+          },
+          {
+            "field": "net_amount",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                490.0,
+                630.0
+              ],
+              "y_range": [
+                410.0,
+                460.0
+              ]
+            },
+            "anchor_words": [
+              "NET",
+              "AMOUNT"
+            ],
+            "y_tolerance": 8,
+            "pick": {
+              "direction": "right",
+              "same_line": true,
+              "max_dx": 100
+            }
+          },
+          {
+            "field": "net_invoice_amount",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                490.0,
+                630.0
+              ],
+              "y_range": [
+                410.0,
+                460.0
+              ]
+            },
+            "anchor_words": [
+              "NET",
+              "INVOICE",
+              "AMOUNT"
+            ],
+            "y_tolerance": 8,
+            "pick": {
+              "direction": "right",
+              "same_line": true,
+              "max_dx": 100
+            }
+          },
+          {
+            "field": "order_number",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                280.0,
+                500.0
+              ],
+              "y_range": [
+                690.0,
+                740.0
+              ]
+            },
+            "anchor_words": [
+              "ORDER",
+              "NUMBER"
+            ],
+            "y_tolerance": 8,
+            "pick": {
+              "direction": "right",
+              "same_line": true,
+              "max_dx": 100
+            }
+          },
+          {
+            "field": "po_line_number",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                0.0,
+                40.0
+              ],
+              "y_range": [
+                710.0,
+                760.0
+              ]
+            },
+            "anchor_words": [
+              "PO",
+              "LINE",
+              "NUMBER"
+            ],
+            "y_tolerance": 8,
+            "pick": {
+              "direction": "right",
+              "same_line": true,
+              "max_dx": 50
+            }
+          },
+          {
+            "field": "po_number",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                0.0,
+                200.0
+              ],
+              "y_range": [
+                690.0,
+                740.0
+              ]
+            },
+            "anchor_words": [
+              "PURCHASE",
+              "ORDER",
+              "#:"
+            ],
+            "y_tolerance": 8,
+            "pick": {
+              "direction": "right",
+              "same_line": true,
+              "max_dx": 100
+            }
+          },
+          {
+            "field": "quantity",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                100.0,
+                175.0
+              ],
+              "y_range": [
+                420.0,
+                520.0
+              ]
+            },
+            "anchor_words": [
+              "QUANTITY"
+            ],
+            "y_tolerance": 8,
+            "pick": {
+              "direction": "right",
+              "same_line": true,
+              "max_dx": 100
+            }
+          },
+          {
+            "field": "shipping",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                620.0,
+                770.0
+              ],
+              "y_range": [
+                440.0,
+                490.0
+              ]
+            },
+            "anchor_words": [
+              "SHIPPING"
+            ],
+            "y_tolerance": 8,
+            "pick": {
+              "direction": "right",
+              "same_line": true,
+              "max_dx": 100
+            }
+          },
+          {
+            "field": "shipping_charges",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                620.0,
+                770.0
+              ],
+              "y_range": [
+                440.0,
+                490.0
+              ]
+            },
+            "anchor_words": [
+              "SHIPPING",
+              "CHARGES"
+            ],
+            "y_tolerance": 8,
+            "pick": {
+              "direction": "right",
+              "same_line": true,
+              "max_dx": 100
+            }
+          },
+          {
+            "field": "summary_bill_number",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                35.0,
+                250.0
+              ],
+              "y_range": [
+                140.0,
+                180.0
+              ]
+            },
+            "anchor_words": [
+              "SUMMARY",
+              "BILL",
+              "INVOICE"
+            ],
+            "y_tolerance": 8,
+            "pick": {
+              "direction": "right",
+              "same_line": true,
+              "max_dx": 100
+            }
+          },
+          {
+            "field": "total_due",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                835.0,
+                940.0
+              ],
+              "y_range": [
+                880.0,
+                920.0
+              ]
+            },
+            "anchor_words": [
+              "TOTAL",
+              "INVOICE"
+            ],
+            "y_tolerance": 8,
+            "pick": {
+              "direction": "right",
+              "same_line": true,
+              "max_dx": 100
+            }
+          },
+          {
+            "field": "total_invoice",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                835.0,
+                940.0
+              ],
+              "y_range": [
+                880.0,
+                920.0
+              ]
+            },
+            "anchor_words": [
+              "TOTAL",
+              "INVOICE"
+            ],
+            "y_tolerance": 8,
+            "pick": {
+              "direction": "right",
+              "same_line": true,
+              "max_dx": 100
+            }
+          },
+          {
+            "field": "total_price",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                820.0,
+                940.0
+              ],
+              "y_range": [
+                480.0,
+                520.0
+              ]
+            },
+            "anchor_words": [
+              "TOTAL",
+              "PRICE"
+            ],
+            "y_tolerance": 8,
+            "pick": {
+              "direction": "right",
+              "same_line": true,
+              "max_dx": 100
+            }
+          },
+          {
+            "field": "unit_price",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                700.0,
+                800.0
+              ],
+              "y_range": [
+                480.0,
+                520.0
+              ]
+            },
+            "anchor_words": [
+              "UNIT",
+              "PRICE"
+            ],
+            "y_tolerance": 8,
+            "pick": {
+              "direction": "right",
+              "same_line": true,
+              "max_dx": 100
+            }
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "extractor_summary": {
+        "nested_field_count": 0,
+        "nested_field_names": [],
+        "top_level_field_count": 0,
+        "top_level_field_names": [],
+        "record_count": 0
+      },
+      "coverage": [
+        {
+          "field": "account_number",
+          "kind": "int",
+          "available": 2,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 2,
+          "satisfied": false,
+          "available_candidates": [
+            "ACCOUNT",
+            "NUMBER"
+          ],
+          "missing_candidates": [
+            "ACCOUNT",
+            "NUMBER"
+          ]
+        },
+        {
+          "field": "date_from",
+          "kind": "date",
+          "available": 0,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 0,
+          "satisfied": true,
+          "available_candidates": [],
+          "missing_candidates": []
+        },
+        {
+          "field": "date_to",
+          "kind": "date",
+          "available": 0,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 0,
+          "satisfied": true,
+          "available_candidates": [],
+          "missing_candidates": []
+        },
+        {
+          "field": "description",
+          "kind": "text",
+          "available": 0,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [],
+          "missing_candidates": [
+            "description"
+          ]
+        },
+        {
+          "field": "due_date",
+          "kind": "date",
+          "available": 1,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [
+            "03/16/2026"
+          ],
+          "missing_candidates": [
+            "03/16/2026"
+          ]
+        },
+        {
+          "field": "inv_date",
+          "kind": "date",
+          "available": 0,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [],
+          "missing_candidates": [
+            "inv_date"
+          ]
+        },
+        {
+          "field": "inv_tax",
+          "kind": "amount",
+          "available": 0,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [],
+          "missing_candidates": [
+            "inv_tax"
+          ]
+        },
+        {
+          "field": "invoice_number",
+          "kind": "id",
+          "available": 0,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [],
+          "missing_candidates": [
+            "invoice_number"
+          ]
+        },
+        {
+          "field": "item_number",
+          "kind": "id",
+          "available": 0,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [],
+          "missing_candidates": [
+            "item_number"
+          ]
+        },
+        {
+          "field": "net_amount",
+          "kind": "amount",
+          "available": 0,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [],
+          "missing_candidates": [
+            "net_amount"
+          ]
+        },
+        {
+          "field": "net_invoice_amount",
+          "kind": "amount",
+          "available": 0,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 0,
+          "satisfied": true,
+          "available_candidates": [],
+          "missing_candidates": []
+        },
+        {
+          "field": "order_number",
+          "kind": "id",
+          "available": 0,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [],
+          "missing_candidates": [
+            "order_number"
+          ]
+        },
+        {
+          "field": "po_line_number",
+          "kind": "id",
+          "available": 0,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [],
+          "missing_candidates": [
+            "po_line_number"
+          ]
+        },
+        {
+          "field": "po_number",
+          "kind": "id",
+          "available": 0,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [],
+          "missing_candidates": [
+            "po_number"
+          ]
+        },
+        {
+          "field": "quantity",
+          "kind": "int",
+          "available": 0,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [],
+          "missing_candidates": [
+            "quantity"
+          ]
+        },
+        {
+          "field": "shipping",
+          "kind": "text",
+          "available": 0,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [],
+          "missing_candidates": [
+            "shipping"
+          ]
+        },
+        {
+          "field": "shipping_charges",
+          "kind": "text",
+          "available": 2,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 2,
+          "satisfied": false,
+          "available_candidates": [
+            "595.10",
+            "2,575.42"
+          ],
+          "missing_candidates": [
+            "595.10",
+            "2,575.42"
+          ]
+        },
+        {
+          "field": "summary_bill_number",
+          "kind": "id",
+          "available": 3,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 3,
+          "satisfied": false,
+          "available_candidates": [
+            "SUMMARY",
+            "BILL",
+            "INVOICE"
+          ],
+          "missing_candidates": [
+            "SUMMARY",
+            "BILL",
+            "INVOICE"
+          ]
+        },
+        {
+          "field": "total_due",
+          "kind": "amount",
+          "available": 0,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 0,
+          "satisfied": true,
+          "available_candidates": [],
+          "missing_candidates": []
+        },
+        {
+          "field": "total_invoice",
+          "kind": "amount",
+          "available": 0,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [],
+          "missing_candidates": [
+            "total_invoice"
+          ]
+        },
+        {
+          "field": "total_price",
+          "kind": "amount",
+          "available": 0,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [],
+          "missing_candidates": [
+            "total_price"
+          ]
+        },
+        {
+          "field": "unit_price",
+          "kind": "amount",
+          "available": 0,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [],
+          "missing_candidates": [
+            "unit_price"
+          ]
+        }
+      ],
+      "failing_fields": [
+        "account_number",
+        "description",
+        "due_date",
+        "inv_date",
+        "inv_tax",
+        "invoice_number",
+        "item_number",
+        "net_amount",
+        "order_number",
+        "po_line_number",
+        "po_number",
+        "quantity",
+        "shipping",
+        "shipping_charges",
+        "summary_bill_number",
+        "total_invoice",
+        "total_price",
+        "unit_price"
+      ],
+      "llm_patch": {
+        "patch": [
+          {
+            "field": "account_number",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                580.0,
+                700.0
+              ],
+              "y_range": [
+                560.0,
+                600.0
+              ]
+            },
+            "anchor_words": [
+              "ACCOUNT",
+              "NUMBER"
+            ],
+            "y_tolerance": 8,
+            "pick": {
+              "direction": "right",
+              "same_line": true,
+              "max_dx": 150
+            }
+          },
+          {
+            "field": "description",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                270.0,
+                680.0
+              ],
+              "y_range": [
+                140.0,
+                300.0
+              ]
+            },
+            "anchor_words": [
+              "DESCRIPTION"
+            ],
+            "y_tolerance": 10,
+            "pick": {
+              "direction": "right",
+              "same_line": false,
+              "max_dx": 300
+            }
+          },
+          {
+            "field": "due_date",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                540.0,
+                620.0
+              ],
+              "y_range": [
+                880.0,
+                920.0
+              ]
+            },
+            "anchor_words": [
+              "DUE",
+              "ON"
+            ],
+            "y_tolerance": 8,
+            "pick": {
+              "direction": "right",
+              "same_line": true,
+              "max_dx": 100
+            }
+          },
+          {
+            "field": "inv_date",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                185.0,
+                290.0
+              ],
+              "y_range": [
+                140.0,
+                200.0
+              ]
+            },
+            "anchor_words": [
+              "DATE"
+            ],
+            "y_tolerance": 10,
+            "pick": {
+              "direction": "right",
+              "same_line": true,
+              "max_dx": 100
+            }
+          },
+          {
+            "field": "inv_tax",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                760.0,
+                840.0
+              ],
+              "y_range": [
+                440.0,
+                490.0
+              ]
+            },
+            "anchor_words": [
+              "TAX"
+            ],
+            "y_tolerance": 8,
+            "pick": {
+              "direction": "right",
+              "same_line": true,
+              "max_dx": 100
+            }
+          },
+          {
+            "field": "invoice_number",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                100.0,
+                190.0
+              ],
+              "y_range": [
+                140.0,
+                200.0
+              ]
+            },
+            "anchor_words": [
+              "INVOICE",
+              "NUMBER"
+            ],
+            "y_tolerance": 10,
+            "pick": {
+              "direction": "right",
+              "same_line": true,
+              "max_dx": 100
+            }
+          },
+          {
+            "field": "item_number",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                200.0,
+                270.0
+              ],
+              "y_range": [
+                140.0,
+                200.0
+              ]
+            },
+            "anchor_words": [
+              "ITEM",
+              "NUMBER"
+            ],
+            "y_tolerance": 10,
+            "pick": {
+              "direction": "right",
+              "same_line": true,
+              "max_dx": 100
+            }
+          },
+          {
+            "field": "net_amount",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                490.0,
+                630.0
+              ],
+              "y_range": [
+                440.0,
+                490.0
+              ]
+            },
+            "anchor_words": [
+              "NET",
+              "AMOUNT"
+            ],
+            "y_tolerance": 8,
+            "pick": {
+              "direction": "right",
+              "same_line": true,
+              "max_dx": 100
+            }
+          },
+          {
+            "field": "order_number",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                280.0,
+                500.0
+              ],
+              "y_range": [
+                140.0,
+                200.0
+              ]
+            },
+            "anchor_words": [
+              "ORDER",
+              "NUMBER"
+            ],
+            "y_tolerance": 10,
+            "pick": {
+              "direction": "right",
+              "same_line": true,
+              "max_dx": 100
+            }
+          },
+          {
+            "field": "po_line_number",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                0.0,
+                40.0
+              ],
+              "y_range": [
+                140.0,
+                200.0
+              ]
+            },
+            "anchor_words": [
+              "PO",
+              "LINE",
+              "NUMBER"
+            ],
+            "y_tolerance": 10,
+            "pick": {
+              "direction": "right",
+              "same_line": true,
+              "max_dx": 100
+            }
+          },
+          {
+            "field": "po_number",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                0.0,
+                200.0
+              ],
+              "y_range": [
+                140.0,
+                200.0
+              ]
+            },
+            "anchor_words": [
+              "PURCHASE",
+              "ORDER",
+              "#:"
+            ],
+            "y_tolerance": 10,
+            "pick": {
+              "direction": "right",
+              "same_line": true,
+              "max_dx": 100
+            }
+          },
+          {
+            "field": "quantity",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                100.0,
+                175.0
+              ],
+              "y_range": [
+                140.0,
+                200.0
+              ]
+            },
+            "anchor_words": [
+              "QUANTITY"
+            ],
+            "y_tolerance": 10,
+            "pick": {
+              "direction": "right",
+              "same_line": true,
+              "max_dx": 100
+            }
+          },
+          {
+            "field": "shipping",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                620.0,
+                770.0
+              ],
+              "y_range": [
+                440.0,
+                490.0
+              ]
+            },
+            "anchor_words": [
+              "SHIPPING"
+            ],
+            "y_tolerance": 8,
+            "pick": {
+              "direction": "right",
+              "same_line": true,
+              "max_dx": 100
+            }
+          },
+          {
+            "field": "shipping_charges",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                620.0,
+                770.0
+              ],
+              "y_range": [
+                440.0,
+                490.0
+              ]
+            },
+            "anchor_words": [
+              "SHIPPING",
+              "CHARGES"
+            ],
+            "y_tolerance": 8,
+            "pick": {
+              "direction": "right",
+              "same_line": true,
+              "max_dx": 100
+            }
+          },
+          {
+            "field": "summary_bill_number",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                35.0,
+                250.0
+              ],
+              "y_range": [
+                140.0,
+                180.0
+              ]
+            },
+            "anchor_words": [
+              "SUMMARY",
+              "BILL",
+              "INVOICE"
+            ],
+            "y_tolerance": 8,
+            "pick": {
+              "direction": "right",
+              "same_line": true,
+              "max_dx": 100
+            }
+          },
+          {
+            "field": "total_invoice",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                835.0,
+                940.0
+              ],
+              "y_range": [
+                440.0,
+                490.0
+              ]
+            },
+            "anchor_words": [
+              "TOTAL",
+              "INVOICE"
+            ],
+            "y_tolerance": 8,
+            "pick": {
+              "direction": "right",
+              "same_line": true,
+              "max_dx": 100
+            }
+          },
+          {
+            "field": "total_price",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                820.0,
+                940.0
+              ],
+              "y_range": [
+                440.0,
+                490.0
+              ]
+            },
+            "anchor_words": [
+              "TOTAL",
+              "PRICE"
+            ],
+            "y_tolerance": 8,
+            "pick": {
+              "direction": "right",
+              "same_line": true,
+              "max_dx": 100
+            }
+          },
+          {
+            "field": "unit_price",
+            "region_hint": {
+              "pages": [
+                1
+              ],
+              "x_range": [
+                700.0,
+                800.0
+              ],
+              "y_range": [
+                440.0,
+                490.0
+              ]
+            },
+            "anchor_words": [
+              "UNIT",
+              "PRICE"
+            ],
+            "y_tolerance": 8,
+            "pick": {
+              "direction": "right",
+              "same_line": true,
+              "max_dx": 100
+            }
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "extractor_summary": {
+        "nested_field_count": 0,
+        "nested_field_names": [],
+        "top_level_field_count": 0,
+        "top_level_field_names": [],
+        "record_count": 0
+      },
+      "coverage": [
+        {
+          "field": "account_number",
+          "kind": "int",
+          "available": 2,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 2,
+          "satisfied": false,
+          "available_candidates": [
+            "ACCOUNT",
+            "NUMBER"
+          ],
+          "missing_candidates": [
+            "ACCOUNT",
+            "NUMBER"
+          ]
+        },
+        {
+          "field": "description",
+          "kind": "text",
+          "available": 0,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [],
+          "missing_candidates": [
+            "description"
+          ]
+        },
+        {
+          "field": "due_date",
+          "kind": "date",
+          "available": 1,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [
+            "03/16/2026"
+          ],
+          "missing_candidates": [
+            "03/16/2026"
+          ]
+        },
+        {
+          "field": "inv_date",
+          "kind": "date",
+          "available": 0,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [],
+          "missing_candidates": [
+            "inv_date"
+          ]
+        },
+        {
+          "field": "inv_tax",
+          "kind": "amount",
+          "available": 0,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [],
+          "missing_candidates": [
+            "inv_tax"
+          ]
+        },
+        {
+          "field": "invoice_number",
+          "kind": "id",
+          "available": 0,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [],
+          "missing_candidates": [
+            "invoice_number"
+          ]
+        },
+        {
+          "field": "item_number",
+          "kind": "id",
+          "available": 0,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [],
+          "missing_candidates": [
+            "item_number"
+          ]
+        },
+        {
+          "field": "net_amount",
+          "kind": "amount",
+          "available": 0,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [],
+          "missing_candidates": [
+            "net_amount"
+          ]
+        },
+        {
+          "field": "order_number",
+          "kind": "id",
+          "available": 0,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [],
+          "missing_candidates": [
+            "order_number"
+          ]
+        },
+        {
+          "field": "po_line_number",
+          "kind": "id",
+          "available": 0,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [],
+          "missing_candidates": [
+            "po_line_number"
+          ]
+        },
+        {
+          "field": "po_number",
+          "kind": "id",
+          "available": 0,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [],
+          "missing_candidates": [
+            "po_number"
+          ]
+        },
+        {
+          "field": "quantity",
+          "kind": "int",
+          "available": 0,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [],
+          "missing_candidates": [
+            "quantity"
+          ]
+        },
+        {
+          "field": "shipping",
+          "kind": "text",
+          "available": 0,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [],
+          "missing_candidates": [
+            "shipping"
+          ]
+        },
+        {
+          "field": "shipping_charges",
+          "kind": "text",
+          "available": 2,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 2,
+          "satisfied": false,
+          "available_candidates": [
+            "595.10",
+            "2,575.42"
+          ],
+          "missing_candidates": [
+            "595.10",
+            "2,575.42"
+          ]
+        },
+        {
+          "field": "summary_bill_number",
+          "kind": "id",
+          "available": 3,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 3,
+          "satisfied": false,
+          "available_candidates": [
+            "SUMMARY",
+            "BILL",
+            "INVOICE"
+          ],
+          "missing_candidates": [
+            "SUMMARY",
+            "BILL",
+            "INVOICE"
+          ]
+        },
+        {
+          "field": "total_invoice",
+          "kind": "amount",
+          "available": 0,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [],
+          "missing_candidates": [
+            "total_invoice"
+          ]
+        },
+        {
+          "field": "total_price",
+          "kind": "amount",
+          "available": 0,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [],
+          "missing_candidates": [
+            "total_price"
+          ]
+        },
+        {
+          "field": "unit_price",
+          "kind": "amount",
+          "available": 0,
+          "extracted": 0,
+          "matched": 0,
+          "missing": 1,
+          "satisfied": false,
+          "available_candidates": [],
+          "missing_candidates": [
+            "unit_price"
+          ]
+        }
+      ],
+      "failing_fields": [
+        "account_number",
+        "description",
+        "due_date",
+        "inv_date",
+        "inv_tax",
+        "invoice_number",
+        "item_number",
+        "net_amount",
+        "order_number",
+        "po_line_number",
+        "po_number",
+        "quantity",
+        "shipping",
+        "shipping_charges",
+        "summary_bill_number",
+        "total_invoice",
+        "total_price",
+        "unit_price"
+      ]
+    }
+  ],
+  "final_missing_fields": [
+    "account_number",
+    "description",
+    "due_date",
+    "inv_date",
+    "inv_tax",
+    "invoice_number",
+    "item_number",
+    "net_amount",
+    "order_number",
+    "po_line_number",
+    "po_number",
+    "quantity",
+    "shipping",
+    "shipping_charges",
+    "summary_bill_number",
+    "total_invoice",
+    "total_price",
+    "unit_price"
+  ]
+}

@@ -1,0 +1,148 @@
+You previously generated a layout JSON that has problems. Please fix it.
+
+=== STATIC VERIFICATION ISSUES ===
+  Strategy 5: fields returned null: ['date_to']
+
+=== MINI-EXTRACTION EVIDENCE (fields that returned null) ===
+The following required fields returned NULL. Token evidence near each anchor:
+
+  Field 'date_to':
+    anchor.words = ['TO:']
+    pick.type    = first_match_below_anchor
+    pick.x_range = [458, 520]
+    validate.regex = '^\d{2}/\d{2}/\d{4}$'
+    Anchor: 'TO:'  x=581-612  y=140-163
+    Nearby tokens (x+/-200, y+/-80):
+      'BILL':  x=537-576  y=140-163  [LEFT]
+      'F.E.I.':  x=591-615  y=78-91  [ABOVE]
+      '#36-1150280':  x=618-677  y=78-91  [ABOVE]
+      'Date':  x=394-427  y=142-162  [LEFT]
+      'to':  x=431-445  y=142-162  [LEFT]
+      '01/15/2026':  x=383-446  y=178-194  [BELOW]
+
+=== YOUR PREVIOUS LAYOUT ===
+{
+  "name": "date_to_layout",
+  "page_scope": {
+    "pages": [
+      1
+    ]
+  },
+  "fields": {
+    "date_to": {
+      "anchor": {
+        "words": [
+          "TO:"
+        ],
+        "x_range": [
+          571,
+          622
+        ],
+        "any_y": true
+      },
+      "pick": {
+        "type": "first_match_below_anchor",
+        "x_range": [
+          458,
+          520
+        ],
+        "max_words_right": 2
+      },
+      "validate": {
+        "regex": "^\\d{2}/\\d{2}/\\d{4}$"
+      }
+    }
+  }
+}
+
+=== ORIGINAL TASK ===
+You are extracting a single header field from a PDF document.
+
+The field "date_to" was NOT extracted by the general header layout.
+Below is token evidence showing what is present on page(s) [1] near
+likely anchor words for this field.
+
+The following required fields returned NULL. Token evidence near each anchor:
+
+  Field 'date_to':
+    anchor.words = ['to']
+    pick.type    = first_match_right_of_anchor
+    pick.x_range = [446, 500]
+    validate.regex = '^\d{2}/\d{2}/\d{4}$'
+    Anchor: 'to'  x=431-445  y=142-162
+    Nearby tokens (x+/-200, y+/-80):
+      'BILL':  x=537-576  y=140-163  [RIGHT]
+      'TO:':  x=581-612  y=140-163  [RIGHT]
+      'IGLOO':  x=537-578  y=224-240  [BELOW]
+      'CORP':  x=581-618  y=224-240  [BELOW]
+      'F.E.I.':  x=591-615  y=78-91  [ABOVE]
+      'Date':  x=293-326  y=142-162  [LEFT]
+      'from':  x=330-364  y=142-162  [LEFT]
+      'Date':  x=394-427  y=142-162  [LEFT]
+      '___________________________________________________________________________':  x=35-457  y=152-165  [LEFT]
+      '01/01/2026':  x=293-357  y=178-194  [BELOW]
+      '01/15/2026':  x=383-446  y=178-194  [BELOW]
+
+Using ONLY the token evidence above, generate a layout JSON that extracts
+"date_to".  The layout must cover page(s) [1].
+
+Rules:
+- Use an anchor word that ACTUALLY APPEARS in the token evidence.
+- If the value appears BELOW the anchor, use pick type "first_match_below_anchor".
+- If the value appears to the RIGHT of the anchor, use pick type "rightmost" or "first_match_right".
+- Set x_range and y_tolerance to match the exact token positions shown.
+- If the anchor word contains dots or special characters (e.g. "AMOUNT........."),
+  include those characters in the anchor words list.
+- Set validate.regex to match the expected format (date MM/DD/YYYY, dollar amount, etc).
+
+
+=== LAYOUT JSON SCHEMA ===
+Output ONE layout object (a single element of the "layouts" array):
+
+{
+  "name": "<descriptive_name>",
+  "page_scope": { "pages": [<page numbers>] },
+  "fields": {
+    "<field_name>": {
+      "anchor": { "words": ["WORD"], "x_range": [x1, x2], "any_y": true },
+      "pick": { "type": "<pick_type>", "x_range": [x1, x2], "y_tolerance": 6, "max_words_right": 2 },
+      "validate": { "regex": "^pattern$" }
+    }
+  },
+  "records": {
+    "type": "block_repeat",
+    "block_start": { "anchor": {...}, "field": "<id_field>", "pick": {...} },
+    "block_end": { "anchor": {...} },
+    "subrecords": {
+      "<name>": {
+        "type": "spatial_table_repeat",
+        "header_anchor": { "words": [...], "x_range": [0, 1000] },
+        "data_rows_below_header": { "max_rows": 20, "min_non_null_cols": 2,
+          "stop_when_row_contains": { "words": [...], "x_range": [...] } },
+        "columns": [
+          { "name": "<col>", "x_range": [x1, x2], "validate": { "regex": "..." } },
+          { "name": "<col>", "x_range": [x1, x2], "type": "join_all_in_range" }
+        ]
+      }
+    },
+    "fields": {
+      "<field>": { "collect_all": true, "anchor": {...}, "pick": {...}, "validate": {...} }
+    }
+  }
+}
+
+PICK TYPES: first_match_right_of_anchor | first_match_below_anchor |
+            first_match_left_of_anchor | collect_same_row_until_word |
+            collect_same_row_right_matching | collect_until_anchor_word
+
+RULES:
+- All coordinates normalised 0-1000. Add ~10px padding around token positions.
+- Every anchor word must appear verbatim in the token list shown.
+- Output ONLY the layout JSON object. No markdown. No explanation.
+
+
+Output ONLY the single layout JSON object. No markdown. No explanation.
+
+Output a corrected layout JSON that fixes all issues above.
+Use the token evidence to choose correct anchor words, x_ranges, pick types, regexes.
+Output ONLY the corrected layout JSON object. No markdown. No explanation.

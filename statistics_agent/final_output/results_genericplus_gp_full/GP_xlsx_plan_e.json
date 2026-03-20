@@ -1,0 +1,239 @@
+{
+  "profile_id": "GP_xlsx_plan_e",
+  "layouts": [
+    {
+      "name": "header",
+      "page_scope": "all",
+      "fields": {
+        "date": {
+          "anchor": {
+            "word": "Date:",
+            "x_range": 639,
+            "y_tolerance": 10
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": 640,
+            "y_tolerance": 10
+          }
+        },
+        "invoice_number": {
+          "anchor": {
+            "word": "INV",
+            "x_range": 623,
+            "y_tolerance": 10
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": 624,
+            "y_tolerance": 10
+          }
+        },
+        "po_number": {
+          "anchor": {
+            "word": "PO",
+            "x_range": 627,
+            "y_tolerance": 10
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": 628,
+            "y_tolerance": 10
+          }
+        },
+        "bill_of_lading": {
+          "anchor": {
+            "word": "B/L",
+            "x_range": 624,
+            "y_tolerance": 10
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": 625,
+            "y_tolerance": 10
+          }
+        },
+        "vessel_name": {
+          "anchor": {
+            "word": "Vessel",
+            "x_range": 600,
+            "y_tolerance": 10
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": 601,
+            "y_tolerance": 10
+          }
+        },
+        "etd": {
+          "anchor": {
+            "word": "ETD:",
+            "x_range": 643,
+            "y_tolerance": 10
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": 644,
+            "y_tolerance": 10
+          }
+        },
+        "upc": {
+          "anchor": {
+            "word": "UPC:",
+            "x_range": 112,
+            "y_tolerance": 10
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": 113,
+            "y_tolerance": 10
+          }
+        },
+        "case_qty": {
+          "anchor": {
+            "word": "QTY:",
+            "x_range": 139,
+            "y_tolerance": 10
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": 140,
+            "y_tolerance": 10
+          }
+        },
+        "case_volume": {
+          "anchor": {
+            "word": "VOLUME:",
+            "x_range": 139,
+            "y_tolerance": 10
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": 140,
+            "y_tolerance": 10
+          }
+        },
+        "country_of_origin": {
+          "anchor": {
+            "word": "Origin:",
+            "x_range": 625,
+            "y_tolerance": 10
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": 626,
+            "y_tolerance": 10
+          }
+        },
+        "sale_term": {
+          "anchor": {
+            "word": "Sale:",
+            "x_range": 634,
+            "y_tolerance": 10
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": 635,
+            "y_tolerance": 10
+          }
+        },
+        "payment_term": {
+          "anchor": {
+            "word": "Term:",
+            "x_range": 629,
+            "y_tolerance": 10
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": 630,
+            "y_tolerance": 10
+          }
+        },
+        "total": {
+          "anchor": {
+            "word": "TOTAL:",
+            "x_range": 253,
+            "y_tolerance": 10
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": 254,
+            "y_tolerance": 10
+          }
+        },
+        "shipping_marks": {
+          "anchor": {
+            "word": "Marks:",
+            "x_range": 158,
+            "y_tolerance": 10
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": 159,
+            "y_tolerance": 10
+          }
+        },
+        "tracking": {
+          "anchor": {
+            "word": "TRACKING:",
+            "x_range": 112,
+            "y_tolerance": 10
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": 113,
+            "y_tolerance": 10
+          }
+        },
+        "bank_name": {
+          "anchor": {
+            "word": "Name:",
+            "x_range": 138,
+            "y_tolerance": 10
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": 139,
+            "y_tolerance": 10
+          }
+        },
+        "account_name": {
+          "anchor": {
+            "word": "Account:",
+            "x_range": 157,
+            "y_tolerance": 10
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": 158,
+            "y_tolerance": 10
+          }
+        },
+        "account_number": {
+          "anchor": {
+            "word": "NO.:",
+            "x_range": 154,
+            "y_tolerance": 10
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": 155,
+            "y_tolerance": 10
+          }
+        },
+        "swift_code": {
+          "anchor": {
+            "word": "Code:",
+            "x_range": 139,
+            "y_tolerance": 10
+          },
+          "pick": {
+            "type": "first_match_right_of_anchor",
+            "x_range": 140,
+            "y_tolerance": 10
+          }
+        }
+      }
+    }
+  ]
+}

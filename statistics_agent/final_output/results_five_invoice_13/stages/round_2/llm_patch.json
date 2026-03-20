@@ -1,0 +1,130 @@
+{
+  "patch": [
+    {
+      "field": "account_number",
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          790.0,
+          850.0
+        ],
+        "y_range": [
+          650.0,
+          700.0
+        ]
+      },
+      "anchor_words": [
+        "Account"
+      ],
+      "y_tolerance": 5,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 100
+      }
+    },
+    {
+      "field": "net_invoice_amount",
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          150.0,
+          250.0
+        ],
+        "y_range": [
+          600.0,
+          650.0
+        ]
+      },
+      "anchor_words": [
+        "TOTAL"
+      ],
+      "y_tolerance": 5,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 150
+      }
+    },
+    {
+      "field": "shipping_charges",
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          150.0,
+          250.0
+        ],
+        "y_range": [
+          580.0,
+          630.0
+        ]
+      },
+      "anchor_words": [
+        "Shipping"
+      ],
+      "y_tolerance": 5,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 100
+      }
+    },
+    {
+      "field": "summary_bill_number",
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          140.0,
+          260.0
+        ],
+        "y_range": [
+          170.0,
+          220.0
+        ]
+      },
+      "anchor_words": [
+        "Invoice",
+        "Number"
+      ],
+      "y_tolerance": 5,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 150
+      }
+    },
+    {
+      "field": "tax",
+      "region_hint": {
+        "pages": [
+          1
+        ],
+        "x_range": [
+          150.0,
+          250.0
+        ],
+        "y_range": [
+          560.0,
+          610.0
+        ]
+      },
+      "anchor_words": [
+        "Tax"
+      ],
+      "y_tolerance": 5,
+      "pick": {
+        "direction": "right",
+        "same_line": true,
+        "max_dx": 100
+      }
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "failing_fields": [
+    "date_from",
+    "date_to",
+    "due_date",
+    "shipping_charges",
+    "total_due"
+  ],
+  "prompt": "You are tuning an OCR extraction plan. Return ONLY JSON with key 'patch'.\nDo NOT output extracted values.\nOnly propose minimal updates to region_hint / anchor_words / y_tolerance / pick.\nNever set pages to all pages unless clearly necessary.\nKeep regions tight; do not create huge ranges.\nOutput format example:\n{\n  \"patch\": [\n    {\n      \"field\": \"invoice_number\",\n      \"region_hint\": {\n        \"pages\": [\n          1\n        ],\n        \"x_range\": [\n          800,\n          1700\n        ],\n        \"y_range\": [\n          0,\n          280\n        ]\n      },\n      \"anchor_words\": [\n        \"Invoice\",\n        \"Number\",\n        \"No\",\n        \"#\"\n      ],\n      \"y_tolerance\": 8,\n      \"pick\": {\n        \"direction\": \"right\",\n        \"same_line\": true,\n        \"max_dx\": 300\n      }\n    }\n  ]\n}\n\n\nFIELD: date_from\nKIND: date\nCOVERAGE: available=1, extracted=0, matched=0, missing=1\nCURRENT_SPEC_SNIPPET:\n{\"_comment\": \"On same row as summary_bill_number (y~175-195). 'Date from' header is at x~293-364. The value 01/01/2026 is at x~293 same column, row below.\", \"anchor\": {\"words\": [\"SUMMARY\", \"BILL\", \"INVOICE\"]}, \"pick\": {\"type\": \"first_match_below_anchor\", \"x_range\": [260, 400], \"max_rows_below\": 4}, \"validate\": {\"regex\": \"^\\\\d{2}/\\\\d{2}/\\\\d{4}$\"}, \"region_hint\": {\"pages\": [1], \"x_range\": [293.0, 364.0], \"y_range\": [175.0, 195.0]}, \"anchor_words\": [\"Date\", \"from\"], \"y_tolerance\": 8}\nTOKENS_NEAR_REGION:\np1 (293,178,357,194): 01/01/2026\nTASK: Propose a better region_hint and/or anchor_words and/or pick to improve extraction coverage.\n\n\nFIELD: date_to\nKIND: date\nCOVERAGE: available=1, extracted=0, matched=0, missing=1\nCURRENT_SPEC_SNIPPET:\n{\"_comment\": \"'Date to' header is at x~383-446. Value 01/15/2026 is at x~383, row below.\", \"anchor\": {\"words\": [\"SUMMARY\", \"BILL\", \"INVOICE\"]}, \"pick\": {\"type\": \"first_match_below_anchor\", \"x_range\": [370, 500], \"max_rows_below\": 4}, \"validate\": {\"regex\": \"^\\\\d{2}/\\\\d{2}/\\\\d{4}$\"}, \"region_hint\": {\"pages\": [1], \"x_range\": [383.0, 446.0], \"y_range\": [178.0, 194.0]}, \"anchor_words\": [\"Date\", \"to\"], \"y_tolerance\": 8}\nTOKENS_NEAR_REGION:\np1 (383,178,446,194): 01/15/2026\nTASK: Propose a better region_hint and/or anchor_words and/or pick to improve extraction coverage.\n\n\nFIELD: due_date\nKIND: date\nCOVERAGE: available=1, extracted=0, matched=0, missing=1\nCURRENT_SPEC_SNIPPET:\n{\"_comment\": \"*** FULL SUMMARY BILL DUE ON 03/16/2026 *** at top of page y~890. DUE ON is unique. Date is immediately right.\", \"anchor\": {\"words\": [\"DUE\", \"ON\"]}, \"pick\": {\"type\": \"first_match_right_of_anchor\", \"y_tolerance\": 5, \"max_words_right\": 2}, \"validate\": {\"regex\": \"^\\\\d{2}/\\\\d{2}/\\\\d{4}$\"}, \"region_hint\": {\"pages\": [1], \"x_range\": [571.0, 660.0], \"y_range\": [890.0, 913.0]}, \"anchor_words\": [\"DUE\", \"ON\"], \"y_tolerance\": 5}\nTOKENS_NEAR_REGION:\np1 (571,890,660,913): 03/16/2026\np1 (665,890,685,913): ***\nTASK: Propose a better region_hint and/or anchor_words and/or pick to improve extraction coverage.\n\n\nFIELD: shipping_charges\nKIND: text\nCOVERAGE: available=2, extracted=0, matched=0, missing=2\nCURRENT_SPEC_SNIPPET:\n{\"_comment\": \"SHIPPING CHARGES at x~232-360, y~449. Value at x~659 same row.\", \"anchor\": {\"words\": [\"SHIPPING\", \"CHARGES\"]}, \"pick\": {\"type\": \"first_match_right_of_anchor\", \"x_range\": [550, 750], \"y_tolerance\": 8}, \"validate\": {\"regex\": \"^\\\\d{1,3}(?:,\\\\d{3})*\\\\.\\\\d{2}$\"}, \"region_hint\": {\"pages\": [1], \"x_range\": [232.0, 360.0], \"y_range\": [449.0, 465.0]}, \"anchor_words\": [\"SHIPPING\", \"CHARGES\"], \"y_tolerance\": 8}\nTOKENS_NEAR_REGION:\np1 (232,449,293,465): SHIPPING\np1 (296,449,360,465): CHARGES\nTASK: Propose a better region_hint and/or anchor_words and/or pick to improve extraction coverage.\n\n\nFIELD: total_due\nKIND: amount\nCOVERAGE: available=1, extracted=0, matched=0, missing=1\nCURRENT_SPEC_SNIPPET:\n{\"_comment\": \"PLEASE PAY THIS AMOUNT........... — AMOUNT has dots fused so anchor stops at THIS. Value 33,878.12 is at x~642, y~508.\", \"anchor\": {\"words\": [\"PLEASE\", \"PAY\", \"THIS\"]}, \"pick\": {\"type\": \"first_match_right_of_anchor\", \"x_range\": [550, 750], \"y_tolerance\": 8}, \"validate\": {\"regex\": \"^\\\\d{1,3}(?:,\\\\d{3})*\\\\.\\\\d{2}$\"}, \"region_hint\": {\"pages\": [1], \"x_range\": [642.0, 698.0], \"y_range\": [508.0, 524.0]}, \"anchor_words\": [\"PLEASE\", \"PAY\", \"THIS\"], \"y_tolerance\": 8}\nTOKENS_NEAR_REGION:\np1 (642,508,698,524): 33,878.12\nTASK: Propose a better region_hint and/or anchor_words and/or pick to improve extraction coverage.\n",
+  "raw_response": "{\n  \"patch\": [\n    {\n      \"field\": \"date_from\",\n      \"region_hint\": {\n        \"pages\": [\n          1\n        ],\n        \"x_range\": [\n          260,\n          400\n        ],\n        \"y_range\": [\n          175,\n          195\n        ]\n      },\n      \"anchor_words\": [\n        \"Date\",\n        \"from\"\n      ],\n      \"y_tolerance\": 8,\n      \"pick\": {\n        \"type\": \"first_match_below_anchor\",\n        \"x_range\": [\n          260,\n          400\n        ],\n        \"max_rows_below\": 4\n      }\n    },\n    {\n      \"field\": \"date_to\",\n      \"region_hint\": {\n        \"pages\": [\n          1\n        ],\n        \"x_range\": [\n          370,\n          500\n        ],\n        \"y_range\": [\n          178,\n          194\n        ]\n      },\n      \"anchor_words\": [\n        \"Date\",\n        \"to\"\n      ],\n      \"y_tolerance\": 8,\n      \"pick\": {\n        \"type\": \"first_match_below_anchor\",\n        \"x_range\": [\n          370,\n          500\n        ],\n        \"max_rows_below\": 4\n      }\n    },\n    {\n      \"field\": \"due_date\",\n      \"region_hint\": {\n        \"pages\": [\n          1\n        ],\n        \"x_range\": [\n          571,\n          660\n        ],\n        \"y_range\": [\n          890,\n          913\n        ]\n      },\n      \"anchor_words\": [\n        \"DUE\",\n        \"ON\"\n      ],\n      \"y_tolerance\": 5,\n      \"pick\": {\n        \"type\": \"first_match_right_of_anchor\",\n        \"y_tolerance\": 5,\n        \"max_words_right\": 2\n      }\n    },\n    {\n      \"field\": \"shipping_charges\",\n      \"region_hint\": {\n        \"pages\": [\n          1\n        ],\n        \"x_range\": [\n          232,\n          360\n        ],\n        \"y_range\": [\n          449,\n          465\n        ]\n      },\n      \"anchor_words\": [\n        \"SHIPPING\",\n        \"CHARGES\"\n      ],\n      \"y_tolerance\": 8,\n      \"pick\": {\n        \"type\": \"first_match_right_of_anchor\",\n        \"x_range\": [\n          550,\n          750\n        ],\n        \"y_tolerance\": 8\n      }\n    },\n    {\n      \"field\": \"total_due\",\n      \"region_hint\": {\n        \"pages\": [\n          1\n        ],\n        \"x_range\": [\n          550,\n          750\n        ],\n        \"y_range\": [\n          508,\n          524\n        ]\n      },\n      \"anchor_words\": [\n        \"PLEASE\",\n        \"PAY\",\n        \"THIS\"\n      ],\n      \"y_tolerance\": 8,\n      \"pick\": {\n        \"type\": \"first_match_right_of_anchor\",\n        \"x_range\": [\n          550,\n          750\n        ],\n        \"y_tolerance\": 8\n      }\n    }\n  ]\n}",
+  "validated_patch": {
+    "patch": [
+      {
+        "field": "date_from",
+        "region_hint": {
+          "pages": [
+            1
+          ],
+          "x_range": [
+            260.0,
+            400.0
+          ],
+          "y_range": [
+            175.0,
+            195.0
+          ]
+        },
+        "anchor_words": [
+          "Date",
+          "from"
+        ],
+        "y_tolerance": 8
+      },
+      {
+        "field": "date_to",
+        "region_hint": {
+          "pages": [
+            1
+          ],
+          "x_range": [
+            370.0,
+            500.0
+          ],
+          "y_range": [
+            178.0,
+            194.0
+          ]
+        },
+        "anchor_words": [
+          "Date",
+          "to"
+        ],
+        "y_tolerance": 8
+      },
+      {
+        "field": "due_date",
+        "region_hint": {
+          "pages": [
+            1
+          ],
+          "x_range": [
+            571.0,
+            660.0
+          ],
+          "y_range": [
+            890.0,
+            913.0
+          ]
+        },
+        "anchor_words": [
+          "DUE",
+          "ON"
+        ],
+        "y_tolerance": 5
+      },
+      {
+        "field": "shipping_charges",
+        "region_hint": {
+          "pages": [
+            1
+          ],
+          "x_range": [
+            232.0,
+            360.0
+          ],
+          "y_range": [
+            449.0,
+            465.0
+          ]
+        },
+        "anchor_words": [
+          "SHIPPING",
+          "CHARGES"
+        ],
+        "y_tolerance": 8
+      },
+      {
+        "field": "total_due",
+        "region_hint": {
+          "pages": [
+            1
+          ],
+          "x_range": [
+            550.0,
+            750.0
+          ],
+          "y_range": [
+            508.0,
+            524.0
+          ]
+        },
+        "anchor_words": [
+          "PLEASE",
+          "PAY",
+          "THIS"
+        ],
+        "y_tolerance": 8
+      }
+    ]
+  }
+}

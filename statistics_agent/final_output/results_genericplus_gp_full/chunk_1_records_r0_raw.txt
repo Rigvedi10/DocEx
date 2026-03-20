@@ -1,0 +1,39 @@
+```
+{
+  "name": "shipment_records",
+  "page_scope": { "pages": [2] },
+  "records": {
+    "type": "block_repeat",
+    "block_start": { 
+      "anchor": { "words": ["Depart"], "x_range": [40, 90], "any_y": true },
+      "field": "departure",
+      "pick": { "type": "first_match_right_of_anchor", "x_range": [100, 250], "y_tolerance": 5, "max_words_right": 2 }
+    },
+    "block_end": { 
+      "anchor": { "words": ["Term"], "x_range": [670, 720], "any_y": true } 
+    },
+    "subrecords": {
+      "shipment_details": {
+        "type": "spatial_table_repeat",
+        "header_anchor": { "words": ["Country", "of", "Origin:"], "x_range": [650, 750] },
+        "data_rows_below_header": { "max_rows": 10, "min_non_null_cols": 2,
+          "stop_when_row_contains": { "words": ["Payment", "Term:"], "x_range": [650, 800] } },
+        "columns": [
+          { "name": "country_of_origin", "x_range": [50, 200], "validate": { "regex": "^\\w{3,}$" } },
+          { "name": "departure_port", "x_range": [250, 400], "type": "join_all_in_range" }
+        ]
+      }
+    },
+    "fields": {
+      "departure_port": { "collect_all": true, "anchor": { "words": ["Depart"], "x_range": [40, 90], "any_y": true }, 
+        "pick": { "type": "first_match_right_of_anchor", "x_range": [100, 250], "y_tolerance": 5, "max_words_right": 2 }, 
+        "validate": { "regex": "^\\w{3,}$" } 
+      },
+      "destination": { "collect_all": true, "anchor": { "words": ["to"], "x_range": [170, 220], "any_y": true }, 
+        "pick": { "type": "first_match_right_of_anchor", "x_range": [230, 330], "y_tolerance": 5, "max_words_right": 2 }, 
+        "validate": { "regex": "^\\w{3,}$" } 
+      }
+    }
+  }
+}
+```

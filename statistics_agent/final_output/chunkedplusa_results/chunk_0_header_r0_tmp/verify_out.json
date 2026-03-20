@@ -1,0 +1,14 @@
+{
+  "profile_id": "chunkedplusa_verify",
+  "fields": {
+    "net_invoice_amount": "30,707.60",
+    "shipping_charges": "595.10",
+    "tax": "2,575.42",
+    "due_date": "03/16/2026"
+  },
+  "records": [],
+  "net_invoice_amount": "30,707.60",
+  "shipping_charges": "595.10",
+  "tax": "2,575.42",
+  "due_date": "03/16/2026"
+}
