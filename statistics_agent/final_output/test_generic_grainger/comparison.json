@@ -1,0 +1,57 @@
+{
+  "fields": {
+    "correct": 8,
+    "total": 8,
+    "pct": 100.0,
+    "detail": {
+      "account_number": {
+        "expected": "804433613",
+        "got": "804433613",
+        "ok": true
+      },
+      "tax": {
+        "expected": "2,575.42",
+        "got": "$ 2,575.42",
+        "ok": true
+      },
+      "shipping_charges": {
+        "expected": "595.10",
+        "got": "$ 595.10",
+        "ok": true
+      },
+      "date_to": {
+        "expected": "01/15/2026",
+        "got": "01/15/2026",
+        "ok": true
+      },
+      "total_due": {
+        "expected": "33,878.12",
+        "got": "$ 33,878.12",
+        "ok": true
+      },
+      "date_from": {
+        "expected": "01/01/2026",
+        "got": "01/01/2026",
+        "ok": true
+      },
+      "due_date": {
+        "expected": "03/16/2026",
+        "got": "03/16/2026",
+        "ok": true
+      },
+      "net_invoice_amount": {
+        "expected": "30,707.60",
+        "got": "$ 30,707.60",
+        "ok": true
+      }
+    }
+  },
+  "records": {
+    "gt_po_count": 41,
+    "algo_po_count": 41,
+    "pos_matched": 41,
+    "inv_rows": "53/55",
+    "line_items": "109/111",
+    "totals_correct": "164/164"
+  }
+}

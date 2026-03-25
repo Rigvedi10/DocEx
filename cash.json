@@ -1,0 +1,252 @@
+{
+  "statement_header": {
+    "bank": "Nordea",
+    "report_date": "11/1/2025",
+    "account_name": "IGLOO PRODUCTS CORP. - LOCKBOX",
+    "account_number": "4172533004",
+    "swift_address": "NDEAUS3N",
+    "country": "United States",
+    "currency": "USD",
+    "statement_period": {
+      "from": "10/31/2025",
+      "to": "10/31/2025"
+    }
+  },
+  "account_summary": {
+    "opening_balance": 0.00,
+    "total_debit_amount": -805385.73,
+    "total_debit_count": 1,
+    "total_credit_amount": 1005158.80,
+    "total_credit_count": 29,
+    "closing_balance": 199773.07
+  },
+  "transaction_list": [
+    {
+      "posting_date": "10/31/2025",
+      "value_date": "10/31/2025",
+      "narrative": "ACH Receive #AAG379 - Target AP (Ref: EDI PYMNTS/2000803262)",
+      "credit": 263506.90
+    },
+    {
+      "posting_date": "10/31/2025",
+      "value_date": "11/3/2025",
+      "narrative": "MELLON LOCKBOX #500577 - MENARD, INC. (Check 0009332053)",
+      "credit": 149123.93
+    },
+    {
+      "posting_date": "10/31/2025",
+      "value_date": "10/31/2025",
+      "narrative": "ACH Receive #AAE412 - GEM GROUP INC (Ref: CORPORAT/8926)",
+      "credit": 103226.00
+    },
+    {
+      "posting_date": "10/31/2025",
+      "value_date": "10/31/2025",
+      "narrative": "ACH Receive #AAD164 - CANADIAN TIRE CO (Ref: EDI/EFTPMT/4172533004)",
+      "credit": 65810.30
+    },
+    {
+      "posting_date": "10/31/2025",
+      "value_date": "10/31/2025",
+      "narrative": "COMERCIALIZADORA MEXICO AMERIC (Ref: STAM100000982414)",
+      "credit": 60636.00
+    },
+    {
+      "posting_date": "10/31/2025",
+      "value_date": "10/31/2025",
+      "narrative": "ACH Receive #AAH805 - H.E.B. GROCERY (Ref: EPOSPYMNTS/113000609055282)",
+      "credit": 46579.68
+    },
+    {
+      "posting_date": "10/31/2025",
+      "value_date": "10/31/2025",
+      "narrative": "1/PT. ASPIRASI HIDUP INDONESIA (Ref: /RFB/ARP5NT65070939)",
+      "credit": 45446.80
+    },
+    {
+      "posting_date": "10/31/2025",
+      "value_date": "10/31/2025",
+      "narrative": "DISTRICOMEX SA DE CV (Ref: IMAD 20251031MMQFMP2N060514)",
+      "credit": 36448.93
+    },
+    {
+      "posting_date": "10/31/2025",
+      "value_date": "10/31/2025",
+      "narrative": "ACH Receive #AAI197 - HIRSCH GIFT INC (Ref: PAYMENT/413004)",
+      "credit": 35841.31
+    },
+    {
+      "posting_date": "10/31/2025",
+      "value_date": "10/31/2025",
+      "narrative": "FARMACIA ARROCHA S A (Ref: /ROC/6880095304FS)",
+      "credit": 23982.96
+    },
+    {
+      "posting_date": "10/31/2025",
+      "value_date": "11/3/2025",
+      "narrative": "MELLON LOCKBOX #500578 - Kroger (Check 0504317461)",
+      "credit": 23784.40
+    },
+    {
+      "posting_date": "10/31/2025",
+      "value_date": "10/31/2025",
+      "narrative": "HOMECENTERS PERUANOS SA (Ref: 3123714)",
+      "credit": 21886.38
+    },
+    {
+      "posting_date": "10/31/2025",
+      "value_date": "10/31/2025",
+      "narrative": "HOLDSPORT GROUP (PTY) LTD (Ref: PO 18 9162)",
+      "credit": 20036.86
+    },
+    {
+      "posting_date": "10/31/2025",
+      "value_date": "10/31/2025",
+      "narrative": "ACH Receive #AAG521 - shopify (Ref: TRANSFER/ST-X8F8R7W1G2I1)",
+      "credit": 19733.69
+    },
+    {
+      "posting_date": "10/31/2025",
+      "value_date": "10/31/2025",
+      "narrative": "ACH Receive #AAG143 - FLEET FARM GROUP (Ref: OCT 30 202/1135345)",
+      "credit": 15890.50
+    },
+    {
+      "posting_date": "10/31/2025",
+      "value_date": "10/31/2025",
+      "narrative": "LOGOMARK INC OPERATING ACCOUNT (Ref: IMAD 20251031L1LF994C001790)",
+      "credit": 15530.84
+    },
+    {
+      "posting_date": "10/31/2025",
+      "value_date": "11/3/2025",
+      "narrative": "MELLON LOCKBOX #500574 - PAR AIDE PRODUCTS CO (Check 0000128490)",
+      "credit": 13858.25
+    },
+    {
+      "posting_date": "10/31/2025",
+      "value_date": "11/3/2025",
+      "narrative": "MELLON LOCKBOX #500576 - Albertsons Companies (Check 1110630705)",
+      "credit": 10950.92
+    },
+    {
+      "posting_date": "10/31/2025",
+      "value_date": "10/31/2025",
+      "narrative": "ACH Receive #AAF101 - MEIJER (Ref: EDI/ACH/0621184270000)",
+      "credit": 10496.48
+    },
+    {
+      "posting_date": "10/31/2025",
+      "value_date": "10/31/2025",
+      "narrative": "ACH Receive #AAG740 - AMAZON.COM SERVI (Ref: FCS003289376642)",
+      "credit": 4151.81
+    },
+    {
+      "posting_date": "10/31/2025",
+      "value_date": "10/31/2025",
+      "narrative": "ACH Receive #AAD948 - SHOPIFY (Ref: TRANSFER/SHOPIFY)",
+      "credit": 2930.10
+    },
+    {
+      "posting_date": "10/31/2025",
+      "value_date": "10/31/2025",
+      "narrative": "ACH Receive #AAE916 - SANRIO INC (Ref: PC CLEAR/V0000099)",
+      "credit": 2736.00
+    },
+    {
+      "posting_date": "10/31/2025",
+      "value_date": "10/31/2025",
+      "narrative": "ACH Receive #AAE215 - REI 5988 (Ref: EDI PAYMNT/002567572025)",
+      "credit": 2400.04
+    },
+    {
+      "posting_date": "10/31/2025",
+      "value_date": "10/31/2025",
+      "narrative": "ACH Receive #AAE946 - IFMGROUPLLC5146 (Ref: CORP PAY/)",
+      "credit": 2398.01
+    },
+    {
+      "posting_date": "10/31/2025",
+      "value_date": "10/31/2025",
+      "narrative": "ACH Receive #AAG703 - Target AP (Ref: EDI PYMNTS/2000799931)",
+      "credit": 2125.68
+    },
+    {
+      "posting_date": "10/31/2025",
+      "value_date": "11/3/2025",
+      "narrative": "MELLON LOCKBOX #500575 - ALERT SERVICES, INC. (Check 0000093074)",
+      "credit": 2055.57
+    },
+    {
+      "posting_date": "10/31/2025",
+      "value_date": "10/31/2025",
+      "narrative": "ACH Receive #AAH610 - Scheels All Spor (Ref: EDI PYMNTS/00071399/12)",
+      "credit": 1640.14
+    },
+    {
+      "posting_date": "10/31/2025",
+      "value_date": "10/31/2025",
+      "narrative": "ACH Receive #AAI164 - MRCHNT PMNT PROC (Ref: SETTLEMENT/718200001128414)",
+      "credit": 1433.78
+    },
+    {
+      "posting_date": "10/31/2025",
+      "value_date": "10/31/2025",
+      "narrative": "ACH Receive #AAQ055 - AFTERPAY 1217 (Ref: EDI PAYMNT/BteP3RBpZXix8Zo)",
+      "credit": 516.54
+    },
+    {
+      "posting_date": "10/31/2025",
+      "value_date": "10/31/2025",
+      "narrative": "CMS 4172533001 (Account Concentration Transfer)",
+      "debit": 805385.73
+    }
+  ],
+  "remittance_details": {
+    "Target_AP_263506_90": {
+      "vendor": "Target Corporation",
+      "vendor_number": "2684547",
+      "check_number": "2000803262",
+      "date": "10/30/2025",
+      "invoices": [
+        {"invoice": "2617907", "date": "5/29/2025", "net": 4773.16},
+        {"invoice": "2622423", "date": "7/2/2025", "net": 18631.21},
+        {"invoice": "2623902", "date": "7/21/2025", "net": 37542.80},
+        {"invoice": "CB501-6370696", "date": "10/15/2025", "type": "Allowance - Defective", "net": -8151.91}
+      ]
+    },
+    "Gem_Group_Royalty": {
+      "payer": "GEM GROUP INC",
+      "period": "Q3 2025",
+      "check_no": "10812",
+      "amount": 103226.00,
+      "calculation": {
+        "sales": 1474659.00,
+        "rate": "7%",
+        "royalty": 103226.00
+      }
+    },
+    "Canadian_Tire": {
+      "payer": "Canadian Tire Corporation Limited",
+      "net_payment": 65810.30,
+      "major_items": [
+        {"ref": "CENT9/2/25-01", "net": 53162.55},
+        {"ref": "CENT9/2/25-02", "net": 62342.41},
+        {"ref": "DNT1281467", "type": "Defective Deduction", "net": -7623.62}
+      ]
+    },
+    "Amazon_Recovery": {
+      "payment_number": "349642949",
+      "total": 4151.81,
+      "description": "Includes Missed Adjustment Claim Recoveries from 2024 and September 2025 invoices (e.g., 11636937, 11639193)."
+    },
+    "Merchant_Processing": {
+      "processor": "PayTrace",
+      "batch": "649",
+      "date": "10/29/2025",
+      "customer": "Beth Keaton (Branded Designe Inc)",
+      "invoice": "144114",
+      "net_amount": 1433.78
+    }
+  }
+}

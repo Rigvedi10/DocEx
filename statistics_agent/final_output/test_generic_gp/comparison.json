@@ -1,0 +1,62 @@
+{
+  "fields": {
+    "correct": 9,
+    "total": 9,
+    "pct": 100.0,
+    "detail": {
+      "date": {
+        "expected": "Date:2025.12.30",
+        "got": "2025.12.30",
+        "ok": true
+      },
+      "po_number": {
+        "expected": "NO.:460483/460484/460487\u2026",
+        "got": "460483/460484/460487\u2026",
+        "ok": true
+      },
+      "payment_term": {
+        "expected": "T/T 60 Days",
+        "got": "T/T 60 Days",
+        "ok": true
+      },
+      "term_of_sale": {
+        "expected": "FOB SHENZHEN",
+        "got": "FOB SHENZHEN",
+        "ok": true
+      },
+      "inv_number": {
+        "expected": "NO.:GP-204/2025",
+        "got": "GP-204/2025",
+        "ok": true
+      },
+      "country_of_origin": {
+        "expected": "China",
+        "got": "China",
+        "ok": true
+      },
+      "bl_number": {
+        "expected": "NO.:YAX3253924",
+        "got": "YAX3253924",
+        "ok": true
+      },
+      "total_amount_usd": {
+        "expected": "89098.26",
+        "got": "192780 89098.26",
+        "ok": true
+      },
+      "total_qty": {
+        "expected": "192780",
+        "got": "192780 89098.26",
+        "ok": true
+      }
+    }
+  },
+  "records": {
+    "gt_po_count": 2,
+    "algo_po_count": 2,
+    "pos_matched": 2,
+    "inv_rows": "0/0",
+    "line_items": "58/58",
+    "totals_correct": "0/0"
+  }
+}

@@ -1,0 +1,2105 @@
+{
+  "profile_id": "block_repeat_algo",
+  "doc_structure": {
+    "block_anchor": [
+      "PURCHASE",
+      "ORDER",
+      "#:"
+    ],
+    "block_count": 41
+  },
+  "fields": {
+    "net_invoice_amount": "$ 30,707.60",
+    "shipping_charges": "$ 595.10",
+    "tax": "$ 2,575.42",
+    "please_pay_this_amount": "$ 33,878.12",
+    "kansas": "City, MO 64141-6267",
+    "please_direct_financial_accounting": "QUESTIONS ON THIS SUMMARY BILL TO CUSTOMER SERVICE.",
+    "the_summary_bill_number": "7135182082",
+    "and_your_account_number": "804433613",
+    "date_from": "01/01/2026",
+    "date_to": "01/15/2026",
+    "7135182082": "01/01/2026",
+    "7135182082_01_01_2026": "01/15/2026",
+    "bill_due_on": "03/16/2026",
+    "BILL TO": "IGLOO CORP\nRUTH\nACCOUNTS PAYABLE\n777 IGLOO RD\nKATY TX 77494"
+  },
+  "records": [
+    {
+      "block_id": "461155",
+      "cust_matl_number_total": "44.88",
+      "shipping_total": "0.00",
+      "tax_total": "3.71",
+      "total_invoice_total": "48.59",
+      "section_1": [
+        {
+          "account_number": "804433613",
+          "invoice_number": "9757329207",
+          "inv_date": "01/02/2026",
+          "order_number": "1567054158",
+          "net_amount": "44.88",
+          "shipping": "0.00",
+          "tax": "3.71",
+          "total_invoice": "48.59"
+        }
+      ],
+      "section_2": [
+        {
+          "po_line_number": "7",
+          "quantity": "12",
+          "item_number": "6P757",
+          "description": "Nipple,1/4\",1-1/2\",Galv",
+          "unit_price": "3.74",
+          "total_price": "44.88"
+        }
+      ]
+    },
+    {
+      "block_id": "461951",
+      "cust_matl_number_total": "181.36",
+      "shipping_total": "0.00",
+      "tax_total": "14.97",
+      "total_invoice_total": "196.33",
+      "section_1": [
+        {
+          "account_number": "804433613",
+          "invoice_number": "9757344131",
+          "inv_date": "01/02/2026",
+          "order_number": "1569071983",
+          "net_amount": "181.36",
+          "shipping": "0.00",
+          "tax": "14.97",
+          "total_invoice": "196.33"
+        }
+      ],
+      "section_2": [
+        {
+          "po_line_number": "2",
+          "quantity": "8",
+          "item_number": "24T316",
+          "description": "Glue Gun,Finger Trigger,",
+          "unit_price": "22.67",
+          "total_price": "181.36"
+        }
+      ]
+    },
+    {
+      "block_id": "462061",
+      "cust_matl_number_total": "399.95",
+      "shipping_total": "0.00",
+      "tax_total": "33.00",
+      "total_invoice_total": "432.95",
+      "section_1": [
+        {
+          "account_number": "804433613",
+          "invoice_number": "9760400565",
+          "inv_date": "01/06/2026",
+          "order_number": "1569519759",
+          "net_amount": "399.95",
+          "shipping": "0.00",
+          "tax": "33.00",
+          "total_invoice": "432.95"
+        }
+      ],
+      "section_2": [
+        {
+          "po_line_number": "1",
+          "quantity": "5",
+          "item_number": "845TN9",
+          "description": "Disposable Carry-Out",
+          "cust_matl_number": "Foo",
+          "unit_price": "79.99",
+          "total_price": "399.95"
+        }
+      ]
+    },
+    {
+      "block_id": "462497",
+      "cust_matl_number_total": "110.88",
+      "shipping_total": "0.00",
+      "tax_total": "9.15",
+      "total_invoice_total": "120.03",
+      "section_1": [
+        {
+          "account_number": "804433613",
+          "invoice_number": "9757344149",
+          "inv_date": "01/02/2026",
+          "order_number": "1570600338",
+          "net_amount": "110.88",
+          "shipping": "0.00",
+          "tax": "9.15",
+          "total_invoice": "120.03"
+        }
+      ],
+      "section_2": [
+        {
+          "po_line_number": "5",
+          "quantity": "6",
+          "item_number": "24T316",
+          "description": "Glue Gun,Finger Trigger,",
+          "unit_price": "18.48",
+          "total_price": "110.88"
+        }
+      ]
+    },
+    {
+      "block_id": "462852",
+      "cust_matl_number_total": "845.12",
+      "shipping_total": "0.00",
+      "tax_total": "69.73",
+      "total_invoice_total": "914.85",
+      "section_1": [
+        {
+          "account_number": "804433613",
+          "invoice_number": "9758035803",
+          "inv_date": "01/02/2026",
+          "order_number": "1571647339",
+          "net_amount": "845.12",
+          "shipping": "0.00",
+          "tax": "69.73",
+          "total_invoice": "914.85"
+        }
+      ],
+      "section_2": [
+        {
+          "po_line_number": "1",
+          "quantity": "8",
+          "item_number": "5P885",
+          "description": "Hex Bushing, Malleable",
+          "cust_matl_number": "I",
+          "unit_price": "4.36",
+          "total_price": "34.88"
+        },
+        {
+          "po_line_number": "3",
+          "quantity": "6",
+          "item_number": "5P888",
+          "description": "Hex Bushing,Malleable",
+          "cust_matl_number": "Ir",
+          "unit_price": "6.38",
+          "total_price": "38.28"
+        },
+        {
+          "po_line_number": "4",
+          "quantity": "10",
+          "item_number": "6P837",
+          "description": "Nipple,1-1/4\".,Close,Gal",
+          "unit_price": "6.21",
+          "total_price": "62.10"
+        },
+        {
+          "po_line_number": "5",
+          "quantity": "4",
+          "item_number": "436F20",
+          "description": "Abrasive Utility Roll, 2",
+          "unit_price": "50.36",
+          "total_price": "201.44"
+        },
+        {
+          "po_line_number": "6",
+          "quantity": "12",
+          "item_number": "4LRF8",
+          "description": "Lubricant,11oz,Aerosol,1",
+          "unit_price": "6.26",
+          "total_price": "75.12"
+        },
+        {
+          "po_line_number": "7",
+          "quantity": "10",
+          "item_number": "6A659",
+          "description": "LckPlg,Strt;30 A;Blk; Wh",
+          "unit_price": "43.33",
+          "total_price": "433.30"
+        }
+      ]
+    },
+    {
+      "block_id": "462854",
+      "cust_matl_number_total": "3,649.04",
+      "shipping_total": "55.00",
+      "tax_total": "305.61",
+      "total_invoice_total": "4,009.65",
+      "section_1": [
+        {
+          "account_number": "804433613",
+          "invoice_number": "9757860797",
+          "inv_date": "01/02/2026",
+          "order_number": "1571614759",
+          "net_amount": "1,016.06",
+          "shipping": "55.00",
+          "tax": "88.38",
+          "total_invoice": "1,159.44"
+        },
+        {
+          "account_number": "804433613",
+          "invoice_number": "9758704788",
+          "inv_date": "01/05/2026",
+          "order_number": "1571614759",
+          "net_amount": "2,632.98",
+          "shipping": "0.00",
+          "tax": "217.23",
+          "total_invoice": "2,850.21"
+        }
+      ],
+      "section_2": [
+        {
+          "po_line_number": "2",
+          "quantity": "72",
+          "item_number": "5UX34",
+          "description": "BERNZOMATIC 14.1oz",
+          "cust_matl_number": "Propa",
+          "unit_price": "8.07",
+          "total_price": "581.04"
+        },
+        {
+          "po_line_number": "3",
+          "quantity": "12",
+          "item_number": "53DA95",
+          "description": "Silicone Sealant,Clear,7",
+          "unit_price": "8.65",
+          "total_price": "103.80"
+        },
+        {
+          "po_line_number": "5",
+          "quantity": "6",
+          "item_number": "6P877",
+          "description": "Nipple,2\",6\",Galvanized",
+          "unit_price": "21.47",
+          "total_price": "128.82"
+        },
+        {
+          "po_line_number": "6",
+          "quantity": "8",
+          "item_number": "6P822",
+          "description": "Nipple,1\",2\",Galvanized",
+          "unit_price": "5.55",
+          "total_price": "44.40"
+        },
+        {
+          "po_line_number": "7",
+          "quantity": "8",
+          "item_number": "6P824",
+          "description": "Nipple,1\",3\",Galvanized",
+          "unit_price": "6.14",
+          "total_price": "49.12"
+        },
+        {
+          "po_line_number": "8",
+          "quantity": "8",
+          "item_number": "6P830",
+          "description": "Nipple,1\",6\",Galvanized",
+          "unit_price": "9.87",
+          "total_price": "78.96"
+        },
+        {
+          "po_line_number": "9",
+          "quantity": "8",
+          "item_number": "6P757",
+          "description": "Nipple,1/4\",1-1/2\",Galv",
+          "unit_price": "3.74",
+          "total_price": "29.92"
+        },
+        {
+          "po_line_number": "1",
+          "quantity": "12",
+          "item_number": "4NE96",
+          "description": "BERNZOMATIC TS4000T",
+          "cust_matl_number": "Hand 1787",
+          "unit_price": "60.45",
+          "total_price": "725.40"
+        },
+        {
+          "po_line_number": "4",
+          "quantity": "3",
+          "item_number": "4XH42",
+          "description": "Fuse,250VAC,gls,Cyl,2A,0",
+          "unit_price": "7.42",
+          "total_price": "22.26"
+        },
+        {
+          "po_line_number": "10",
+          "quantity": "4",
+          "item_number": "24T316",
+          "description": "Glue Gun,Finger Trigger,",
+          "unit_price": "18.48",
+          "total_price": "73.92"
+        },
+        {
+          "po_line_number": "11",
+          "quantity": "60",
+          "item_number": "1HUC4",
+          "description": "Absorbent Pad,Universal,",
+          "unit_price": "30.19",
+          "total_price": "1,811.40"
+        },
+        {
+          "po_line_number": "2",
+          "quantity": "72",
+          "item_number": "5UX34",
+          "description": "BERNZOMATIC BERNZOMATIC 14.1oz TS4000T Propa Hand 1787",
+          "unit_price": "60.45",
+          "total_price": "581.04"
+        },
+        {
+          "po_line_number": "6",
+          "quantity": "60",
+          "item_number": "6P822",
+          "description": "Nipple,1\",2\",Galvanized Absorbent Pad,Universal,",
+          "unit_price": "30.19",
+          "total_price": "44.40"
+        }
+      ]
+    },
+    {
+      "block_id": "462861",
+      "cust_matl_number_total": "1,285.93",
+      "shipping_total": "0.00",
+      "tax_total": "106.09",
+      "total_invoice_total": "1,392.02",
+      "section_1": [
+        {
+          "account_number": "804433613",
+          "invoice_number": "9757860771",
+          "inv_date": "01/02/2026",
+          "order_number": "1571614774",
+          "net_amount": "860.77",
+          "shipping": "0.00",
+          "tax": "71.02",
+          "total_invoice": "931.79"
+        },
+        {
+          "account_number": "804433613",
+          "invoice_number": "9758035811",
+          "inv_date": "01/02/2026",
+          "order_number": "1571614774",
+          "net_amount": "255.56",
+          "shipping": "0.00",
+          "tax": "21.08",
+          "total_invoice": "276.64"
+        },
+        {
+          "account_number": "804433613",
+          "invoice_number": "9758704762",
+          "inv_date": "01/05/2026",
+          "order_number": "1571614774",
+          "net_amount": "169.60",
+          "shipping": "0.00",
+          "tax": "13.99",
+          "total_invoice": "183.59"
+        },
+        {
+          "account_number": null,
+          "invoice_number": null,
+          "inv_date": null,
+          "order_number": null,
+          "net_amount": null,
+          "shipping": "63.89",
+          "inv_tax": "63.89",
+          "total_invoice": "255.56"
+        }
+      ],
+      "section_2": [
+        {
+          "po_line_number": "2",
+          "quantity": "4",
+          "item_number": "36J159",
+          "description": "Cable Tie,PK500",
+          "unit_price": "41.23",
+          "total_price": "164.92"
+        },
+        {
+          "po_line_number": "3",
+          "quantity": "8",
+          "item_number": "26W990",
+          "description": "Duct Tape, Gray, 60 yd",
+          "cust_matl_number": "L",
+          "unit_price": "7.00",
+          "total_price": "56.00"
+        },
+        {
+          "po_line_number": "4",
+          "quantity": "15",
+          "item_number": "1VEH7",
+          "description": "Coiled Air Hose,1/4\" ID",
+          "unit_price": "16.91",
+          "total_price": "253.65"
+        },
+        {
+          "po_line_number": "6",
+          "quantity": "5",
+          "item_number": "436F15",
+          "description": "Abrasive Utility Roll, 2",
+          "unit_price": "50.36",
+          "total_price": "251.80"
+        },
+        {
+          "po_line_number": "7",
+          "quantity": "20",
+          "item_number": "5X786",
+          "description": "Air Gun,Thumb Lever,Nick",
+          "unit_price": "6.72",
+          "total_price": "134.40"
+        },
+        {
+          "po_line_number": "5",
+          "quantity": "4",
+          "item_number": "1CKD5",
+          "description": "Manual 2-Way Ball Valve,",
+          "unit_price": "63.89",
+          "total_price": "255.56"
+        },
+        {
+          "po_line_number": "1",
+          "quantity": "4",
+          "item_number": "1UYH2",
+          "description": "HARRIS 50/50 Solder",
+          "cust_matl_number": "Wire",
+          "unit_price": "42.40",
+          "total_price": "169.60"
+        }
+      ]
+    },
+    {
+      "block_id": "462863",
+      "cust_matl_number_total": "241.11",
+      "shipping_total": "0.00",
+      "tax_total": "19.89",
+      "total_invoice_total": "261.00",
+      "section_1": [
+        {
+          "account_number": "804433613",
+          "invoice_number": "9757329215",
+          "inv_date": "01/02/2026",
+          "order_number": "1571647318",
+          "net_amount": "241.11",
+          "shipping": "0.00",
+          "tax": "19.89",
+          "total_invoice": "261.00"
+        }
+      ],
+      "section_2": [
+        {
+          "po_line_number": "1",
+          "quantity": "1",
+          "item_number": "30C482",
+          "description": "Manual 2-Way Ball Valve,",
+          "unit_price": "241.11",
+          "total_price": "241.11"
+        }
+      ]
+    },
+    {
+      "block_id": "462888",
+      "cust_matl_number_total": "258.64",
+      "shipping_total": "0.00",
+      "tax_total": "21.34",
+      "total_invoice_total": "279.98",
+      "section_1": [
+        {
+          "account_number": "804433613",
+          "invoice_number": "9759296289",
+          "inv_date": "01/05/2026",
+          "order_number": "1571761251",
+          "net_amount": "15.20",
+          "shipping": "0.00",
+          "tax": "1.25",
+          "total_invoice": "16.45"
+        },
+        {
+          "account_number": "804433613",
+          "invoice_number": "9760787169",
+          "inv_date": "01/06/2026",
+          "order_number": "1571761251",
+          "net_amount": "243.44",
+          "shipping": "0.00",
+          "tax": "20.09",
+          "total_invoice": "263.53"
+        }
+      ],
+      "section_2": [
+        {
+          "po_line_number": "1",
+          "quantity": "20",
+          "item_number": "6P756",
+          "description": "Nipple,1/4\".,Close,Galv",
+          "unit_price": "0.76",
+          "total_price": "15.20"
+        },
+        {
+          "po_line_number": "2",
+          "quantity": "8",
+          "item_number": "36FM02",
+          "description": "Putty,Dark Gray,Strong",
+          "cust_matl_number": "S",
+          "unit_price": "30.43",
+          "total_price": "243.44"
+        }
+      ]
+    },
+    {
+      "block_id": "462890",
+      "cust_matl_number_total": "1,022.28",
+      "shipping_total": "0.00",
+      "tax_total": "84.34",
+      "total_invoice_total": "1,106.62",
+      "section_1": [
+        {
+          "account_number": "804433613",
+          "invoice_number": "9759731467",
+          "inv_date": "01/05/2026",
+          "order_number": "1571814038",
+          "net_amount": "1,022.28",
+          "shipping": "0.00",
+          "tax": "84.34",
+          "total_invoice": "1,106.62"
+        }
+      ],
+      "section_2": [
+        {
+          "po_line_number": "1",
+          "quantity": "8",
+          "item_number": "5U705",
+          "description": "Rust Preventative Spray",
+          "unit_price": "9.07",
+          "total_price": "72.56"
+        },
+        {
+          "po_line_number": "2",
+          "quantity": "8",
+          "item_number": "1D262",
+          "description": "Contact Clnr,Aero Spray",
+          "unit_price": "16.94",
+          "total_price": "135.52"
+        },
+        {
+          "po_line_number": "3",
+          "quantity": "16",
+          "item_number": "36J169",
+          "description": "Cable Tie,PK50",
+          "unit_price": "11.76",
+          "total_price": "188.16"
+        },
+        {
+          "po_line_number": "4",
+          "quantity": "14",
+          "item_number": "5P995",
+          "description": "Nipple,1/8\".,5\".,Galv We",
+          "unit_price": "9.69",
+          "total_price": "135.66"
+        },
+        {
+          "po_line_number": "5",
+          "quantity": "8",
+          "item_number": "5H903",
+          "description": "Rust Preventative Spray",
+          "unit_price": "8.61",
+          "total_price": "68.88"
+        },
+        {
+          "po_line_number": "6",
+          "quantity": "50",
+          "item_number": "2YJL7",
+          "description": "T-Slot Nut,3/4\"-10,Steel",
+          "unit_price": "8.43",
+          "total_price": "421.50"
+        }
+      ]
+    },
+    {
+      "block_id": "462906",
+      "cust_matl_number_total": "429.40",
+      "shipping_total": "0.00",
+      "tax_total": "35.43",
+      "total_invoice_total": "464.83",
+      "section_1": [
+        {
+          "account_number": "804433613",
+          "invoice_number": "9759819650",
+          "inv_date": "01/05/2026",
+          "order_number": "1571826272",
+          "net_amount": "429.40",
+          "shipping": "0.00",
+          "tax": "35.43",
+          "total_invoice": "464.83"
+        }
+      ],
+      "section_2": [
+        {
+          "po_line_number": "1",
+          "quantity": "20",
+          "item_number": "788VN5",
+          "description": "Hard Hat,Ratchet,13 oz",
+          "unit_price": "21.47",
+          "total_price": "429.40"
+        }
+      ]
+    },
+    {
+      "block_id": "462914",
+      "cust_matl_number_total": "829.74",
+      "shipping_total": "0.00",
+      "tax_total": "68.46",
+      "total_invoice_total": "898.20",
+      "section_1": [
+        {
+          "account_number": "804433613",
+          "invoice_number": "9760400557",
+          "inv_date": "01/06/2026",
+          "order_number": "1571851496",
+          "net_amount": "803.79",
+          "shipping": "0.00",
+          "tax": "66.32",
+          "total_invoice": "870.11"
+        },
+        {
+          "account_number": "804433613",
+          "invoice_number": "9762047133",
+          "inv_date": "01/07/2026",
+          "order_number": "1571851496",
+          "net_amount": "25.95",
+          "shipping": "0.00",
+          "tax": "2.14",
+          "total_invoice": "28.09"
+        }
+      ],
+      "section_2": [
+        {
+          "po_line_number": "2",
+          "quantity": "11",
+          "item_number": "1FX42",
+          "description": "HexKeySt, L, 1 29/32 in",
+          "unit_price": "5.55",
+          "total_price": "61.05"
+        },
+        {
+          "po_line_number": "3",
+          "quantity": "1",
+          "item_number": "52NA71",
+          "description": "Battery Pack, 6 Ah, Li-I",
+          "unit_price": "169.00",
+          "total_price": "169.00"
+        },
+        {
+          "po_line_number": "4",
+          "quantity": "11",
+          "item_number": "5MZL9",
+          "description": "Black,Tool Pouch,Polyest",
+          "unit_price": "9.98",
+          "total_price": "109.78"
+        },
+        {
+          "po_line_number": "5",
+          "quantity": "2",
+          "item_number": "6AWL4",
+          "description": "Drill, 0.375 in, 1500 RP",
+          "unit_price": "231.98",
+          "total_price": "463.96"
+        },
+        {
+          "po_line_number": "1",
+          "quantity": "15",
+          "item_number": "4LW11",
+          "description": "Coin Battery,Lithium,3VD",
+          "unit_price": "1.73",
+          "total_price": "25.95"
+        }
+      ]
+    },
+    {
+      "block_id": "462940",
+      "cust_matl_number_total": "1,838.17",
+      "shipping_total": "0.00",
+      "tax_total": "144.47",
+      "total_invoice_total": "1,982.64",
+      "section_1": [
+        {
+          "account_number": "804433613",
+          "invoice_number": "9760869876",
+          "inv_date": "01/06/2026",
+          "order_number": "1571958102",
+          "net_amount": "1,750.87",
+          "shipping": "0.00",
+          "tax": "144.47",
+          "total_invoice": "1,895.34"
+        },
+        {
+          "account_number": "804433613",
+          "invoice_number": "9761346221",
+          "inv_date": "01/06/2026",
+          "order_number": "1571958102",
+          "net_amount": "87.30",
+          "shipping": "0.00",
+          "tax": "0.00",
+          "total_invoice": "87.30"
+        }
+      ],
+      "section_2": [
+        {
+          "po_line_number": "2",
+          "quantity": "11",
+          "item_number": "2CYC7",
+          "description": "HexKeySt, L, 2 3/4 in to",
+          "unit_price": "29.12",
+          "total_price": "320.32"
+        },
+        {
+          "po_line_number": "3",
+          "quantity": "11",
+          "item_number": "401L21",
+          "description": "Solid Round Nut Driver,",
+          "unit_price": "6.95",
+          "total_price": "76.45"
+        },
+        {
+          "po_line_number": "4",
+          "quantity": "11",
+          "item_number": "53KG40",
+          "description": "Insulated Screwdriver",
+          "cust_matl_number": "Se",
+          "unit_price": "83.44",
+          "total_price": "917.84"
+        },
+        {
+          "po_line_number": "5",
+          "quantity": "11",
+          "item_number": "3KGX8",
+          "description": "Tongue and Groove Plier",
+          "unit_price": "39.66",
+          "total_price": "436.26"
+        },
+        {
+          "po_line_number": "1",
+          "quantity": "1",
+          "item_number": "26ZL37",
+          "description": "French Vanilla Creamer,1",
+          "unit_price": "87.30",
+          "total_price": "87.30"
+        }
+      ]
+    },
+    {
+      "block_id": "462945",
+      "cust_matl_number_total": "741.16",
+      "shipping_total": "0.00",
+      "tax_total": "61.14",
+      "total_invoice_total": "802.30",
+      "section_1": [
+        {
+          "account_number": "804433613",
+          "invoice_number": "9760869868",
+          "inv_date": "01/06/2026",
+          "order_number": "1571959003",
+          "net_amount": "741.16",
+          "shipping": "0.00",
+          "tax": "61.14",
+          "total_invoice": "802.30"
+        }
+      ],
+      "section_2": [
+        {
+          "po_line_number": "1",
+          "quantity": "14",
+          "item_number": "796JL7",
+          "description": "Rechargeable Battery",
+          "cust_matl_number": "Kit",
+          "unit_price": "52.94",
+          "total_price": "741.16"
+        }
+      ]
+    },
+    {
+      "block_id": "462946",
+      "cust_matl_number_total": "159.00",
+      "shipping_total": "0.00",
+      "tax_total": "13.12",
+      "total_invoice_total": "172.12",
+      "section_1": [
+        {
+          "account_number": "804433613",
+          "invoice_number": "9760869884",
+          "inv_date": "01/06/2026",
+          "order_number": "1571959025",
+          "net_amount": "159.00",
+          "shipping": "0.00",
+          "tax": "13.12",
+          "total_invoice": "172.12"
+        }
+      ],
+      "section_2": [
+        {
+          "po_line_number": "1",
+          "quantity": "1",
+          "item_number": "832UJ7",
+          "description": "Impact Driver, 2800 RPM,",
+          "unit_price": "159.00",
+          "total_price": "159.00"
+        }
+      ]
+    },
+    {
+      "block_id": "462948",
+      "cust_matl_number_total": "940.57",
+      "shipping_total": "169.00",
+      "tax_total": "91.55",
+      "total_invoice_total": "1,201.12",
+      "section_1": [
+        {
+          "account_number": "804433613",
+          "invoice_number": "9760787151",
+          "inv_date": "01/06/2026",
+          "order_number": "1571959023",
+          "net_amount": "458.92",
+          "shipping": "169.00",
+          "tax": "51.81",
+          "total_invoice": "679.73"
+        },
+        {
+          "account_number": "804433613",
+          "invoice_number": "9760787177",
+          "inv_date": "01/06/2026",
+          "order_number": "1571959023",
+          "net_amount": "481.65",
+          "shipping": "0.00",
+          "tax": "39.74",
+          "total_invoice": "521.39"
+        }
+      ],
+      "section_2": [
+        {
+          "po_line_number": "3",
+          "quantity": "2",
+          "item_number": "1VCE9",
+          "description": "Stndrd Dty Indstrl Fan,3",
+          "unit_price": "229.46",
+          "total_price": "458.92"
+        },
+        {
+          "po_line_number": "1",
+          "quantity": "6",
+          "item_number": "4NE96",
+          "description": "BERNZOMATIC TS4000T",
+          "cust_matl_number": "Hand 1787",
+          "unit_price": "49.67",
+          "total_price": "298.02"
+        },
+        {
+          "po_line_number": "2",
+          "quantity": "3",
+          "item_number": "1NNV5",
+          "description": "Adhesive Remover,33.3",
+          "cust_matl_number": "oz",
+          "unit_price": "20.81",
+          "total_price": "62.43"
+        },
+        {
+          "po_line_number": "4",
+          "quantity": "6",
+          "item_number": "26W990",
+          "description": "Duct Tape, Gray, 60 yd",
+          "cust_matl_number": "L",
+          "unit_price": "7.00",
+          "total_price": "42.00"
+        },
+        {
+          "po_line_number": "5",
+          "quantity": "6",
+          "item_number": "490T13",
+          "description": "Rust Preventative Spray",
+          "unit_price": "13.20",
+          "total_price": "79.20"
+        }
+      ]
+    },
+    {
+      "block_id": "462959",
+      "cust_matl_number_total": "412.62",
+      "shipping_total": "30.00",
+      "tax_total": "36.51",
+      "total_invoice_total": "479.13",
+      "section_1": [
+        {
+          "account_number": "804433613",
+          "invoice_number": "9762047141",
+          "inv_date": "01/07/2026",
+          "order_number": "1572037616",
+          "net_amount": "412.62",
+          "shipping": "30.00",
+          "tax": "36.51",
+          "total_invoice": "479.13"
+        }
+      ],
+      "section_2": [
+        {
+          "po_line_number": "1",
+          "quantity": "24",
+          "item_number": "4HXW2",
+          "description": "Clevis Hanger,2\"Pipe,4.5",
+          "unit_price": "6.08",
+          "total_price": "145.92"
+        },
+        {
+          "po_line_number": "2",
+          "quantity": "6",
+          "item_number": "5YB88",
+          "description": "Strut Channel,Steel,Over",
+          "unit_price": "44.45",
+          "total_price": "266.70"
+        }
+      ]
+    },
+    {
+      "block_id": "462965",
+      "cust_matl_number_total": "614.66",
+      "shipping_total": "0.00",
+      "tax_total": "50.72",
+      "total_invoice_total": "665.38",
+      "section_1": [
+        {
+          "account_number": "804433613",
+          "invoice_number": "9762477199",
+          "inv_date": "01/07/2026",
+          "order_number": "1571385989",
+          "net_amount": "614.66",
+          "shipping": "0.00",
+          "tax": "50.72",
+          "total_invoice": "665.38"
+        }
+      ],
+      "section_2": [
+        {
+          "po_line_number": "1",
+          "quantity": "6",
+          "item_number": "4NE96",
+          "description": "BERNZOMATIC TS4000T",
+          "cust_matl_number": "Hand 1787",
+          "unit_price": "49.67",
+          "total_price": "298.02"
+        },
+        {
+          "po_line_number": "2",
+          "quantity": "10",
+          "item_number": "6XC48",
+          "description": "Elbow,Zinc,Overall L 2",
+          "cust_matl_number": "1",
+          "unit_price": "6.60",
+          "total_price": "66.00"
+        },
+        {
+          "po_line_number": "3",
+          "quantity": "8",
+          "item_number": "5KPY2",
+          "description": "Lacquer Thinner,1 gal,Ca",
+          "unit_price": "31.33",
+          "total_price": "250.64"
+        }
+      ]
+    },
+    {
+      "block_id": "462992",
+      "cust_matl_number_total": "220.72",
+      "shipping_total": "0.00",
+      "tax_total": "18.21",
+      "total_invoice_total": "238.93",
+      "section_1": [
+        {
+          "account_number": "804433613",
+          "invoice_number": "9762999036",
+          "inv_date": "01/07/2026",
+          "order_number": "1572141815",
+          "net_amount": "220.72",
+          "shipping": "0.00",
+          "tax": "18.21",
+          "total_invoice": "238.93"
+        }
+      ],
+      "section_2": [
+        {
+          "po_line_number": "1",
+          "quantity": "1",
+          "item_number": "408L77",
+          "description": "Ratchet, 0.375 in, 200",
+          "cust_matl_number": "R",
+          "unit_price": "220.72",
+          "total_price": "220.72"
+        }
+      ]
+    },
+    {
+      "block_id": "463004",
+      "cust_matl_number_total": "291.48",
+      "shipping_total": "30.00",
+      "tax_total": "26.52",
+      "total_invoice_total": "348.00",
+      "section_1": [
+        {
+          "account_number": "804433613",
+          "invoice_number": "9763120798",
+          "inv_date": "01/07/2026",
+          "order_number": "1572144277",
+          "net_amount": "291.48",
+          "shipping": "30.00",
+          "tax": "26.52",
+          "total_invoice": "348.00"
+        }
+      ],
+      "section_2": [
+        {
+          "po_line_number": "1",
+          "quantity": "12",
+          "item_number": "53UJ45",
+          "description": "Push Broom,60 in Handle",
+          "unit_price": "24.29",
+          "total_price": "291.48"
+        }
+      ]
+    },
+    {
+      "block_id": "463006",
+      "cust_matl_number_total": "444.62",
+      "shipping_total": "0.00",
+      "tax_total": "36.68",
+      "total_invoice_total": "481.30",
+      "section_1": [
+        {
+          "account_number": "804433613",
+          "invoice_number": "9762999069",
+          "inv_date": "01/07/2026",
+          "order_number": "1572149517",
+          "net_amount": "444.62",
+          "shipping": "0.00",
+          "tax": "36.68",
+          "total_invoice": "481.30"
+        }
+      ],
+      "section_2": [
+        {
+          "po_line_number": "1",
+          "quantity": "5",
+          "item_number": "36RE91",
+          "description": "Vacuum Cleaner Belt",
+          "unit_price": "2.14",
+          "total_price": "10.70"
+        },
+        {
+          "po_line_number": "2",
+          "quantity": "24",
+          "item_number": "2G031",
+          "description": "PlateCaster,Swivel,Polyu",
+          "unit_price": "18.08",
+          "total_price": "433.92"
+        }
+      ]
+    },
+    {
+      "block_id": "463012",
+      "cust_matl_number_total": "107.53",
+      "shipping_total": "0.00",
+      "tax_total": "8.87",
+      "total_invoice_total": "116.40",
+      "section_1": [
+        {
+          "account_number": "804433613",
+          "invoice_number": "9762999051",
+          "inv_date": "01/07/2026",
+          "order_number": "1571751780",
+          "net_amount": "107.53",
+          "shipping": "0.00",
+          "tax": "8.87",
+          "total_invoice": "116.40"
+        }
+      ],
+      "section_2": [
+        {
+          "po_line_number": "1",
+          "quantity": "12",
+          "item_number": "5P921",
+          "description": "Coupling, Malleable Iron",
+          "unit_price": "3.88",
+          "total_price": "46.56"
+        },
+        {
+          "po_line_number": "2",
+          "quantity": "13",
+          "item_number": "6P821",
+          "description": "Nipple,1\",Close,Galv Wel",
+          "unit_price": "4.69",
+          "total_price": "60.97"
+        }
+      ]
+    },
+    {
+      "block_id": "463036",
+      "cust_matl_number_total": "865.00",
+      "shipping_total": "0.00",
+      "tax_total": "71.37",
+      "total_invoice_total": "936.37",
+      "section_1": [
+        {
+          "account_number": "804433613",
+          "invoice_number": "9764735313",
+          "inv_date": "01/08/2026",
+          "order_number": "1572260479",
+          "net_amount": "865.00",
+          "shipping": "0.00",
+          "tax": "71.37",
+          "total_invoice": "936.37"
+        }
+      ],
+      "section_2": [
+        {
+          "po_line_number": "1",
+          "quantity": "30",
+          "item_number": "1HUC4",
+          "description": "Absorbent Pad,Universal,",
+          "unit_price": "27.00",
+          "total_price": "810.00"
+        },
+        {
+          "po_line_number": "2",
+          "quantity": "25",
+          "item_number": "1XJR3",
+          "description": "Beam C-Clamp,C-Clamp,0.8",
+          "unit_price": "2.20",
+          "total_price": "55.00"
+        }
+      ]
+    },
+    {
+      "block_id": "463059",
+      "cust_matl_number_total": "866.31",
+      "shipping_total": "0.00",
+      "tax_total": "71.47",
+      "total_invoice_total": "937.78",
+      "section_1": [
+        {
+          "account_number": "804433613",
+          "invoice_number": "9764733953",
+          "inv_date": "01/08/2026",
+          "order_number": "1572265674",
+          "net_amount": "866.31",
+          "shipping": "0.00",
+          "tax": "71.47",
+          "total_invoice": "937.78"
+        }
+      ],
+      "section_2": [
+        {
+          "po_line_number": "1",
+          "quantity": "8",
+          "item_number": "4F963",
+          "description": "Cutting Oil,16 oz,Squeez",
+          "unit_price": "10.74",
+          "total_price": "85.92"
+        },
+        {
+          "po_line_number": "2",
+          "quantity": "3",
+          "item_number": "1TDT3",
+          "description": "Blower,559 cfm,230V,0.98",
+          "unit_price": "260.13",
+          "total_price": "780.39"
+        }
+      ]
+    },
+    {
+      "block_id": "463081",
+      "cust_matl_number_total": "2,566.08",
+      "shipping_total": "30.00",
+      "tax_total": "214.19",
+      "total_invoice_total": "2,810.27",
+      "section_1": [
+        {
+          "account_number": "804433613",
+          "invoice_number": "9766215256",
+          "inv_date": "01/09/2026",
+          "order_number": "1572378872",
+          "net_amount": "363.90",
+          "shipping": "0.00",
+          "tax": "30.03",
+          "total_invoice": "393.93"
+        },
+        {
+          "account_number": "804433613",
+          "invoice_number": "9766266226",
+          "inv_date": "01/09/2026",
+          "order_number": "1572378872",
+          "net_amount": "2,008.64",
+          "shipping": "30.00",
+          "tax": "168.19",
+          "total_invoice": "2,206.83"
+        },
+        {
+          "account_number": "804433613",
+          "invoice_number": "9767461370",
+          "inv_date": "01/12/2026",
+          "order_number": "1572378872",
+          "net_amount": "193.54",
+          "shipping": "0.00",
+          "tax": "15.97",
+          "total_invoice": "209.51"
+        },
+        {
+          "account_number": null,
+          "invoice_number": null,
+          "inv_date": null,
+          "order_number": null,
+          "net_amount": null,
+          "shipping": "8.33",
+          "inv_tax": "8.33",
+          "total_invoice": "99.96"
+        }
+      ],
+      "section_2": [
+        {
+          "po_line_number": "4",
+          "quantity": "12",
+          "item_number": "5H898",
+          "description": "Spray Paint,Safety Yello",
+          "unit_price": "8.33",
+          "total_price": "99.96"
+        },
+        {
+          "po_line_number": "5",
+          "quantity": "6",
+          "item_number": "4YR50",
+          "description": "Hot Melt Adhesive,7/16\"",
+          "unit_price": "43.99",
+          "total_price": "263.94"
+        },
+        {
+          "po_line_number": "3",
+          "quantity": "16",
+          "item_number": "53UJ45",
+          "description": "Push Broom,60 in Handle",
+          "unit_price": "24.29",
+          "total_price": "388.64"
+        },
+        {
+          "po_line_number": "6",
+          "quantity": "60",
+          "item_number": "1HUC4",
+          "description": "Absorbent Pad,Universal,",
+          "unit_price": "27.00",
+          "total_price": "1,620.00"
+        },
+        {
+          "po_line_number": "1",
+          "quantity": "10",
+          "item_number": "5U705",
+          "description": "Rust Preventative Spray",
+          "unit_price": "9.07",
+          "total_price": "90.70"
+        },
+        {
+          "po_line_number": "2",
+          "quantity": "12",
+          "item_number": "5H896",
+          "description": "Spray Paint,Safety Blue,",
+          "unit_price": "8.57",
+          "total_price": "102.84"
+        }
+      ]
+    },
+    {
+      "block_id": "463084",
+      "cust_matl_number_total": "1,438.56",
+      "shipping_total": "169.00",
+      "tax_total": "132.62",
+      "total_invoice_total": "1,740.18",
+      "section_1": [
+        {
+          "account_number": "804433613",
+          "invoice_number": "9765843447",
+          "inv_date": "01/09/2026",
+          "order_number": "1572378860",
+          "net_amount": "1,438.56",
+          "shipping": "169.00",
+          "tax": "132.62",
+          "total_invoice": "1,740.18"
+        }
+      ],
+      "section_2": [
+        {
+          "po_line_number": "1",
+          "quantity": "8",
+          "item_number": "38D182",
+          "description": "Bale Ties,Wire Ties,Galv",
+          "unit_price": "179.82",
+          "total_price": "1,438.56"
+        }
+      ]
+    },
+    {
+      "block_id": "463087",
+      "cust_matl_number_total": "776.64",
+      "shipping_total": "0.00",
+      "tax_total": "64.07",
+      "total_invoice_total": "840.71",
+      "section_1": [
+        {
+          "account_number": "804433613",
+          "invoice_number": "9766266218",
+          "inv_date": "01/09/2026",
+          "order_number": "1572405480",
+          "net_amount": "160.36",
+          "shipping": "0.00",
+          "tax": "13.23",
+          "total_invoice": "173.59"
+        },
+        {
+          "account_number": "804433613",
+          "invoice_number": "9766266234",
+          "inv_date": "01/09/2026",
+          "order_number": "1572405480",
+          "net_amount": "616.28",
+          "shipping": "0.00",
+          "tax": "50.84",
+          "total_invoice": "667.12"
+        }
+      ],
+      "section_2": [
+        {
+          "po_line_number": "4",
+          "quantity": "2",
+          "item_number": "2ZZE5",
+          "description": "Flexible Cyl Hone,Bore",
+          "cust_matl_number": "D",
+          "unit_price": "80.18",
+          "total_price": "160.36"
+        },
+        {
+          "po_line_number": "1",
+          "quantity": "2",
+          "item_number": "2ZZF4",
+          "description": "Flexible Cyl Hone,BoreDi",
+          "unit_price": "83.41",
+          "total_price": "166.82"
+        },
+        {
+          "po_line_number": "3",
+          "quantity": "2",
+          "item_number": "467H68",
+          "description": "Cylinder Hone,Coarse",
+          "cust_matl_number": "Gra",
+          "unit_price": "132.76",
+          "total_price": "265.52"
+        },
+        {
+          "po_line_number": "5",
+          "quantity": "2",
+          "item_number": "2ZYX5",
+          "description": "Flexible Cyl Hone,Bore",
+          "cust_matl_number": "D",
+          "unit_price": "32.11",
+          "total_price": "64.22"
+        },
+        {
+          "po_line_number": "6",
+          "quantity": "2",
+          "item_number": "2ZZC3",
+          "description": "Flexible Cyl Hone,BoreDi",
+          "unit_price": "59.86",
+          "total_price": "119.72"
+        }
+      ]
+    },
+    {
+      "block_id": "463089",
+      "cust_matl_number_total": "65.00",
+      "shipping_total": "0.00",
+      "tax_total": "5.36",
+      "total_invoice_total": "70.36",
+      "section_1": [
+        {
+          "account_number": "804433613",
+          "invoice_number": "9766106117",
+          "inv_date": "01/09/2026",
+          "order_number": "1572410021",
+          "net_amount": "65.00",
+          "shipping": "0.00",
+          "tax": "5.36",
+          "total_invoice": "70.36"
+        }
+      ],
+      "section_2": [
+        {
+          "po_line_number": "1",
+          "quantity": "2",
+          "item_number": "55HD92",
+          "description": "Vacuum Bag,8 1/2 in H,Cl",
+          "unit_price": "32.50",
+          "total_price": "65.00"
+        }
+      ]
+    },
+    {
+      "block_id": "463112",
+      "cust_matl_number_total": "1,396.04",
+      "shipping_total": "55.00",
+      "tax_total": "119.73",
+      "total_invoice_total": "1,570.77",
+      "section_1": [
+        {
+          "account_number": "804433613",
+          "invoice_number": "9767702641",
+          "inv_date": "01/12/2026",
+          "order_number": "1572568059",
+          "net_amount": "1,396.04",
+          "shipping": "55.00",
+          "tax": "119.73",
+          "total_invoice": "1,570.77"
+        }
+      ],
+      "section_2": [
+        {
+          "po_line_number": "1",
+          "quantity": "8",
+          "item_number": "4NE96",
+          "description": "BERNZOMATIC TS4000T",
+          "cust_matl_number": "Hand 1787",
+          "unit_price": "49.67",
+          "total_price": "397.36"
+        },
+        {
+          "po_line_number": "2",
+          "quantity": "96",
+          "item_number": "5UX34",
+          "description": "BERNZOMATIC 14.1oz",
+          "cust_matl_number": "Propa",
+          "unit_price": "7.85",
+          "total_price": "753.60"
+        },
+        {
+          "po_line_number": "3",
+          "quantity": "4",
+          "item_number": "1RF82",
+          "description": "Air Gun,Pistol Grip,Cast",
+          "unit_price": "49.70",
+          "total_price": "198.80"
+        },
+        {
+          "po_line_number": "4",
+          "quantity": "13",
+          "item_number": "6P758",
+          "description": "Nipple,1/4\".,2\".,Galv We",
+          "unit_price": "3.56",
+          "total_price": "46.28"
+        }
+      ]
+    },
+    {
+      "block_id": "463114",
+      "cust_matl_number_total": "329.73",
+      "shipping_total": "0.00",
+      "tax_total": "27.20",
+      "total_invoice_total": "356.93",
+      "section_1": [
+        {
+          "account_number": "804433613",
+          "invoice_number": "9767461388",
+          "inv_date": "01/12/2026",
+          "order_number": "1572543171",
+          "net_amount": "329.73",
+          "shipping": "0.00",
+          "tax": "27.20",
+          "total_invoice": "356.93"
+        }
+      ],
+      "section_2": [
+        {
+          "po_line_number": "1",
+          "quantity": "6",
+          "item_number": "4NE96",
+          "description": "BERNZOMATIC TS4000T",
+          "cust_matl_number": "Hand 1787",
+          "unit_price": "49.67",
+          "total_price": "298.02"
+        },
+        {
+          "po_line_number": "2",
+          "quantity": "3",
+          "item_number": "491G07",
+          "description": "Pressure Gauge,2\" Dial",
+          "cust_matl_number": "S",
+          "unit_price": "10.57",
+          "total_price": "31.71"
+        }
+      ]
+    },
+    {
+      "block_id": "463126",
+      "cust_matl_number_total": "221.40",
+      "shipping_total": "0.00",
+      "tax_total": "18.26",
+      "total_invoice_total": "239.66",
+      "section_1": [
+        {
+          "account_number": "804433613",
+          "invoice_number": "9767784276",
+          "inv_date": "01/12/2026",
+          "order_number": "1572592362",
+          "net_amount": "221.40",
+          "shipping": "0.00",
+          "tax": "18.26",
+          "total_invoice": "239.66"
+        }
+      ],
+      "section_2": [
+        {
+          "po_line_number": "2",
+          "quantity": "20",
+          "item_number": "5P842",
+          "description": "Tee,Malleable Iron, 1/4",
+          "unit_price": "3.46",
+          "total_price": "69.20"
+        },
+        {
+          "po_line_number": "3",
+          "quantity": "20",
+          "item_number": "6P756",
+          "description": "Nipple,1/4\".,Close,Galv",
+          "unit_price": "0.76",
+          "total_price": "15.20"
+        },
+        {
+          "po_line_number": "4",
+          "quantity": "10",
+          "item_number": "1YCK8",
+          "description": "General Purpose Relay,",
+          "cust_matl_number": "2",
+          "unit_price": "13.70",
+          "total_price": "137.00"
+        }
+      ]
+    },
+    {
+      "block_id": "463140",
+      "cust_matl_number_total": "747.00",
+      "shipping_total": "30.00",
+      "tax_total": "64.11",
+      "total_invoice_total": "841.11",
+      "section_1": [
+        {
+          "account_number": "804433613",
+          "invoice_number": "9767702658",
+          "inv_date": "01/12/2026",
+          "order_number": "1572595314",
+          "net_amount": "747.00",
+          "shipping": "0.00",
+          "tax": "61.63",
+          "total_invoice": "808.63"
+        },
+        {
+          "account_number": "804433613",
+          "invoice_number": "9767784284",
+          "inv_date": "01/12/2026",
+          "order_number": "1572595314",
+          "net_amount": "492.00",
+          "shipping": "30.00",
+          "tax": "43.07",
+          "total_invoice": "565.07"
+        },
+        {
+          "account_number": "804433613",
+          "invoice_number": "9771023661",
+          "inv_date": "01/14/2026",
+          "order_number": "1572680861",
+          "net_amount": "492.00-",
+          "shipping": "0.00",
+          "tax": "40.59-",
+          "total_invoice": "532.59-"
+        }
+      ],
+      "section_2": [
+        {
+          "po_line_number": "2",
+          "quantity": "60",
+          "item_number": "2VLY3",
+          "description": "DisposableGloves,Blue,M,",
+          "unit_price": "12.45",
+          "total_price": "747.00"
+        },
+        {
+          "po_line_number": "1",
+          "quantity": "100",
+          "item_number": "493U34",
+          "description": "Shipping Box,26x26x12",
+          "cust_matl_number": "in",
+          "unit_price": "4.92",
+          "total_price": "492.00"
+        },
+        {
+          "po_line_number": "1",
+          "quantity": "100",
+          "item_number": "493U34",
+          "description": "Shipping Box,26x26x12",
+          "cust_matl_number": "in",
+          "unit_price": "4.92",
+          "total_price": "492.00-"
+        }
+      ]
+    },
+    {
+      "block_id": "463173",
+      "cust_matl_number_total": "697.80",
+      "shipping_total": "0.00",
+      "tax_total": "57.57",
+      "total_invoice_total": "755.37",
+      "section_1": [
+        {
+          "account_number": "804433613",
+          "invoice_number": "9768867427",
+          "inv_date": "01/13/2026",
+          "order_number": "1572702149",
+          "net_amount": "697.80",
+          "shipping": "0.00",
+          "tax": "57.57",
+          "total_invoice": "755.37"
+        }
+      ],
+      "section_2": [
+        {
+          "po_line_number": "1",
+          "quantity": "6",
+          "item_number": "4A416",
+          "description": "Barricade Tape, Yellow,",
+          "unit_price": "7.63",
+          "total_price": "45.78"
+        },
+        {
+          "po_line_number": "2",
+          "quantity": "6",
+          "item_number": "6HH09",
+          "description": "Tool Balancer,6 ft L,Gal",
+          "cust_matl_number": "90003631",
+          "unit_price": "54.07",
+          "total_price": "324.42"
+        },
+        {
+          "po_line_number": "3",
+          "quantity": "5",
+          "item_number": "2D746",
+          "description": "Abrasive Utility Roll, 2",
+          "cust_matl_number": "90019181",
+          "unit_price": "48.30",
+          "total_price": "241.50"
+        },
+        {
+          "po_line_number": "4",
+          "quantity": "10",
+          "item_number": "5H903",
+          "description": "Rust Preventative Spray",
+          "unit_price": "8.61",
+          "total_price": "86.10"
+        }
+      ]
+    },
+    {
+      "block_id": "463175",
+      "cust_matl_number_total": "1,255.40",
+      "shipping_total": "0.00",
+      "tax_total": "103.58",
+      "total_invoice_total": "1,358.98",
+      "section_1": [
+        {
+          "account_number": "804433613",
+          "invoice_number": "9768867435",
+          "inv_date": "01/13/2026",
+          "order_number": "1572702153",
+          "net_amount": "213.00",
+          "shipping": "0.00",
+          "tax": "17.57",
+          "total_invoice": "230.57"
+        },
+        {
+          "account_number": "804433613",
+          "invoice_number": "9768867443",
+          "inv_date": "01/13/2026",
+          "order_number": "1572702153",
+          "net_amount": "1,042.40",
+          "shipping": "0.00",
+          "tax": "86.01",
+          "total_invoice": "1,128.41"
+        }
+      ],
+      "section_2": [
+        {
+          "po_line_number": "2",
+          "quantity": "20",
+          "item_number": "1XPZ8",
+          "description": "OneHoleLugCmprsnConn,Lon",
+          "unit_price": "10.65",
+          "total_price": "213.00"
+        },
+        {
+          "po_line_number": "1",
+          "quantity": "20",
+          "item_number": "1XPZ5",
+          "description": "OneHoleLugCmprsnConn,Lon",
+          "unit_price": "10.07",
+          "total_price": "201.40"
+        },
+        {
+          "po_line_number": "3",
+          "quantity": "20",
+          "item_number": "1XRA2",
+          "description": "OneHoleLugCmprsnConn,Lon",
+          "unit_price": "15.43",
+          "total_price": "308.60"
+        },
+        {
+          "po_line_number": "4",
+          "quantity": "20",
+          "item_number": "3LM82",
+          "description": "OneHoleLugCmprsnConn,Lon",
+          "unit_price": "12.20",
+          "total_price": "244.00"
+        },
+        {
+          "po_line_number": "5",
+          "quantity": "20",
+          "item_number": "3LM85",
+          "description": "OneHoleLugCmprsnConn,Lon",
+          "unit_price": "14.42",
+          "total_price": "288.40"
+        }
+      ]
+    },
+    {
+      "block_id": "463211",
+      "cust_matl_number_total": "456.76",
+      "shipping_total": "27.10",
+      "tax_total": "39.91",
+      "total_invoice_total": "523.77",
+      "section_1": [
+        {
+          "account_number": "804433613",
+          "invoice_number": "9769772147",
+          "inv_date": "01/13/2026",
+          "order_number": "1572764259",
+          "net_amount": "456.76",
+          "shipping": "27.10",
+          "tax": "39.91",
+          "total_invoice": "523.77"
+        }
+      ],
+      "section_2": [
+        {
+          "po_line_number": "1",
+          "quantity": "50",
+          "item_number": "24C318",
+          "description": "OneHoleLugCmprsnConn,Lon",
+          "unit_price": "2.31",
+          "total_price": "115.50"
+        },
+        {
+          "po_line_number": "2",
+          "quantity": "1",
+          "item_number": "4AAZ9",
+          "description": "Utility Cart,500 lb. Loa",
+          "unit_price": "221.15",
+          "total_price": "221.15"
+        },
+        {
+          "po_line_number": "4",
+          "quantity": "1",
+          "item_number": "31CN02",
+          "description": "Box Beam Level,Aluminum,",
+          "unit_price": "97.10",
+          "total_price": "97.10"
+        },
+        {
+          "po_line_number": "5",
+          "quantity": "3",
+          "item_number": "3LFP9",
+          "description": "TriggrSprayBottle,24oz,1",
+          "unit_price": "7.67",
+          "total_price": "23.01"
+        }
+      ]
+    },
+    {
+      "block_id": "463216",
+      "cust_matl_number_total": "1,685.30",
+      "shipping_total": "0.00",
+      "tax_total": "139.04",
+      "total_invoice_total": "1,824.34",
+      "section_1": [
+        {
+          "account_number": "804433613",
+          "invoice_number": "9770288745",
+          "inv_date": "01/14/2026",
+          "order_number": "1572776003",
+          "net_amount": "1,685.30",
+          "shipping": "0.00",
+          "tax": "139.04",
+          "total_invoice": "1,824.34"
+        }
+      ],
+      "section_2": [
+        {
+          "po_line_number": "1",
+          "quantity": "10",
+          "item_number": "6YLP9",
+          "description": "Ceiling Tile,24 in L,24",
+          "unit_price": "168.53",
+          "total_price": "1,685.30"
+        }
+      ]
+    },
+    {
+      "block_id": "463239",
+      "cust_matl_number_total": "54.83",
+      "shipping_total": "0.00",
+      "tax_total": "4.53",
+      "total_invoice_total": "59.36",
+      "section_1": [
+        {
+          "account_number": "804433613",
+          "invoice_number": "9770886472",
+          "inv_date": "01/14/2026",
+          "order_number": "1572873598",
+          "net_amount": "54.83",
+          "shipping": "0.00",
+          "tax": "4.53",
+          "total_invoice": "59.36"
+        }
+      ],
+      "section_2": [
+        {
+          "po_line_number": "2",
+          "quantity": "1",
+          "item_number": "44D340",
+          "description": "Transmission Jaw",
+          "unit_price": "54.83",
+          "total_price": "54.83"
+        }
+      ]
+    },
+    {
+      "block_id": "463241",
+      "cust_matl_number_total": "236.70",
+      "shipping_total": "0.00",
+      "tax_total": "19.52",
+      "total_invoice_total": "256.22",
+      "section_1": [
+        {
+          "account_number": "804433613",
+          "invoice_number": "9770886464",
+          "inv_date": "01/14/2026",
+          "order_number": "1572519892",
+          "net_amount": "236.70",
+          "shipping": "0.00",
+          "tax": "19.52",
+          "total_invoice": "256.22"
+        }
+      ],
+      "section_2": [
+        {
+          "po_line_number": "1",
+          "quantity": "2",
+          "item_number": "45J214",
+          "description": "Hand Ratchet, 19 1/2 in,",
+          "unit_price": "118.35",
+          "total_price": "236.70"
+        }
+      ]
+    },
+    {
+      "block_id": "463250",
+      "cust_matl_number_total": "182.25",
+      "shipping_total": "0.00",
+      "tax_total": "15.04",
+      "total_invoice_total": "197.29",
+      "section_1": [
+        {
+          "account_number": "804433613",
+          "invoice_number": "9771467785",
+          "inv_date": "01/14/2026",
+          "order_number": "1572902430",
+          "net_amount": "182.25",
+          "shipping": "0.00",
+          "tax": "15.04",
+          "total_invoice": "197.29"
+        }
+      ],
+      "section_2": [
+        {
+          "po_line_number": "1",
+          "quantity": "3",
+          "item_number": "1RPF1",
+          "description": "Cap, Copper, Press-fit",
+          "cust_matl_number": "3",
+          "unit_price": "13.83",
+          "total_price": "41.49"
+        },
+        {
+          "po_line_number": "2",
+          "quantity": "3",
+          "item_number": "1RPF2",
+          "description": "Cap, Copper, Press-fit",
+          "cust_matl_number": "1",
+          "unit_price": "21.75",
+          "total_price": "65.25"
+        },
+        {
+          "po_line_number": "4",
+          "quantity": "1",
+          "item_number": "435X97",
+          "description": "Plate Casters,Rigid,Swiv",
+          "unit_price": "75.51",
+          "total_price": "75.51"
+        }
+      ]
+    },
+    {
+      "block_id": "463255",
+      "cust_matl_number_total": "286.32",
+      "shipping_total": "0.00",
+      "tax_total": "23.63",
+      "total_invoice_total": "309.95",
+      "section_1": [
+        {
+          "account_number": "804433613",
+          "invoice_number": "9770886480",
+          "inv_date": "01/14/2026",
+          "order_number": "1572902387",
+          "net_amount": "119.30",
+          "shipping": "0.00",
+          "tax": "9.85",
+          "total_invoice": "129.15"
+        },
+        {
+          "account_number": "804433613",
+          "invoice_number": "9771639623",
+          "inv_date": "01/15/2026",
+          "order_number": "1572902387",
+          "net_amount": "131.23",
+          "shipping": "0.00",
+          "tax": "10.82",
+          "total_invoice": "142.05"
+        },
+        {
+          "account_number": "804433613",
+          "invoice_number": "9771639631",
+          "inv_date": "01/15/2026",
+          "order_number": "1572902387",
+          "net_amount": "35.79",
+          "shipping": "0.00",
+          "tax": "2.96",
+          "total_invoice": "38.75"
+        }
+      ],
+      "section_2": [
+        {
+          "po_line_number": "1",
+          "quantity": "10",
+          "item_number": "39R569",
+          "description": "Straight,Copper,FTG11/2i",
+          "unit_price": "11.93",
+          "total_price": "119.30"
+        },
+        {
+          "po_line_number": "1",
+          "quantity": "11",
+          "item_number": "39R569",
+          "description": "Straight,Copper,FTG11/2in",
+          "unit_price": "11.93",
+          "total_price": "131.23"
+        },
+        {
+          "po_line_number": "1",
+          "quantity": "3",
+          "item_number": "39R569",
+          "description": "Straight,Copper,FTG11/2in",
+          "unit_price": "11.93",
+          "total_price": "35.79"
+        }
+      ]
+    },
+    {
+      "block_id": "463301",
+      "cust_matl_number_total": "1,511.62",
+      "which_are_total": "0.00",
+      "tax_total": "124.71",
+      "total_invoice_total": "1,636.33",
+      "section_1": [
+        {
+          "account_number": "804433613",
+          "invoice_number": "9773055711",
+          "inv_date": "01/15/2026",
+          "order_number": "1572986684",
+          "net_amount": "1,457.98",
+          "shipping": "0.00",
+          "tax": "120.29",
+          "total_invoice": "1,578.27"
+        },
+        {
+          "account_number": "804433613",
+          "invoice_number": "9773055729",
+          "inv_date": "01/15/2026",
+          "order_number": "1572986684",
+          "net_amount": "53.64",
+          "shipping": "0.00",
+          "tax": "4.42",
+          "total_invoice": "58.06"
+        }
+      ],
+      "section_2": [
+        {
+          "po_line_number": "1",
+          "quantity": "6",
+          "item_number": "4NE96",
+          "description": "BERNZOMATIC TS4000T",
+          "cust_matl_number": "Hand 1787",
+          "unit_price": "49.67",
+          "total_price": "298.02"
+        },
+        {
+          "po_line_number": "2",
+          "quantity": "12",
+          "item_number": "3EA98",
+          "description": "Extension Cord,25ft,16Ga",
+          "unit_price": "19.28",
+          "total_price": "231.36"
+        },
+        {
+          "po_line_number": "4",
+          "quantity": "8",
+          "item_number": "26W990",
+          "description": "Duct Tape, Gray, 60 yd",
+          "cust_matl_number": "L",
+          "unit_price": "7.00",
+          "total_price": "56.00"
+        },
+        {
+          "po_line_number": "6",
+          "quantity": "10",
+          "item_number": "4LRF8",
+          "description": "Lubricant,11oz,Aerosol,1",
+          "unit_price": "6.26",
+          "total_price": "62.60"
+        },
+        {
+          "po_line_number": "7",
+          "quantity": "30",
+          "item_number": "1HUC4",
+          "description": "Absorbent Pad,Universal,",
+          "unit_price": "27.00",
+          "total_price": "810.00"
+        },
+        {
+          "po_line_number": "5",
+          "quantity": "3",
+          "item_number": "6F041",
+          "description": "250VAC,Crmc,Cyl,3A,0.25i",
+          "unit_price": "17.88",
+          "total_price": "53.64"
+        }
+      ],
+      "section_3": [],
+      "section_4": [],
+      "section_5": []
+    }
+  ]
+}

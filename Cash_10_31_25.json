@@ -1,0 +1,873 @@
+{
+  "document_title": "Igloo Products Corp - Cash Receipt Package",
+  "document_date": "10/31/2025",
+  "issued_date": "11/1/2025",
+
+  "bank_account_statement": {
+    "bank": "Nordea Bank ABP, New York Branch",
+    "account_name": "IGLOO PRODUCTS CORP. - LOCKBOX",
+    "account_no": "4172533004",
+    "SWIFT": "NDEAUS3N",
+    "country": "United States",
+    "currency": "USD",
+    "statement_period": {
+      "from": "10/31/2025",
+      "to": "10/31/2025"
+    },
+    "summary": {
+      "opening_balance": 0.00,
+      "closing_balance": 199773.07,
+      "total_debits": -805385.73,
+      "debit_count": 1,
+      "total_credits": 1005158.80,
+      "credit_count": 29,
+      "net_total": 199773.07,
+      "total_transaction_count": 30
+    },
+    "transactions": [
+      {
+        "posting_date": "10/31/2025",
+        "value_date": "10/31/2025",
+        "narrative": "ACH Receive #AAG379",
+        "type": "credit",
+        "amount": 263506.90,
+        "details": {
+          "trace": "091000013888088",
+          "originator": "Target AP",
+          "reference": "EDI PYMNTS/2000803262",
+          "TRN": "TRN*1*2000803262"
+        }
+      },
+      {
+        "posting_date": "10/31/2025",
+        "value_date": "11/3/2025",
+        "narrative": "MELLON LOCKBOX #500577",
+        "type": "credit",
+        "amount": 149123.93,
+        "details": {
+          "payer": "MENARD, INC.",
+          "check_number": "0009332053",
+          "lockbox_no": "0018088",
+          "invoices": [
+            {"invoice": "11594565", "amount": 7569.16},
+            {"invoice": "11597761", "amount": 31168.84},
+            {"invoice": "11598237", "amount": 32306.38},
+            {"invoice": "11608778", "amount": 20030.59},
+            {"invoice": "11609072", "amount": 15123.53},
+            {"invoice": "11610089", "amount": 24273.07},
+            {"invoice": "11610839", "amount": 19229.57},
+            {"invoice": "EID00002187", "amount": 4.00},
+            {"invoice": "EID00002188", "amount": 4.00},
+            {"invoice": "EID00002189", "amount": 2.00},
+            {"invoice": "EID00002190", "amount": 2.00},
+            {"invoice": "EID00002191", "amount": 2.00},
+            {"invoice": "ZA252940", "amount": 563.21}
+          ]
+        }
+      },
+      {
+        "posting_date": "10/31/2025",
+        "value_date": "10/31/2025",
+        "narrative": "ACH Receive #AAE412",
+        "type": "credit",
+        "amount": 103226.00,
+        "details": {
+          "trace": "011301797590947",
+          "originator": "GEM GROUP INC",
+          "reference": "CORPORAT/8926"
+        }
+      },
+      {
+        "posting_date": "10/31/2025",
+        "value_date": "10/31/2025",
+        "narrative": "ACH Receive #AAD164",
+        "type": "credit",
+        "amount": 65810.30,
+        "details": {
+          "trace": "071000287414267",
+          "originator": "CANADIAN TIRE CO",
+          "reference": "EDI/EFTPMT/4172533004"
+        }
+      },
+      {
+        "posting_date": "10/31/2025",
+        "value_date": "10/31/2025",
+        "narrative": "COMERCIALIZADORA MEXICO AMERICANA",
+        "type": "credit",
+        "amount": 60636.00,
+        "details": {
+          "payment_reference": "STAM100000982414",
+          "ordering_customer": {
+            "name": "COMERCIALIZADORA MEXICO AMERICANA",
+            "address": "CALLE NEXTENGO NO 78 SANTA CRUZ ACAYUCAN AZCAPOTZALCO, CIUDAD DE MEXICO, 02770, MX",
+            "account": "00012746541"
+          },
+          "ordering_bank": "HSBCHKHHSCF",
+          "original_amount": 60636.00,
+          "currency": "USD",
+          "exchange_rate": 1.00000000,
+          "pay_value_date": "31OCT25"
+        }
+      },
+      {
+        "posting_date": "10/31/2025",
+        "value_date": "10/31/2025",
+        "narrative": "ACH Receive #AAH805",
+        "type": "credit",
+        "amount": 46579.68,
+        "details": {
+          "trace": "021000028937071",
+          "originator": "H.E.B. GROCERY",
+          "reference": "EPOSPYMNTS/113000609055282"
+        }
+      },
+      {
+        "posting_date": "10/31/2025",
+        "value_date": "10/31/2025",
+        "narrative": "1/PT. ASPIRASI HIDUP INDONESIA",
+        "type": "credit",
+        "amount": 45446.80,
+        "details": {
+          "payment_reference": "ARP5NT65070939",
+          "ordering_customer": {
+            "name": "PT. ASPIRASI HIDUP INDONESIA TBK",
+            "address": "JL. PURI KENCANA NO.1, KEMBANGAN 11160, JAKARTA, ID",
+            "account": "0063318989"
+          },
+          "ordering_bank": {
+            "account": "006290892738",
+            "SWIFT": "CENAIDJA"
+          },
+          "original_amount": 45446.80,
+          "currency": "USD",
+          "exchange_rate": 1.00000000,
+          "pay_value_date": "31OCT25"
+        }
+      },
+      {
+        "posting_date": "10/31/2025",
+        "value_date": "10/31/2025",
+        "narrative": "DISTRICOMEX SA DE CV",
+        "type": "credit",
+        "amount": 36448.93,
+        "details": {
+          "beneficiary_customer": {
+            "name": "IGLOO PRODUCTS CORP.",
+            "address": "777 IGLOO RD. KATY, TX 77494 USA",
+            "account": "4172533004"
+          },
+          "beneficiary_bank": {
+            "SWIFT": "NDEAUS3NXXX",
+            "name": "NORDEA BANK ABP NEW YORK BRANCH"
+          },
+          "ordering_customer": {
+            "name": "DISTRICOMEX SA DE CV",
+            "address": "AV INSURGENTES SUR 1517 MODULO 2, SAN JOSE INSURGENTES BENITO JUAREZ, CIUDAD DE MEXICO, MEXICO 03900, MX",
+            "account": "496561072"
+          },
+          "ordering_bank": {
+            "SWIFT": "CHASUS33XXX",
+            "name": "JPMORGAN CHASE BANK, NA"
+          },
+          "original_amount": 36448.93,
+          "currency": "USD",
+          "settle_value_date": "2025-10-31",
+          "pay_value_date": "2025-10-31",
+          "payment_no": "6866200304JO",
+          "IMAD": "20251031MMQFMP2N060514",
+          "OMAD": "20251031B1Q8081C00033110311310FT03"
+        }
+      },
+      {
+        "posting_date": "10/31/2025",
+        "value_date": "10/31/2025",
+        "narrative": "ACH Receive #AAI197",
+        "type": "credit",
+        "amount": 35841.31,
+        "details": {
+          "trace": "091408592289806",
+          "originator": "HIRSCH GIFT INC",
+          "reference": "PAYMENT/413004"
+        }
+      },
+      {
+        "posting_date": "10/31/2025",
+        "value_date": "10/31/2025",
+        "narrative": "FARMACIA ARROCHA S A",
+        "type": "credit",
+        "amount": 23982.96,
+        "details": {
+          "payment_reference": "6880095304FS",
+          "memo": "CANCELA FACTURA 2627279",
+          "ordering_customer": {
+            "name": "FARMACIA ARROCHA S A",
+            "address": "64B OESTE BETHANIA, PANAMA, PANAMA",
+            "account": "0100026294"
+          },
+          "original_amount": 23982.96,
+          "currency": "USD",
+          "exchange_rate": 1.00000000,
+          "pay_value_date": "31OCT25"
+        }
+      },
+      {
+        "posting_date": "10/31/2025",
+        "value_date": "11/3/2025",
+        "narrative": "MELLON LOCKBOX #500578",
+        "type": "credit",
+        "amount": 23784.40,
+        "details": {
+          "payer": "Kroger",
+          "check_number": "0504317461",
+          "lockbox_no": "0018088",
+          "invoices": [
+            {"invoice": "23784.40_combined", "amount": 23784.40}
+          ]
+        }
+      },
+      {
+        "posting_date": "10/31/2025",
+        "value_date": "10/31/2025",
+        "narrative": "HOMECENTERS PERUANOS SA",
+        "type": "credit",
+        "amount": 21886.38,
+        "details": {
+          "payment_reference": "3123714",
+          "ordering_customer": {
+            "name": "HOMECENTERS PERUANOS SA",
+            "address": "AVENIDA AVIACION NUMERO 2405, PE LIMA LIMA 41",
+            "account": "0058320101"
+          },
+          "ordering_bank": "CITIBANK DEL PERU S.A., AVENIDA CANAVAL Y MOREYRA 480",
+          "original_amount": 21886.38,
+          "currency": "USD",
+          "exchange_rate": 1.00000000,
+          "pay_value_date": "31OCT25"
+        }
+      },
+      {
+        "posting_date": "10/31/2025",
+        "value_date": "10/31/2025",
+        "narrative": "HOLDSPORT GROUP (PTY) LTD",
+        "type": "credit",
+        "amount": 20036.86,
+        "details": {
+          "memo": "PAYMENT FOR IMPORTS PO 18 9162",
+          "beneficiary_customer": {
+            "name": "IGLOO PRODUCTS CORP.",
+            "address": "777 IGLOO RD. KATY, TX 77494 USA",
+            "account": "4172533004"
+          },
+          "beneficiary_bank": "NORDEA BANK ABP NEW YORK BRANCH",
+          "ordering_customer": {
+            "name": "HOLDSPORT GROUP (PTY) LTD",
+            "address": "THE MILL HOUSE, CAPE TOWN, ZA",
+            "account": "0000000270949887"
+          },
+          "ordering_bank": {
+            "SWIFT": "SBZAZAJJXXX",
+            "name": "STANDARD BANK OF SOUTH AFRICA LIMITED, JOHANNESBURG 2001, ZA"
+          },
+          "original_amount": 20061.86,
+          "settle_value_date": "2025-10-31",
+          "pay_value_date": "2025-10-31",
+          "payment_no": "2025103100103817",
+          "IMAD": "20251031B1Q9282C001906",
+          "OMAD": "20251031B1Q8081C00001910310137FT03"
+        }
+      },
+      {
+        "posting_date": "10/31/2025",
+        "value_date": "10/31/2025",
+        "narrative": "ACH Receive #AAG521",
+        "type": "credit",
+        "amount": 19733.69,
+        "details": {
+          "trace": "091000015945226",
+          "originator": "shopify",
+          "reference": "TRANSFER/ST-X8F8R7W1G2I1"
+        }
+      },
+      {
+        "posting_date": "10/31/2025",
+        "value_date": "10/31/2025",
+        "narrative": "ACH Receive #AAG143",
+        "type": "credit",
+        "amount": 15890.50,
+        "details": {
+          "trace": "111000020740009",
+          "originator": "FLEET FARM GROUP",
+          "reference": "OCT 30 202/1135345"
+        }
+      },
+      {
+        "posting_date": "10/31/2025",
+        "value_date": "10/31/2025",
+        "narrative": "LOGOMARK INC OPERATING ACCOUNT",
+        "type": "credit",
+        "amount": 15530.84,
+        "details": {
+          "beneficiary_customer": {
+            "name": "IGLOO PRODUCTS CORP.",
+            "address": "777 IGLOO RD. KATY, TX 77494 USA",
+            "account": "4172533004"
+          },
+          "beneficiary_bank": "NORDEA BANK ABP NEW YORK BRANCH",
+          "ordering_customer": {
+            "name": "LOGOMARK INC OPERATING ACCOUNT",
+            "address": "1201 BELL AVE, TUSTIN, CA 92780",
+            "account": "1895467858"
+          },
+          "original_amount": 15530.84,
+          "settle_value_date": "2025-10-31",
+          "pay_value_date": "2025-10-31",
+          "payment_no": "251031014472",
+          "IMAD": "20251031L1LF994C001790",
+          "OMAD": "20251031B1Q8081C00040710311521FT03"
+        }
+      },
+      {
+        "posting_date": "10/31/2025",
+        "value_date": "11/3/2025",
+        "narrative": "MELLON LOCKBOX #500574",
+        "type": "credit",
+        "amount": 13858.25,
+        "details": {
+          "payer": "PAR AIDE PRODUCTS CO.",
+          "check_number": "0000128490",
+          "lockbox_no": "0018088",
+          "invoices": [
+            {"invoice": "11646425", "amount": 13858.25}
+          ]
+        }
+      },
+      {
+        "posting_date": "10/31/2025",
+        "value_date": "11/3/2025",
+        "narrative": "MELLON LOCKBOX #500576",
+        "type": "credit",
+        "amount": 10950.92,
+        "details": {
+          "payer": "Albertsons Companies, Inc",
+          "check_number": "1110630705",
+          "lockbox_no": "0018088",
+          "invoices": [
+            {"invoice": "11636459", "amount": 2737.73},
+            {"invoice": "11636460", "amount": 2737.73},
+            {"invoice": "11636461", "amount": 5475.46}
+          ]
+        }
+      },
+      {
+        "posting_date": "10/31/2025",
+        "value_date": "10/31/2025",
+        "narrative": "ACH Receive #AAF101",
+        "type": "credit",
+        "amount": 10496.48,
+        "details": {
+          "trace": "111000018408819",
+          "originator": "MEIJER",
+          "reference": "EDI/ACH/0621184270000",
+          "TRN": "TRN*1*001284100"
+        }
+      },
+      {
+        "posting_date": "10/31/2025",
+        "value_date": "10/31/2025",
+        "narrative": "ACH Receive #AAG740",
+        "type": "credit",
+        "amount": 4151.81,
+        "details": {
+          "trace": "021000020889798",
+          "originator": "AMAZON.COM SERVI",
+          "reference": "PAYMENTS/FCS003289376642"
+        }
+      },
+      {
+        "posting_date": "10/31/2025",
+        "value_date": "10/31/2025",
+        "narrative": "ACH Receive #AAD948",
+        "type": "credit",
+        "amount": 2930.10,
+        "details": {
+          "trace": "021000027866457",
+          "originator": "SHOPIFY",
+          "reference": "TRANSFER/SHOPIFY"
+        }
+      },
+      {
+        "posting_date": "10/31/2025",
+        "value_date": "10/31/2025",
+        "narrative": "ACH Receive #AAE916",
+        "type": "credit",
+        "amount": 2736.00,
+        "details": {
+          "trace": "042000012332762",
+          "originator": "SANRIO INC",
+          "reference": "PC CLEAR/V0000099"
+        }
+      },
+      {
+        "posting_date": "10/31/2025",
+        "value_date": "10/31/2025",
+        "narrative": "ACH Receive #AAE215",
+        "type": "credit",
+        "amount": 2400.04,
+        "details": {
+          "trace": "028000083537787",
+          "originator": "REI 5988",
+          "reference": "EDI PAYMNT/002567572025"
+        }
+      },
+      {
+        "posting_date": "10/31/2025",
+        "value_date": "10/31/2025",
+        "narrative": "ACH Receive #AAE946",
+        "type": "credit",
+        "amount": 2398.01,
+        "details": {
+          "trace": "121137524228987",
+          "originator": "IFMGROUPLLC5146",
+          "reference": "CORP PAY/"
+        }
+      },
+      {
+        "posting_date": "10/31/2025",
+        "value_date": "10/31/2025",
+        "narrative": "ACH Receive #AAG703",
+        "type": "credit",
+        "amount": 2125.68,
+        "details": {
+          "trace": "091000018875865",
+          "originator": "Target AP",
+          "reference": "EDI PYMNTS/2000799931",
+          "TRN": "TRN*1*2000799931"
+        }
+      },
+      {
+        "posting_date": "10/31/2025",
+        "value_date": "11/3/2025",
+        "narrative": "MELLON LOCKBOX #500575",
+        "type": "credit",
+        "amount": 2055.57,
+        "details": {
+          "payer": "ALERT SERVICES, INC.",
+          "check_number": "0000093074",
+          "lockbox_no": "0018088",
+          "invoices": [
+            {"invoice": "11664200", "amount": 2055.57}
+          ]
+        }
+      },
+      {
+        "posting_date": "10/31/2025",
+        "value_date": "10/31/2025",
+        "narrative": "ACH Receive #AAH610",
+        "type": "credit",
+        "amount": 1640.14,
+        "details": {
+          "trace": "091000017488729",
+          "originator": "Scheels All Spor",
+          "reference": "EDI PYMNTS/00071399/12"
+        }
+      },
+      {
+        "posting_date": "10/31/2025",
+        "value_date": "10/31/2025",
+        "narrative": "ACH Receive #AAI164",
+        "type": "credit",
+        "amount": 1433.78,
+        "details": {
+          "trace": "043305135384256",
+          "originator": "MRCHNT PMNT PROC",
+          "reference": "SETTLEMENT/718200001128414"
+        }
+      },
+      {
+        "posting_date": "10/31/2025",
+        "value_date": "10/31/2025",
+        "narrative": "ACH Receive #AAQ055",
+        "type": "credit",
+        "amount": 516.54,
+        "details": {
+          "trace": "028000085725330",
+          "originator": "AFTERPAY 1217",
+          "reference": "EDI PAYMNT/BteP3RBpZXix8Zo",
+          "REF": "REF*TN*BteP3RBpZX*Afterpay 100109037 Igloo Products"
+        }
+      },
+      {
+        "posting_date": "10/31/2025",
+        "value_date": "10/31/2025",
+        "narrative": "CMS 4172533001",
+        "type": "debit",
+        "amount": -805385.73,
+        "details": {
+          "note": "Internal cash concentration sweep to account 4172533001"
+        }
+      }
+    ]
+  },
+
+  "remittance_advices": [
+    {
+      "payer": "Target Corporation",
+      "vendor_name": "IGLOO PRODUCTS CORP",
+      "vendor_number": "2684547",
+      "amount_paid": 263506.90,
+      "check_number": "2000803262",
+      "check_date": "10/30/2025",
+      "line_items": [
+        {"doc_header": "2617907", "doc_date": "5/29/2025", "gross_amount": 4870.57, "cash_discount": -97.41, "net_amount": 4773.16},
+        {"doc_header": "2622423", "doc_date": "7/2/2025", "gross_amount": 19011.44, "cash_discount": -380.23, "net_amount": 18631.21},
+        {"doc_header": "2623851", "doc_date": "7/21/2025", "gross_amount": 11378.08, "cash_discount": -227.56, "net_amount": 11150.52},
+        {"doc_header": "2623852", "doc_date": "7/21/2025", "gross_amount": 3180.00, "cash_discount": -63.60, "net_amount": 3116.40},
+        {"doc_header": "2623856", "doc_date": "7/21/2025", "gross_amount": 15644.96, "cash_discount": -312.90, "net_amount": 15332.06},
+        {"doc_header": "2623857", "doc_date": "7/21/2025", "gross_amount": 3806.40, "cash_discount": -76.13, "net_amount": 3730.27},
+        {"doc_header": "2623902", "doc_date": "7/21/2025", "gross_amount": 38308.98, "cash_discount": -766.18, "net_amount": 37542.80},
+        {"doc_header": "2624042", "doc_date": "7/22/2025", "gross_amount": 2659.60, "cash_discount": -53.19, "net_amount": 2606.41},
+        {"doc_header": "2624044", "doc_date": "7/22/2025", "gross_amount": 2708.40, "cash_discount": -54.17, "net_amount": 2654.23},
+        {"doc_header": "2624126", "doc_date": "7/23/2025", "gross_amount": 805.20, "cash_discount": -16.10, "net_amount": 789.10},
+        {"doc_header": "2624154", "doc_date": "7/23/2025", "gross_amount": 16916.40, "cash_discount": -338.33, "net_amount": 16578.07},
+        {"doc_header": "2624376", "doc_date": "7/28/2025", "gross_amount": 6812.47, "cash_discount": -136.25, "net_amount": 6676.22},
+        {"doc_header": "2624392", "doc_date": "7/28/2025", "gross_amount": 4622.42, "cash_discount": -92.45, "net_amount": 4529.97},
+        {"doc_header": "2624423", "doc_date": "7/29/2025", "gross_amount": 17720.28, "cash_discount": -354.41, "net_amount": 17365.87},
+        {"doc_header": "2624458", "doc_date": "7/29/2025", "gross_amount": 20182.64, "cash_discount": -403.65, "net_amount": 19778.99},
+        {"doc_header": "2624459", "doc_date": "7/29/2025", "gross_amount": 10844.02, "cash_discount": -216.88, "net_amount": 10627.14},
+        {"doc_header": "2624477", "doc_date": "7/29/2025", "gross_amount": 22847.83, "cash_discount": -456.96, "net_amount": 22390.87},
+        {"doc_header": "2624488", "doc_date": "7/30/2025", "gross_amount": 4162.42, "cash_discount": -83.25, "net_amount": 4079.17},
+        {"doc_header": "2624522", "doc_date": "7/30/2025", "gross_amount": 13386.04, "cash_discount": -267.72, "net_amount": 13118.32},
+        {"doc_header": "2624532", "doc_date": "7/30/2025", "gross_amount": 19310.82, "cash_discount": -386.22, "net_amount": 18924.60},
+        {"doc_header": "2624671", "doc_date": "8/1/2025", "gross_amount": 15714.58, "cash_discount": -314.29, "net_amount": 15400.29},
+        {"doc_header": "2624798", "doc_date": "8/4/2025", "gross_amount": 5574.48, "cash_discount": -111.49, "net_amount": 5462.99},
+        {"doc_header": "2624928", "doc_date": "8/5/2025", "gross_amount": 6434.08, "cash_discount": -128.68, "net_amount": 6305.40},
+        {"doc_header": "2625091", "doc_date": "8/6/2025", "gross_amount": 8810.64, "cash_discount": -176.21, "net_amount": 8634.43},
+        {"doc_header": "CB501-6370696", "item_text": "Allowance - Defective", "doc_date": "10/15/2025", "gross_amount": -8151.91, "cash_discount": 0.00, "net_amount": -8151.91},
+        {"doc_header": "CB501-6370700", "item_text": "Allowance - Defective", "doc_date": "10/15/2025", "gross_amount": -4.80, "cash_discount": 0.00, "net_amount": -4.80},
+        {"doc_header": "DMCB-797852039", "item_text": "Receipt Found", "doc_date": "4/15/2025", "gross_amount": 617.12, "check_no": "8100851", "net_amount": 617.12},
+        {"doc_header": "DMCB-800618361", "item_text": "Receipt Found", "doc_date": "5/27/2025", "gross_amount": 848.00, "check_no": "8102331", "net_amount": 848.00}
+      ],
+      "total_deductions": -8156.71
+    },
+    {
+      "payer": "GEM GROUP INC (Gemline)",
+      "supplier": "IGLOO PRODUCTS CORP",
+      "supplier_account": "128644",
+      "check_number": "10812",
+      "payment_date": "10/30/2025",
+      "payment_method": "ACH",
+      "line_items": [
+        {
+          "invoice_prepayment_no": "Q3 2025 ROYALTY",
+          "invoice_date": "10/27/2025",
+          "gross_amount": 103226.00,
+          "discount_amount": 0.00,
+          "net_amount": 103226.00,
+          "description": "Q3 2025 Royalty Payment"
+        }
+      ],
+      "total_amount": 103226.00
+    },
+    {
+      "payer": "Canadian Tire Corporation Limited",
+      "vendor": "IGLOO PRODUCTS CORP",
+      "vendor_number": "2375",
+      "total_net_payment": 65810.30,
+      "line_items": [
+        {"voucher": "26074593", "invoice": "CENT9/2/25-01", "invoice_date": "9/11/2025", "original_gross": 54247.50, "discount": -1084.95, "net_payment": 53162.55},
+        {"voucher": "26074594", "invoice": "CENT9/2/25-02", "invoice_date": "9/11/2025", "original_gross": 63614.70, "discount": -1272.29, "net_payment": 62342.41},
+        {"voucher": "26126488", "invoice": "DNT1258146", "invoice_date": "9/20/2025", "original_gross": -3053.51, "net_payment": -2043.80, "ref": "4040967"},
+        {"voucher": "26126489", "invoice": "DNT1258147", "invoice_date": "9/20/2025", "original_gross": -1526.75, "net_payment": -1526.75, "ref": "4040967"},
+        {"voucher": "26126490", "invoice": "DNT1258148", "invoice_date": "9/20/2025", "original_gross": -381.69, "net_payment": -381.69, "ref": "4040967"},
+        {"voucher": "26126491", "invoice": "DNT1258149", "invoice_date": "9/20/2025", "original_gross": -426.79, "net_payment": -426.79, "ref": "4040720"},
+        {"voucher": "26165660", "invoice": "DNT1267841", "invoice_date": "9/27/2025", "original_gross": -4486.01, "net_payment": -1928.36, "ref": "4040720"},
+        {"voucher": "26165661", "invoice": "DNT1267842", "invoice_date": "9/27/2025", "original_gross": -2243.01, "net_payment": -2243.01, "ref": "4040720"},
+        {"voucher": "26165662", "invoice": "DNT1267843", "invoice_date": "9/27/2025", "original_gross": -560.75, "net_payment": -560.75, "ref": "4040720"},
+        {"voucher": "26165663", "invoice": "DNT1267844", "invoice_date": "9/27/2025", "original_gross": -627.01, "net_payment": -627.01, "ref": "4041058"},
+        {"voucher": "26169492", "invoice": "DNT1271673", "invoice_date": "9/27/2025", "original_gross": -156.29, "net_payment": -156.29, "ref": "4040720"},
+        {"voucher": "26169493", "invoice": "DNT1271674", "invoice_date": "9/27/2025", "original_gross": -78.15, "net_payment": -78.15, "ref": "4040720"},
+        {"voucher": "26169494", "invoice": "DNT1271675", "invoice_date": "9/27/2025", "original_gross": -19.54, "net_payment": -19.54, "ref": "4040720"},
+        {"voucher": "26169495", "invoice": "DNT1271676", "invoice_date": "9/27/2025", "original_gross": -33.64, "net_payment": -33.64, "ref": "4041058"},
+        {"voucher": "26206988", "invoice": "DNT1278417", "invoice_date": "10/4/2025", "original_gross": -52.50, "net_payment": -52.50, "ref": "4040720"},
+        {"voucher": "26206990", "invoice": "DNT1278418", "invoice_date": "10/4/2025", "original_gross": -26.25, "net_payment": -26.25, "ref": "4040720"},
+        {"voucher": "26206991", "invoice": "DNT1278419", "invoice_date": "10/4/2025", "original_gross": -6.56, "net_payment": -6.56, "ref": "4040720"},
+        {"voucher": "26206992", "invoice": "DNT1278420", "invoice_date": "10/4/2025", "original_gross": -10.64, "net_payment": -10.64},
+        {"voucher": "26238888", "invoice": "DNT1281467", "invoice_date": "10/11/2025", "original_gross": -7623.62, "net_payment": -7623.62, "ref": "4041138"},
+        {"voucher": "26238889", "invoice": "DNT1281468", "invoice_date": "10/11/2025", "original_gross": -3811.81, "net_payment": -3811.81, "ref": "4041139"},
+        {"voucher": "26238890", "invoice": "DNT1281469", "invoice_date": "10/11/2025", "original_gross": -952.95, "net_payment": -952.95, "ref": "4041139"},
+        {"voucher": "26238891", "invoice": "DNT1281470", "invoice_date": "10/11/2025", "original_gross": -1058.39, "net_payment": -1058.39, "ref": "4041137"},
+        {"voucher": "26272218", "invoice": "DNT1288257", "invoice_date": "10/18/2025", "original_gross": -1805.36, "net_payment": -1805.36, "ref": "4041180"},
+        {"voucher": "26272219", "invoice": "DNT1288258", "invoice_date": "10/18/2025", "original_gross": -902.68, "net_payment": -902.68, "ref": "4041180"},
+        {"voucher": "26272220", "invoice": "DNT1288259", "invoice_date": "10/18/2025", "original_gross": -225.67, "net_payment": -225.67, "ref": "4041180"},
+        {"voucher": "26272221", "invoice": "DNT1288260", "invoice_date": "10/18/2025", "original_gross": -247.23, "net_payment": -247.23, "ref": "4041179"},
+        {"voucher": "26275825", "invoice": "DNT1291864", "invoice_date": "10/18/2025", "original_gross": -254.62, "net_payment": -254.62, "ref": "4041180"},
+        {"voucher": "26275826", "invoice": "DNT1291865", "invoice_date": "10/18/2025", "original_gross": -127.31, "net_payment": -127.31, "ref": "4041180"},
+        {"voucher": "26275827", "invoice": "DNT1291866", "invoice_date": "10/18/2025", "original_gross": -31.83, "net_payment": -31.83, "ref": "4041180"},
+        {"voucher": "26275828", "invoice": "DNT1291867", "invoice_date": "10/18/2025", "original_gross": -47.06, "net_payment": -47.06, "ref": "4041179"},
+        {"voucher": "26321942", "invoice": "DNT1300956", "invoice_date": "10/25/2025", "original_gross": -436.72, "net_payment": -436.72, "ref": "4041263"},
+        {"voucher": "26321943", "invoice": "DNT1300957", "invoice_date": "10/25/2025", "original_gross": -218.36, "net_payment": -218.36, "ref": "4041263"},
+        {"voucher": "26321944", "invoice": "DNT1300958", "invoice_date": "10/25/2025", "original_gross": -54.59, "net_payment": -54.59, "ref": "4041263"},
+        {"voucher": "26321945", "invoice": "DNT1300959", "invoice_date": "10/25/2025", "original_gross": -76.08, "net_payment": -76.08},
+        {"voucher": "26260381", "invoice": "PP2025PLBooth-523", "invoice_date": "10/17/2025", "original_gross": -8968.05, "net_payment": -6407.22, "ref": "4041188-p"},
+        {"voucher": "26233354", "invoice": "SL09253018054", "invoice_date": "10/10/2025", "original_gross": -9543.17, "net_payment": -9543.17, "ref": "4041135"},
+        {"voucher": "26234066", "invoice": "SL0925G4B8054", "invoice_date": "10/10/2025", "original_gross": -4431.01, "net_payment": -4431.01, "ref": "4041136"},
+        {"voucher": "26191540", "invoice": "WDD-G4B8-65139", "invoice_date": "10/2/2025", "original_gross": -1317.25, "net_payment": -1317.25, "ref": "4041157"}
+      ]
+    },
+    {
+      "document_type": "HSBC Maturity Settlement Advice",
+      "advice_date": "10/31/2025",
+      "supplier_reference_no": "36131526",
+      "supplier": "IGLOO PRODUCTS CORP",
+      "buyer": "COMERCIALIZADORA MEXICO AMERICANA",
+      "payment_reference": "STAM100000982414",
+      "payment_due_date": "10/31/2025",
+      "payment_value_date": "10/31/2025",
+      "gross_amount": 60771.00,
+      "total_fees": 110.00,
+      "net_remittance_amount": 60661.00,
+      "currency": "USD",
+      "payment_account": "******3004",
+      "invoices": [
+        {"invoice": "2624465-a", "type": "Invoice", "issuance_date": "07/29/2025", "due_date": "10/31/2025", "approved_amount": 27986.00, "credit_note_applied": 0.00, "balance": 27986.00},
+        {"invoice": "2624457", "type": "Invoice", "issuance_date": "07/29/2025", "due_date": "10/31/2025", "approved_amount": 32785.00, "credit_note_applied": 0.00, "balance": 32785.00}
+      ],
+      "fee_breakdown": {
+        "AUH_handling_fee": 110.00
+      }
+    },
+    {
+      "document_type": "ACH Remittance Advice Detail Report",
+      "bank": "Nordea Bank Abp, New York Branch",
+      "report_date": "10/31/2025",
+      "receiver": {
+        "name": "IGLOO PRODUCTS C",
+        "DFI_account_number": "4172533004",
+        "receiving_DFI_ID": "026010786",
+        "ID_number": "113000609055282",
+        "settlement_date": "October 31, 2025"
+      },
+      "originator": {
+        "name": "H.E.B. GROCERY",
+        "company_ID": "3007924756",
+        "originating_DFI": "021000021",
+        "effective_entry_date": "October 31, 2025",
+        "transaction_description": "Demand Credit - Auto Deposit"
+      },
+      "amount": 46579.68,
+      "transaction_type": 22,
+      "SEC_code": "CTX",
+      "entry_description": "EPOSPYMNTS",
+      "ACH_trace_number": "021000028937071",
+      "batch_number": "8936938",
+      "check_number": "0003861773",
+      "payer": "H-E-B, LP",
+      "DUNS_number": "007924756",
+      "payee": "IGLOO PRODUCTS CORPORATION",
+      "remittance_items": [
+        {"seller_invoice": "RGC01606711", "monetary_amount": -103.95, "invoice_date": "10/27/2025", "type": "deduction"},
+        {"seller_invoice": "ECOM00486899", "monetary_amount": -87.14, "type": "deduction"},
+        {"seller_invoice": "2628561", "monetary_amount": 46770.77, "adjusted_amount": 47725.28, "deduction": 954.51, "invoice_date": "10/16/2025"}
+      ]
+    },
+    {
+      "document_type": "Statement of Account",
+      "from": "Igloo Products Corp., 777 Igloo Road, Katy TX 77494",
+      "to": "PT KAWAN LAMA INOVASI (Acct# 382027)",
+      "to_address": "JL. PURI KENCANA NO. 1, GEDUNG KAWAN LAMA 2ND FLOOR, KEMBANGAN SELATEN, JAKARTA BARAT, 11610, Indonesia",
+      "statement_date": "October 31, 2025",
+      "open_invoices": [
+        {"customer_no": "382027", "invoice": "9013536", "invoice_date": "10/13/2025", "purchase_order": "4400219586", "due_date": "11/12/2025", "balance": 12760.80},
+        {"customer_no": "382027", "invoice": "9013534", "invoice_date": "10/13/2025", "purchase_order": "4400219588", "due_date": "11/12/2025", "balance": 32706.00}
+      ],
+      "total": 45466.80
+    },
+    {
+      "document_type": "Payment Remittance Advice",
+      "payer": "FLEET FARM",
+      "payer_address": "2401 S Memorial Dr, Appleton, WI 54915",
+      "supplier": "IGLOO PRODUCTS CORP",
+      "supplier_number": "901671",
+      "bank_name": "NORDEA BANK ABP",
+      "branch_no": "026010786",
+      "payment_reference_number": "1135345",
+      "payment_date": "10/31/2025",
+      "payment_amount": 15890.50,
+      "remittance_detail": [
+        {"doc_type": "Standard", "invoice_number": "11636573", "invoice_date": "9/15/2025", "purchase_order": "4763431", "description": "CFDC", "invoice_amount": 14414.72, "discount_taken": 144.15, "amount_paid": 14270.57},
+        {"doc_type": "Standard", "invoice_number": "11636598", "invoice_date": "9/15/2025", "purchase_order": "4756833", "description": "CFDC", "invoice_amount": 2085.12, "discount_taken": 20.85, "amount_paid": 2064.27},
+        {"doc_type": "Mixed", "invoice_number": "DD102025", "invoice_date": "10/27/2025", "description": "DEST DEF OCT", "invoice_amount": -444.34, "discount_taken": 0.00, "amount_paid": -444.34}
+      ],
+      "totals": {
+        "total_gross": 16055.50,
+        "total_discount": 165.00,
+        "total_net": 15890.50
+      }
+    },
+    {
+      "document_type": "Accounts Payable Remittance Advice",
+      "payer": "Meijer",
+      "payer_address": "PO Box X, Grand Rapids, MI 49501",
+      "payee": "IGLOO CORPORATION",
+      "check_number": "1284100",
+      "check_date": "10/30/2025",
+      "remittance_detail": [
+        {"date": "9/15/2025", "invoice": "2627224", "PO": "0093-218145616", "voucher": "6924176", "gross_amount": 14023.09, "discount": -280.46, "type": "invoice"},
+        {"date": "10/26/2025", "invoice": "DM1965109VR", "description": "DEF", "PO": "000000000", "voucher": "77", "gross_amount": -3246.15, "discount": 0.00, "type": "deduction"}
+      ],
+      "totals": {
+        "total_gross": 10776.94,
+        "total_discount": -280.46,
+        "total_net": 10496.48
+      }
+    },
+    {
+      "document_type": "Amazon Remittance Advice",
+      "payer": "Amazon.com Services LLC",
+      "supplier": "IGLOO PRODUCTS CORP (IGLA9)",
+      "our_supplier_no": "11686017",
+      "supplier_site_name": "IGLA9",
+      "payment_number": "349642949",
+      "payment_date": "10/31/2025",
+      "currency": "USD",
+      "payment_amount": 4151.81,
+      "line_items_summary": {
+        "missed_adjustment_claim_recoveries": "Multiple TSC/SCR deductions from Jun 2024 - Jan 2025",
+        "positive_invoices": [
+          {"invoice": "11636937", "date": "16-SEP-2025", "description": "2OHA935G/SBD2/", "discount": 15.39, "amount_paid": 1010.61},
+          {"invoice": "11636938", "date": "16-SEP-2025", "description": "26QNXMRS/PHX7/", "discount": 5.13, "amount_paid": 336.87},
+          {"invoice": "11639193", "date": "16-SEP-2025", "description": "3RGEB5EC/MDW6/", "discount": 15.39, "amount_paid": 1010.61},
+          {"invoice": "11639311", "date": "16-SEP-2025", "description": "2VF42MTL/DFW6/", "discount": 5.13, "amount_paid": 336.87},
+          {"invoice": "11639312", "date": "16-SEP-2025", "description": "5AP17DVB/DCA6/", "discount": 10.26, "amount_paid": 673.74},
+          {"invoice": "11639313", "date": "16-SEP-2025", "description": "1IRGNEYX/TEB6/", "discount": 15.39, "amount_paid": 1010.61},
+          {"invoice": "11639314", "date": "16-SEP-2025", "description": "5ZZ4DCYX/SLC2/", "discount": 10.26, "amount_paid": 673.74},
+          {"invoice": "11639333", "date": "16-SEP-2025", "description": "5PI419QR/TPA3/", "discount": 5.13, "amount_paid": 336.87},
+          {"invoice": "11639335", "date": "16-SEP-2025", "description": "5ZTNW9OX/TPA2/", "discount": 5.13, "amount_paid": 336.87}
+        ]
+      }
+    },
+    {
+      "document_type": "REI Remittance Advice",
+      "payer": "RECREATIONAL EQUIPMENT, INC.",
+      "payer_address": "P.O. Box 1938, Sumner, WA 98390-0800",
+      "vendor_no": "47186",
+      "payee": "IGLOO PRODUCTS CORP., 777 IGLOO ROAD, KATY TX 77494",
+      "payment_document": "2000392904",
+      "payment_date": "10/31/2025",
+      "currency": "USD",
+      "payment_amount": 2400.04,
+      "line_items": [
+        {"date": "9/3/2025", "invoice_packing_slip_no": "11626257", "PO": "4531517369", "gross_amount": 2400.04, "discount": 0.00, "net_amount": 2400.04}
+      ],
+      "total": 2400.04
+    },
+    {
+      "document_type": "Target Remittance Advice",
+      "payer": "Target Corporation",
+      "vendor_name": "IGLOO",
+      "vendor_number": "1980796",
+      "amount_paid": 2125.68,
+      "check_number": "2000799931",
+      "check_date": "10/30/2025",
+      "note": "Multiple small invoice line items from 10/1/2025 - 10/3/2025 plus deductions CB501-6399503 (-969.14) and RETURN-SALVAGE-0 (-147.03)"
+    },
+    {
+      "document_type": "Scheels All Sports Remittance Advice",
+      "payer": "Scheels All Sports CO",
+      "payer_address": "1707 Gold Drive, Fargo, ND 58103",
+      "supplier": "IGLOO PRODUCTS CORP",
+      "supplier_address": "Dept CH 18088, Palatine, IL 60055-8088",
+      "bank_of_origin": "Wells Fargo",
+      "issue_date": "2025/10/30",
+      "advice_number": "00071399/12",
+      "vendor_number": "34223",
+      "currency": "USD",
+      "payment_amount": 1640.14,
+      "line_items": [
+        {"invoice_date": "2025/11/02", "invoice_no": "11627393", "net_amount": 463.80},
+        {"invoice_date": "2025/11/02", "invoice_no": "11626317", "net_amount": 319.80},
+        {"invoice_date": "2025/11/02", "invoice_no": "11627215", "net_amount": 221.04},
+        {"invoice_date": "2025/11/02", "invoice_no": "11627278", "net_amount": 213.58},
+        {"invoice_date": "2025/11/02", "invoice_no": "11627392", "net_amount": 204.84},
+        {"invoice_date": "2025/11/02", "invoice_no": "11626085", "net_amount": 180.60},
+        {"invoice_date": "2025/11/02", "invoice_no": "11627102", "net_amount": 36.48}
+      ],
+      "remittance_total": 1640.14
+    },
+    {
+      "document_type": "Credit Card Transaction Receipt",
+      "merchant": "Igloo Products",
+      "merchant_address": "777 Igloo Rd, Katy, TX 77494",
+      "transaction_date": "10/29/2025 10:03:48 AM",
+      "reference_number": "672999035",
+      "total": 1433.78,
+      "transaction_type": "Sale",
+      "transaction_status": "Pending Settlement",
+      "card_brand": "Visa",
+      "card_number_masked": "xxxxxxxxxxxx4511",
+      "entry_method": "Keyed",
+      "approval_code": "00548G",
+      "AVS_result": "Full Exact Match",
+      "CSC_result": "Match",
+      "customer_name": "Beth Keaton",
+      "company_name": "Branded Designe Inc",
+      "invoice": "144114"
+    },
+    {
+      "document_type": "PayTrace Batch Settlement Report",
+      "batch_number": 649,
+      "merchant": "Igloo Products",
+      "merchant_id": "000112841401",
+      "terminal_id": "11248",
+      "settled_at": "10/29/2025 10:02:34 PM",
+      "transactions": [
+        {
+          "card_brand": "Visa",
+          "order_number": "672999035",
+          "type": "Purchase",
+          "amount": 1433.78,
+          "card_number_masked": "xxxx-4511",
+          "invoice": "144114",
+          "name": "Beth Keaton"
+        }
+      ],
+      "summary": {
+        "visa_purchases": 1,
+        "visa_purchase_total": 1433.78,
+        "visa_refunds": 0,
+        "visa_refund_total": 0.00,
+        "net_visa_amount": 1433.78,
+        "net_bankcard_amount": 1433.78,
+        "total_transactions": 1,
+        "net_settlement_amount": 1433.78
+      }
+    }
+  ],
+
+  "royalty_report": {
+    "document_type": "YTD 2025 Royalty Summary",
+    "company": "Igloo",
+    "royalty_rate": "7%",
+    "quarters": [
+      {"quarter": "Q1", "total_license_sales": 1495428.00, "royalty_pct": 0.07, "royalty": 104680.00},
+      {"quarter": "Q2", "total_license_sales": 1862591.00, "royalty_pct": 0.07, "royalty": 130381.00},
+      {"quarter": "Q3", "total_license_sales": 1474659.00, "royalty_pct": 0.07, "royalty": 103226.00},
+      {"quarter": "Q4", "total_license_sales": 0.00, "royalty_pct": 0.07, "royalty": 0.00}
+    ],
+    "YTD": {
+      "total_license_sales": 4832678.00,
+      "royalty_rate": 0.07,
+      "total_royalty": 338287.00
+    },
+    "source_email": {
+      "from": "Natalie Rosado",
+      "to": ["Angela Sizemore", "Todd Ensor", "Kristi Denardo", "AR"],
+      "cc": ["Laura Gaudette", "Meaghan Palardy"],
+      "subject": "Igloo Q3 2025 Royalty Report",
+      "date": "10/27/2025",
+      "sender_title": "Sr. Financial Analyst",
+      "sender_company": "Gemline",
+      "attachment": "Igloo 2025 Sales Report.xlsx"
+    }
+  }
+}
