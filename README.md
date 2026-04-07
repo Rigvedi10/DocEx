@@ -17,7 +17,8 @@ extract.py
 Structured JSON output
     │
     ├─ app.py             (Streamlit UI — explore, sort, export)
-    ├─ new_app.py         (FastAPI REST API)
+    ├─ new_app.py         (FastAPI — PDF pipeline)
+    ├─ statistics_agent/full_general_app.py  (FastAPI — PDF + CSV + Excel + more)
     └─ orchestrator.py    (LLM iterative improvement loop)
 ```
 
@@ -33,7 +34,8 @@ The extraction engine is purely geometric — it matches words by position relat
 | `app.py` | Streamlit UI for plan-driven extraction. Upload plan + tokens, browse results, export CSV/JSON. |
 | `orchestrator.py` | CLI tool that runs iterative LLM-powered improvement: extract → measure coverage → LLM patches → repeat. |
 | `orchestrator_app.py` | Streamlit dashboard for the orchestrator. Shows round-by-round coverage metrics and LLM patch diffs. |
-| `new_app.py` | FastAPI server with a 5-phase pipeline (classify → extract → LLM blueprint → LLM repair → ground-truth compare). |
+| `new_app.py` | FastAPI server with a 5-phase PDF pipeline (classify → extract → LLM blueprint → LLM repair → ground-truth compare). See [HTTP APIs](#http-apis-fastapi). |
+| `statistics_agent/full_general_app.py` | FastAPI “universal” pipeline: same-style endpoints as `new_app.py`, but `POST /extract` also accepts CSV, Excel, and other non-PDF types. See [HTTP APIs](#http-apis-fastapi). |
 | `stat_agent.py` | Generates 3 diverse extraction plans for a new document using an LLM. |
 | `tabular.py` | Utility for table extraction by column header + x-position mapping. |
 | `template/` | 28 pre-built extraction plans (GP invoice, Grainger, bank statements, generic). |
@@ -88,27 +90,71 @@ streamlit run app.py
 # Upload plan.json + tokens.json (or a PDF directly)
 ```
 
-## Running the REST API
+## HTTP APIs (FastAPI)
+
+The repository ships **two** separate FastAPI applications. They expose the **same route paths** (`/health`, `/extract`, `/extract/named/{doc_name}`, `/extract/batch`) but differ in how `POST /extract` treats uploads and in some internal stage field names in JSON responses.
+
+Both apps enable **CORS** for all origins (`*`). Each serves interactive OpenAPI documentation at **`/docs`** (Swagger UI) and **`/redoc`** when running.
+
+### Which app to run
+
+| Application | Uvicorn module | `POST /extract` accepts |
+|-------------|----------------|-------------------------|
+| **Document Extraction Pipeline** (v2) | `new_app:app` | **PDF only** (returns `400` for other extensions) |
+| **Universal Document Extraction Pipeline** (v3) | `statistics_agent.full_general_app:app` | **PDF, CSV, Excel** (`.xlsx` / `.xls`), and other types routed through the generic pipeline (e.g. plain text) |
 
 ```bash
+# PDF-focused API (default documented in Docker comments)
 uvicorn new_app:app --reload --port 8000
+
+# Universal API (CSV / Excel uploads supported on /extract)
+uvicorn statistics_agent.full_general_app:app --reload --port 8000
 ```
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| `POST` | `/extract` | Upload PDF, run full 5-phase pipeline, return extracted JSON |
-| `POST` | `/extract/named/{name}` | Extract a known document by name (`gp`, `grainger`, `cash`, `invoice_1`…`invoice_60`) |
-| `POST` | `/extract/batch` | Batch-run pre-loaded server-side documents (no file upload) |
-| `GET` | `/health` | Health check + LLM provider status |
+### Endpoints (both apps)
 
-### Sending a PDF and getting extracted JSON
+| Method | Path | Description |
+|--------|------|-------------|
+| `GET` | `/health` | Liveness check, LLM client availability, model name, and count of `invoice_*.pdf` files found under the test dataset directory (if present). |
+| `POST` | `/extract` | Multipart upload: field name **`file`**. Runs the pipeline for the uploaded file. **`new_app`**: PDF only. **`full_general_app`**: detects type from the saved filename (PDF vs CSV vs Excel vs other) and runs the PDF staged pipeline or the non-PDF pipeline accordingly. Response includes a top-level **`extraction`** object (and per-stage diagnostics). |
+| `POST` | `/extract/named/{doc_name}` | **No file body.** Loads a fixed test PDF from the repo by alias: `cash` / `cash_10_31_25` → `Cash 10.31.25.pdf`; `gp` → `GP.xlsx.pdf`; `grainger` → `grainger.pdf`; `invoice_1` … `invoice_60` → `statistics_agent/REALISTIC_SUPPLIER_INVOICE_DATASET/invoice_N.pdf`. Unknown names → `404`. |
+| `POST` | `/extract/batch` | **No file upload.** Batch-runs the same on-disk invoice PDFs and optional “special” documents (GP, Grainger, Cash). Used for benchmarking with ground truth. |
+
+#### POST /extract/batch query parameters
+
+| Parameter | Default | Range / type | Description |
+|-----------|---------|--------------|-------------|
+| `max_invoices` | `60` | integer, 1–60 | How many numbered test invoices (`invoice_1.pdf`, …) to process, in sorted order. |
+| `include_special` | `true` | boolean | If true, also runs `GP.xlsx.pdf`, `grainger.pdf`, and `Cash 10.31.25.pdf` when those files exist at the repo root. |
+
+Batch responses aggregate **`invoice_results`**, **`special_results`**, and a **`summary`** (overall accuracy, per-field stats, token aggregates, elapsed time). Exact nested keys for per-invoice **`tokens`** and phase objects may differ slightly between `new_app` and `full_general_app`; use `/docs` on the running server for the live schema.
+
+### Example: `POST /extract` with curl
+
+**PDF (`new_app` or `full_general_app`):**
 
 ```bash
 curl -X POST http://localhost:8000/extract \
   -F "file=@invoice.pdf"
 ```
 
-The response contains the **extracted data** under the `"extraction"` key, alongside per-phase diagnostic info:
+**CSV or Excel (only `full_general_app`):**
+
+```bash
+curl -X POST http://localhost:8000/extract -F "file=@report.csv"
+curl -X POST http://localhost:8000/extract -F "file=@workbook.xlsx"
+```
+
+### Example: `POST /extract/named/{doc_name}`
+
+```bash
+curl -X POST http://localhost:8000/extract/named/gp
+curl -X POST http://localhost:8000/extract/named/invoice_1
+```
+
+### Example response shape (`POST /extract` — `new_app`)
+
+Example JSON for the **PDF** pipeline in `new_app.py`. The **extracted data** lives under `"extraction"`; other top-level keys are per-stage diagnostics.
 
 ```json
 {
@@ -137,11 +183,12 @@ The response contains the **extracted data** under the `"extraction"` key, along
 **The `extraction` field is the final structured output.** The phase fields are diagnostic — they show what each stage contributed.
 
 > **Note:** Phases 2 and 3 (LLM audit + repair) only run if `GROQ_API_KEY` or `OPENAI_API_KEY` is set. Without an LLM key, you still get the full algorithmic extraction from Phase 1 — just no LLM-powered corrections.
-```
 
-### Batch endpoint — pre-loaded documents only
+In **`full_general_app`**, non-PDF uploads skip the PDF-specific phase names above; the response still includes **`extraction`** and stage metadata appropriate to that pipeline (see `/docs` while running that app).
 
-`POST /extract/batch` does **not** accept file uploads. It runs against documents already on the server's disk and returns results for all of them in one response.
+### `POST /extract/batch` — example calls and response
+
+Query parameters are documented in the [POST /extract/batch query parameters](#post-extractbatch-query-parameters) table. This endpoint never accepts a file upload.
 
 ```bash
 # Run all 60 test invoices + GP, Grainger, Cash
@@ -151,14 +198,7 @@ curl -X POST "http://localhost:8000/extract/batch"
 curl -X POST "http://localhost:8000/extract/batch?max_invoices=10&include_special=false"
 ```
 
-Query parameters:
-
-| Parameter | Default | Description |
-|-----------|---------|-------------|
-| `max_invoices` | `60` | How many of the 60 test invoices to process (1–60) |
-| `include_special` | `true` | Also run GP, Grainger, and Cash bank statement |
-
-The response groups results into `invoice_results`, `special_results`, and a `summary`:
+The response groups results into `invoice_results`, `special_results`, and a `summary`. The example below matches **`new_app`**; `special_results` entries from **`full_general_app`** may use slightly different keys for document type and phase-four payloads.
 
 ```json
 {
@@ -274,7 +314,7 @@ docker run -p 8000:8000 \
   pdfextractor
 ```
 
-The default `CMD` runs `app.py`. Edit the `dockerfile` to switch to `new_app.py` (FastAPI) or another entry point.
+The default `CMD` runs `app.py`. Edit the `dockerfile` to switch the command to `uvicorn` with `new_app:app` or `statistics_agent.full_general_app:app` (see [HTTP APIs](#http-apis-fastapi)).
 
 ## Project Structure
 
@@ -286,7 +326,7 @@ pdfextractor/
 ├── app.py                  # Streamlit UI
 ├── orchestrator.py         # LLM iterative improvement (CLI)
 ├── orchestrator_app.py     # LLM iterative improvement (Streamlit)
-├── new_app.py              # FastAPI server
+├── new_app.py              # FastAPI server (PDF /extract)
 ├── stat_agent.py           # LLM plan generator
 ├── tabular.py              # Table extraction utility
 ├── pdftoimage.py           # PDF → PNG pages
@@ -303,7 +343,7 @@ pdfextractor/
 │   └── round_3/
 └── statistics_agent/       # Advanced pipelines + test data
     ├── combined.py
-    ├── full_general_app.py
+    ├── full_general_app.py   # FastAPI (PDF + CSV + Excel on POST /extract)
     ├── checker.py
     └── REALISTIC_SUPPLIER_INVOICE_DATASET/   # 71 test invoices + ground_truth.json
 ```
