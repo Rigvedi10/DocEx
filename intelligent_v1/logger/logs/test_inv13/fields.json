@@ -1,0 +1,14 @@
+{
+  "field_count": 8,
+  "fields": {
+    "invoice_number": "INV318528",
+    "invoice_date": "2026-01-06",
+    "subtotal": "$88393.00",
+    "tax": "$7513.41",
+    "shipping": "$21.00",
+    "total": "$95927.41",
+    "remittance": "ACH Bank Transfer | Bank: Silicon Valley Business Bank | Routing 121000358 | Account",
+    "terms": "Payment due within 30 days. Late payments may incur finance charges. All goods subject to"
+  },
+  "elapsed_s": 0.001
+}
