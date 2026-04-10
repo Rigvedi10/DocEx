@@ -10,8 +10,8 @@ Tests:
 """
 
 import pytest
-from intelligent_v1.store import profile_store
-from intelligent_v1.models import (
+from intelligent_v1.general_pipeline.store import profile_store
+from intelligent_v1.general_pipeline.models import (
     PartyProfile, FieldMapping, MappingOrigin,
 )
 

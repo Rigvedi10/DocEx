@@ -28,10 +28,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
-from .tokenizer import detect_file_type
-from .orchestrator import run_pipeline, run_up_to_stage, STAGES
-from .llm_phases import make_client
-from .human_review import (
+from ..general_pipeline.tokenizer import detect_file_type
+from ..general_pipeline.orchestrator import run_pipeline, run_up_to_stage, STAGES
+from ..general_pipeline.llm_phases import make_client
+from ..general_pipeline.human_review import (
     get_session, list_sessions, update_field, bulk_accept,
     approve_session, reject_session, get_final_extraction,
 )

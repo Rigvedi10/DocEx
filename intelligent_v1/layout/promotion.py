@@ -15,8 +15,8 @@ Merge rules:
 
 from datetime import datetime
 
-from .models import PartyProfile, FieldMapping, MappingOrigin
-from .store import profile_store
+from ..general_pipeline.models import PartyProfile, FieldMapping, MappingOrigin
+from ..general_pipeline.store import profile_store
 
 
 def promote_profile(party_id: str, approved_mappings: list[FieldMapping],

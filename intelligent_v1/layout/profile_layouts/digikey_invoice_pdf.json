@@ -1,0 +1,181 @@
+{
+  "party_id": "digikey",
+  "profile_id": "digikey_invoice_20260410_153139",
+  "version": 1,
+  "status": "draft",
+  "doc_info_type": "INVOICE",
+  "file_type": "pdf",
+  "schema_id": "standard_invoice",
+  "schema_version": 1,
+  "anchor_mappings": [
+    {
+      "source_key": "invoice_number",
+      "canonical_key": "invoice_number",
+      "confidence": 0.95,
+      "bounding_box": [
+        494,
+        274,
+        594,
+        294
+      ],
+      "transform_type": null,
+      "transform_config": {}
+    },
+    {
+      "source_key": "invoice_date",
+      "canonical_key": "invoice_date",
+      "confidence": 0.95,
+      "bounding_box": [
+        494,
+        310,
+        596,
+        330
+      ],
+      "transform_type": null,
+      "transform_config": {}
+    },
+    {
+      "source_key": "subtotal",
+      "canonical_key": "subtotal",
+      "confidence": 0.88,
+      "bounding_box": [
+        840,
+        865,
+        934,
+        885
+      ],
+      "transform_type": "regex_capture",
+      "transform_config": {
+        "pattern": "[\\d,]+\\.?\\d*",
+        "group": 0
+      }
+    },
+    {
+      "source_key": "tax",
+      "canonical_key": "tax",
+      "confidence": 0.88,
+      "bounding_box": [
+        840,
+        901,
+        923,
+        921
+      ],
+      "transform_type": "regex_capture",
+      "transform_config": {
+        "pattern": "[\\d,]+\\.?\\d*",
+        "group": 0
+      }
+    },
+    {
+      "source_key": "total",
+      "canonical_key": "total",
+      "confidence": 0.88,
+      "bounding_box": [
+        840,
+        973,
+        934,
+        993
+      ],
+      "transform_type": "regex_capture",
+      "transform_config": {
+        "pattern": "[\\d,]+\\.?\\d*",
+        "group": 0
+      }
+    },
+    {
+      "source_key": "shipping",
+      "canonical_key": "shipping",
+      "confidence": 0.88,
+      "bounding_box": [
+        840,
+        937,
+        901,
+        957
+      ],
+      "transform_type": "regex_capture",
+      "transform_config": {
+        "pattern": "[\\d,]+\\.?\\d*",
+        "group": 0
+      }
+    },
+    {
+      "source_key": "terms",
+      "canonical_key": "payment_terms",
+      "confidence": 0.88,
+      "bounding_box": [
+        223,
+        1080,
+        1039,
+        1100
+      ],
+      "transform_type": null,
+      "transform_config": {}
+    }
+  ],
+  "fallback_chains": [
+    {
+      "canonical_key": "invoice_number",
+      "source_keys": [
+        "invoice_number",
+        "invoice_date"
+      ]
+    },
+    {
+      "canonical_key": "subtotal",
+      "source_keys": [
+        "subtotal",
+        "total"
+      ]
+    }
+  ],
+  "section_anchors": [],
+  "row_filters": [],
+  "transforms": [
+    {
+      "type": "regex_capture",
+      "source_key": "subtotal",
+      "config": {
+        "pattern": "[\\d,]+\\.?\\d*",
+        "group": 0
+      }
+    },
+    {
+      "type": "regex_capture",
+      "source_key": "tax",
+      "config": {
+        "pattern": "[\\d,]+\\.?\\d*",
+        "group": 0
+      }
+    },
+    {
+      "type": "regex_capture",
+      "source_key": "total",
+      "config": {
+        "pattern": "[\\d,]+\\.?\\d*",
+        "group": 0
+      }
+    },
+    {
+      "type": "regex_capture",
+      "source_key": "shipping",
+      "config": {
+        "pattern": "[\\d,]+\\.?\\d*",
+        "group": 0
+      }
+    }
+  ],
+  "confidence_overrides": {},
+  "min_confidences": {
+    "invoice_number": 0.76,
+    "invoice_date": 0.76,
+    "subtotal": 0.7,
+    "tax": 0.7,
+    "total": 0.7,
+    "shipping": 0.7,
+    "payment_terms": 0.7
+  },
+  "mappings": [],
+  "document_fingerprints": [],
+  "created_at": "2026-04-10T15:31:39.089293",
+  "last_updated": "2026-04-10T15:31:39.089294"
+}

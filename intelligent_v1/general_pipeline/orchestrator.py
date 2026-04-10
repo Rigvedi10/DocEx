@@ -43,7 +43,7 @@ from .llm_phases import (
     Tokens, make_client, phase_blueprint, phase_audit, phase_repair_fields,
 )
 from .party_identifier import stage_party_id
-from .layout_profiler import stage_layout_profile
+from ..layout.layout_profiler import stage_layout_profile
 from .human_review import create_session as _create_review_session
 
 # ── Stage names (in execution order) ─────────────────────────────────────────
@@ -112,47 +112,219 @@ def stage_classify(data: dict) -> dict:
 
 
 def stage_fields(data: dict) -> dict:
-    """Stage 5: Extract header fields with confidence scores."""
+    """Stage 5: Extract header fields with confidence scores.
+
+    Profile-aware enhancements:
+      - If layout_profile has row_filters → apply to CSV/tabular extraction
+      - If layout_profile has section_anchors → restrict PDF extraction regions
+      - If a source_key is missing, walk fallback_chains for alternatives
+    """
+    profile = data.get("_layout_profile")
+
     if data["_ftype"] not in ("pdf", "image"):
-        data["_fields"] = data.get("_result", {}).get("fields", {})
+        raw_fields = data.get("_result", {}).get("fields", {})
+
+        # Apply row_filters to structured data if profile says so
+        if profile and profile.row_filters:
+            recs = data.get("_result", {}).get("records", [])
+            if isinstance(recs, list):
+                skip = set()
+                for rf in profile.row_filters:
+                    skip.update(rf.skip_rows)
+                if skip:
+                    data["_result"]["records"] = [
+                        r for i, r in enumerate(recs) if i not in skip
+                    ]
+
+        data["_fields"] = raw_fields
         data["_fields_schema"] = {}
         return data
+
     pages = data["_pages"]
     fields = {}
     schema = {}
+
+    # Determine extraction regions from section_anchors
+    anchors = profile.section_anchors if profile else []
+
     for page in pages:
         ty = detect_table_start_y(page)
+
+        # If section_anchors exist, restrict field extraction to anchored regions
+        if anchors:
+            from .tokenizer import page_lines as _pl
+            lines = _pl({"words": page.words, "boxes": page.boxes})
+            for anchor in anchors:
+                if not anchor.extract_after:
+                    # Extract only ABOVE the anchor text
+                    for li, line in enumerate(lines):
+                        if anchor.anchor_text.upper() in line.upper():
+                            # Approximate y from line index
+                            ys = page.unique_ys(tol=8)
+                            if li < len(ys):
+                                ty = min(ty, ys[li])
+                            break
+
         fields.update(extract_all_fields(page, ty))
         schema.update(extract_all_fields_with_confidence(page, ty))
+
+    # Walk fallback chains for missing canonical fields
+    if profile and profile.fallback_chains:
+        for chain in profile.fallback_chains:
+            if chain.canonical_key not in fields:
+                for alt_key in chain.source_keys:
+                    if alt_key in fields:
+                        fields[chain.canonical_key] = fields[alt_key]
+                        if alt_key in schema:
+                            schema[chain.canonical_key] = dict(schema[alt_key])
+                        break
+
     data["_fields"] = fields
     data["_fields_schema"] = schema
     return data
 
 
+def _apply_transform(value: str, transform) -> str:
+    """Apply a single Transform to a raw value string."""
+    import re as _re
+    from datetime import datetime as _dt
+
+    t = transform.type
+    cfg = transform.config
+
+    if t == "regex_capture":
+        m = _re.search(cfg.get("pattern", ""), str(value))
+        if m:
+            group = cfg.get("group", 0)
+            return m.group(group)
+    elif t == "date_parse":
+        try:
+            parsed = _dt.strptime(str(value), cfg.get("input_format", "%m/%d/%Y"))
+            return parsed.strftime(cfg.get("output_format", "%Y-%m-%d"))
+        except (ValueError, TypeError):
+            pass
+    elif t == "lookup_table":
+        table = cfg.get("map", {})
+        return table.get(str(value), str(value))
+    elif t == "arithmetic":
+        # Simple expression eval — only for trusted profile configs
+        expr = cfg.get("expression", "")
+        try:
+            return str(eval(expr, {"__builtins__": {}}, {"value": float(value)}))
+        except Exception:
+            pass
+    elif t == "slice":
+        s, e = cfg.get("start", 0), cfg.get("end")
+        return str(value)[s:e]
+
+    return str(value)
+
+
 def stage_layout(data: dict) -> dict:
-    """Stage 6: Extract tables/blocks."""
+    """Stage 6: Extract tables/blocks, then apply transforms + confidence tuning.
+
+    Profile-aware enhancements:
+      - Apply layout_profile.transforms to raw values
+      - Apply confidence_overrides per canonical_key
+      - Apply confidence_penalty from profile resolution
+    """
     if data["_ftype"] not in ("pdf", "image"):
         return data
+
     td = data["_tokens"]
     tmp = tempfile.mkdtemp()
     tp = Path(tmp) / "tokens.json"
     tp.write_text(json.dumps(td))
     with contextlib.redirect_stdout(io.StringIO()):
         result = run_extraction(str(tp))
+
+    profile = data.get("_layout_profile")
+    penalty = data.get("_confidence_penalty", 0.0)
+
+    # Apply transforms to extracted field values
+    if profile and profile.transforms:
+        fields = result.get("fields", {})
+        for tfm in profile.transforms:
+            if tfm.source_key in fields:
+                fields[tfm.source_key] = _apply_transform(
+                    fields[tfm.source_key], tfm)
+
+    # Apply confidence_overrides + penalty to the schema
+    schema = data.get("_fields_schema", {})
+    if profile and profile.confidence_overrides:
+        for key, override in profile.confidence_overrides.items():
+            if key in schema:
+                schema[key]["confidence"] = override
+
+    # Apply global confidence penalty (AI_FALLBACK = 0.20)
+    if penalty > 0:
+        for key in schema:
+            schema[key]["confidence"] = max(0.0, schema[key]["confidence"] - penalty)
+
+    data["_fields_schema"] = schema
     data["_result"] = result
     return data
 
 
 def stage_llm(data: dict) -> dict:
-    """Stage 7: LLM audit + repair."""
+    """Stage 7: LLM audit + repair.
+
+    Profile-aware enhancement:
+      - If resolution_strategy == AI_FALLBACK:
+        * Build zero-shot prompt from canonical_schema fields
+        * Subtract confidence_penalty from all LLM scores
+        * Add "ai_fallback" badge to ReviewJob
+      - Otherwise: use existing profile-guided audit logic
+    """
     if data["_ftype"] not in ("pdf", "image"):
         data["_tokens_used"] = Tokens().to_dict()
         return data
+
     td = data["_tokens"]
     result = data["_result"]
     tk = Tokens()
+    strategy = data.get("_resolution_strategy", "")
+    penalty = data.get("_confidence_penalty", 0.0)
+    canonical = data.get("_canonical_schema")
+
     client, model = make_client()
-    if client:
+    if not client:
+        data["_tokens_used"] = tk.to_dict()
+        return data
+
+    if strategy == "ai_fallback" and canonical:
+        # Zero-shot extraction: ask LLM to find fields listed in the schema
+        field_list = "\n".join(
+            f"- {f.field_key} ({f.type})" for f in canonical.fields
+        )
+        from .tokenizer import page_lines as _pl
+        all_lines = []
+        for p in td.get("pages", []):
+            all_lines.extend(_pl(p))
+        doc_text = "\n".join(all_lines[:60])
+
+        prompt = (
+            "Extract these fields from the document. "
+            "Return ONLY a JSON object {field_key: value}.\n\n"
+            f"Fields:\n{field_list}\n\nDocument:\n{doc_text}"
+        )
+        from .llm_phases import llm_call, parse_json
+        raw = llm_call(client, model, prompt, tk, max_tok=400)
+        parsed = parse_json(raw)
+        if parsed and isinstance(parsed, dict):
+            for k, v in parsed.items():
+                if v is not None:
+                    result.setdefault("fields", {})[k] = v
+        data["_repair"] = parsed
+        data["_ai_fallback_badge"] = True
+
+        # Apply penalty to all schema confidence scores
+        schema = data.get("_fields_schema", {})
+        if penalty > 0:
+            for key in schema:
+                schema[key]["confidence"] = max(0.0, schema[key]["confidence"] - penalty)
+    else:
+        # Standard profile-guided audit
         bp = phase_blueprint(td, client, model, tk)
         data["_blueprint"] = bp
         audit = phase_audit(bp, result, td, client, model, tk)
@@ -167,6 +339,7 @@ def stage_llm(data: dict) -> dict:
                         if v is not None:
                             result.setdefault("fields", {})[k] = v
                 data["_repair"] = fp
+
     data["_tokens_used"] = tk.to_dict()
     return data
 
@@ -187,6 +360,8 @@ def _run_stage(idx: int, data):
                               submitter=_PIPELINE_CTX.get("submitter"),
                               sender_email=_PIPELINE_CTX.get("sender_email"))
     elif idx == 3:
+        # Pass doc_info_type from context to profile resolver
+        data["_doc_info_type"] = _PIPELINE_CTX.get("doc_info_type", "")
         return stage_layout_profile(data)
     elif idx == 4:
         return stage_fields(data)
@@ -235,8 +410,9 @@ def run_pipeline(filepath: str, **ctx) -> dict:
     review session — the reviewer interacts via API endpoints.
 
     Optional context kwargs:
-      submitter    — HTTP header token for party identification
-      sender_email — Forwarding email address for party identification
+      submitter      — HTTP header token for party identification
+      sender_email   — Forwarding email address for party identification
+      doc_info_type  — Document information type: "INVOICE", "PO", etc.
     """
     t0 = time.time()
     data = run_up_to_stage("llm", filepath, **ctx)
@@ -251,10 +427,12 @@ def run_pipeline(filepath: str, **ctx) -> dict:
             "name": "Classification",
             "file_type": data.get("_ftype", "unknown"),
             "doc_type": data.get("_doc_type", "unknown"),
+            "doc_info_type": data.get("_doc_info_type", ctx.get("doc_info_type", "")),
             "filename": Path(filepath).name,
         },
         "phase1_party": data.get("_party", {"party_id": None}),
-        "phase1_profile": ({"profile_id": data["_profile"]["profile_id"]}
+        "phase1_profile": ({"profile_id": data["_profile"].profile_id,
+                            "strategy": data.get("_resolution_strategy", "")}
                            if data.get("_profile") else {"matched": False}),
         "phase2": {
             "name": "Algorithmic Extraction",
@@ -274,6 +452,7 @@ def run_pipeline(filepath: str, **ctx) -> dict:
         "elapsed": round(time.time() - t0, 2),
         "extraction": {k: v for k, v in result.items() if not k.startswith("_")},
         "fields_schema": data.get("_fields_schema", {}),
+        "source_filepath": str(filepath),
     }
 
     # Stage 8: Create a review session for human-in-the-loop

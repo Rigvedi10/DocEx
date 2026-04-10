@@ -1,537 +1,626 @@
 """
 app.py — Streamlit UI for the intelligent extraction pipeline.
 
-Combines all 3 screens + pipeline stage viewer in a single app:
-  - Pipeline:  Upload a document, watch each stage execute, see results
-  - Screen 1:  Mapping Review — per-field accept/reject/edit with AI reasoning
-  - Screen 2:  Review Queue  — SLA-sorted job list, badges, quick-approve
-  - Screen 3:  Profile Builder — view/edit/clone party layout profiles
+4 pages:
+  Pipeline:  Upload + doc_info_type + party_id → run stages → review session
+  Screen 1:  Mapping Review — raw doc left, confidence-colored fields right
+  Screen 2:  Review Queue — SLA-sorted jobs, badges, quick-approve
+  Screen 3:  Profile Builder — browse/filter/create/edit/duplicate/status profiles
 
-Run from the project root:
-    streamlit run intelligent_v1/app.py
+Run:  streamlit run intelligent_v1/app.py
 """
 
-import json, os, sys, tempfile, time
+import copy, io, json, os, sys, tempfile, time
 from datetime import datetime, timedelta
 from pathlib import Path
 
 import pandas as pd
 import streamlit as st
 
-# ── Fix imports: ensure parent dir is on sys.path ─────────────────────────────
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from intelligent_v1.orchestrator import (
-    run_pipeline, run_up_to_stage, stage_tokenize, STAGES,
-)
-from intelligent_v1.human_review import (
+from intelligent_v1.general_pipeline.orchestrator import run_pipeline, run_up_to_stage, STAGES
+from intelligent_v1.general_pipeline.human_review import (
     create_session, get_session, list_sessions, update_field,
     bulk_accept, approve_session, reject_session, get_final_extraction,
 )
-from intelligent_v1.store import job_store, profile_store
-from intelligent_v1.models import (
+from intelligent_v1.general_pipeline.store import job_store, profile_store
+from intelligent_v1.general_pipeline.models import (
     ReviewJob, ReviewStatus, PartyProfile, FieldMapping, MappingOrigin,
+    LayoutProfile, AnchorMapping, ProfileStatus,
 )
-from intelligent_v1.promotion import promote_profile
+from intelligent_v1.layout.promotion import promote_profile
+from intelligent_v1.schema.schema import schema_store, CanonicalSchema, CanonicalField
+from intelligent_v1.layout.profile_builder import map_to_schema, build_profile_from_review
 
-# ═══════════════════════════════════════════════════════════════════════════════
-#  Page config
-# ═══════════════════════════════════════════════════════════════════════════════
+# ── Config + theme ────────────────────────────────────────────────────────────
 
 st.set_page_config(page_title="Intelligent Extraction", layout="wide", page_icon="🔍")
 
-CONF_COLORS = {
-    "high": "#28a745",   # >= 0.85
-    "mid":  "#ffc107",   # >= 0.60
-    "low":  "#dc3545",   # < 0.60
-}
-STATUS_ICONS = {
-    "pending": "⏳", "accepted": "✅", "rejected": "❌", "edited": "✏️",
-    "pending_review": "⏳", "approved": "✅",
-}
+st.markdown("""<style>
+.block-container {padding-top: 1.5rem;}
+div[data-testid="stMetric"] {background: #f8f9fa; border-radius: 8px; padding: 12px; border-left: 4px solid #667eea;}
+.stDivider {margin: 0.5rem 0;}
+</style>""", unsafe_allow_html=True)
 
-def _conf_color(c: float) -> str:
-    if c >= 0.85: return CONF_COLORS["high"]
-    if c >= 0.60: return CONF_COLORS["mid"]
-    return CONF_COLORS["low"]
+def _cc(c):
+    """Confidence color."""
+    if c >= 0.85: return "#28a745"
+    if c >= 0.60: return "#ffc107"
+    return "#dc3545"
+
+def _conf_badge(c):
+    color = _cc(c)
+    return f"<span style='color:{color};font-weight:bold'>{c:.0%}</span>"
+
+_SICONS = {"pending": "⏳", "accepted": "✅", "rejected": "❌",
+           "edited": "✏️", "pending_review": "⏳", "approved": "✅"}
+_PICONS = {"draft": "📝", "active": "✅", "deprecated": "🗄️"}
+
+# Schemas auto-load from schema/schema_store/ on import — no seeding needed.
+
+# ── Sidebar ───────────────────────────────────────────────────────────────────
+
+st.sidebar.image("https://img.icons8.com/fluency/48/document.png", width=40)
+st.sidebar.title("Navigation")
+page = st.sidebar.radio("", [
+    "🚀 Pipeline", "📋 Screen 1: Mapping Review",
+    "📊 Screen 2: Review Queue", "🔧 Screen 3: Profile Builder",
+], label_visibility="collapsed")
+
+profiles_list = [p for p in profile_store.list() if isinstance(p, LayoutProfile)]
+st.sidebar.divider()
+st.sidebar.caption(f"Profiles: {len(profiles_list)} | "
+                   f"Sessions: {len(list_sessions())} | "
+                   f"Queue: {job_store.count_by_status(ReviewStatus.PENDING)}")
+
 
 # ═══════════════════════════════════════════════════════════════════════════════
-#  Sidebar navigation
-# ═══════════════════════════════════════════════════════════════════════════════
-
-page = st.sidebar.radio(
-    "Navigate",
-    ["🚀 Pipeline", "📋 Screen 1: Mapping Review",
-     "📊 Screen 2: Review Queue", "🔧 Screen 3: Profile Builder"],
-)
-
-# ═══════════════════════════════════════════════════════════════════════════════
-#  PAGE: Pipeline — upload + stage-by-stage extraction
+#  PIPELINE
 # ═══════════════════════════════════════════════════════════════════════════════
 
 if page == "🚀 Pipeline":
     st.title("🚀 Document Extraction Pipeline")
-    st.markdown("Upload any document to run all 8 stages and create a review session.")
+    st.caption("Upload a document, specify its type and schema, then run extraction.")
 
-    uploaded = st.file_uploader(
-        "Upload a document",
-        type=["pdf", "csv", "tsv", "xlsx", "xls", "png", "jpg", "tiff", "txt"],
-    )
+    # ── Input row: doc info type, schema, party, LLM toggle ──────────────
+    all_schemas = schema_store.list_all()
+    schema_labels = {s.schema_id: f"{s.schema_id} (v{s.version}) — {s.doc_info_type}"
+                     for s in all_schemas}
+
+    with st.container():
+        c1, c2, c3, c4 = st.columns([2, 2, 2, 1])
+        with c1:
+            doc_info_type = st.selectbox("Document Information Type",
+                                          ["INVOICE", "PO", "PACKING_LIST", "STATEMENT", "OTHER"])
+        with c2:
+            if all_schemas:
+                # Filter schemas that match the selected doc_info_type, plus "Any"
+                matching = [s for s in all_schemas
+                            if s.doc_info_type.upper() == doc_info_type or not s.doc_info_type]
+                other = [s for s in all_schemas if s not in matching]
+                ordered = matching + other
+                schema_ids = [s.schema_id for s in ordered]
+                selected_schema_id = st.selectbox(
+                    "Canonical Schema",
+                    schema_ids,
+                    format_func=lambda sid: schema_labels.get(sid, sid),
+                )
+            else:
+                selected_schema_id = None
+                st.info("No schemas in schema_store/. Create one below.")
+        with c3:
+            party_id = st.text_input("Party ID", placeholder="e.g. acme_corp")
+        with c4:
+            skip_llm = st.toggle("Skip LLM", value=True, help="Faster — skips Ollama call")
+
+    # ── Schema quick-create (if none exist) ──────────────────────────────
+    if not all_schemas:
+        with st.expander("Create a Schema"):
+            with st.form("quick_schema"):
+                qs_id = st.text_input("Schema ID", value="standard_invoice")
+                qs_dit = st.selectbox("Doc Info Type", ["INVOICE", "PO", "PACKING_LIST", "STATEMENT"])
+                qs_fields_str = st.text_area(
+                    "Fields (one per line: field_key,type,required)",
+                    value="invoice_number,string,true\ninvoice_date,date,true\ntotal,currency,true",
+                )
+                if st.form_submit_button("Create Schema"):
+                    fields = []
+                    for line in qs_fields_str.strip().split("\n"):
+                        parts = [p.strip() for p in line.split(",")]
+                        if len(parts) >= 2:
+                            fields.append(CanonicalField(
+                                field_key=parts[0], type=parts[1],
+                                required_for_delivery=parts[2].lower() == "true" if len(parts) > 2 else False,
+                            ))
+                    schema_store.save(CanonicalSchema(
+                        schema_id=qs_id, doc_info_type=qs_dit, fields=fields))
+                    st.success(f"Created schema '{qs_id}' with {len(fields)} fields")
+                    st.rerun()
+
+    uploaded = st.file_uploader("Upload document",
+        type=["pdf", "csv", "tsv", "xlsx", "xls", "png", "jpg", "tiff", "txt"])
 
     if uploaded:
-        # Save to temp file
         tmp_dir = tempfile.mkdtemp()
         tmp_path = os.path.join(tmp_dir, uploaded.name)
         with open(tmp_path, "wb") as f:
             f.write(uploaded.getvalue())
+        persist_dir = Path(__file__).parent / "review_sessions" / "uploads"
+        persist_dir.mkdir(parents=True, exist_ok=True)
+        persist_path = persist_dir / uploaded.name
+        persist_path.write_bytes(uploaded.getvalue())
 
-        with st.spinner("Running pipeline stages 1-7..."):
-            t0 = time.time()
-            try:
-                stages = run_pipeline(tmp_path)
-            except Exception as e:
-                st.error(f"Pipeline error: {e}")
-                stages = None
-            finally:
-                try: os.unlink(tmp_path)
-                except: pass
+        ctx = {"doc_info_type": doc_info_type}
+        if party_id:
+            ctx["submitter"] = party_id
+
+        # Load the selected canonical schema for field mapping
+        sel_schema = schema_store.get(selected_schema_id) if selected_schema_id else None
+
+        # ── Progress-tracked pipeline ─────────────────────────────────
+        progress = st.progress(0, text="Starting pipeline...")
+        t0 = time.time()
+        stages = None
+        try:
+            from intelligent_v1.general_pipeline.orchestrator import run_up_to_stage as _up
+            from intelligent_v1.general_pipeline.human_review import create_session as _cs
+            from intelligent_v1.general_pipeline.llm_phases import Tokens as _Tk
+
+            progress.progress(10, text="Stage 1-2: Tokenizing & classifying...")
+            data = _up("classify", tmp_path, **ctx)
+
+            progress.progress(25, text="Stage 3: Identifying party...")
+            data = _up("party_id", tmp_path, **ctx)
+
+            progress.progress(35, text="Stage 4: Resolving profile...")
+            data = _up("profile", tmp_path, **ctx)
+
+            progress.progress(50, text="Stage 5: Extracting fields...")
+            data = _up("layout", tmp_path, **ctx)
+
+            if not skip_llm:
+                progress.progress(70, text="Stage 7: LLM audit & repair...")
+                data = _up("llm", tmp_path, **ctx)
+
+            progress.progress(80, text="Building schema mapping...")
+
+            result = data.get("_result", {})
+            recs = result.get("records", [])
+            rc = len(recs) if isinstance(recs, list) else sum(len(v) for v in recs.values())
+            fields = result.get("fields", {})
+            fs = data.get("_fields_schema", {})
+
+            # ── Map extracted fields to canonical schema ──────────────
+            mapped_fields = {}
+            if sel_schema and fields:
+                from intelligent_v1.layout.profile_builder import map_to_schema
+                mapped_fields = map_to_schema(sel_schema, fields, fs)
+                progress.progress(90, text="Schema mapping complete...")
+
+            stages = {
+                "phase0": {"name": "Classification", "file_type": data.get("_ftype", "?"),
+                           "doc_type": data.get("_doc_type", "?"), "doc_info_type": doc_info_type,
+                           "filename": Path(tmp_path).name},
+                "phase1_party": data.get("_party", {"party_id": party_id or None}),
+                "phase1_profile": ({"profile_id": data["_profile"].profile_id,
+                                    "strategy": data.get("_resolution_strategy", "")}
+                                   if data.get("_profile") else {"matched": False}),
+                "phase2": {"name": "Extraction", "fields_count": len(fields),
+                           "records_count": rc},
+                "phase3_audit": data.get("_audit", {"name": "LLM", "skipped": skip_llm}),
+                "phase3_repair": {"name": "LLM Repair", "skipped": True},
+                "phase4": {"name": "Summary", "fields_count": len(fields),
+                           "records_count": rc},
+                "tokens": data.get("_tokens_used", _Tk().to_dict()),
+                "elapsed": round(time.time() - t0, 2),
+                "extraction": {k: v for k, v in result.items() if not k.startswith("_")},
+                "fields_schema": fs,
+                "source_filepath": str(persist_path),
+                "mapped_fields": mapped_fields,
+                "schema_id": selected_schema_id,
+            }
+            review = _cs(stages)
+            stages["review"] = {"session_id": review["session_id"],
+                                "status": review["status"],
+                                "field_count": len(review["fields"])}
+
+            progress.progress(100, text="Done!")
+        except Exception as e:
+            st.error(f"Pipeline error: {e}")
+            import traceback; st.code(traceback.format_exc())
+        finally:
+            try: os.unlink(tmp_path)
+            except: pass
 
         if stages:
-            elapsed = stages.get("elapsed", round(time.time() - t0, 2))
             extraction = stages.get("extraction", {})
             tokens = stages.get("tokens", {})
             review = stages.get("review", {})
-
-            # ── Top metrics ──────────────────────────────────────────
-            c1, c2, c3, c4 = st.columns(4)
             ph0 = stages.get("phase0", {})
-            with c1: st.metric("Type", f"{ph0.get('file_type','?')} / {ph0.get('doc_type','?')}")
-            with c2: st.metric("Fields", stages.get("phase4", {}).get("fields_count", 0))
-            with c3: st.metric("Records", stages.get("phase4", {}).get("records_count", 0))
-            with c4: st.metric("LLM Tokens", tokens.get("total", 0))
 
-            st.caption(f"Elapsed: {elapsed}s")
+            mapped = stages.get("mapped_fields", {})
+            schema_id_used = stages.get("schema_id", "")
 
-            # ── Stage tabs ───────────────────────────────────────────
-            tabs = st.tabs(["Stages", "Fields", "Records", "Review Session", "Raw JSON"])
+            mc1, mc2, mc3, mc4 = st.columns(4)
+            with mc1: st.metric("Type", f"{ph0.get('file_type','?')} / {ph0.get('doc_info_type','?')}")
+            with mc2: st.metric("Schema Fields Mapped", f"{len(mapped)}/{len(sel_schema.fields) if sel_schema else '?'}")
+            with mc3: st.metric("Records", stages.get("phase4", {}).get("records_count", 0))
+            with mc4: st.metric("Elapsed", f"{stages.get('elapsed', 0)}s")
 
+            tabs = st.tabs(["📋 Schema Fields", "📊 Stages", "📦 Records", "🔗 Review", "🔎 All Raw Fields"])
+
+            # ── Tab 1: Schema-mapped fields ONLY ─────────────────────
             with tabs[0]:
-                for key in ["phase0", "phase1_party", "phase1_profile", "phase2",
-                            "phase3_audit", "phase3_repair", "phase4", "review"]:
-                    data = stages.get(key)
-                    if data is None:
-                        continue
-                    name = data.get("name", key)
-                    skipped = data.get("skipped", False)
-                    icon = "⏭️" if skipped else "✅"
-                    with st.expander(f"{icon} {key}: {name}", expanded=(key == "review")):
-                        if isinstance(data, dict):
-                            st.json(data)
-
-                st.subheader("Token Usage")
-                tc1, tc2, tc3 = st.columns(3)
-                with tc1: st.metric("LLM Calls", tokens.get("calls", 0))
-                with tc2: st.metric("Prompt", tokens.get("prompt", 0))
-                with tc3: st.metric("Completion", tokens.get("completion", 0))
+                if sel_schema and mapped:
+                    st.caption(f"Schema: **{schema_id_used}** — showing only canonical fields")
+                    for cf in sel_schema.fields:
+                        ck = cf.field_key
+                        info = mapped.get(ck)
+                        if info:
+                            val = info["value"]
+                            conf = info["confidence"]
+                            src = info["raw_source"]
+                            req = "🔴 required" if cf.required_for_delivery else "⚪ optional"
+                            st.markdown(
+                                f"**{ck}** = `{val[:80]}` {_conf_badge(conf)} "
+                                f"<small style='color:gray'>← {src} | {req}</small>",
+                                unsafe_allow_html=True)
+                        else:
+                            if cf.required_for_delivery:
+                                st.markdown(f"**{ck}** = ❌ *not found* 🔴 required",
+                                            unsafe_allow_html=True)
+                            else:
+                                st.markdown(f"**{ck}** = ⚪ *not found (optional)*")
+                elif not sel_schema:
+                    st.info("No schema selected — showing all extracted fields")
+                    for k, v in extraction.get("fields", {}).items():
+                        st.markdown(f"**{k}** = `{str(v)[:80]}`")
+                else:
+                    st.warning("No fields could be mapped to the schema")
 
             with tabs[1]:
-                fields = extraction.get("fields", {})
-                if fields:
-                    df = pd.DataFrame([{"Field": k, "Value": str(v)[:120]}
-                                       for k, v in fields.items()])
-                    st.dataframe(df, use_container_width=True, hide_index=True)
-                else:
-                    st.info("No fields extracted")
-
-                schema = stages.get("fields_schema", {})
-                if schema:
-                    st.subheader("Confidence Scores")
-                    for k, v in schema.items():
-                        conf = v.get("confidence", 0)
-                        color = _conf_color(conf)
-                        st.markdown(
-                            f"**{k}**: `{v.get('raw_value','')[:60]}` "
-                            f"<span style='color:{color};font-weight:bold'>"
-                            f"{conf:.0%}</span>",
-                            unsafe_allow_html=True,
-                        )
-
+                for k in ["phase0", "phase1_party", "phase1_profile", "phase2", "phase3_audit", "phase4"]:
+                    d = stages.get(k)
+                    if d:
+                        with st.expander(k, expanded=(k == "phase0")): st.json(d)
             with tabs[2]:
                 recs = extraction.get("records", [])
-                if isinstance(recs, list) and recs:
-                    for sec in recs[:20]:
-                        if isinstance(sec, dict) and "line_items" in sec:
-                            n = len(sec["line_items"])
-                            st.markdown(f"**Section {sec.get('section','#')}** — {n} items")
-                            if sec["line_items"]:
-                                st.dataframe(pd.DataFrame(sec["line_items"]),
-                                             use_container_width=True, hide_index=True)
-                        elif isinstance(sec, dict) and "block_id" in sec:
-                            with st.expander(f"Block {sec.get('block_id','?')}"):
-                                for sk, sv in sec.items():
-                                    if isinstance(sv, list) and sv:
-                                        st.dataframe(pd.DataFrame(sv),
-                                                     use_container_width=True, hide_index=True)
-                elif isinstance(recs, dict):
-                    for sheet, rows in recs.items():
-                        st.subheader(sheet)
-                        if rows:
-                            st.dataframe(pd.DataFrame(rows),
-                                         use_container_width=True, hide_index=True)
-                else:
-                    st.info("No records")
-
+                if isinstance(recs, list):
+                    for sec in recs[:10]:
+                        if isinstance(sec, dict) and "line_items" in sec and sec["line_items"]:
+                            st.dataframe(pd.DataFrame(sec["line_items"]), use_container_width=True, hide_index=True)
             with tabs[3]:
                 sid = review.get("session_id")
                 if sid:
-                    st.success(f"Review session created: **{sid}**")
-                    st.markdown("Switch to **Screen 1: Mapping Review** in the sidebar "
-                                "to review and approve fields.")
-                    # Store session_id for Screen 1
+                    st.success(f"Session **{sid}** created — go to Screen 1 to review")
                     st.session_state["active_session"] = sid
-                else:
-                    st.info("No review session")
-
             with tabs[4]:
-                clean = {k: v for k, v in stages.items()
-                         if k not in ("extraction", "fields_schema")}
-                st.json(clean)
+                st.caption(f"All {len(extraction.get('fields', {}))} raw extracted fields (before schema mapping)")
+                for k, v in sorted(extraction.get("fields", {}).items()):
+                    fs_info = stages.get("fields_schema", {}).get(k, {})
+                    conf = fs_info.get("confidence", 0)
+                    st.markdown(f"`{k}` = `{str(v)[:70]}` {_conf_badge(conf)}", unsafe_allow_html=True)
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
-#  SCREEN 1: Mapping Review — per-field accept/reject/edit
+#  SCREEN 1: Mapping Review
 # ═══════════════════════════════════════════════════════════════════════════════
 
 elif page == "📋 Screen 1: Mapping Review":
     st.title("📋 Mapping Review")
-
-    # Session picker
     sessions = list_sessions()
     if not sessions:
-        st.info("No review sessions yet. Upload a document in the Pipeline tab first.")
+        st.info("No sessions. Upload a document in the Pipeline tab first.")
     else:
-        # Pre-select active session from pipeline
         active = st.session_state.get("active_session", "")
-        sid_options = [s["session_id"] for s in sessions]
-        default_idx = sid_options.index(active) if active in sid_options else 0
-
-        sid = st.selectbox("Select session", sid_options, index=default_idx,
+        opts = [s["session_id"] for s in sessions]
+        idx = opts.index(active) if active in opts else 0
+        sid = st.selectbox("Session", opts, index=idx,
                            format_func=lambda s: f"{s} — {next((x['filename'] for x in sessions if x['session_id']==s),'?')}")
-
         session = get_session(sid)
-        if not session:
-            st.error("Session not found")
-        else:
-            # Header
+        if session:
             doc = session.get("document", {})
             st.markdown(f"**{doc.get('filename','?')}** | "
-                        f"Type: {doc.get('file_type','?')}/{doc.get('doc_type','?')} | "
-                        f"Status: {STATUS_ICONS.get(session['status'],'?')} {session['status']}")
+                        f"`{doc.get('file_type','?')}` / `{doc.get('doc_info_type','')}` | "
+                        f"{_SICONS.get(session['status'],'?')} {session['status']}")
 
-            # Bulk actions
-            col_a, col_b, col_c = st.columns([1, 1, 2])
-            with col_a:
-                threshold = st.slider("Bulk-accept threshold", 0.5, 1.0, 0.90, 0.05)
-                if st.button("Bulk Accept", type="primary"):
-                    n = bulk_accept(sid, threshold)
-                    st.success(f"Accepted {n} fields >= {threshold:.0%}")
-                    st.rerun()
-            with col_b:
+            ba1, ba2, _ = st.columns([1, 1, 2])
+            with ba1:
+                thr = st.slider("Bulk threshold", 0.5, 1.0, 0.90, 0.05)
+                if st.button("⚡ Bulk Accept", type="primary"):
+                    n = bulk_accept(sid, thr); st.success(f"Accepted {n}"); st.rerun()
+            with ba2:
                 if session["status"] == "pending_review":
-                    if st.button("Approve Session", type="primary"):
-                        profile = approve_session(sid)
-                        st.success(f"Approved! Profile: {profile['profile_id']}")
-                        st.rerun()
-                    if st.button("Reject Session"):
-                        reject_session(sid)
-                        st.warning("Session rejected")
-                        st.rerun()
+                    if st.button("✅ Approve", type="primary"):
+                        p = approve_session(sid); st.success(f"Profile: {p['profile_id']}"); st.rerun()
+                    if st.button("❌ Reject"):
+                        reject_session(sid); st.rerun()
 
             st.divider()
+            doc_col, field_col = st.columns([1, 1])
 
-            # Field-by-field review
-            for fi, field in enumerate(session.get("fields", [])):
-                fk = field["field_key"]
-                conf = field.get("confidence", 0)
-                status = field.get("status", "pending")
-                color = _conf_color(conf)
-                icon = STATUS_ICONS.get(status, "?")
+            with doc_col:
+                st.subheader("📄 Document")
+                src = session.get("source_filepath", "")
+                if src and Path(src).exists() and src.lower().endswith(".pdf"):
+                    try:
+                        import pdfplumber
+                        pdf = pdfplumber.open(src)
+                        for pi, pg in enumerate(pdf.pages[:3]):
+                            img = pg.to_image(resolution=120)
+                            buf = io.BytesIO(); img.save(buf, format="PNG")
+                            st.image(buf.getvalue(), caption=f"Page {pi+1}", use_container_width=True)
+                        pdf.close()
+                    except Exception as e:
+                        st.warning(f"Cannot render: {e}")
+                elif src and Path(src).exists():
+                    st.code(Path(src).read_text(encoding="utf-8", errors="replace")[:3000], language=None)
+                else:
+                    st.info("No preview available")
 
-                with st.container():
-                    left, mid, right = st.columns([3, 2, 1])
-
-                    with left:
-                        st.markdown(
-                            f"### {icon} `{fk}`\n"
-                            f"**Value:** {field.get('raw_value','')[:80]}\n\n"
-                            f"**Confidence:** <span style='color:{color};font-weight:bold'>"
-                            f"{conf:.0%}</span>",
-                            unsafe_allow_html=True,
-                        )
-                        if field.get("ai_reasoning"):
-                            st.caption(f"AI: {field['ai_reasoning']}")
-                        if field.get("edited_value"):
-                            st.info(f"Edited to: {field['edited_value']}")
-
-                    with mid:
-                        if field.get("bounding_box"):
-                            bb = field["bounding_box"]
-                            st.caption(f"BBox: [{bb[0]}, {bb[1]}, {bb[2]}, {bb[3]}]")
-
-                    with right:
-                        if status == "pending":
-                            if st.button("Accept", key=f"acc_{fi}"):
-                                update_field(sid, fk, "accept")
-                                st.rerun()
-                            if st.button("Reject", key=f"rej_{fi}"):
-                                update_field(sid, fk, "reject")
-                                st.rerun()
-                            new_val = st.text_input("Edit", key=f"edit_{fi}",
-                                                     placeholder="New value...")
-                            if new_val:
-                                if st.button("Save Edit", key=f"save_{fi}"):
-                                    update_field(sid, fk, "edit", new_val)
-                                    st.rerun()
-
+            with field_col:
+                st.subheader("🏷️ Fields")
+                for fi, f in enumerate(session.get("fields", [])):
+                    fk, conf, status = f["field_key"], f.get("confidence", 0), f.get("status", "pending")
+                    st.markdown(f"**{_SICONS.get(status,'?')} `{fk}`** `{f.get('raw_value','')[:45]}` {_conf_badge(conf)}",
+                                unsafe_allow_html=True)
+                    if f.get("ai_reasoning"): st.caption(f["ai_reasoning"])
+                    if f.get("edited_value"): st.info(f"Edited → {f['edited_value']}")
+                    if status == "pending":
+                        c1, c2, c3 = st.columns([1, 1, 3])
+                        with c1:
+                            if st.button("✅", key=f"a{fi}"): update_field(sid, fk, "accept"); st.rerun()
+                        with c2:
+                            if st.button("❌", key=f"r{fi}"): update_field(sid, fk, "reject"); st.rerun()
+                        with c3:
+                            nv = st.text_input("", key=f"e{fi}", placeholder="Edit value...",
+                                               label_visibility="collapsed")
+                            if nv and st.button("💾", key=f"s{fi}"): update_field(sid, fk, "edit", nv); st.rerun()
                     st.divider()
 
-            # Final extraction
             if session["status"] == "approved":
-                st.subheader("Final Extraction (with corrections)")
+                st.subheader("Final Extraction")
                 final = get_final_extraction(sid)
-                if final:
-                    st.json(final.get("fields", {}))
+                if final: st.json(final.get("fields", {}))
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
-#  SCREEN 2: Review Queue — SLA-sorted job list
+#  SCREEN 2: Review Queue
 # ═══════════════════════════════════════════════════════════════════════════════
 
 elif page == "📊 Screen 2: Review Queue":
     st.title("📊 Review Queue")
-
-    # Stats header
     now = datetime.now()
     pending = job_store.list(status=ReviewStatus.PENDING)
-    overdue = [j for j in pending if j.sla_deadline < now]
-    remaining = [(j.sla_deadline - now).total_seconds() for j in pending]
-    avg_remaining = sum(remaining) / len(remaining) if remaining else 0
 
-    c1, c2, c3 = st.columns(3)
-    with c1: st.metric("Pending", len(pending))
-    with c2: st.metric("Overdue", len(overdue), delta=f"-{len(overdue)}" if overdue else None,
-                        delta_color="inverse")
-    with c3: st.metric("Avg SLA Remaining", f"{avg_remaining / 3600:.1f}h")
-
-    st.divider()
+    mc1, mc2, mc3 = st.columns(3)
+    with mc1: st.metric("Pending", len(pending))
+    with mc2: st.metric("Overdue", sum(1 for j in pending if j.sla_deadline < now),
+                         delta=f"-{sum(1 for j in pending if j.sla_deadline < now)}" if any(j.sla_deadline < now for j in pending) else None,
+                         delta_color="inverse")
+    with mc3:
+        rem = [(j.sla_deadline - now).total_seconds() for j in pending]
+        st.metric("Avg SLA", f"{sum(rem)/len(rem)/3600:.1f}h" if rem else "—")
 
     if not pending:
-        st.info("Queue is empty. Upload documents in the Pipeline tab to create review jobs.")
-
-        # Demo: create sample jobs
-        if st.button("Create sample jobs (demo)"):
+        st.info("Queue empty.")
+        if st.button("🎲 Create demo jobs"):
             for i in range(3):
-                job = ReviewJob(
-                    job_id=f"demo-{i+1}",
-                    party_id="acme_corp" if i < 2 else None,
+                job_store.put(ReviewJob(
+                    job_id=f"demo-{i+1}", party_id="acme_corp" if i < 2 else None,
                     document_id=f"doc-{i+1}",
-                    extracted_fields={"field_1": f"value_{i}"},
-                    ai_mappings=[
-                        FieldMapping(source_key=f"f{i}", canonical_key=f"field_{i}",
-                                     confidence_threshold=0.95 - i * 0.2,
-                                     origin=MappingOrigin.AI,
-                                     ai_reasoning="Demo mapping"),
-                    ],
-                    sla_deadline=now + timedelta(hours=4 - i * 3),
-                    badges=[],
-                )
-                job_store.put(job)
+                    ai_mappings=[FieldMapping(source_key=f"f{i}", canonical_key=f"field_{i}",
+                                              confidence_threshold=0.95-i*0.2, origin=MappingOrigin.AI)],
+                    sla_deadline=now + timedelta(hours=4-i*3)))
             st.rerun()
     else:
-        # Job list
         for job in pending:
-            remaining_s = (job.sla_deadline - now).total_seconds()
-            is_overdue = remaining_s < 0
-            avg_conf = (sum(m.confidence_threshold for m in job.ai_mappings)
-                        / len(job.ai_mappings)) if job.ai_mappings else 0
-
-            # Compute badges
-            badges = list(job.badges)
-            if job.party_id is None:
-                badges.append("new_party")
-            elif profile_store.get(job.party_id):
-                p = profile_store.get(job.party_id)
-                if job.document_id not in p.document_fingerprints:
-                    badges.append("layout_changed")
-            if avg_conf < 0.60:
-                badges.append("low_confidence")
-
-            badge_str = " ".join(f"`{b}`" for b in set(badges))
-            time_str = f"**OVERDUE** ({abs(remaining_s)/3600:.1f}h ago)" if is_overdue \
-                       else f"{remaining_s/3600:.1f}h remaining"
-            conf_color = _conf_color(avg_conf)
-
+            avg = (sum(m.confidence_threshold for m in job.ai_mappings)/len(job.ai_mappings)
+                   if job.ai_mappings else 0)
+            rem_s = (job.sla_deadline - now).total_seconds()
             with st.container():
-                left, mid, right = st.columns([3, 2, 1])
-                with left:
-                    st.markdown(f"### {job.job_id}")
-                    st.markdown(f"Party: `{job.party_id or 'Unknown'}` | "
-                                f"Doc: `{job.document_id}` | {badge_str}")
-                with mid:
-                    st.markdown(f"SLA: {time_str}")
-                    st.markdown(f"Avg confidence: "
-                                f"<span style='color:{conf_color}'>{avg_conf:.0%}</span>",
-                                unsafe_allow_html=True)
-                with right:
-                    if avg_conf >= 0.85:
-                        if st.button("Quick Approve", key=f"qa_{job.job_id}"):
-                            job.status = ReviewStatus.APPROVED
-                            job_store.put(job)
-                            if job.party_id:
-                                promote_profile(job.party_id, job.ai_mappings,
-                                                job.document_id)
-                            st.success(f"Approved {job.job_id}")
-                            st.rerun()
-                    else:
-                        st.caption("Open in Screen 1")
+                l, r = st.columns([4, 1])
+                with l:
+                    time_str = f"**OVERDUE** ({abs(rem_s)/3600:.1f}h)" if rem_s < 0 else f"{rem_s/3600:.1f}h left"
+                    st.markdown(f"**{job.job_id}** | `{job.party_id or 'unknown'}` | "
+                                f"{time_str} | Conf: {_conf_badge(avg)}", unsafe_allow_html=True)
+                with r:
+                    if avg >= 0.85 and st.button("⚡ Approve", key=f"qa_{job.job_id}"):
+                        job.status = ReviewStatus.APPROVED; job_store.put(job)
+                        if job.party_id: promote_profile(job.party_id, job.ai_mappings, job.document_id)
+                        st.rerun()
                 st.divider()
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
-#  SCREEN 3: Profile Builder — CRUD for party profiles
+#  SCREEN 3: Profile Builder
 # ═══════════════════════════════════════════════════════════════════════════════
 
 elif page == "🔧 Screen 3: Profile Builder":
     st.title("🔧 Profile Builder")
 
-    profiles = profile_store.list()
+    all_lp = [p for p in profile_store.list() if isinstance(p, LayoutProfile)]
 
-    if not profiles:
-        st.info("No profiles yet. Approve a review session to create one, "
-                "or add a profile manually below.")
+    # ── Filter bar ────────────────────────────────────────────────────────────
+    st.markdown("##### 🔎 Filter Profiles")
+    fc1, fc2, fc3, fc4 = st.columns(4)
+    with fc1:
+        f_party = st.selectbox("Party ID", ["All"] + sorted(set(p.party_id for p in all_lp)))
+    with fc2:
+        f_schema = st.selectbox("Schema", ["All"] + sorted(set(p.schema_id or "—" for p in all_lp)))
+    with fc3:
+        f_dit = st.selectbox("Doc Info Type", ["All"] + sorted(set(p.doc_info_type or "—" for p in all_lp)))
+    with fc4:
+        f_ft = st.selectbox("File Type", ["All"] + sorted(set(p.file_type or "—" for p in all_lp)))
 
-    # Profile list
-    if profiles:
-        st.subheader("Party Profiles")
-        rows = []
-        for p in profiles:
-            ai = sum(1 for m in p.mappings if m.origin == MappingOrigin.AI)
-            human = sum(1 for m in p.mappings if m.origin == MappingOrigin.HUMAN)
-            rows.append({
-                "Party ID": p.party_id,
-                "Mappings": len(p.mappings),
-                "AI": ai,
-                "Human": human,
-                "Last Updated": p.last_updated.strftime("%Y-%m-%d %H:%M"),
-                "Fingerprints": len(p.document_fingerprints),
-            })
+    filtered = all_lp
+    if f_party != "All":   filtered = [p for p in filtered if p.party_id == f_party]
+    if f_schema != "All":  filtered = [p for p in filtered if (p.schema_id or "—") == f_schema]
+    if f_dit != "All":     filtered = [p for p in filtered if (p.doc_info_type or "—") == f_dit]
+    if f_ft != "All":      filtered = [p for p in filtered if (p.file_type or "—") == f_ft]
+
+    # ── Profile table ─────────────────────────────────────────────────────────
+    if filtered:
+        rows = [{
+            "Status": f"{_PICONS.get(p.status.value, '?')} {p.status.value}",
+            "Party": p.party_id, "Doc Info": p.doc_info_type or "—",
+            "File": p.file_type or "—", "Schema": p.schema_id or "—",
+            "Anchors": len(p.anchor_mappings),
+            "Version": p.version,
+            "Updated": p.last_updated.strftime("%Y-%m-%d %H:%M") if p.last_updated else "—",
+        } for p in filtered]
         st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+    else:
+        st.info("No profiles match the filters.")
 
     st.divider()
 
-    # Profile detail / editor
-    if profiles:
-        party_ids = [p.party_id for p in profiles]
-        selected = st.selectbox("Select profile to view/edit", party_ids)
-        profile = profile_store.get(selected)
+    # ── Profile detail / editor ───────────────────────────────────────────────
+    if filtered:
+        st.markdown("##### 📝 Profile Detail")
+        pids = [f"{p.profile_id} ({p.party_id})" for p in filtered]
+        sel_idx = st.selectbox("Select profile", range(len(pids)), format_func=lambda i: pids[i])
+        sel = filtered[sel_idx]
 
-        if profile:
-            st.subheader(f"Profile: {profile.party_id}")
+        # Status + actions bar
+        st.markdown(f"**{sel.profile_id}** v{sel.version} — "
+                    f"{_PICONS.get(sel.status.value,'')} **{sel.status.value.upper()}** | "
+                    f"Party: `{sel.party_id}` | Schema: `{sel.schema_id}` | "
+                    f"DIT: `{sel.doc_info_type}` | FT: `{sel.file_type}`")
 
-            # Mappings table
-            mapping_rows = []
-            for m in profile.mappings:
-                mapping_rows.append({
-                    "Source Key": m.source_key,
-                    "Canonical Key": m.canonical_key,
-                    "Confidence": m.confidence_threshold,
-                    "Origin": m.origin.value,
-                    "Transform": m.transform or "",
-                })
-            if mapping_rows:
-                st.dataframe(pd.DataFrame(mapping_rows),
-                             use_container_width=True, hide_index=True)
+        ac1, ac2, ac3, ac4 = st.columns(4)
+        with ac1:
+            if sel.status != ProfileStatus.ACTIVE:
+                if st.button("✅ Activate", key="act_prof"):
+                    sel.status = ProfileStatus.ACTIVE; sel.last_updated = datetime.now()
+                    profile_store.put(sel); st.rerun()
+        with ac2:
+            if sel.status != ProfileStatus.DRAFT:
+                if st.button("📝 Set Draft", key="draft_prof"):
+                    sel.status = ProfileStatus.DRAFT; sel.last_updated = datetime.now()
+                    profile_store.put(sel); st.rerun()
+        with ac3:
+            if sel.status != ProfileStatus.DEPRECATED:
+                if st.button("🗄️ Deprecate", key="dep_prof"):
+                    sel.status = ProfileStatus.DEPRECATED; sel.last_updated = datetime.now()
+                    profile_store.put(sel); st.rerun()
+        with ac4:
+            dup_id = st.text_input("", placeholder="New party ID...", key="dup_id",
+                                    label_visibility="collapsed")
+            if st.button("📋 Duplicate", key="dup_btn") and dup_id:
+                new_p = sel.model_copy(deep=True)
+                new_p.party_id = dup_id
+                new_p.profile_id = f"{dup_id}_{sel.doc_info_type or 'doc'}_{datetime.now().strftime('%H%M%S')}"
+                new_p.status = ProfileStatus.DRAFT
+                new_p.created_at = datetime.now()
+                new_p.last_updated = datetime.now()
+                for am in new_p.anchor_mappings:
+                    am.confidence *= 0.9  # duplicated = slightly less confident
+                profile_store.put(new_p)
+                st.success(f"Duplicated to **{new_p.profile_id}**"); st.rerun()
 
-            # Actions
-            col1, col2 = st.columns(2)
+        # ── Anchor mappings table with inline edit ────────────────────────────
+        st.markdown("**Anchor Mappings** (raw field → canonical field + transform)")
+        if sel.anchor_mappings:
+            for ai, am in enumerate(sel.anchor_mappings):
+                with st.expander(f"`{am.source_key}` → `{am.canonical_key}` {_conf_badge(am.confidence)}",
+                                 expanded=False):
+                    ec1, ec2, ec3 = st.columns(3)
+                    with ec1:
+                        new_src = st.text_input("Source Key", value=am.source_key, key=f"src_{ai}")
+                    with ec2:
+                        new_can = st.text_input("Canonical Key", value=am.canonical_key, key=f"can_{ai}")
+                    with ec3:
+                        new_tfm = st.selectbox("Transform", ["None", "regex_capture", "date_parse",
+                                               "lookup_table", "arithmetic", "slice"],
+                                               index=["None", "regex_capture", "date_parse",
+                                                      "lookup_table", "arithmetic", "slice"
+                                                      ].index(am.transform_type or "None"),
+                                               key=f"tfm_{ai}")
+                    sc1, sc2 = st.columns([1, 1])
+                    with sc1:
+                        if st.button("💾 Save", key=f"save_am_{ai}"):
+                            am.source_key = new_src
+                            am.canonical_key = new_can
+                            am.transform_type = new_tfm if new_tfm != "None" else None
+                            sel.last_updated = datetime.now()
+                            profile_store.put(sel); st.success("Updated"); st.rerun()
+                    with sc2:
+                        if st.button("🗑️ Delete", key=f"del_am_{ai}"):
+                            sel.anchor_mappings.pop(ai)
+                            sel.last_updated = datetime.now()
+                            profile_store.put(sel); st.rerun()
+        else:
+            st.caption("No anchor mappings yet.")
 
-            with col1:
-                st.markdown("**Add Manual Mapping**")
-                with st.form("add_mapping"):
-                    src = st.text_input("Source Key")
-                    canon = st.text_input("Canonical Key")
-                    conf = st.slider("Confidence Threshold", 0.0, 1.0, 0.90)
-                    if st.form_submit_button("Add (Human Origin)"):
-                        if src and canon:
-                            exists = any(m.source_key == src for m in profile.mappings)
-                            if exists:
-                                st.error(f"'{src}' already exists")
-                            else:
-                                profile.mappings.append(FieldMapping(
-                                    source_key=src, canonical_key=canon,
-                                    confidence_threshold=conf,
-                                    origin=MappingOrigin.HUMAN,
-                                ))
-                                profile.last_updated = datetime.now()
-                                profile_store.put(profile)
-                                st.success(f"Added {src} -> {canon}")
-                                st.rerun()
+        # Add new mapping
+        st.markdown("**Add Mapping**")
+        with st.form(f"add_am_{sel.profile_id}"):
+            nc1, nc2, nc3, nc4 = st.columns(4)
+            with nc1: new_src = st.text_input("Source Key (from doc)")
+            with nc2: new_can = st.text_input("Canonical Key (schema field)")
+            with nc3: new_tfm = st.selectbox("Transform", ["None", "regex_capture", "date_parse",
+                                              "lookup_table", "arithmetic", "slice"])
+            with nc4: new_conf = st.slider("Confidence", 0.0, 1.0, 0.80)
+            if st.form_submit_button("➕ Add Mapping"):
+                if new_src and new_can:
+                    sel.anchor_mappings.append(AnchorMapping(
+                        source_key=new_src, canonical_key=new_can,
+                        confidence=new_conf,
+                        transform_type=new_tfm if new_tfm != "None" else None,
+                    ))
+                    sel.last_updated = datetime.now()
+                    profile_store.put(sel)
+                    st.success(f"Added `{new_src}` → `{new_can}`"); st.rerun()
 
-            with col2:
-                st.markdown("**Clone Profile**")
-                new_id = st.text_input("New Party ID", key="clone_id")
-                if st.button("Clone"):
-                    if new_id:
-                        if profile_store.get(new_id):
-                            st.error(f"'{new_id}' already exists")
-                        else:
-                            cloned = PartyProfile(
-                                party_id=new_id,
-                                mappings=[
-                                    FieldMapping(
-                                        source_key=m.source_key,
-                                        canonical_key=m.canonical_key,
-                                        transform=m.transform,
-                                        confidence_threshold=m.confidence_threshold,
-                                        origin=MappingOrigin.AI,
-                                        ai_reasoning=f"Cloned from {selected}",
-                                    ) for m in profile.mappings
-                                ],
-                            )
-                            profile_store.put(cloned)
-                            st.success(f"Cloned to {new_id}")
-                            st.rerun()
+        # Min confidences
+        if sel.min_confidences:
+            with st.expander("Minimum Confidences"):
+                st.json(sel.min_confidences)
 
-            # Delete individual mappings
-            st.markdown("**Delete Mapping**")
-            del_key = st.selectbox("Select mapping to delete",
-                                    [m.source_key for m in profile.mappings],
-                                    key="del_key")
-            if st.button("Delete Selected Mapping"):
-                profile.mappings = [m for m in profile.mappings
-                                    if m.source_key != del_key]
-                profile.last_updated = datetime.now()
-                profile_store.put(profile)
-                st.success(f"Deleted {del_key}")
-                st.rerun()
-
-            # Document fingerprints
-            if profile.document_fingerprints:
-                with st.expander("Known Document Fingerprints"):
-                    for fp in profile.document_fingerprints:
-                        st.code(fp)
-
-    # Create new profile manually
     st.divider()
-    st.subheader("Create New Profile")
-    with st.form("new_profile"):
-        new_party = st.text_input("Party ID")
-        if st.form_submit_button("Create Empty Profile"):
-            if new_party:
-                if profile_store.get(new_party):
-                    st.error(f"'{new_party}' already exists")
-                else:
-                    profile_store.put(PartyProfile(party_id=new_party))
-                    st.success(f"Created profile for {new_party}")
-                    st.rerun()
+
+    # ── Generate profile from session ─────────────────────────────────────────
+    st.markdown("##### 🤖 Auto-Generate Profile from Extraction")
+    sessions = list_sessions()
+    usable = [s for s in sessions if s.get("status") in ("approved", "pending_review")]
+    if usable:
+        sel_sid = st.selectbox("Session", [s["session_id"] for s in usable],
+                               format_func=lambda s: f"{s} — {next((x['filename'] for x in usable if x['session_id']==s),'?')}",
+                               key="gen_session")
+        session = get_session(sel_sid)
+        if session:
+            gc1, gc2, gc3 = st.columns(3)
+            with gc1: gp = st.text_input("Party ID", value=session.get("party", {}).get("party_id") or "", key="gp")
+            with gc2: gd = st.selectbox("Doc Info Type", ["INVOICE", "PO", "PACKING_LIST", "STATEMENT"], key="gd")
+            with gc3:
+                sids = [s.schema_id for s in schema_store.list_all()]
+                gs = st.selectbox("Schema", sids, key="gs") if sids else None
+            if st.button("⚙️ Generate", type="primary") and gp and gs:
+                schema = schema_store.get(gs)
+                ext = session.get("extraction", {})
+                fs = {f["field_key"]: {"raw_value": f.get("raw_value", ""), "confidence": f.get("confidence", 0),
+                                        "bounding_box": f.get("bounding_box")} for f in session.get("fields", [])}
+                np = build_profile_from_review(session)
+                profile_store.put(np)
+                st.success(f"**{np.profile_id}** — {len(np.anchor_mappings)} mappings"); st.rerun()
+    else:
+        st.caption("No sessions available for profile generation.")
+
+    st.divider()
+
+    # ── Create empty ──────────────────────────────────────────────────────────
+    st.markdown("##### ➕ Create Empty Profile")
+    with st.form("new_empty"):
+        ne1, ne2, ne3 = st.columns(3)
+        with ne1: np_party = st.text_input("Party ID", key="ne_p")
+        with ne2: np_dit = st.selectbox("Doc Info Type", ["INVOICE", "PO", "PACKING_LIST", "STATEMENT"], key="ne_d")
+        with ne3: np_ft = st.selectbox("File Type", ["pdf", "csv", "excel", "image"], key="ne_f")
+        if st.form_submit_button("Create"):
+            if np_party:
+                profile_store.put(LayoutProfile(
+                    party_id=np_party, profile_id=f"{np_party}_{np_dit}_{np_ft}",
+                    doc_info_type=np_dit, file_type=np_ft))
+                st.success(f"Created empty profile for {np_party}"); st.rerun()

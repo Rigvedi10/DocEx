@@ -1,0 +1,151 @@
+{
+  "party_id": "IGLOO",
+  "profile_id": "igloo_invoice_20260410_154751",
+  "version": 1,
+  "status": "draft",
+  "doc_info_type": "INVOICE",
+  "file_type": "pdf",
+  "schema_id": "grainger_invoice",
+  "schema_version": 1,
+  "anchor_mappings": [
+    {
+      "source_key": "net_invoice_amount",
+      "canonical_key": "invoice_number",
+      "confidence": 0.95,
+      "bounding_box": [
+        708,
+        201,
+        934,
+        221
+      ],
+      "transform_type": null,
+      "transform_config": {}
+    },
+    {
+      "source_key": "date_from",
+      "canonical_key": "invoice_date",
+      "confidence": 0.85,
+      "bounding_box": [
+        464,
+        217,
+        564,
+        237
+      ],
+      "transform_type": "date_parse",
+      "transform_config": {
+        "input_format": "%m/%d/%Y",
+        "output_format": "%Y-%m-%d"
+      }
+    },
+    {
+      "source_key": "p_o",
+      "canonical_key": "po_number",
+      "confidence": 0.95,
+      "bounding_box": [
+        697,
+        868,
+        807,
+        888
+      ],
+      "transform_type": null,
+      "transform_config": {}
+    },
+    {
+      "source_key": "tax",
+      "canonical_key": "tax",
+      "confidence": 0.95,
+      "bounding_box": [
+        708,
+        273,
+        934,
+        293
+      ],
+      "transform_type": "regex_capture",
+      "transform_config": {
+        "pattern": "[\\d,]+\\.?\\d*",
+        "group": 0
+      }
+    },
+    {
+      "source_key": "shipping_charges",
+      "canonical_key": "shipping",
+      "confidence": 0.95,
+      "bounding_box": [
+        708,
+        237,
+        934,
+        257
+      ],
+      "transform_type": "regex_capture",
+      "transform_config": {
+        "pattern": "[\\d,]+\\.?\\d*",
+        "group": 0
+      }
+    }
+  ],
+  "fallback_chains": [
+    {
+      "canonical_key": "invoice_number",
+      "source_keys": [
+        "net_invoice_amount",
+        "the_summary_bill_number",
+        "and_your_account_number"
+      ]
+    },
+    {
+      "canonical_key": "invoice_date",
+      "source_keys": [
+        "date_from",
+        "date_to"
+      ]
+    },
+    {
+      "canonical_key": "po_number",
+      "source_keys": [
+        "p_o",
+        "the_summary_bill_number",
+        "and_your_account_number"
+      ]
+    }
+  ],
+  "section_anchors": [],
+  "row_filters": [],
+  "transforms": [
+    {
+      "type": "date_parse",
+      "source_key": "date_from",
+      "config": {
+        "input_format": "%m/%d/%Y",
+        "output_format": "%Y-%m-%d"
+      }
+    },
+    {
+      "type": "regex_capture",
+      "source_key": "tax",
+      "config": {
+        "pattern": "[\\d,]+\\.?\\d*",
+        "group": 0
+      }
+    },
+    {
+      "type": "regex_capture",
+      "source_key": "shipping_charges",
+      "config": {
+        "pattern": "[\\d,]+\\.?\\d*",
+        "group": 0
+      }
+    }
+  ],
+  "confidence_overrides": {},
+  "min_confidences": {
+    "invoice_number": 0.76,
+    "invoice_date": 0.68,
+    "po_number": 0.76,
+    "tax": 0.76,
+    "shipping": 0.76
+  },
+  "mappings": [],
+  "document_fingerprints": [],
+  "created_at": "2026-04-10T15:47:51.719681",
+  "last_updated": "2026-04-10T15:47:51.719684"
+}

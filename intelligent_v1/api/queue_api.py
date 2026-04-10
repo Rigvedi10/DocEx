@@ -12,11 +12,11 @@ from typing import Optional
 
 from fastapi import APIRouter, HTTPException, Query
 
-from .models import (
+from ..general_pipeline.models import (
     ReviewStatus, ReviewJobSummary, QueueStats, ErrorResponse,
 )
-from .store import job_store, profile_store
-from .promotion import promote_profile
+from ..general_pipeline.store import job_store, profile_store
+from ..layout.promotion import promote_profile
 
 router = APIRouter(prefix="/api/queue", tags=["Screen 2 — Review Queue"])
 

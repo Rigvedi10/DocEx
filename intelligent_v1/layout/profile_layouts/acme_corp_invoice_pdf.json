@@ -1,0 +1,107 @@
+{
+  "party_id": "acme_corp",
+  "profile_id": "acme_invoice_v1",
+  "version": 1,
+  "status": "draft",
+  "doc_info_type": "INVOICE",
+  "file_type": "pdf",
+  "schema_id": "standard_invoice",
+  "schema_version": 1,
+  "anchor_mappings": [
+    {
+      "source_key": "invoice_number",
+      "canonical_key": "invoice_number",
+      "confidence": 0.95,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {}
+    },
+    {
+      "source_key": "date",
+      "canonical_key": "invoice_date",
+      "confidence": 0.9,
+      "bounding_box": null,
+      "transform_type": "date_parse",
+      "transform_config": {
+        "input_format": "%m/%d/%Y",
+        "output_format": "%Y-%m-%d"
+      }
+    },
+    {
+      "source_key": "subtotal",
+      "canonical_key": "subtotal",
+      "confidence": 0.88,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {}
+    },
+    {
+      "source_key": "total",
+      "canonical_key": "total",
+      "confidence": 0.92,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {}
+    }
+  ],
+  "fallback_chains": [
+    {
+      "canonical_key": "invoice_number",
+      "source_keys": [
+        "inv_number",
+        "invoice_no",
+        "inv_num"
+      ]
+    },
+    {
+      "canonical_key": "invoice_date",
+      "source_keys": [
+        "date",
+        "inv_date",
+        "document_date"
+      ]
+    },
+    {
+      "canonical_key": "total",
+      "source_keys": [
+        "total_amount",
+        "grand_total",
+        "amount_due"
+      ]
+    }
+  ],
+  "section_anchors": [
+    {
+      "name": "header",
+      "anchor_text": "Item",
+      "extract_after": false
+    }
+  ],
+  "row_filters": [],
+  "transforms": [
+    {
+      "type": "date_parse",
+      "source_key": "date",
+      "config": {
+        "input_format": "%m/%d/%Y",
+        "output_format": "%Y-%m-%d"
+      }
+    }
+  ],
+  "confidence_overrides": {
+    "invoice_number": 0.98,
+    "shipping": 0.5
+  },
+  "min_confidences": {
+    "invoice_number": 0.76,
+    "invoice_date": 0.72,
+    "subtotal": 0.7,
+    "total": 0.74
+  },
+  "mappings": [],
+  "document_fingerprints": [
+    "acme-invoice-layout-v1"
+  ],
+  "created_at": "2026-04-10T15:31:39.000662",
+  "last_updated": "2026-04-10T15:31:39.000663"
+}

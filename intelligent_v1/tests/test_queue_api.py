@@ -11,8 +11,8 @@ Tests:
 import pytest
 from datetime import datetime, timedelta
 
-from intelligent_v1.store import job_store, profile_store
-from intelligent_v1.models import (
+from intelligent_v1.general_pipeline.store import job_store, profile_store
+from intelligent_v1.general_pipeline.models import (
     ReviewJob, ReviewStatus, FieldMapping, MappingOrigin, PartyProfile,
 )
 

@@ -15,12 +15,12 @@ from typing import Optional
 
 from fastapi import APIRouter, HTTPException
 
-from .models import (
+from ..general_pipeline.models import (
     PartyProfile, PartyProfileSummary, FieldMapping, FieldMappingCreate,
     FieldMappingPatch, MappingOrigin, PromoteRequest, ErrorResponse,
 )
-from .store import profile_store
-from .promotion import promote_profile
+from ..general_pipeline.store import profile_store
+from ..layout.promotion import promote_profile
 
 router = APIRouter(prefix="/api/profiles", tags=["Screen 3 — Profile Builder"])
 
