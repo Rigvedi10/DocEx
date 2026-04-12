@@ -90,7 +90,7 @@ if page == "🚀 Pipeline":
                      for s in all_schemas}
 
     with st.container():
-        c1, c2, c3, c4 = st.columns([2, 2, 2, 1])
+        c1, c2, c3, c4, c5 = st.columns([2, 2, 2, 1, 1])
         with c1:
             doc_info_type = st.selectbox("Document Information Type",
                                           ["INVOICE", "PO", "PACKING_LIST", "STATEMENT", "OTHER"])
@@ -113,7 +113,11 @@ if page == "🚀 Pipeline":
         with c3:
             party_id = st.text_input("Party ID", placeholder="e.g. acme_corp")
         with c4:
-            skip_llm = st.toggle("Skip LLM", value=True, help="Faster — skips Ollama call")
+            skip_llm = st.toggle("Skip LLM field extraction", value=True,
+                                  help="Skip Ollama call for stage 7 field repair")
+        with c5:
+            skip_llm_match = st.toggle("Skip LLM matching", value=True,
+                                        help="Skip Ollama call for canonical field matching")
 
     # ── Schema quick-create (if none exist) ──────────────────────────────
     if not all_schemas:
@@ -192,12 +196,45 @@ if page == "🚀 Pipeline":
             fields = result.get("fields", {})
             fs = data.get("_fields_schema", {})
 
-            # ── Map extracted fields to canonical schema ──────────────
+            # ── Map fields: use saved profile if available, else algo ──
             mapped_fields = {}
-            if sel_schema and fields:
-                from intelligent_v1.layout.profile_builder import map_to_schema
-                mapped_fields = map_to_schema(sel_schema, fields, fs)
-                progress.progress(90, text="Schema mapping complete...")
+            profile_used = None
+            if sel_schema:
+                # Check if a saved profile exists for this party + doc type
+                from intelligent_v1.general_pipeline.models import LayoutProfile as _LP
+                saved = [p for p in profile_store.list()
+                         if isinstance(p, _LP)
+                         and p.party_id.lower() == (party_id or "").lower()
+                         and (p.doc_info_type or "").upper() == doc_info_type.upper()
+                         and p.anchor_mappings]
+                if saved:
+                    profile_used = saved[-1]
+                    progress.progress(85, text=f"Applying saved profile: {profile_used.profile_id}...")
+                    from intelligent_v1.layout.profile_applier import apply_profile
+                    td_for_apply = data.get("_tokens", {})
+                    applied = apply_profile(profile_used, td_for_apply)
+                    for ck, info in applied.items():
+                        mapped_fields[ck] = {
+                            "value": info.get("value"),
+                            "raw_value": info.get("value"),
+                            "raw_source": info.get("source_key", ck),
+                            "confidence": info.get("confidence", 0.8),
+                            "bounding_box": None,
+                            "transform_type": None,
+                            "transform_config": {},
+                            "required": any(f.field_key == ck and f.required_for_delivery
+                                            for f in sel_schema.fields),
+                            "canonical_type": next((f.type for f in sel_schema.fields
+                                                    if f.field_key == ck), "string"),
+                            "strategy": info.get("strategy", ""),
+                        }
+                    progress.progress(90, text="Profile applied!")
+                elif fields:
+                    progress.progress(85, text="No saved profile — using algo mapping...")
+                    from intelligent_v1.layout.profile_builder import map_to_schema
+                    mapped_fields = map_to_schema(sel_schema, fields, fs,
+                                                   skip_llm_matching=skip_llm_match)
+                    progress.progress(90, text="Schema mapping complete...")
 
             stages = {
                 "phase0": {"name": "Classification", "file_type": data.get("_ftype", "?"),
@@ -220,6 +257,7 @@ if page == "🚀 Pipeline":
                 "source_filepath": str(persist_path),
                 "mapped_fields": mapped_fields,
                 "schema_id": selected_schema_id,
+                "profile_used": profile_used.profile_id if profile_used else None,
             }
             review = _cs(stages)
             stages["review"] = {"session_id": review["session_id"],
@@ -243,9 +281,15 @@ if page == "🚀 Pipeline":
             mapped = stages.get("mapped_fields", {})
             schema_id_used = stages.get("schema_id", "")
 
+            pu = stages.get("profile_used")
+            if pu:
+                st.success(f"Using saved profile **{pu}** — values extracted via anchor lookup")
+            else:
+                st.info("No saved profile — using algorithmic best-guess mapping. Correct values in Screen 1 to build a profile.")
+
             mc1, mc2, mc3, mc4 = st.columns(4)
             with mc1: st.metric("Type", f"{ph0.get('file_type','?')} / {ph0.get('doc_info_type','?')}")
-            with mc2: st.metric("Schema Fields Mapped", f"{len(mapped)}/{len(sel_schema.fields) if sel_schema else '?'}")
+            with mc2: st.metric("Fields Mapped", f"{sum(1 for v in mapped.values() if v.get('value'))}/{len(sel_schema.fields) if sel_schema else '?'}")
             with mc3: st.metric("Records", stages.get("phase4", {}).get("records_count", 0))
             with mc4: st.metric("Elapsed", f"{stages.get('elapsed', 0)}s")
 
@@ -257,16 +301,21 @@ if page == "🚀 Pipeline":
                     st.caption(f"Schema: **{schema_id_used}** — showing only canonical fields")
                     for cf in sel_schema.fields:
                         ck = cf.field_key
-                        info = mapped.get(ck)
-                        if info:
-                            val = info["value"]
-                            conf = info["confidence"]
-                            src = info["raw_source"]
+                        info = mapped.get(ck, {})
+                        val = info.get("value")
+                        if val:
+                            conf = info.get("confidence", 0)
+                            src = info.get("raw_source", "?")
                             req = "🔴 required" if cf.required_for_delivery else "⚪ optional"
+                            signals = info.get("confidence_signals", {})
                             st.markdown(
-                                f"**{ck}** = `{val[:80]}` {_conf_badge(conf)} "
+                                f"**{ck}** = `{str(val)[:80]}` {_conf_badge(conf)} "
                                 f"<small style='color:gray'>← {src} | {req}</small>",
                                 unsafe_allow_html=True)
+                            # Show signal breakdown as a compact line
+                            if signals:
+                                parts = " | ".join(f"{k[:8]}={v:.0%}" for k, v in signals.items())
+                                st.caption(f"Signals: {parts}")
                         else:
                             if cf.required_for_delivery:
                                 st.markdown(f"**{ck}** = ❌ *not found* 🔴 required",
@@ -317,8 +366,12 @@ elif page == "📋 Screen 1: Mapping Review":
         active = st.session_state.get("active_session", "")
         opts = [s["session_id"] for s in sessions]
         idx = opts.index(active) if active in opts else 0
-        sid = st.selectbox("Session", opts, index=idx,
-                           format_func=lambda s: f"{s} — {next((x['filename'] for x in sessions if x['session_id']==s),'?')}")
+        def _fmt_session(sid):
+            s = next((x for x in sessions if x["session_id"] == sid), {})
+            schema = s.get("schema_id", "")
+            tag = f" [{schema}]" if schema else " [no schema]"
+            return f"{sid} — {s.get('filename','?')}{tag} ({s.get('field_count',0)} fields)"
+        sid = st.selectbox("Session", opts, index=idx, format_func=_fmt_session)
         session = get_session(sid)
         if session:
             doc = session.get("document", {})
@@ -521,21 +574,48 @@ elif page == "🔧 Screen 3: Profile Builder":
                 profile_store.put(new_p)
                 st.success(f"Duplicated to **{new_p.profile_id}**"); st.rerun()
 
-        # ── Anchor mappings table with inline edit ────────────────────────────
-        st.markdown("**Anchor Mappings** (raw field → canonical field + transform)")
+        # ── Anchor mappings with context ──────────────────────────────────
+        st.markdown("**Anchor Mappings** (raw field → canonical field + how to find it)")
         if sel.anchor_mappings:
             for ai, am in enumerate(sel.anchor_mappings):
-                with st.expander(f"`{am.source_key}` → `{am.canonical_key}` {_conf_badge(am.confidence)}",
-                                 expanded=False):
+                ctx = am.anchor_context
+                ctx_label = ""
+                if ctx:
+                    ctx_label = f' — 📍 {ctx.label_position}: "{ctx.label_text}"' if ctx.label_text else ""
+                with st.expander(
+                    f"`{am.source_key}` → `{am.canonical_key}` "
+                    f"{_conf_badge(am.confidence)}{ctx_label}",
+                    expanded=False,
+                ):
+                    # Anchor context display
+                    if ctx:
+                        st.markdown("**Anchor Context** (how to find this value in any doc from this party)")
+                        cc1, cc2 = st.columns(2)
+                        with cc1:
+                            st.markdown(f"- **Label:** `{ctx.label_text or '—'}`")
+                            st.markdown(f"- **Position:** {ctx.label_position or '—'}")
+                            st.markdown(f"- **Page:** {ctx.page_number}")
+                            st.markdown(f"- **Region:** {ctx.region or '—'}")
+                        with cc2:
+                            st.markdown(f"- **Row:** `{(ctx.row_text or '')[:80]}`")
+                            st.markdown(f"- **Nearby:** {', '.join(f'`{t}`' for t in ctx.nearby_tokens)}")
+                            if am.bounding_box:
+                                st.markdown(f"- **BBox:** `{am.bounding_box}`")
+                    elif am.bounding_box:
+                        st.caption(f"BBox: {am.bounding_box} (no text anchor inferred)")
+                    else:
+                        st.caption("No anchor context (manually added)")
+
+                    # Editable fields
                     ec1, ec2, ec3 = st.columns(3)
                     with ec1:
                         new_src = st.text_input("Source Key", value=am.source_key, key=f"src_{ai}")
                     with ec2:
                         new_can = st.text_input("Canonical Key", value=am.canonical_key, key=f"can_{ai}")
                     with ec3:
-                        new_tfm = st.selectbox("Transform", ["None", "regex_capture", "date_parse",
+                        new_tfm = st.selectbox("Transform", ["None", "regex_capture", "date_parse", "strip_currency",
                                                "lookup_table", "arithmetic", "slice"],
-                                               index=["None", "regex_capture", "date_parse",
+                                               index=["None", "regex_capture", "date_parse", "strip_currency",
                                                       "lookup_table", "arithmetic", "slice"
                                                       ].index(am.transform_type or "None"),
                                                key=f"tfm_{ai}")
@@ -561,7 +641,7 @@ elif page == "🔧 Screen 3: Profile Builder":
             nc1, nc2, nc3, nc4 = st.columns(4)
             with nc1: new_src = st.text_input("Source Key (from doc)")
             with nc2: new_can = st.text_input("Canonical Key (schema field)")
-            with nc3: new_tfm = st.selectbox("Transform", ["None", "regex_capture", "date_parse",
+            with nc3: new_tfm = st.selectbox("Transform", ["None", "regex_capture", "date_parse", "strip_currency",
                                               "lookup_table", "arithmetic", "slice"])
             with nc4: new_conf = st.slider("Confidence", 0.0, 1.0, 0.80)
             if st.form_submit_button("➕ Add Mapping"):
@@ -579,6 +659,55 @@ elif page == "🔧 Screen 3: Profile Builder":
         if sel.min_confidences:
             with st.expander("Minimum Confidences"):
                 st.json(sel.min_confidences)
+
+        # Validation rules per field — editable inline
+        st.markdown("**Validation Rules** (per canonical field)")
+        # Collect all canonical keys from anchor mappings
+        all_canonical_keys = sorted(set(
+            am.canonical_key for am in sel.anchor_mappings
+        ))
+        # Also include any keys that already have rules
+        for fk in sel.validation_rules:
+            if fk not in all_canonical_keys:
+                all_canonical_keys.append(fk)
+
+        if all_canonical_keys:
+            for fk in all_canonical_keys:
+                rules = sel.validation_rules.get(fk, [])
+                rules_str = ", ".join(rules) if rules else "(none)"
+                rc1, rc2, rc3 = st.columns([2, 3, 1])
+                with rc1:
+                    st.markdown(f"`{fk}`")
+                with rc2:
+                    st.caption(rules_str)
+                with rc3:
+                    if rules and st.button("🗑️", key=f"delrule_{fk}", help=f"Clear rules for {fk}"):
+                        sel.validation_rules.pop(fk, None)
+                        sel.last_updated = datetime.now()
+                        profile_store.put(sel); st.rerun()
+        else:
+            st.caption("No anchor mappings — add mappings first.")
+
+        with st.form(f"add_val_{sel.profile_id}"):
+            vc1, vc2 = st.columns(2)
+            with vc1:
+                field_options = all_canonical_keys + ["(other)"]
+                vr_pick = st.selectbox("Canonical Field", field_options, key="vr_pick")
+                vr_custom = st.text_input("Or type field name", key="vr_custom",
+                                           placeholder="Only if (other) selected")
+            with vc2:
+                st.caption("Available rules: `presence`, `format_numeric`, `format_iso8601`, "
+                           "`range_positive`, `range_non_negative`, `regex:<pattern>`")
+                vr_rules = st.text_input("Rules (comma-separated)", key="vr_rules",
+                                          placeholder="e.g. range_positive, format_numeric")
+            if st.form_submit_button("➕ Add Validation Rules"):
+                vr_field = vr_custom.strip() if vr_pick == "(other)" and vr_custom else vr_pick
+                if vr_field and vr_field != "(other)" and vr_rules:
+                    rules_list = [r.strip() for r in vr_rules.split(",") if r.strip()]
+                    sel.validation_rules[vr_field] = sel.validation_rules.get(vr_field, []) + rules_list
+                    sel.last_updated = datetime.now()
+                    profile_store.put(sel)
+                    st.success(f"Added rules to `{vr_field}`: {rules_list}"); st.rerun()
 
     st.divider()
 

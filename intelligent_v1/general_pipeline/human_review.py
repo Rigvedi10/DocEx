@@ -132,6 +132,7 @@ def list_sessions() -> list[dict]:
                 "session_id": s["session_id"],
                 "status": s["status"],
                 "filename": s["document"]["filename"],
+                "schema_id": s.get("schema_id", ""),
                 "created_at": s["created_at"],
                 "field_count": len(s["fields"]),
                 "pending": sum(1 for f in s["fields"] if f["status"] == "pending"),

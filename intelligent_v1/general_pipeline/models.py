@@ -149,15 +149,41 @@ class SectionAnchor(BaseModel):
     extract_after: bool = True  # extract below the anchor (True) or above (False)
 
 
+class AnchorContext(BaseModel):
+    """Text-based anchor for finding a value in any document from the same party.
+    Used by strategy 1 (transform+anchor) and strategy 2 (anchor only)."""
+    label_text: Optional[str] = None        # nearest label (e.g. "NET INVOICE AMOUNT $")
+    label_position: Optional[str] = None    # "left" | "above" | "right" | "below" | "same_row"
+    row_text: Optional[str] = None          # full text of the row containing the value
+    page_number: int = 1
+    region: Optional[str] = None            # "header" | "body" | "footer"
+    nearby_tokens: list[str] = Field(default_factory=list)
+    value_index: int = -1                   # which token after the label is the value (0=first)
+
+
 class AnchorMapping(BaseModel):
-    """Maps a raw extracted field (anchor) to a canonical schema field.
-    Includes the transform needed to convert the raw value to canonical form."""
-    source_key: str              # raw key from extraction (e.g. "inv_number")
-    canonical_key: str           # schema field (e.g. "invoice_number")
-    confidence: float = 0.0      # confidence of this extraction
-    bounding_box: Optional[list] = None
-    transform_type: Optional[str] = None    # "regex_capture" | "date_parse" | etc. or None
+    """Maps a canonical field to its location in a document.
+
+    Stores three lookup strategies tried in order on future documents:
+      1. transform + anchor: find label text, extract adjacent value, apply transform
+      2. anchor only:        find label text, extract adjacent value (raw)
+      3. bounding box:       grab token at the stored (x, y) coordinates
+
+    Each canonical field has all three strategies saved from the approved extraction."""
+    source_key: str                         # raw extracted key (for reference)
+    canonical_key: str                      # target schema field
+    approved_value: Optional[str] = None    # the human-approved correct value
+    confidence: float = 0.0
+
+    # Strategy 1 & 2: anchor-based lookup
+    anchor_context: Optional[AnchorContext] = None
+
+    # Strategy 1 only: transform applied AFTER anchor extraction
+    transform_type: Optional[str] = None    # "regex_capture" | "date_parse" | "strip_currency" | etc.
     transform_config: dict = Field(default_factory=dict)
+
+    # Strategy 3: spatial fallback
+    bounding_box: Optional[list] = None     # [x0, y0, x1, y1]
 
 
 class ProfileStatus(str, Enum):
@@ -197,6 +223,9 @@ class LayoutProfile(BaseModel):
 
     # Minimum confidence per field (set from first approved extraction)
     min_confidences: dict[str, float] = Field(default_factory=dict)
+
+    # Per-field validation rules (e.g. {"total": ["range_positive", "format_numeric"]})
+    validation_rules: dict[str, list[str]] = Field(default_factory=dict)
 
     # Metadata
     mappings: list[FieldMapping] = Field(default_factory=list)

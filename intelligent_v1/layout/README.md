@@ -1,42 +1,52 @@
-# layout — Profile Resolution, Mapping, and Learning
+# layout — Profile System + Confidence Scoring
 
-## How Profiles Work
-
-1. **`map_to_schema()`** — Algorithmically maps extracted raw fields to canonical schema fields using key similarity + value-type scoring. No LLM needed.
-
-2. **Human reviews** in Screen 1 — corrects any wrong mappings by editing field values.
-
-3. **`build_profile_from_review()`** — On approval, infers bounding boxes for the corrected values from the source document's token stream and saves a complete LayoutProfile.
-
-4. **Next extraction** — The saved profile is loaded by `layout_profiler.py` and used to map fields directly without re-guessing.
+Manages layout profiles, field mapping, confidence scoring, and profile application.
 
 ## Files
 
 | File | Purpose |
 |------|---------|
-| `profile_builder.py` | `map_to_schema()` + `build_profile_from_review()` |
-| `layout_profiler.py` | Stage 4: resolve profile + load schema |
-| `profile_resolver.py` | 4-level matching priority chain |
-| `promotion.py` | Merge approved mappings (protects human origin) |
-| `profile_layouts/` | Persisted LayoutProfile JSON files |
+| `layout_profiler.py` | Stage 4: resolve profile using 4-level priority chain |
+| `profile_resolver.py` | Match (party_id, doc_info_type, file_type) to a profile |
+| `profile_builder.py` | `map_to_schema()` (algo+validation+LLM) + `build_profile_from_review()` |
+| `profile_applier.py` | Apply a saved profile using 3-strategy cascade |
+| `confidence_scorer.py` | 7-signal weighted confidence (see below) |
+| `promotion.py` | Merge approved mappings (protects human-origin) |
+| `profile_layouts/` | Persisted profile JSON files |
 
-## What A Profile Contains
+## Field Mapping (no saved profile)
 
-```json
-{
-  "party_id": "igloo",
-  "doc_info_type": "INVOICE",
-  "schema_id": "grainger_invoice",
-  "anchor_mappings": [
-    {
-      "source_key": "net_invoice_amount",
-      "canonical_key": "subtotal",
-      "confidence": 0.95,
-      "bounding_box": [594, 289, 740, 305],
-      "transform_type": "regex_capture",
-      "transform_config": {"pattern": "[\\d,]+\\.?\\d*", "group": 0}
-    }
-  ],
-  "min_confidences": {"subtotal": 0.76, "tax": 0.76}
-}
+`map_to_schema()` runs three passes:
+1. **Algo + validation filter** — Score by key similarity + value-type, reject candidates that fail type checks (e.g. text value for a currency field)
+2. **LLM matching** — Small token-minimal Ollama call for unmatched fields
+3. **Fill None** — Remaining unmatched fields shown as "not found"
+
+## Profile Application (saved profile exists)
+
+`apply_profile()` tries three strategies per field, in order:
+1. **Transform + anchor** — Find label text, extract adjacent token, apply transform
+2. **Anchor only** — Find label text, extract raw adjacent token
+3. **Bounding box** — Grab token at stored coordinates
+
+## Confidence Scoring
+
+`compute_confidence()` combines 7 signals into a weighted score (0.0-1.0):
+
+| Signal | Weight | Source |
+|--------|--------|--------|
+| Extraction strategy | 25% | field_extractor.py strategy type |
+| Validation agreement | 20% | rule_generator.py type checks |
+| Anchor consistency | 15% | Past approved profiles in store |
+| Value pattern | 15% | Regex format matching vs canonical type |
+| Spatial consistency | 5% | Page region (header/body/footer) |
+| Cross-field coherence | 10% | Numeric fields adding up (total = sub+tax+ship) |
+| Document completeness | 10% | Fraction of schema fields matched |
+
+## Profile Lifecycle
+
+```
+First extraction → algo mapping → human corrects → approve
+  → bounding boxes + anchor context inferred from PDF tokens
+  → LayoutProfile saved to profile_layouts/
+  → Next extraction uses saved profile (3-strategy cascade)
 ```

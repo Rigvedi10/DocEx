@@ -1,7 +1,8 @@
 {
-  "session_id": "63a4cbe8-4bc",
-  "created_at": "2026-04-10T14:46:15.798814",
-  "status": "approved",
+  "session_id": "fb5288c1-be4",
+  "created_at": "2026-04-10T17:39:30.854119",
+  "status": "pending_review",
+  "schema_id": "grainger_invoice",
   "document": {
     "filename": "grainger.pdf",
     "file_type": "pdf",
@@ -17,1234 +18,128 @@
   },
   "fields": [
     {
-      "field_key": "katy",
-      "raw_value": "TX 77494",
+      "field_key": "invoice_number",
+      "raw_value": "7135182082",
+      "raw_source": "net_invoice_amount",
       "confidence": 0.95,
-      "bounding_box": [
-        910,
-        369,
-        1002,
-        389
-      ],
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
       "ai_reasoning": "Extracted via colon-label pattern (e.g. 'Key: Value')",
-      "status": "accepted",
+      "status": "pending",
       "edited_value": null
     },
     {
-      "field_key": "net_invoice_amount",
-      "raw_value": "$ 30,707.60",
-      "confidence": 0.95,
-      "bounding_box": [
-        708,
-        201,
-        934,
-        221
-      ],
-      "ai_reasoning": "Extracted via colon-label pattern (e.g. 'Key: Value')",
-      "status": "accepted",
+      "field_key": "invoice_date",
+      "raw_value": "01/01/2026",
+      "raw_source": "date_from",
+      "confidence": 0.85,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "date",
+      "ai_reasoning": "Matched date to column header above (date-column alignment)",
+      "status": "pending",
       "edited_value": null
     },
     {
-      "field_key": "shipping_charges",
-      "raw_value": "$ 595.10",
+      "field_key": "vendor_name",
+      "raw_value": "Grainger",
+      "raw_source": "vendor_name",
+      "confidence": 0.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 0% confidence",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "customer_name",
+      "raw_value": "IGLOO",
+      "raw_source": "customer_name",
+      "confidence": 0.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 0% confidence",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "subtotal",
+      "raw_value": "30,707.60",
+      "raw_source": "shipping_charges",
       "confidence": 0.95,
-      "bounding_box": [
-        708,
-        237,
-        934,
-        257
-      ],
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "currency",
       "ai_reasoning": "Extracted via colon-label pattern (e.g. 'Key: Value')",
-      "status": "accepted",
+      "status": "pending",
       "edited_value": null
     },
     {
       "field_key": "tax",
-      "raw_value": "$ 2,575.42",
+      "raw_value": "2575.42",
+      "raw_source": "tax",
       "confidence": 0.95,
-      "bounding_box": [
-        708,
-        273,
-        934,
-        293
-      ],
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "currency",
       "ai_reasoning": "Extracted via colon-label pattern (e.g. 'Key: Value')",
-      "status": "accepted",
-      "edited_value": null
-    },
-    {
-      "field_key": "please_pay_this_amount",
-      "raw_value": "$ 33,878.12",
-      "confidence": 0.95,
-      "bounding_box": [
-        708,
-        309,
-        934,
-        329
-      ],
-      "ai_reasoning": "Extracted via colon-label pattern (e.g. 'Key: Value')",
-      "status": "accepted",
-      "edited_value": null
-    },
-    {
-      "field_key": "dept",
-      "raw_value": "804433613",
-      "confidence": 0.95,
-      "bounding_box": [
-        707,
-        844,
-        807,
-        864
-      ],
-      "ai_reasoning": "Extracted via colon-label pattern (e.g. 'Key: Value')",
-      "status": "accepted",
-      "edited_value": null
-    },
-    {
-      "field_key": "p_o",
-      "raw_value": "Box 419267",
-      "confidence": 0.95,
-      "bounding_box": [
-        697,
-        868,
-        807,
-        888
-      ],
-      "ai_reasoning": "Extracted via colon-label pattern (e.g. 'Key: Value')",
-      "status": "accepted",
-      "edited_value": null
-    },
-    {
-      "field_key": "kansas",
-      "raw_value": "City, MO 64141-6267",
-      "confidence": 0.95,
-      "bounding_box": [
-        728,
-        892,
-        927,
-        912
-      ],
-      "ai_reasoning": "Extracted via colon-label pattern (e.g. 'Key: Value')",
-      "status": "accepted",
-      "edited_value": null
-    },
-    {
-      "field_key": "please_direct_financial_accounting",
-      "raw_value": "QUESTIONS ON THIS SUMMARY BILL TO CUSTOMER SERVICE.",
-      "confidence": 0.95,
-      "bounding_box": [
-        618,
-        971,
-        1233,
-        991
-      ],
-      "ai_reasoning": "Extracted via colon-label pattern (e.g. 'Key: Value')",
-      "status": "accepted",
-      "edited_value": null
-    },
-    {
-      "field_key": "date_from",
-      "raw_value": "01/01/2026",
-      "confidence": 0.85,
-      "bounding_box": [
-        464,
-        217,
-        564,
-        237
-      ],
-      "ai_reasoning": "Matched date to column header above (date-column alignment)",
       "status": "pending",
       "edited_value": null
     },
     {
-      "field_key": "date_to",
-      "raw_value": "01/15/2026",
-      "confidence": 0.85,
-      "bounding_box": [
-        606,
-        217,
-        706,
-        237
-      ],
-      "ai_reasoning": "Matched date to column header above (date-column alignment)",
+      "field_key": "total",
+      "raw_value": "33878.12",
+      "raw_source": "please_pay_this_amount",
+      "confidence": 0.95,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "currency",
+      "ai_reasoning": "Extracted via colon-label pattern (e.g. 'Key: Value')",
       "status": "pending",
       "edited_value": null
     },
     {
-      "field_key": "7135182082",
-      "raw_value": "01/01/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        464,
-        217,
-        564,
-        237
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "field_key": "shipping",
+      "raw_value": "595.10",
+      "raw_source": "dept",
+      "confidence": 0.95,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "currency",
+      "ai_reasoning": "Extracted via colon-label pattern (e.g. 'Key: Value')",
       "status": "pending",
       "edited_value": null
     },
     {
-      "field_key": "7135182082_01_01_2026",
-      "raw_value": "01/15/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        606,
-        217,
-        706,
-        237
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "bill_due_on",
+      "field_key": "payment_terms",
       "raw_value": "03/16/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        734,
-        374,
-        874,
-        402
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "the_summary_bill_number",
-      "raw_value": "7135182082",
-      "confidence": 0.8,
-      "bounding_box": [
-        153,
-        214,
-        286,
-        238
-      ],
-      "ai_reasoning": "Extracted parenthesized ID from surrounding context",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "and_your_account_number",
-      "raw_value": "804433613",
-      "confidence": 0.8,
-      "bounding_box": [
-        707,
-        844,
-        807,
-        864
-      ],
-      "ai_reasoning": "Extracted parenthesized ID from surrounding context",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "summary",
-      "raw_value": "BILL NUMBER",
-      "confidence": 0.95,
-      "bounding_box": [
-        1215,
-        43,
-        1381,
-        67
-      ],
-      "ai_reasoning": "Extracted via colon-label pattern (e.g. 'Key: Value')",
-      "status": "accepted",
-      "edited_value": null
-    },
-    {
-      "field_key": "purchase_order_number",
-      "raw_value": "463301 DEPARTMENT:",
-      "confidence": 0.95,
-      "bounding_box": [
-        203,
-        1057,
-        391,
-        1073
-      ],
-      "ai_reasoning": "Extracted via colon-label pattern (e.g. 'Key: Value')",
-      "status": "accepted",
-      "edited_value": null
-    },
-    {
-      "field_key": "po_line_number_quantity_item_number_description",
-      "raw_value": "CUST MATL# UNIT PRICE TOTAL PRICE",
-      "confidence": 0.95,
-      "bounding_box": [
-        844,
-        230,
-        1422,
-        246
-      ],
-      "ai_reasoning": "Extracted via colon-label pattern (e.g. 'Key: Value')",
-      "status": "accepted",
-      "edited_value": null
-    },
-    {
-      "field_key": "grainger_part_number",
-      "raw_value": "4NE96 Customer UOM: EA ROP UOM: TOOL SELF IGNITING",
-      "confidence": 0.95,
-      "bounding_box": [
-        163,
-        266,
-        615,
-        282
-      ],
-      "ai_reasoning": "Extracted via colon-label pattern (e.g. 'Key: Value')",
-      "status": "accepted",
-      "edited_value": null
-    },
-    {
-      "field_key": "delivery_number",
-      "raw_value": "6698745152 TRACKING #:110147345",
-      "confidence": 0.95,
-      "bounding_box": [
-        90,
-        518,
-        439,
-        534
-      ],
-      "ai_reasoning": "Extracted via colon-label pattern (e.g. 'Key: Value')",
-      "status": "accepted",
-      "edited_value": null
-    },
-    {
-      "field_key": "ship_to",
-      "raw_value": "IGLOO TOOL CRIB , 777 IGLOO RD , KATY , TX , 77494",
-      "confidence": 0.95,
-      "bounding_box": [
-        101,
-        565,
-        520,
-        581
-      ],
-      "ai_reasoning": "Extracted via colon-label pattern (e.g. 'Key: Value')",
-      "status": "accepted",
-      "edited_value": null
-    },
-    {
-      "field_key": "po_number",
-      "raw_value": "463301 CALLER: MRS. CHRISTINA RANGEL PHONE#: 1120004170",
-      "confidence": 0.95,
-      "bounding_box": [
-        69,
-        584,
-        904,
-        600
-      ],
-      "ai_reasoning": "Extracted via colon-label pattern (e.g. 'Key: Value')",
-      "status": "accepted",
-      "edited_value": null
-    },
-    {
-      "field_key": "p_o_r_e_l_e_a_s_e",
-      "raw_value": "_0________________________________________________________________________________________________________________",
-      "confidence": 0.95,
-      "bounding_box": [
-        464,
-        604,
-        1470,
-        622
-      ],
-      "ai_reasoning": "Extracted via colon-label pattern (e.g. 'Key: Value')",
-      "status": "accepted",
-      "edited_value": null
-    },
-    {
-      "field_key": "t_o_t_a_l_f_o_r_d_e_p_a_r_t_m_e_n_t",
-      "raw_value": "__________________________________________________ _ _1_,5_1_1_._6_2_ _____________ _ _ _ _0_.0_0_ ____________ _ _ _1_2_4_.7_1_ ______________ _ _ 1_,_6_3_6_.3_3_ _",
-      "confidence": 0.95,
-      "bounding_box": [
-        383,
-        923,
-        1478,
-        942
-      ],
-      "ai_reasoning": "Extracted via colon-label pattern (e.g. 'Key: Value')",
-      "status": "accepted",
-      "edited_value": null
-    },
-    {
-      "field_key": "t_o_t_a_l_f_o_r_p_u_r_c_h_a_s_e_o_r_d_e_r",
-      "raw_value": "_4_6_3_3_0_1____________________________________________ _ _ 1_,_5_1_1_.6_2_ _____________ _ _ _ _0_.0_0_ ____________ _ _ _ 1_2_4_._7_1_ ______________ _ _1_,6_3_6_._3_3_ _",
-      "confidence": 0.95,
-      "bounding_box": [
-        380,
-        951,
-        1483,
-        969
-      ],
-      "ai_reasoning": "Extracted via colon-label pattern (e.g. 'Key: Value')",
-      "status": "accepted",
-      "edited_value": null
-    },
-    {
-      "field_key": "d_a_t_e_f_r_o_m_d_a_t_e",
-      "raw_value": "01/01/2026",
-      "confidence": 0.85,
-      "bounding_box": [
-        1031,
-        145,
-        1131,
-        165
-      ],
-      "ai_reasoning": "Matched date to column header above (date-column alignment)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "to_p_a_g_e",
-      "raw_value": "01/15/2026",
-      "confidence": 0.85,
-      "bounding_box": [
-        1173,
-        145,
-        1273,
-        165
-      ],
-      "ai_reasoning": "Matched date to column header above (date-column alignment)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "01_01_2026",
-      "raw_value": "01/15/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        1173,
-        145,
-        1273,
-        165
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9757329207",
-      "raw_value": "01/02/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        278,
-        391,
-        294
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9757344131",
-      "raw_value": "01/02/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        278,
-        391,
-        294
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9760400565",
-      "raw_value": "01/06/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        206,
-        391,
-        222
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9757344149",
-      "raw_value": "01/02/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        599,
-        391,
-        615
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9758035803",
-      "raw_value": "01/02/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        206,
-        391,
-        222
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9757860797",
-      "raw_value": "01/02/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        206,
-        391,
-        222
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "propane",
-      "raw_value": "4NE96 90001787 EACH",
-      "confidence": 0.95,
-      "bounding_box": [
-        110,
-        284,
-        284,
-        300
-      ],
-      "ai_reasoning": "Extracted via colon-label pattern (e.g. 'Key: Value')",
-      "status": "accepted",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9758704788",
-      "raw_value": "01/05/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        206,
-        391,
-        222
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9757860771",
-      "raw_value": "01/02/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        206,
-        391,
-        222
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9758035811",
-      "raw_value": "01/02/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        206,
-        391,
-        222
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9758704762",
-      "raw_value": "01/05/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        206,
-        391,
-        222
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9757329215",
-      "raw_value": "01/02/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        599,
-        391,
-        615
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9759296289",
-      "raw_value": "01/05/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        206,
-        391,
-        222
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9760787169",
-      "raw_value": "01/06/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        473,
-        391,
-        489
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "ust_preventive",
-      "raw_value": "5U705 90000410 EACH",
-      "confidence": 0.95,
-      "bounding_box": [
-        170,
-        925,
-        342,
-        941
-      ],
-      "ai_reasoning": "Extracted via colon-label pattern (e.g. 'Key: Value')",
-      "status": "accepted",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9759731467",
-      "raw_value": "01/05/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        206,
-        391,
-        222
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9759819650",
-      "raw_value": "01/05/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        206,
-        391,
-        222
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9760400557",
-      "raw_value": "01/06/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        357,
-        391,
-        373
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9762047133",
-      "raw_value": "01/07/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        785,
-        391,
-        801
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9760869876",
-      "raw_value": "01/06/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        230,
-        391,
-        246
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9761346221",
-      "raw_value": "01/06/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        230,
-        391,
-        246
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9760869868",
-      "raw_value": "01/06/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        206,
-        391,
-        222
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9760869884",
-      "raw_value": "01/06/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        206,
-        391,
-        222
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9760787151",
-      "raw_value": "01/06/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        206,
-        391,
-        222
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9760787177",
-      "raw_value": "01/06/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        206,
-        391,
-        222
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9762047141",
-      "raw_value": "01/07/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        206,
-        391,
-        222
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9762477199",
-      "raw_value": "01/07/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        206,
-        391,
-        222
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9762999036",
-      "raw_value": "01/07/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        206,
-        391,
-        222
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9763120798",
-      "raw_value": "01/07/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        206,
-        391,
-        222
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9762999069",
-      "raw_value": "01/07/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        206,
-        391,
-        222
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9762999051",
-      "raw_value": "01/07/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        206,
-        391,
-        222
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9764735313",
-      "raw_value": "01/08/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        206,
-        391,
-        222
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9764733953",
-      "raw_value": "01/08/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        206,
-        391,
-        222
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9766215256",
-      "raw_value": "01/09/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        206,
-        391,
-        222
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9766266226",
-      "raw_value": "01/09/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        206,
-        391,
-        222
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9767461370",
-      "raw_value": "01/12/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        847,
-        391,
-        863
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9765843447",
-      "raw_value": "01/09/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        333,
-        391,
-        349
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9766266218",
-      "raw_value": "01/09/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        333,
-        391,
-        349
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9766266234",
-      "raw_value": "01/09/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        206,
-        391,
-        222
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9766106117",
-      "raw_value": "01/09/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        206,
-        391,
-        222
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9767702641",
-      "raw_value": "01/12/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        206,
-        391,
-        222
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9767461388",
-      "raw_value": "01/12/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        206,
-        391,
-        222
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9767784276",
-      "raw_value": "01/12/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        254,
-        391,
-        270
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9767702658",
-      "raw_value": "01/12/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        254,
-        391,
-        270
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9767784284",
-      "raw_value": "01/12/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        206,
-        391,
-        222
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9771023661",
-      "raw_value": "01/14/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        473,
-        391,
-        489
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9768867427",
-      "raw_value": "01/13/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        206,
-        391,
-        222
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9768867435",
-      "raw_value": "01/13/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        206,
-        391,
-        222
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9768867443",
-      "raw_value": "01/13/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        206,
-        391,
-        222
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9769772147",
-      "raw_value": "01/13/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        206,
-        391,
-        222
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9770288745",
-      "raw_value": "01/14/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        357,
-        391,
-        373
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9770886472",
-      "raw_value": "01/14/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        357,
-        391,
-        373
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9770886464",
-      "raw_value": "01/14/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        206,
-        391,
-        222
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9771467785",
-      "raw_value": "01/14/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        206,
-        391,
-        222
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9770886480",
-      "raw_value": "01/14/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        311,
-        206,
-        391,
-        222
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9771639623",
-      "raw_value": "01/15/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        1173,
-        145,
-        1273,
-        165
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9771639631",
-      "raw_value": "01/15/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        1173,
-        145,
-        1273,
-        165
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9773055711",
-      "raw_value": "01/15/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        1173,
-        145,
-        1273,
-        165
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
-      "status": "pending",
-      "edited_value": null
-    },
-    {
-      "field_key": "804433613_9773055729",
-      "raw_value": "01/15/2026",
-      "confidence": 0.7,
-      "bounding_box": [
-        1173,
-        145,
-        1273,
-        165
-      ],
-      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "raw_source": "payment_terms",
+      "confidence": 0.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 0% confidence",
       "status": "pending",
       "edited_value": null
     }
@@ -4331,6 +3226,5 @@
     "prompt": 0,
     "completion": 0,
     "total": 0
-  },
-  "approved_at": "2026-04-10T14:49:50.806690"
+  }
 }

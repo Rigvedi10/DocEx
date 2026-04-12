@@ -26,14 +26,6 @@
       ]
     },
     {
-      "field_key": "po_number",
-      "type": "string",
-      "required_for_delivery": false,
-      "confidence_threshold": 0.75,
-      "normalize": null,
-      "validation_rules": []
-    },
-    {
       "field_key": "vendor_name",
       "type": "string",
       "required_for_delivery": true,
