@@ -228,6 +228,11 @@ def apply_profile(profile: LayoutProfile, tokens_data: dict) -> dict:
                 value = _strategy_3_bounding_box(am, tokens_data)
                 if value:
                     strategy_used = "bounding_box"
+                elif am.approved_value:
+                    # Strategy 4: static fallback — use the approved value directly
+                    # For values not present as tokens (brand names, inferred data)
+                    value = am.approved_value
+                    strategy_used = "static_approved"
 
         results[am.canonical_key] = {
             "value": value,

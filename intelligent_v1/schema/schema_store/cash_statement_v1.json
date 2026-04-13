@@ -1,0 +1,79 @@
+{
+  "schema_id": "cash_statement",
+  "doc_info_type": "STATEMENT",
+  "version": 1,
+  "fields": [
+    {
+      "field_key": "bank",
+      "type": "string",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.7,
+      "normalize": null,
+      "validation_rules": []
+    },
+    {
+      "field_key": "report_date",
+      "type": "date",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.8,
+      "normalize": null,
+      "validation_rules": []
+    },
+    {
+      "field_key": "account_name",
+      "type": "string",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.7,
+      "normalize": null,
+      "validation_rules": []
+    },
+    {
+      "field_key": "account_number",
+      "type": "string",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.85,
+      "normalize": null,
+      "validation_rules": []
+    },
+    {
+      "field_key": "swift_address",
+      "type": "string",
+      "required_for_delivery": false,
+      "confidence_threshold": 0.6,
+      "normalize": null,
+      "validation_rules": []
+    },
+    {
+      "field_key": "country",
+      "type": "string",
+      "required_for_delivery": false,
+      "confidence_threshold": 0.6,
+      "normalize": null,
+      "validation_rules": []
+    },
+    {
+      "field_key": "currency",
+      "type": "string",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.7,
+      "normalize": null,
+      "validation_rules": []
+    },
+    {
+      "field_key": "period_from",
+      "type": "date",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.8,
+      "normalize": null,
+      "validation_rules": []
+    },
+    {
+      "field_key": "period_to",
+      "type": "date",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.8,
+      "normalize": null,
+      "validation_rules": []
+    }
+  ]
+}

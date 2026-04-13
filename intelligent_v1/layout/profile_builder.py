@@ -377,13 +377,21 @@ def build_profile_from_review(session, tokens_data=None):
         anchor_ctx = None
         if tokens_data and approved_value:
             bbox, anchor_ctx = _infer_anchor_context(approved_value, tokens_data)
-            # If approved value not found (e.g. human typed a clean version),
-            # try the raw value to at least get the location
+            # If approved value not found, try the raw value — but ONLY if
+            # the raw value is related to the approved value (not a mis-mapped field).
+            # If neither is found, leave anchor_ctx=None so the applier falls back
+            # to using the static approved_value directly.
             if not anchor_ctx and field.get("raw_value"):
-                bbox_raw, ctx_raw = _infer_anchor_context(field["raw_value"], tokens_data)
-                if ctx_raw:
-                    bbox = bbox_raw
-                    anchor_ctx = ctx_raw
+                raw = field["raw_value"]
+                # Only use raw fallback if raw value is similar to approved
+                # (e.g. "$30,707.60" → "30707.60" after strip) not a totally different value
+                raw_clean = raw.replace("$", "").replace(",", "").strip()
+                app_clean = approved_value.replace("$", "").replace(",", "").strip()
+                if raw_clean == app_clean or app_clean in raw_clean or raw_clean in app_clean:
+                    bbox_raw, ctx_raw = _infer_anchor_context(raw, tokens_data)
+                    if ctx_raw:
+                        bbox = bbox_raw
+                        anchor_ctx = ctx_raw
 
         # Infer transform from raw → approved difference
         tfm_type, tfm_config = _infer_transform(field.get("raw_value"), approved_value)

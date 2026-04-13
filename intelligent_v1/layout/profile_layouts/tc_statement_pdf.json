@@ -1,0 +1,251 @@
+{
+  "party_id": "tc",
+  "profile_id": "tc_statement_20260413_140450",
+  "version": 1,
+  "status": "draft",
+  "doc_info_type": "STATEMENT",
+  "file_type": "pdf",
+  "schema_id": "cash_statement",
+  "schema_version": null,
+  "anchor_mappings": [
+    {
+      "source_key": "igloo_products_corp_bank_of_origin",
+      "canonical_key": "bank",
+      "approved_value": "Nordea",
+      "confidence": 0.8714,
+      "anchor_context": null,
+      "transform_type": null,
+      "transform_config": {},
+      "bounding_box": null
+    },
+    {
+      "source_key": "check_date",
+      "canonical_key": "report_date",
+      "approved_value": "11/1/2025",
+      "confidence": 0.9014,
+      "anchor_context": {
+        "label_text": "Account Statement",
+        "label_position": "above",
+        "row_text": "11/1/2025",
+        "page_number": 1,
+        "region": "header",
+        "nearby_tokens": [],
+        "value_index": 0
+      },
+      "transform_type": null,
+      "transform_config": {},
+      "bounding_box": [
+        65,
+        73,
+        143,
+        91
+      ]
+    },
+    {
+      "source_key": "account",
+      "canonical_key": "account_name",
+      "approved_value": "IGLOO PRODUCTS CORP. - LOCKBOX",
+      "confidence": 0.8714,
+      "anchor_context": {
+        "label_text": "IBAN no.",
+        "label_position": "above",
+        "row_text": "IGLOO PRODUCTS CORP. - LOCKBOX",
+        "page_number": 1,
+        "region": "header",
+        "nearby_tokens": [
+          "PRODUCTS",
+          "CORP."
+        ],
+        "value_index": 0
+      },
+      "transform_type": null,
+      "transform_config": {},
+      "bounding_box": [
+        257,
+        219,
+        308,
+        235
+      ]
+    },
+    {
+      "source_key": "cc",
+      "canonical_key": "account_number",
+      "approved_value": "4172533004",
+      "confidence": 0.8714,
+      "anchor_context": {
+        "label_text": "Account no.",
+        "label_position": "left",
+        "row_text": "Account no. 4172533004",
+        "page_number": 1,
+        "region": "header",
+        "nearby_tokens": [
+          "Account",
+          "no."
+        ],
+        "value_index": 0
+      },
+      "transform_type": null,
+      "transform_config": {},
+      "bounding_box": [
+        257,
+        171,
+        347,
+        187
+      ]
+    },
+    {
+      "source_key": "country",
+      "canonical_key": "country",
+      "approved_value": "United States",
+      "confidence": 0.8714,
+      "anchor_context": {
+        "label_text": "Country",
+        "label_position": "left",
+        "row_text": "Country United States",
+        "page_number": 1,
+        "region": "header",
+        "nearby_tokens": [
+          "Country",
+          "States"
+        ],
+        "value_index": 0
+      },
+      "transform_type": "strip_currency",
+      "transform_config": {},
+      "bounding_box": [
+        255,
+        267,
+        302,
+        283
+      ]
+    },
+    {
+      "source_key": "currency",
+      "canonical_key": "currency",
+      "approved_value": "USD",
+      "confidence": 0.8714,
+      "anchor_context": {
+        "label_text": "Currency",
+        "label_position": "left",
+        "row_text": "Currency USD",
+        "page_number": 1,
+        "region": "header",
+        "nearby_tokens": [
+          "Currency"
+        ],
+        "value_index": 0
+      },
+      "transform_type": null,
+      "transform_config": {},
+      "bounding_box": [
+        255,
+        291,
+        290,
+        307
+      ]
+    },
+    {
+      "source_key": "advice_sending_date",
+      "canonical_key": "period_from",
+      "approved_value": "10/31/2025",
+      "confidence": 0.9014,
+      "anchor_context": {
+        "label_text": "From",
+        "label_position": "left",
+        "row_text": "From 10/31/2025",
+        "page_number": 1,
+        "region": "header",
+        "nearby_tokens": [
+          "From"
+        ],
+        "value_index": 0
+      },
+      "transform_type": null,
+      "transform_config": {},
+      "bounding_box": [
+        257,
+        105,
+        338,
+        121
+      ]
+    },
+    {
+      "source_key": "due_date",
+      "canonical_key": "period_to",
+      "approved_value": "10/31/2025",
+      "confidence": 0.8314,
+      "anchor_context": {
+        "label_text": "From",
+        "label_position": "left",
+        "row_text": "From 10/31/2025",
+        "page_number": 1,
+        "region": "header",
+        "nearby_tokens": [
+          "From"
+        ],
+        "value_index": 0
+      },
+      "transform_type": null,
+      "transform_config": {},
+      "bounding_box": [
+        257,
+        105,
+        338,
+        121
+      ]
+    },
+    {
+      "source_key": "swift_address",
+      "canonical_key": "swift_address",
+      "approved_value": "NDEAUS3N",
+      "confidence": 0.0,
+      "anchor_context": {
+        "label_text": "SWIFT address",
+        "label_position": "left",
+        "row_text": "SWIFT address NDEAUS3N",
+        "page_number": 1,
+        "region": "header",
+        "nearby_tokens": [
+          "SWIFT",
+          "address"
+        ],
+        "value_index": 0
+      },
+      "transform_type": null,
+      "transform_config": {},
+      "bounding_box": [
+        255,
+        243,
+        344,
+        259
+      ]
+    }
+  ],
+  "fallback_chains": [],
+  "section_anchors": [],
+  "row_filters": [],
+  "transforms": [
+    {
+      "type": "strip_currency",
+      "source_key": "country",
+      "config": {}
+    }
+  ],
+  "confidence_overrides": {},
+  "min_confidences": {
+    "bank": 0.7,
+    "report_date": 0.72,
+    "account_name": 0.7,
+    "account_number": 0.7,
+    "country": 0.7,
+    "currency": 0.7,
+    "period_from": 0.72,
+    "period_to": 0.67,
+    "swift_address": 0.0
+  },
+  "validation_rules": {},
+  "mappings": [],
+  "document_fingerprints": [],
+  "created_at": "2026-04-13T14:04:50.689206",
+  "last_updated": "2026-04-13T14:04:50.689207"
+}

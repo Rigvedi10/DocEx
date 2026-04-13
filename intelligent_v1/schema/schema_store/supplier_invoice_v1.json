@@ -1,0 +1,91 @@
+{
+  "schema_id": "supplier_invoice",
+  "doc_info_type": "INVOICE",
+  "version": 1,
+  "fields": [
+    {
+      "field_key": "invoice_number",
+      "type": "string",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.85,
+      "normalize": null,
+      "validation_rules": []
+    },
+    {
+      "field_key": "po_number",
+      "type": "string",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.75,
+      "normalize": null,
+      "validation_rules": []
+    },
+    {
+      "field_key": "vendor",
+      "type": "string",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.7,
+      "normalize": null,
+      "validation_rules": []
+    },
+    {
+      "field_key": "customer",
+      "type": "string",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.7,
+      "normalize": null,
+      "validation_rules": []
+    },
+    {
+      "field_key": "date",
+      "type": "date",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.8,
+      "normalize": null,
+      "validation_rules": []
+    },
+    {
+      "field_key": "subtotal",
+      "type": "currency",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.8,
+      "normalize": null,
+      "validation_rules": [
+        "format_numeric",
+        "range_positive"
+      ]
+    },
+    {
+      "field_key": "tax",
+      "type": "currency",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.75,
+      "normalize": null,
+      "validation_rules": [
+        "format_numeric",
+        "range_non_negative"
+      ]
+    },
+    {
+      "field_key": "shipping",
+      "type": "currency",
+      "required_for_delivery": false,
+      "confidence_threshold": 0.6,
+      "normalize": null,
+      "validation_rules": [
+        "format_numeric",
+        "range_non_negative"
+      ]
+    },
+    {
+      "field_key": "total",
+      "type": "currency",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.85,
+      "normalize": null,
+      "validation_rules": [
+        "format_numeric",
+        "range_positive"
+      ]
+    }
+  ]
+}
