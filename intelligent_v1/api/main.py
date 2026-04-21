@@ -17,6 +17,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from .api import app as screen1_app
 from .queue_api import router as queue_router
 from .profile_api import router as profile_router
+from .frontend_api import router as frontend_router
 
 app = FastAPI(
     title="Intelligent Document Extraction Pipeline",
@@ -41,6 +42,9 @@ for route in screen1_app.routes:
 # Mount Screen 2 and 3 routers
 app.include_router(queue_router)
 app.include_router(profile_router)
+
+# Frontend adapter endpoints — matches the React frontend's expected contract
+app.include_router(frontend_router)
 
 
 if __name__ == "__main__":

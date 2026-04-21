@@ -354,7 +354,7 @@ if page == "🚀 Pipeline":
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
-#  SCREEN 1: Mapping Review
+#  SCREEN 1: Mapping Review — full doc + dropdown edit + highlight tracing
 # ═══════════════════════════════════════════════════════════════════════════════
 
 elif page == "📋 Screen 1: Mapping Review":
@@ -384,54 +384,272 @@ elif page == "📋 Screen 1: Mapping Review":
                 thr = st.slider("Bulk threshold", 0.5, 1.0, 0.90, 0.05)
                 if st.button("⚡ Bulk Accept", type="primary"):
                     n = bulk_accept(sid, thr); st.success(f"Accepted {n}"); st.rerun()
-            with ba2:
-                if session["status"] == "pending_review":
-                    if st.button("✅ Approve", type="primary"):
-                        p = approve_session(sid); st.success(f"Profile: {p['profile_id']}"); st.rerun()
-                    if st.button("❌ Reject"):
-                        reject_session(sid); st.rerun()
 
             st.divider()
+
+            # ── Build value index: all unique values from the extraction ──────
+            extraction = session.get("extraction", {})
+            all_values = set()
+            ext_fields = extraction.get("fields", {})
+            for v in ext_fields.values():
+                sv = str(v).strip()
+                if sv and len(sv) < 100:
+                    all_values.add(sv)
+            # Also add record values (PO numbers, line item values, etc.)
+            for rec in extraction.get("records", []):
+                if isinstance(rec, dict):
+                    for k, v in rec.items():
+                        if isinstance(v, list):
+                            for row in v:
+                                if isinstance(row, dict):
+                                    for rv in row.values():
+                                        sv = str(rv).strip()
+                                        if sv and len(sv) < 80:
+                                            all_values.add(sv)
+                        elif k != "block_id":
+                            sv = str(v).strip()
+                            if sv and len(sv) < 80:
+                                all_values.add(sv)
+            all_values_sorted = sorted(all_values)
+
+            # ── Build page text index for highlighting ────────────────────────
+            src = session.get("source_filepath", "")
+            page_texts = []  # [(page_num, text_lines)]
+            if src and Path(src).exists() and src.lower().endswith(".pdf"):
+                try:
+                    from intelligent_v1.general_pipeline.tokenizer import pdf_to_tokens, page_lines as _pl
+                    _td = pdf_to_tokens(src)
+                    for pi, pg in enumerate(_td.get("pages", [])):
+                        lines = _pl(pg)
+                        page_texts.append((pi + 1, lines))
+                except Exception:
+                    pass
+
+            def _find_value_page(value):
+                """Find which page a value appears on. Returns (page_num, line_idx) or None."""
+                if not value or not page_texts:
+                    return None
+                target = str(value).strip()
+                for pnum, lines in page_texts:
+                    for li, line in enumerate(lines):
+                        if target in line or target.replace(",", "") in line.replace(",", ""):
+                            return (pnum, li)
+                return None
+
+            # ── Track which value to highlight ────────────────────────────────
+            if "highlight_value" not in st.session_state:
+                st.session_state["highlight_value"] = None
+            if "highlight_page" not in st.session_state:
+                st.session_state["highlight_page"] = 1
+
+            highlight_val = st.session_state.get("highlight_value")
+            highlight_page = st.session_state.get("highlight_page", 1)
+
+            # ── Two columns: document LEFT, fields RIGHT ──────────────────────
             doc_col, field_col = st.columns([1, 1])
 
             with doc_col:
                 st.subheader("📄 Document")
-                src = session.get("source_filepath", "")
                 if src and Path(src).exists() and src.lower().endswith(".pdf"):
                     try:
                         import pdfplumber
                         pdf = pdfplumber.open(src)
-                        for pi, pg in enumerate(pdf.pages[:3]):
-                            img = pg.to_image(resolution=120)
-                            buf = io.BytesIO(); img.save(buf, format="PNG")
-                            st.image(buf.getvalue(), caption=f"Page {pi+1}", use_container_width=True)
+                        n_pages = len(pdf.pages)
+
+                        # Page selector — jump to highlighted page
+                        show_page = st.number_input(
+                            "Page", min_value=1, max_value=n_pages,
+                            value=min(highlight_page, n_pages), key="doc_page")
+
+                        # Render the selected page
+                        pg = pdf.pages[show_page - 1]
+                        img = pg.to_image(resolution=150)
+                        buf = io.BytesIO()
+                        img.save(buf, format="PNG")
+                        st.image(buf.getvalue(), caption=f"Page {show_page} of {n_pages}",
+                                 use_container_width=True)
+
+                        # Show text of this page with highlighting
+                        if page_texts and show_page <= len(page_texts):
+                            pnum, lines = page_texts[show_page - 1]
+                            st.markdown("**Page text:**")
+                            for line in lines:
+                                if highlight_val and (highlight_val in line or
+                                        highlight_val.replace(",", "") in line.replace(",", "")):
+                                    # Highlight the matched portion
+                                    import html as _html
+                                    safe = _html.escape(line)
+                                    hl = _html.escape(highlight_val)
+                                    safe = safe.replace(hl,
+                                        f"<mark style='background:#fef08a;padding:1px 3px;border-radius:2px'>{hl}</mark>")
+                                    st.markdown(f"<code style='font-size:12px'>{safe}</code>",
+                                                unsafe_allow_html=True)
+                                else:
+                                    st.caption(line[:120])
+
                         pdf.close()
                     except Exception as e:
                         st.warning(f"Cannot render: {e}")
                 elif src and Path(src).exists():
-                    st.code(Path(src).read_text(encoding="utf-8", errors="replace")[:3000], language=None)
+                    text = Path(src).read_text(encoding="utf-8", errors="replace")
+                    if highlight_val:
+                        import html as _html
+                        safe = _html.escape(text[:5000])
+                        hl = _html.escape(highlight_val)
+                        safe = safe.replace(hl,
+                            f"<mark style='background:#fef08a'>{hl}</mark>")
+                        st.markdown(f"<pre style='font-size:12px;white-space:pre-wrap'>{safe}</pre>",
+                                    unsafe_allow_html=True)
+                    else:
+                        st.code(text[:5000], language=None)
                 else:
                     st.info("No preview available")
 
+            # ── Generate AI reasoning for each field (once, cached) ────────
+            reasoning_key = f"reasoning_{sid}"
+            if reasoning_key not in st.session_state:
+                reasons = {}
+                for f in session.get("fields", []):
+                    fk = f["field_key"]
+                    src = f.get("raw_source") or "unknown"
+                    val = f.get("raw_value") or "(empty)"
+                    conf = f.get("confidence", 0)
+                    ctype = f.get("canonical_type", "string")
+                    # Build a human-readable explanation from metadata
+                    parts = []
+                    if src and src != fk:
+                        parts.append(f"Matched source field `{src}` to canonical field `{fk}`")
+                    else:
+                        parts.append(f"Direct key match for `{fk}`")
+                    if ctype == "currency" and ("$" in str(val) or "," in str(val)):
+                        parts.append("Value looks like a currency amount — stripped formatting")
+                    elif ctype == "date":
+                        parts.append("Value recognized as a date — may need format normalization")
+                    if conf >= 0.85:
+                        parts.append(f"High confidence ({conf:.0%}) — auto-accepted")
+                    elif conf >= 0.6:
+                        parts.append(f"Medium confidence ({conf:.0%}) — review recommended")
+                    else:
+                        parts.append(f"Low confidence ({conf:.0%}) — likely needs manual correction")
+                    if not val or val == "(empty)" or val == "None":
+                        parts = [f"No value found for `{fk}` — field may not exist in this document"]
+                    reasons[fk] = ". ".join(parts) + "."
+                # Try a single small LLM call to improve reasoning (optional, non-blocking)
+                try:
+                    from intelligent_v1.general_pipeline.llm_phases import make_client, llm_call, parse_json, Tokens
+                    client, model = make_client()
+                    if client:
+                        field_summary = "\n".join(
+                            f"- {f['field_key']}: source='{f.get('raw_source','?')}' value='{str(f.get('raw_value',''))[:30]}' conf={f.get('confidence',0):.0%}"
+                            for f in session.get("fields", []))
+                        tk = Tokens()
+                        raw = llm_call(client, model,
+                            f"For each field mapping below, write a one-sentence explanation of why the AI chose this value. Be specific about the source label.\n\n{field_summary}\n\nReturn JSON: {{\"field_key\": \"explanation\"}}",
+                            tk, max_tok=300)
+                        parsed = parse_json(raw)
+                        if isinstance(parsed, dict):
+                            for k, v in parsed.items():
+                                if k in reasons and v:
+                                    reasons[k] = str(v)
+                except Exception:
+                    pass  # LLM unavailable — use algorithmic reasons
+                st.session_state[reasoning_key] = reasons
+            reasons = st.session_state[reasoning_key]
+
             with field_col:
-                st.subheader("🏷️ Fields")
+                st.subheader(f"🏷️ Schema Fields ({len(session.get('fields', []))})")
+
                 for fi, f in enumerate(session.get("fields", [])):
-                    fk, conf, status = f["field_key"], f.get("confidence", 0), f.get("status", "pending")
-                    st.markdown(f"**{_SICONS.get(status,'?')} `{fk}`** `{f.get('raw_value','')[:45]}` {_conf_badge(conf)}",
-                                unsafe_allow_html=True)
-                    if f.get("ai_reasoning"): st.caption(f["ai_reasoning"])
-                    if f.get("edited_value"): st.info(f"Edited → {f['edited_value']}")
+                    fk = f["field_key"]
+                    conf = f.get("confidence", 0)
+                    status = f.get("status", "pending")
+                    raw_val = f.get("raw_value", "")
+                    src_key = f.get("raw_source", "")
+                    color = _cc(conf)
+
+                    # ── Card: canonical → source → value → reasoning ──────
+                    st.markdown(f"""
+                    <div style="background:white;border:1px solid #e5e7eb;border-radius:8px;
+                                padding:12px;border-left:4px solid {color};margin-bottom:4px">
+                      <div style="font-size:11px;color:#94a3b8;text-transform:uppercase;letter-spacing:0.5px">
+                        Canonical Field</div>
+                      <div style="font-size:16px;font-weight:700;color:#0f172a;font-family:monospace">
+                        {_SICONS.get(status,'?')} {fk}</div>
+                      <div style="font-size:12px;color:#64748b;margin-top:6px">
+                        <b>Source:</b> <code>{src_key or '—'}</code>
+                        &nbsp;→&nbsp; <code>{str(raw_val)[:50] or '(empty)'}</code>
+                      </div>
+                      <div style="height:4px;background:#e5e7eb;border-radius:2px;margin:8px 0">
+                        <div style="height:4px;border-radius:2px;width:{int(conf*100)}%;background:{color}"></div>
+                      </div>
+                      <div style="font-size:11px;color:#94a3b8;text-align:right">{conf:.0%}</div>
+                    </div>""", unsafe_allow_html=True)
+
+                    # AI reasoning
+                    reason = reasons.get(fk, "")
+                    if reason:
+                        st.caption(f"💡 {reason}")
+
+                    if f.get("edited_value"):
+                        st.success(f"✏️ Edited → {f['edited_value']}")
+
                     if status == "pending":
-                        c1, c2, c3 = st.columns([1, 1, 3])
-                        with c1:
-                            if st.button("✅", key=f"a{fi}"): update_field(sid, fk, "accept"); st.rerun()
-                        with c2:
-                            if st.button("❌", key=f"r{fi}"): update_field(sid, fk, "reject"); st.rerun()
-                        with c3:
-                            nv = st.text_input("", key=f"e{fi}", placeholder="Edit value...",
-                                               label_visibility="collapsed")
-                            if nv and st.button("💾", key=f"s{fi}"): update_field(sid, fk, "edit", nv); st.rerun()
-                    st.divider()
+                        tc1, tc2 = st.columns([1, 4])
+                        with tc1:
+                            if st.button("✅ Accept", key=f"a{fi}"):
+                                update_field(sid, fk, "accept"); st.rerun()
+                        with tc2:
+                            if st.button("🔍 Show in doc", key=f"trace_{fi}"):
+                                loc = _find_value_page(raw_val)
+                                st.session_state["highlight_value"] = str(raw_val)
+                                st.session_state["highlight_page"] = loc[0] if loc else 1
+                                st.rerun()
+
+                        # Dropdown with all extracted values
+                        dropdown_opts = ["(keep current)", "(type custom)"] + all_values_sorted
+                        chosen = st.selectbox(f"Edit {fk}", dropdown_opts, key=f"dd_{fi}",
+                                              label_visibility="collapsed")
+
+                        if chosen == "(type custom)":
+                            custom = st.text_input("Custom value", key=f"cust_{fi}",
+                                                    placeholder="Type value...")
+                            sc1, sc2 = st.columns([1, 1])
+                            with sc1:
+                                if custom and st.button("💾 Save", key=f"save_{fi}"):
+                                    update_field(sid, fk, "edit", custom); st.rerun()
+                            with sc2:
+                                if custom and st.button("🔍 Find", key=f"find_{fi}"):
+                                    loc = _find_value_page(custom)
+                                    st.session_state["highlight_value"] = custom
+                                    st.session_state["highlight_page"] = loc[0] if loc else 1
+                                    st.rerun()
+                        elif chosen != "(keep current)":
+                            sc1, sc2 = st.columns([1, 1])
+                            with sc1:
+                                if st.button(f"💾 Use '{chosen[:20]}'", key=f"use_{fi}"):
+                                    update_field(sid, fk, "edit", chosen); st.rerun()
+                            with sc2:
+                                if st.button("🔍 Show", key=f"show_{fi}"):
+                                    loc = _find_value_page(chosen)
+                                    st.session_state["highlight_value"] = chosen
+                                    st.session_state["highlight_page"] = loc[0] if loc else 1
+                                    st.rerun()
+
+                    st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+
+                # ── Approve button at the BOTTOM ──────────────────────────
+                st.divider()
+                if session["status"] == "pending_review":
+                    pending_count = sum(1 for f in session["fields"] if f.get("status") == "pending")
+                    if pending_count > 0:
+                        st.button(f"Approve Session ({pending_count} fields still pending)",
+                                  disabled=True, use_container_width=True)
+                    else:
+                        if st.button("✅ Approve Session", type="primary", use_container_width=True):
+                            p = approve_session(sid)
+                            st.success(f"Profile saved: {p['profile_id']}")
+                            st.balloons()
+                            st.rerun()
 
             if session["status"] == "approved":
                 st.subheader("Final Extraction")

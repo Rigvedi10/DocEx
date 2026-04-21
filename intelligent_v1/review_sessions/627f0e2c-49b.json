@@ -1,0 +1,241 @@
+{
+  "session_id": "627f0e2c-49b",
+  "created_at": "2026-04-16T13:50:10.530894",
+  "status": "approved",
+  "auto_approved": true,
+  "refine_passes": 1,
+  "schema_id": "supplier_invoice",
+  "document": {
+    "filename": "invoice_31.pdf",
+    "file_type": "pdf",
+    "doc_type": "flat",
+    "doc_info_type": "INVOICE"
+  },
+  "source_filepath": "REALISTIC_SUPPLIER_INVOICE_DATASET\\invoice_31.pdf",
+  "party": {
+    "party_id": null,
+    "party_name": null,
+    "signal": null,
+    "confidence": 0.0
+  },
+  "fields": [
+    {
+      "field_key": "invoice_number",
+      "raw_value": "INV556445",
+      "raw_source": "invoice_number",
+      "confidence": 1.0,
+      "bounding_box": [
+        494,
+        274,
+        594,
+        294
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "po_number",
+      "raw_value": "PO776669",
+      "raw_source": "po_number",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "vendor",
+      "raw_value": "Avnet Inc.",
+      "raw_source": "vendor",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "customer",
+      "raw_value": "Advanced Robotics Corp",
+      "raw_source": "customer",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "date",
+      "raw_value": "2026-01-05",
+      "raw_source": "invoice_date",
+      "confidence": 1.0,
+      "bounding_box": [
+        494,
+        310,
+        596,
+        330
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "date",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "subtotal",
+      "raw_value": "58393.00",
+      "raw_source": "subtotal",
+      "confidence": 1.0,
+      "bounding_box": [
+        840,
+        757,
+        934,
+        777
+      ],
+      "transform_type": "regex_capture",
+      "transform_config": {
+        "pattern": "[\\d,]+\\.?\\d*",
+        "group": 0
+      },
+      "required": true,
+      "canonical_type": "currency",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "tax",
+      "raw_value": "4963.41",
+      "raw_source": "tax",
+      "confidence": 1.0,
+      "bounding_box": [
+        840,
+        793,
+        923,
+        813
+      ],
+      "transform_type": "regex_capture",
+      "transform_config": {
+        "pattern": "[\\d,]+\\.?\\d*",
+        "group": 0
+      },
+      "required": true,
+      "canonical_type": "currency",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "shipping",
+      "raw_value": "32.00",
+      "raw_source": "shipping",
+      "confidence": 1.0,
+      "bounding_box": [
+        840,
+        829,
+        901,
+        849
+      ],
+      "transform_type": "regex_capture",
+      "transform_config": {
+        "pattern": "[\\d,]+\\.?\\d*",
+        "group": 0
+      },
+      "required": false,
+      "canonical_type": "currency",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "total",
+      "raw_value": "63388.41",
+      "raw_source": "total",
+      "confidence": 1.0,
+      "bounding_box": [
+        840,
+        865,
+        934,
+        885
+      ],
+      "transform_type": "regex_capture",
+      "transform_config": {
+        "pattern": "[\\d,]+\\.?\\d*",
+        "group": 0
+      },
+      "required": true,
+      "canonical_type": "currency",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    }
+  ],
+  "records_count": 1,
+  "extraction": {
+    "profile_id": "flat_invoice_algo",
+    "fields": {
+      "invoice_number": "INV556445",
+      "invoice_date": "2026-01-05",
+      "subtotal": "$58393.00",
+      "tax": "$4963.41",
+      "shipping": "$32.00",
+      "total": "$63388.41",
+      "remittance": "ACH Bank Transfer | Bank: Silicon Valley Business Bank | Routing 121000358 | Account",
+      "terms": "Payment due within 30 days. Late payments may incur finance charges. All goods subject to",
+      "po_number": "PO776669",
+      "vendor": "Avnet Inc.",
+      "customer": "Advanced Robotics Corp"
+    },
+    "records": [
+      {
+        "section": "#",
+        "line_items": [
+          {
+            "Customer": "SKU-7621",
+            "Advanced": "Embedded ARM Processor",
+            "Corp": "35 $1020.00"
+          },
+          {
+            "Customer": "SKU-2334",
+            "Advanced": "High Speed ADC",
+            "Corp": "35 $474.00"
+          },
+          {
+            "Customer": "SKU-2423",
+            "Advanced": "Signal Amplifier Module",
+            "Corp": "21 $91.00"
+          },
+          {
+            "Customer": "SKU-4017",
+            "Advanced": "Embedded ARM Processor",
+            "Corp": "32 $131.00"
+          }
+        ]
+      }
+    ]
+  },
+  "tokens_used": {
+    "calls": 1,
+    "prompt": 566,
+    "completion": 89,
+    "total": 655
+  }
+}

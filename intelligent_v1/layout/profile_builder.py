@@ -15,6 +15,7 @@ from typing import Optional
 
 from ..general_pipeline.models import (
     LayoutProfile, AnchorMapping, AnchorContext, FallbackChain, Transform,
+    FieldMapping, MappingOrigin,
 )
 from ..schema.schema import CanonicalSchema
 
@@ -355,6 +356,7 @@ def build_profile_from_review(session, tokens_data=None):
     profile_id = f"{slug}_{dit.lower()}_{ts}"
 
     anchor_mappings = []
+    flat_mappings: list[FieldMapping] = []
     min_confidences = {}
     transforms = []
 
@@ -408,6 +410,21 @@ def build_profile_from_review(session, tokens_data=None):
         ))
         min_confidences[ck] = round(conf * 0.8, 2)
 
+        # Also keep a flat FieldMapping list so downstream summary endpoints
+        # (GET /api/profiles) can count mappings / ai vs human origin.
+        # origin=HUMAN when the reviewer edited the value, AI otherwise.
+        origin = (MappingOrigin.HUMAN
+                  if field.get("status") == "edited"
+                  else MappingOrigin.AI)
+        flat_mappings.append(FieldMapping(
+            source_key=raw_source,
+            canonical_key=ck,
+            transform=tfm_type,
+            confidence_threshold=round(conf, 2),
+            origin=origin,
+            ai_reasoning=field.get("ai_reasoning"),
+        ))
+
         if tfm_type:
             transforms.append(Transform(
                 type=tfm_type, source_key=raw_source, config=tfm_config,
@@ -420,6 +437,7 @@ def build_profile_from_review(session, tokens_data=None):
         file_type=ft,
         schema_id=session.get("schema_id") or "",
         anchor_mappings=anchor_mappings,
+        mappings=flat_mappings,
         min_confidences=min_confidences,
         transforms=transforms,
     )

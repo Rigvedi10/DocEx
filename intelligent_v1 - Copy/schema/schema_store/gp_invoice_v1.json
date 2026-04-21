@@ -1,0 +1,82 @@
+{
+  "schema_id": "gp_invoice",
+  "doc_info_type": "INVOICE",
+  "version": 1,
+  "fields": [
+    {
+      "field_key": "inv_number",
+      "type": "string",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.85,
+      "normalize": null,
+      "validation_rules": []
+    },
+    {
+      "field_key": "date",
+      "type": "date",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.8,
+      "normalize": null,
+      "validation_rules": []
+    },
+    {
+      "field_key": "po_number",
+      "type": "string",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.75,
+      "normalize": null,
+      "validation_rules": []
+    },
+    {
+      "field_key": "payment_term",
+      "type": "string",
+      "required_for_delivery": false,
+      "confidence_threshold": 0.6,
+      "normalize": null,
+      "validation_rules": []
+    },
+    {
+      "field_key": "term_of_sale",
+      "type": "string",
+      "required_for_delivery": false,
+      "confidence_threshold": 0.6,
+      "normalize": null,
+      "validation_rules": []
+    },
+    {
+      "field_key": "country_of_origin",
+      "type": "string",
+      "required_for_delivery": false,
+      "confidence_threshold": 0.6,
+      "normalize": null,
+      "validation_rules": []
+    },
+    {
+      "field_key": "bl_number",
+      "type": "string",
+      "required_for_delivery": false,
+      "confidence_threshold": 0.6,
+      "normalize": null,
+      "validation_rules": []
+    },
+    {
+      "field_key": "total_amount_usd",
+      "type": "currency",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.85,
+      "normalize": null,
+      "validation_rules": [
+        "format_numeric",
+        "range_positive"
+      ]
+    },
+    {
+      "field_key": "total_qty",
+      "type": "integer",
+      "required_for_delivery": false,
+      "confidence_threshold": 0.7,
+      "normalize": null,
+      "validation_rules": []
+    }
+  ]
+}

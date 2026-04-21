@@ -1,0 +1,235 @@
+{
+  "session_id": "0214b888-d10",
+  "created_at": "2026-04-13T18:53:50.133741",
+  "status": "pending_review",
+  "schema_id": "",
+  "document": {
+    "filename": "invoice_13.pdf",
+    "file_type": "pdf",
+    "doc_type": "flat",
+    "doc_info_type": ""
+  },
+  "source_filepath": "C:\\Users\\raama\\AppData\\Local\\Temp\\tmpsb7n7qde\\invoice_13.pdf",
+  "party": {
+    "party_id": null,
+    "party_name": null,
+    "signal": null,
+    "confidence": 0.0
+  },
+  "fields": [
+    {
+      "field_key": "invoice_number",
+      "raw_value": "INV318528",
+      "raw_source": "invoice_number",
+      "confidence": 0.75,
+      "bounding_box": [
+        494,
+        274,
+        594,
+        294
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted via gap-split heuristic (large x-gap between label and value)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "invoice_date",
+      "raw_value": "2026-01-06",
+      "raw_source": "invoice_date",
+      "confidence": 0.75,
+      "bounding_box": [
+        494,
+        310,
+        596,
+        330
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted via gap-split heuristic (large x-gap between label and value)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "subtotal",
+      "raw_value": "$88393.00",
+      "raw_source": "subtotal",
+      "confidence": 0.6799999999999999,
+      "bounding_box": [
+        840,
+        865,
+        934,
+        885
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "tax",
+      "raw_value": "$7513.41",
+      "raw_source": "tax",
+      "confidence": 0.6799999999999999,
+      "bounding_box": [
+        840,
+        901,
+        923,
+        921
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "shipping",
+      "raw_value": "$21.00",
+      "raw_source": "shipping",
+      "confidence": 0.6799999999999999,
+      "bounding_box": [
+        840,
+        937,
+        901,
+        957
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "total",
+      "raw_value": "$95927.41",
+      "raw_source": "total",
+      "confidence": 0.6799999999999999,
+      "bounding_box": [
+        840,
+        973,
+        934,
+        993
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "remittance",
+      "raw_value": "ACH Bank Transfer | Bank: Silicon Valley Business Bank | Routing 121000358 | Account",
+      "raw_source": "remittance",
+      "confidence": 0.6799999999999999,
+      "bounding_box": [
+        268,
+        1032,
+        1050,
+        1052
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "terms",
+      "raw_value": "Payment due within 30 days. Late payments may incur finance charges. All goods subject to",
+      "raw_source": "terms",
+      "confidence": 0.6799999999999999,
+      "bounding_box": [
+        223,
+        1080,
+        1039,
+        1100
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    }
+  ],
+  "records_count": 1,
+  "extraction": {
+    "profile_id": "flat_invoice_algo",
+    "fields": {
+      "invoice_number": "INV318528",
+      "invoice_date": "2026-01-06",
+      "subtotal": "$88393.00",
+      "tax": "$7513.41",
+      "shipping": "$21.00",
+      "total": "$95927.41",
+      "remittance": "ACH Bank Transfer | Bank: Silicon Valley Business Bank | Routing 121000358 | Account",
+      "terms": "Payment due within 30 days. Late payments may incur finance charges. All goods subject to"
+    },
+    "records": [
+      {
+        "section": "#",
+        "line_items": [
+          {
+            "Customer": "SKU-3591",
+            "NanoFab": "FPGA Controller Board",
+            "Technologies": "17"
+          },
+          {
+            "Customer": "SKU-7078",
+            "NanoFab": "Memory Module DDR5",
+            "Technologies": "18"
+          },
+          {
+            "Customer": "SKU-9337",
+            "NanoFab": "Embedded ARM Processor",
+            "Technologies": "18"
+          },
+          {
+            "Customer": "SKU-7801",
+            "NanoFab": "Voltage Regulator",
+            "Technologies": "20"
+          },
+          {
+            "Customer": "SKU-2778",
+            "NanoFab": "FPGA Controller Board",
+            "Technologies": "9"
+          },
+          {
+            "Customer": "SKU-5553",
+            "NanoFab": "Voltage Regulator",
+            "Technologies": "27"
+          },
+          {
+            "Customer": "SKU-6682",
+            "NanoFab": "Embedded ARM Processor",
+            "Technologies": "1"
+          }
+        ]
+      }
+    ]
+  },
+  "tokens_used": {
+    "calls": 2,
+    "prompt": 666,
+    "completion": 288,
+    "total": 954
+  }
+}

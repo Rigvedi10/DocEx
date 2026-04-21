@@ -1,0 +1,237 @@
+{
+  "session_id": "cd292f48-6cd",
+  "created_at": "2026-04-14T16:29:02.234129",
+  "status": "pending_review",
+  "schema_id": "",
+  "document": {
+    "filename": "invoice_5.pdf",
+    "file_type": "pdf",
+    "doc_type": "flat",
+    "doc_info_type": "INVOICE"
+  },
+  "source_filepath": "C:\\Users\\raama\\AppData\\Local\\Temp\\batch_extract_8756t5xu\\invoice_5.pdf",
+  "party": {
+    "party_id": null,
+    "party_name": null,
+    "signal": null,
+    "confidence": 0.0
+  },
+  "fields": [
+    {
+      "field_key": "inv_number",
+      "raw_value": "INV835831",
+      "raw_source": "invoice_number",
+      "confidence": 0.5733,
+      "bounding_box": [
+        494,
+        274,
+        594,
+        294
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 57% confidence",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "date",
+      "raw_value": "2026-02-01",
+      "raw_source": "invoice_date",
+      "confidence": 0.5733,
+      "bounding_box": [
+        494,
+        310,
+        596,
+        330
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "date",
+      "ai_reasoning": "Extracted with 57% confidence",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "total_amount_usd",
+      "raw_value": "50520.54",
+      "raw_source": "total",
+      "confidence": 0.7333,
+      "bounding_box": [
+        840,
+        1045,
+        934,
+        1065
+      ],
+      "transform_type": "regex_capture",
+      "transform_config": {
+        "pattern": "[\\d,]+\\.?\\d*",
+        "group": 0
+      },
+      "required": true,
+      "canonical_type": "currency",
+      "ai_reasoning": "Extracted via gap-split heuristic (large x-gap between label and value)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "po_number",
+      "raw_value": "",
+      "raw_source": null,
+      "confidence": 0.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 0% confidence",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "payment_term",
+      "raw_value": "",
+      "raw_source": null,
+      "confidence": 0.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 0% confidence",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "term_of_sale",
+      "raw_value": "",
+      "raw_source": null,
+      "confidence": 0.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 0% confidence",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "country_of_origin",
+      "raw_value": "",
+      "raw_source": null,
+      "confidence": 0.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 0% confidence",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "bl_number",
+      "raw_value": "",
+      "raw_source": null,
+      "confidence": 0.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 0% confidence",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "total_qty",
+      "raw_value": "",
+      "raw_source": null,
+      "confidence": 0.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "integer",
+      "ai_reasoning": "Extracted with 0% confidence",
+      "status": "pending",
+      "edited_value": null
+    }
+  ],
+  "records_count": 1,
+  "extraction": {
+    "profile_id": "flat_invoice_algo",
+    "fields": {
+      "invoice_number": "INV835831",
+      "invoice_date": "2026-02-01",
+      "subtotal": "$46524.00",
+      "tax": "$3954.54",
+      "shipping": "$42.00",
+      "total": "$50520.54",
+      "remittance": "ACH Bank Transfer | Bank: Silicon Valley Business Bank | Routing 121000358 | Account",
+      "terms": "Payment due within 30 days. Late payments may incur finance charges. All goods subject to"
+    },
+    "records": [
+      {
+        "section": "#",
+        "line_items": [
+          {
+            "Customer": "SKU-6170",
+            "Quantum": "Industrial Sensor Unit",
+            "Manufacturing": "23 $740.00"
+          },
+          {
+            "Customer": "SKU-9226",
+            "Quantum": "Industrial Sensor Unit",
+            "Manufacturing": "5 $422.00"
+          },
+          {
+            "Customer": "SKU-8656",
+            "Quantum": "Memory Module DDR5",
+            "Manufacturing": "28 $252.00"
+          },
+          {
+            "Customer": "SKU-8188",
+            "Quantum": "FPGA Controller Board",
+            "Manufacturing": "8 $23.00"
+          },
+          {
+            "Customer": "SKU-3131",
+            "Quantum": "Power Management IC",
+            "Manufacturing": "3 $501.00"
+          },
+          {
+            "Customer": "SKU-4971",
+            "Quantum": "Voltage Regulator",
+            "Manufacturing": "3 $544.00"
+          },
+          {
+            "Customer": "SKU-7488",
+            "Quantum": "Signal Amplifier Module",
+            "Manufacturing": "36 $214.00"
+          },
+          {
+            "Customer": "SKU-1205",
+            "Quantum": "Power Management IC",
+            "Manufacturing": "29 $27.00"
+          },
+          {
+            "Customer": "SKU-8707",
+            "Quantum": "Memory Module DDR5",
+            "Manufacturing": "27 $316.00"
+          }
+        ]
+      }
+    ]
+  },
+  "tokens_used": {
+    "calls": 2,
+    "prompt": 704,
+    "completion": 316,
+    "total": 1020
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "schema_id": "grainger_invoice",
+  "doc_info_type": "INVOICE",
+  "version": 1,
+  "fields": [
+    {
+      "field_key": "invoice_number",
+      "type": "string",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.85,
+      "normalize": null,
+      "validation_rules": [
+        "presence",
+        "regex:^[A-Z]{2,5}[\\-]?\\d{3,}$"
+      ]
+    },
+    {
+      "field_key": "invoice_date",
+      "type": "date",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.8,
+      "normalize": "date-iso",
+      "validation_rules": [
+        "presence",
+        "format_iso8601"
+      ]
+    },
+    {
+      "field_key": "vendor_name",
+      "type": "string",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.7,
+      "normalize": null,
+      "validation_rules": [
+        "presence"
+      ]
+    },
+    {
+      "field_key": "customer_name",
+      "type": "string",
+      "required_for_delivery": false,
+      "confidence_threshold": 0.7,
+      "normalize": null,
+      "validation_rules": []
+    },
+    {
+      "field_key": "subtotal",
+      "type": "currency",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.8,
+      "normalize": "currency-usd",
+      "validation_rules": [
+        "presence",
+        "format_numeric",
+        "range_positive"
+      ]
+    },
+    {
+      "field_key": "tax",
+      "type": "currency",
+      "required_for_delivery": false,
+      "confidence_threshold": 0.75,
+      "normalize": "currency-usd",
+      "validation_rules": [
+        "format_numeric",
+        "range_non_negative"
+      ]
+    },
+    {
+      "field_key": "total",
+      "type": "currency",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.85,
+      "normalize": "currency-usd",
+      "validation_rules": [
+        "presence",
+        "format_numeric",
+        "range_positive",
+        "cross_field_total_check"
+      ]
+    },
+    {
+      "field_key": "shipping",
+      "type": "currency",
+      "required_for_delivery": false,
+      "confidence_threshold": 0.6,
+      "normalize": "currency-usd",
+      "validation_rules": [
+        "format_numeric",
+        "range_non_negative"
+      ]
+    },
+    {
+      "field_key": "payment_terms",
+      "type": "string",
+      "required_for_delivery": false,
+      "confidence_threshold": 0.6,
+      "normalize": null,
+      "validation_rules": []
+    }
+  ]
+}

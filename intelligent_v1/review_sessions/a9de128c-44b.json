@@ -1,0 +1,272 @@
+{
+  "session_id": "a9de128c-44b",
+  "created_at": "2026-04-16T13:53:04.450452",
+  "status": "approved",
+  "auto_approved": true,
+  "refine_passes": 1,
+  "schema_id": "supplier_invoice",
+  "document": {
+    "filename": "invoice_52.pdf",
+    "file_type": "pdf",
+    "doc_type": "flat",
+    "doc_info_type": "INVOICE"
+  },
+  "source_filepath": "REALISTIC_SUPPLIER_INVOICE_DATASET\\invoice_52.pdf",
+  "party": {
+    "party_id": null,
+    "party_name": null,
+    "signal": null,
+    "confidence": 0.0
+  },
+  "fields": [
+    {
+      "field_key": "invoice_number",
+      "raw_value": "INV142038",
+      "raw_source": "invoice_number",
+      "confidence": 1.0,
+      "bounding_box": [
+        494,
+        274,
+        594,
+        294
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "po_number",
+      "raw_value": "PO705911",
+      "raw_source": "po_number",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "vendor",
+      "raw_value": "RS Components",
+      "raw_source": "vendor",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "customer",
+      "raw_value": "Quantum Chip Manufacturing",
+      "raw_source": "customer",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "date",
+      "raw_value": "2026-01-30",
+      "raw_source": "invoice_date",
+      "confidence": 1.0,
+      "bounding_box": [
+        494,
+        310,
+        596,
+        330
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "date",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "subtotal",
+      "raw_value": "125167.00",
+      "raw_source": "subtotal",
+      "confidence": 1.0,
+      "bounding_box": [
+        840,
+        973,
+        945,
+        993
+      ],
+      "transform_type": "regex_capture",
+      "transform_config": {
+        "pattern": "[\\d,]+\\.?\\d*",
+        "group": 0
+      },
+      "required": true,
+      "canonical_type": "currency",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "tax",
+      "raw_value": "10639.20",
+      "raw_source": "tax",
+      "confidence": 1.0,
+      "bounding_box": [
+        840,
+        1009,
+        934,
+        1029
+      ],
+      "transform_type": "regex_capture",
+      "transform_config": {
+        "pattern": "[\\d,]+\\.?\\d*",
+        "group": 0
+      },
+      "required": true,
+      "canonical_type": "currency",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "shipping",
+      "raw_value": "83.00",
+      "raw_source": "shipping",
+      "confidence": 1.0,
+      "bounding_box": [
+        840,
+        1045,
+        901,
+        1065
+      ],
+      "transform_type": "regex_capture",
+      "transform_config": {
+        "pattern": "[\\d,]+\\.?\\d*",
+        "group": 0
+      },
+      "required": false,
+      "canonical_type": "currency",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "total",
+      "raw_value": "135889.20",
+      "raw_source": "total",
+      "confidence": 1.0,
+      "bounding_box": [
+        840,
+        1081,
+        945,
+        1101
+      ],
+      "transform_type": "regex_capture",
+      "transform_config": {
+        "pattern": "[\\d,]+\\.?\\d*",
+        "group": 0
+      },
+      "required": true,
+      "canonical_type": "currency",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    }
+  ],
+  "records_count": 1,
+  "extraction": {
+    "profile_id": "flat_invoice_algo",
+    "fields": {
+      "birchington": "Rd, Corby UK",
+      "invoice_number": "INV142038",
+      "invoice_date": "2026-01-30",
+      "subtotal": "$125167.00",
+      "tax": "$10639.20",
+      "shipping": "$83.00",
+      "total": "$135889.20",
+      "remittance": "ACH Bank Transfer | Bank: Silicon Valley Business Bank | Routing 121000358 | Account",
+      "terms": "Payment due within 30 days. Late payments may incur finance charges. All goods subject to",
+      "po_number": "PO705911",
+      "vendor": "RS Components",
+      "customer": "Quantum Chip Manufacturing"
+    },
+    "records": [
+      {
+        "section": "#",
+        "line_items": [
+          {
+            "Customer": "SKU-1932",
+            "Quantum": "Embedded ARM Processor",
+            "Manufacturing": "17 $603.00"
+          },
+          {
+            "Customer": "SKU-2840",
+            "Quantum": "Signal Amplifier Module",
+            "Manufacturing": "33 $1083.00"
+          },
+          {
+            "Customer": "SKU-2446",
+            "Quantum": "Signal Amplifier Module",
+            "Manufacturing": "22 $1193.00"
+          },
+          {
+            "Customer": "SKU-5983",
+            "Quantum": "Voltage Regulator",
+            "Manufacturing": "22 $601.00"
+          },
+          {
+            "Customer": "SKU-8830",
+            "Quantum": "Signal Amplifier Module",
+            "Manufacturing": "7 $981.00"
+          },
+          {
+            "Customer": "SKU-1134",
+            "Quantum": "Memory Module DDR5",
+            "Manufacturing": "7 $60.00"
+          },
+          {
+            "Customer": "SKU-9024",
+            "Quantum": "FPGA Controller Board",
+            "Manufacturing": "14 $418.00"
+          },
+          {
+            "Customer": "SKU-7040",
+            "Quantum": "FPGA Controller Board",
+            "Manufacturing": "35 $137.00"
+          },
+          {
+            "Customer": "SKU-2677",
+            "Quantum": "Industrial Sensor Unit",
+            "Manufacturing": "17 $936.00"
+          },
+          {
+            "Customer": "SKU-6943",
+            "Quantum": "Power Management IC",
+            "Manufacturing": "13 $451.00"
+          }
+        ]
+      }
+    ]
+  },
+  "tokens_used": {
+    "calls": 1,
+    "prompt": 680,
+    "completion": 89,
+    "total": 769
+  }
+}

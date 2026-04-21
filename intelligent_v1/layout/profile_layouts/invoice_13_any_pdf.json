@@ -1,0 +1,22 @@
+{
+  "party_id": "invoice_13",
+  "profile_id": "invoice_13__20260414_140906",
+  "version": 1,
+  "status": "draft",
+  "doc_info_type": "",
+  "file_type": "pdf",
+  "schema_id": "",
+  "schema_version": null,
+  "anchor_mappings": [],
+  "fallback_chains": [],
+  "section_anchors": [],
+  "row_filters": [],
+  "transforms": [],
+  "confidence_overrides": {},
+  "min_confidences": {},
+  "validation_rules": {},
+  "mappings": [],
+  "document_fingerprints": [],
+  "created_at": "2026-04-14T14:09:06.477425",
+  "last_updated": "2026-04-14T14:09:06.477426"
+}

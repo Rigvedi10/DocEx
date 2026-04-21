@@ -1,0 +1,39 @@
+{
+  "schema_id": "standard_invoice_1",
+  "doc_info_type": "BANK STATEMENT",
+  "version": 1,
+  "fields": [
+    {
+      "field_key": "first_value_date",
+      "type": "date",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.9,
+      "normalize": null,
+      "validation_rules": []
+    },
+    {
+      "field_key": "first_narrative",
+      "type": "string",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.9,
+      "normalize": null,
+      "validation_rules": []
+    },
+    {
+      "field_key": "total_debit",
+      "type": "float",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.9,
+      "normalize": null,
+      "validation_rules": []
+    },
+    {
+      "field_key": "IMAD",
+      "type": "string",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.9,
+      "normalize": null,
+      "validation_rules": []
+    }
+  ]
+}

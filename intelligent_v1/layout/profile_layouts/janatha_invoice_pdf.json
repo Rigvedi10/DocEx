@@ -1,0 +1,22 @@
+{
+  "party_id": "JANATHA",
+  "profile_id": "janatha_empty",
+  "version": 1,
+  "status": "draft",
+  "doc_info_type": "INVOICE",
+  "file_type": "pdf",
+  "schema_id": "supplier_invoice",
+  "schema_version": null,
+  "anchor_mappings": [],
+  "fallback_chains": [],
+  "section_anchors": [],
+  "row_filters": [],
+  "transforms": [],
+  "confidence_overrides": {},
+  "min_confidences": {},
+  "validation_rules": {},
+  "mappings": [],
+  "document_fingerprints": [],
+  "created_at": "2026-04-16T14:58:06.677781",
+  "last_updated": "2026-04-16T14:58:06.677786"
+}

@@ -1,0 +1,266 @@
+{
+  "session_id": "38edf3bc-403",
+  "created_at": "2026-04-16T13:50:33.949628",
+  "status": "approved",
+  "auto_approved": true,
+  "refine_passes": 1,
+  "schema_id": "supplier_invoice",
+  "document": {
+    "filename": "invoice_34.pdf",
+    "file_type": "pdf",
+    "doc_type": "flat",
+    "doc_info_type": "INVOICE"
+  },
+  "source_filepath": "REALISTIC_SUPPLIER_INVOICE_DATASET\\invoice_34.pdf",
+  "party": {
+    "party_id": null,
+    "party_name": null,
+    "signal": null,
+    "confidence": 0.0
+  },
+  "fields": [
+    {
+      "field_key": "invoice_number",
+      "raw_value": "INV262776",
+      "raw_source": "invoice_number",
+      "confidence": 1.0,
+      "bounding_box": [
+        494,
+        274,
+        594,
+        294
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "po_number",
+      "raw_value": "PO240010",
+      "raw_source": "po_number",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "vendor",
+      "raw_value": "Mouser Electronics",
+      "raw_source": "vendor",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "customer",
+      "raw_value": "NextGen Semiconductor",
+      "raw_source": "customer",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "date",
+      "raw_value": "2026-02-18",
+      "raw_source": "invoice_date",
+      "confidence": 1.0,
+      "bounding_box": [
+        494,
+        310,
+        596,
+        330
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "date",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "subtotal",
+      "raw_value": "115810.00",
+      "raw_source": "subtotal",
+      "confidence": 1.0,
+      "bounding_box": [
+        840,
+        937,
+        945,
+        957
+      ],
+      "transform_type": "regex_capture",
+      "transform_config": {
+        "pattern": "[\\d,]+\\.?\\d*",
+        "group": 0
+      },
+      "required": true,
+      "canonical_type": "currency",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "tax",
+      "raw_value": "9843.85",
+      "raw_source": "tax",
+      "confidence": 1.0,
+      "bounding_box": [
+        840,
+        973,
+        923,
+        993
+      ],
+      "transform_type": "regex_capture",
+      "transform_config": {
+        "pattern": "[\\d,]+\\.?\\d*",
+        "group": 0
+      },
+      "required": true,
+      "canonical_type": "currency",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "shipping",
+      "raw_value": "83.00",
+      "raw_source": "shipping",
+      "confidence": 1.0,
+      "bounding_box": [
+        840,
+        1009,
+        901,
+        1029
+      ],
+      "transform_type": "regex_capture",
+      "transform_config": {
+        "pattern": "[\\d,]+\\.?\\d*",
+        "group": 0
+      },
+      "required": false,
+      "canonical_type": "currency",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "total",
+      "raw_value": "125736.85",
+      "raw_source": "total",
+      "confidence": 1.0,
+      "bounding_box": [
+        840,
+        1045,
+        945,
+        1065
+      ],
+      "transform_type": "regex_capture",
+      "transform_config": {
+        "pattern": "[\\d,]+\\.?\\d*",
+        "group": 0
+      },
+      "required": true,
+      "canonical_type": "currency",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    }
+  ],
+  "records_count": 1,
+  "extraction": {
+    "profile_id": "flat_invoice_algo",
+    "fields": {
+      "invoice_number": "INV262776",
+      "invoice_date": "2026-02-18",
+      "subtotal": "$115810.00",
+      "tax": "$9843.85",
+      "shipping": "$83.00",
+      "total": "$125736.85",
+      "remittance": "ACH Bank Transfer | Bank: Silicon Valley Business Bank | Routing 121000358 | Account",
+      "terms": "Payment due within 30 days. Late payments may incur finance charges. All goods subject to",
+      "po_number": "PO240010",
+      "vendor": "Mouser Electronics",
+      "customer": "NextGen Semiconductor"
+    },
+    "records": [
+      {
+        "section": "#",
+        "line_items": [
+          {
+            "Customer": "SKU-2091",
+            "NextGen": "FPGA Controller Board",
+            "Semiconductor": "13"
+          },
+          {
+            "Customer": "SKU-7511",
+            "NextGen": "High Speed ADC",
+            "Semiconductor": "10"
+          },
+          {
+            "Customer": "SKU-7513",
+            "NextGen": "Voltage Regulator",
+            "Semiconductor": "16"
+          },
+          {
+            "Customer": "SKU-2615",
+            "NextGen": "Signal Amplifier Module",
+            "Semiconductor": "27"
+          },
+          {
+            "Customer": "SKU-5326",
+            "NextGen": "Signal Amplifier Module",
+            "Semiconductor": "37"
+          },
+          {
+            "Customer": "SKU-8568",
+            "NextGen": "FPGA Controller Board",
+            "Semiconductor": "25"
+          },
+          {
+            "Customer": "SKU-3796",
+            "NextGen": "FPGA Controller Board",
+            "Semiconductor": "19"
+          },
+          {
+            "Customer": "SKU-1165",
+            "NextGen": "Power Management IC",
+            "Semiconductor": "37"
+          },
+          {
+            "Customer": "SKU-2229",
+            "NextGen": "Memory Module DDR5",
+            "Semiconductor": "37"
+          }
+        ]
+      }
+    ]
+  },
+  "tokens_used": {
+    "calls": 1,
+    "prompt": 662,
+    "completion": 89,
+    "total": 751
+  }
+}

@@ -1,0 +1,273 @@
+{
+  "schema_id": "gold_proud_commercial_invoice",
+  "doc_info_type": "COMMERCIAL_INVOICE_PACKING_LIST",
+  "version": "1",
+  "fields": [
+    {
+      "field_key": "invoice_number",
+      "type": "string",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.95,
+      "normalize": null,
+      "validation_rules": [
+        "presence",
+        "regex:^GP-\\d{3}/\\d{4}$"
+      ]
+    },
+    {
+      "field_key": "invoice_date",
+      "type": "date",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.90,
+      "normalize": "date-iso",
+      "validation_rules": [
+        "presence",
+        "format_iso8601",
+        "range_not_future"
+      ]
+    },
+    {
+      "field_key": "po_numbers",
+      "type": "array",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.90,
+      "normalize": null,
+      "validation_rules": [
+        "presence",
+        "array_non_empty"
+      ]
+    },
+    {
+      "field_key": "payment_terms",
+      "type": "string",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.85,
+      "normalize": "uppercase",
+      "validation_rules": [
+        "presence"
+      ]
+    },
+    {
+      "field_key": "term_of_sale",
+      "type": "string",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.85,
+      "normalize": "uppercase",
+      "validation_rules": [
+        "presence",
+        "allowed_values:FOB SHENZHEN,CIF,EXW,DDP,CFR"
+      ]
+    },
+    {
+      "field_key": "country_of_origin",
+      "type": "string",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.85,
+      "normalize": "uppercase",
+      "validation_rules": [
+        "presence"
+      ]
+    },
+    {
+      "field_key": "port_of_departure",
+      "type": "string",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.80,
+      "normalize": "uppercase",
+      "validation_rules": [
+        "presence"
+      ]
+    },
+    {
+      "field_key": "destination",
+      "type": "string",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.80,
+      "normalize": "uppercase",
+      "validation_rules": [
+        "presence"
+      ]
+    },
+    {
+      "field_key": "vendor_name",
+      "type": "string",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.85,
+      "normalize": "uppercase",
+      "validation_rules": [
+        "presence"
+      ]
+    },
+    {
+      "field_key": "customer_name",
+      "type": "string",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.80,
+      "normalize": "uppercase",
+      "validation_rules": [
+        "presence"
+      ]
+    },
+    {
+      "field_key": "bill_of_lading_number",
+      "type": "string",
+      "required_for_delivery": false,
+      "confidence_threshold": 0.80,
+      "normalize": null,
+      "validation_rules": []
+    },
+    {
+      "field_key": "vessel_name",
+      "type": "string",
+      "required_for_delivery": false,
+      "confidence_threshold": 0.75,
+      "normalize": "uppercase",
+      "validation_rules": []
+    },
+    {
+      "field_key": "etd",
+      "type": "date",
+      "required_for_delivery": false,
+      "confidence_threshold": 0.75,
+      "normalize": "date-iso",
+      "validation_rules": [
+        "format_iso8601"
+      ]
+    },
+    {
+      "field_key": "total_amount_usd",
+      "type": "currency",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.95,
+      "normalize": "currency-usd",
+      "validation_rules": [
+        "presence",
+        "format_numeric",
+        "range_positive",
+        "cross_field_total_check"
+      ]
+    },
+    {
+      "field_key": "total_quantity_pcs",
+      "type": "number",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.90,
+      "normalize": null,
+      "validation_rules": [
+        "presence",
+        "format_numeric",
+        "range_positive",
+        "cross_field_quantity_check"
+      ]
+    },
+    {
+      "field_key": "total_cartons",
+      "type": "number",
+      "required_for_delivery": false,
+      "confidence_threshold": 0.85,
+      "normalize": null,
+      "validation_rules": [
+        "format_numeric",
+        "range_positive"
+      ]
+    },
+    {
+      "field_key": "total_gross_weight_kgs",
+      "type": "number",
+      "required_for_delivery": false,
+      "confidence_threshold": 0.80,
+      "normalize": null,
+      "validation_rules": [
+        "format_numeric",
+        "range_positive"
+      ]
+    },
+    {
+      "field_key": "total_net_weight_kgs",
+      "type": "number",
+      "required_for_delivery": false,
+      "confidence_threshold": 0.80,
+      "normalize": null,
+      "validation_rules": [
+        "format_numeric",
+        "range_positive"
+      ]
+    },
+    {
+      "field_key": "total_cbm",
+      "type": "number",
+      "required_for_delivery": false,
+      "confidence_threshold": 0.75,
+      "normalize": null,
+      "validation_rules": [
+        "format_numeric",
+        "range_positive"
+      ]
+    },
+    {
+      "field_key": "line_items",
+      "type": "array",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.85,
+      "normalize": null,
+      "validation_rules": [
+        "presence",
+        "array_non_empty"
+      ],
+      "item_fields": [
+        {
+          "field_key": "po_number",
+          "type": "string",
+          "required_for_delivery": true,
+          "confidence_threshold": 0.90,
+          "normalize": null,
+          "validation_rules": ["presence"]
+        },
+        {
+          "field_key": "item_number",
+          "type": "string",
+          "required_for_delivery": true,
+          "confidence_threshold": 0.90,
+          "normalize": "uppercase",
+          "validation_rules": ["presence"]
+        },
+        {
+          "field_key": "description",
+          "type": "string",
+          "required_for_delivery": true,
+          "confidence_threshold": 0.80,
+          "normalize": "uppercase",
+          "validation_rules": ["presence"]
+        },
+        {
+          "field_key": "quantity_pcs",
+          "type": "number",
+          "required_for_delivery": true,
+          "confidence_threshold": 0.85,
+          "normalize": null,
+          "validation_rules": ["format_numeric", "range_positive"]
+        },
+        {
+          "field_key": "unit_price_usd",
+          "type": "currency",
+          "required_for_delivery": true,
+          "confidence_threshold": 0.85,
+          "normalize": "currency-usd",
+          "validation_rules": ["format_numeric", "range_positive"]
+        },
+        {
+          "field_key": "amount_usd",
+          "type": "currency",
+          "required_for_delivery": true,
+          "confidence_threshold": 0.85,
+          "normalize": "currency-usd",
+          "validation_rules": [
+            "format_numeric",
+            "range_positive",
+            "cross_field_line_total_check"
+          ]
+        }
+      ]
+    }
+  ]
+}

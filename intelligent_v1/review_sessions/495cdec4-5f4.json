@@ -1,0 +1,257 @@
+{
+  "session_id": "495cdec4-5f4",
+  "created_at": "2026-04-16T14:08:07.137158",
+  "status": "approved",
+  "auto_approved": true,
+  "refine_passes": 1,
+  "schema_id": "supplier_invoice",
+  "document": {
+    "filename": "invoice_4.pdf",
+    "file_type": "pdf",
+    "doc_type": "flat",
+    "doc_info_type": "INVOICE"
+  },
+  "source_filepath": "REALISTIC_SUPPLIER_INVOICE_DATASET\\invoice_4.pdf",
+  "party": {
+    "party_id": null,
+    "party_name": null,
+    "signal": null,
+    "confidence": 0.0
+  },
+  "fields": [
+    {
+      "field_key": "invoice_number",
+      "raw_value": "INV900562",
+      "raw_source": "invoice_number",
+      "confidence": 1.0,
+      "bounding_box": [
+        494,
+        274,
+        594,
+        294
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "po_number",
+      "raw_value": "PO367132",
+      "raw_source": "po_number",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "vendor",
+      "raw_value": "Mouser Electronics",
+      "raw_source": "vendor",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "customer",
+      "raw_value": "Silicon Systems Inc.",
+      "raw_source": "customer",
+      "confidence": 1.0,
+      "bounding_box": [
+        494,
+        346,
+        673,
+        366
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "date",
+      "raw_value": "2026-02-07",
+      "raw_source": "invoice_date",
+      "confidence": 1.0,
+      "bounding_box": [
+        494,
+        310,
+        596,
+        330
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "date",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "subtotal",
+      "raw_value": "80874",
+      "raw_source": "subtotal",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "currency",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "tax",
+      "raw_value": "6874.29",
+      "raw_source": "tax",
+      "confidence": 1.0,
+      "bounding_box": [
+        840,
+        901,
+        923,
+        921
+      ],
+      "transform_type": "regex_capture",
+      "transform_config": {
+        "pattern": "[\\d,]+\\.?\\d*",
+        "group": 0
+      },
+      "required": true,
+      "canonical_type": "currency",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "shipping",
+      "raw_value": "58",
+      "raw_source": "shipping",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "currency",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "total",
+      "raw_value": "87806.29",
+      "raw_source": "total",
+      "confidence": 1.0,
+      "bounding_box": [
+        840,
+        973,
+        934,
+        993
+      ],
+      "transform_type": "regex_capture",
+      "transform_config": {
+        "pattern": "[\\d,]+\\.?\\d*",
+        "group": 0
+      },
+      "required": true,
+      "canonical_type": "currency",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    }
+  ],
+  "records_count": 1,
+  "extraction": {
+    "profile_id": "flat_invoice_algo",
+    "fields": {
+      "invoice_number": "INV900562",
+      "invoice_date": "2026-02-07",
+      "customer": "Silicon Systems Inc.",
+      "subtotal": "80874",
+      "tax": "$6874.29",
+      "shipping": "58",
+      "total": "$87806.29",
+      "remittance": "ACH Bank Transfer | Bank: Silicon Valley Business Bank | Routing 121000358 | Account",
+      "terms": "Payment due within 30 days. Late payments may incur finance charges. All goods subject to",
+      "po_number": "PO367132",
+      "vendor": "Mouser Electronics"
+    },
+    "records": [
+      {
+        "section": "#",
+        "line_items": [
+          {
+            "Ship": "Purchase",
+            "To": "Order",
+            "Santa": "PO367132"
+          },
+          {
+            "Ship": "SKU-1814",
+            "To": "FPGA",
+            "Santa": "Controller Board",
+            "CA": "19"
+          },
+          {
+            "Ship": "SKU-6042",
+            "To": "Power",
+            "Santa": "Management IC",
+            "CA": "27"
+          },
+          {
+            "Ship": "SKU-2100",
+            "To": "Embedded",
+            "Santa": "ARM Processor",
+            "CA": "38"
+          },
+          {
+            "Ship": "SKU-1231",
+            "To": "Embedded",
+            "Santa": "ARM Processor",
+            "CA": "13"
+          },
+          {
+            "Ship": "SKU-3461",
+            "To": "High",
+            "Santa": "Speed ADC",
+            "CA": "17"
+          },
+          {
+            "Ship": "SKU-4614",
+            "To": "FPGA",
+            "Santa": "Controller Board",
+            "CA": "2"
+          },
+          {
+            "Ship": "SKU-7534",
+            "To": "Industrial",
+            "Santa": "Sensor Unit",
+            "CA": "26"
+          }
+        ]
+      }
+    ]
+  },
+  "tokens_used": {
+    "calls": 1,
+    "prompt": 1005,
+    "completion": 216,
+    "total": 1221
+  }
+}

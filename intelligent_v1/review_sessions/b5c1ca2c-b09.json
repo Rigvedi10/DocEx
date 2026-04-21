@@ -1,0 +1,271 @@
+{
+  "session_id": "b5c1ca2c-b09",
+  "created_at": "2026-04-16T13:52:56.519934",
+  "status": "approved",
+  "auto_approved": true,
+  "refine_passes": 1,
+  "schema_id": "supplier_invoice",
+  "document": {
+    "filename": "invoice_51.pdf",
+    "file_type": "pdf",
+    "doc_type": "flat",
+    "doc_info_type": "INVOICE"
+  },
+  "source_filepath": "REALISTIC_SUPPLIER_INVOICE_DATASET\\invoice_51.pdf",
+  "party": {
+    "party_id": null,
+    "party_name": null,
+    "signal": null,
+    "confidence": 0.0
+  },
+  "fields": [
+    {
+      "field_key": "invoice_number",
+      "raw_value": "INV692059",
+      "raw_source": "invoice_number",
+      "confidence": 1.0,
+      "bounding_box": [
+        494,
+        274,
+        594,
+        294
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "po_number",
+      "raw_value": "PO365655",
+      "raw_source": "po_number",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "vendor",
+      "raw_value": "Microchip Direct",
+      "raw_source": "vendor",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "customer",
+      "raw_value": "Quantum Chip Manufacturing",
+      "raw_source": "customer",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "date",
+      "raw_value": "2026-01-22",
+      "raw_source": "invoice_date",
+      "confidence": 1.0,
+      "bounding_box": [
+        494,
+        310,
+        596,
+        330
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "date",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "subtotal",
+      "raw_value": "89287.00",
+      "raw_source": "subtotal",
+      "confidence": 1.0,
+      "bounding_box": [
+        840,
+        973,
+        934,
+        993
+      ],
+      "transform_type": "regex_capture",
+      "transform_config": {
+        "pattern": "[\\d,]+\\.?\\d*",
+        "group": 0
+      },
+      "required": true,
+      "canonical_type": "currency",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "tax",
+      "raw_value": "7589.40",
+      "raw_source": "tax",
+      "confidence": 1.0,
+      "bounding_box": [
+        840,
+        1009,
+        923,
+        1029
+      ],
+      "transform_type": "regex_capture",
+      "transform_config": {
+        "pattern": "[\\d,]+\\.?\\d*",
+        "group": 0
+      },
+      "required": true,
+      "canonical_type": "currency",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "shipping",
+      "raw_value": "40.00",
+      "raw_source": "shipping",
+      "confidence": 1.0,
+      "bounding_box": [
+        840,
+        1045,
+        901,
+        1065
+      ],
+      "transform_type": "regex_capture",
+      "transform_config": {
+        "pattern": "[\\d,]+\\.?\\d*",
+        "group": 0
+      },
+      "required": false,
+      "canonical_type": "currency",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "total",
+      "raw_value": "96916.40",
+      "raw_source": "total",
+      "confidence": 1.0,
+      "bounding_box": [
+        840,
+        1081,
+        934,
+        1101
+      ],
+      "transform_type": "regex_capture",
+      "transform_config": {
+        "pattern": "[\\d,]+\\.?\\d*",
+        "group": 0
+      },
+      "required": true,
+      "canonical_type": "currency",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    }
+  ],
+  "records_count": 1,
+  "extraction": {
+    "profile_id": "flat_invoice_algo",
+    "fields": {
+      "invoice_number": "INV692059",
+      "invoice_date": "2026-01-22",
+      "subtotal": "$89287.00",
+      "tax": "$7589.40",
+      "shipping": "$40.00",
+      "total": "$96916.40",
+      "remittance": "ACH Bank Transfer | Bank: Silicon Valley Business Bank | Routing 121000358 | Account",
+      "terms": "Payment due within 30 days. Late payments may incur finance charges. All goods subject to",
+      "po_number": "PO365655",
+      "vendor": "Microchip Direct",
+      "customer": "Quantum Chip Manufacturing"
+    },
+    "records": [
+      {
+        "section": "#",
+        "line_items": [
+          {
+            "Customer": "SKU-3421",
+            "Quantum": "High Speed ADC",
+            "Manufacturing": "33 $1068.00"
+          },
+          {
+            "Customer": "SKU-9767",
+            "Quantum": "FPGA Controller Board",
+            "Manufacturing": "2 $338.00"
+          },
+          {
+            "Customer": "SKU-7909",
+            "Quantum": "Embedded ARM Processor",
+            "Manufacturing": "17 $324.00"
+          },
+          {
+            "Customer": "SKU-9375",
+            "Quantum": "Embedded ARM Processor",
+            "Manufacturing": "2 $594.00"
+          },
+          {
+            "Customer": "SKU-2577",
+            "Quantum": "Voltage Regulator",
+            "Manufacturing": "40 $128.00"
+          },
+          {
+            "Customer": "SKU-3206",
+            "Quantum": "Signal Amplifier Module",
+            "Manufacturing": "1 $45.00"
+          },
+          {
+            "Customer": "SKU-5845",
+            "Quantum": "Industrial Sensor Unit",
+            "Manufacturing": "4 $526.00"
+          },
+          {
+            "Customer": "SKU-1829",
+            "Quantum": "FPGA Controller Board",
+            "Manufacturing": "34 $958.00"
+          },
+          {
+            "Customer": "SKU-4260",
+            "Quantum": "Voltage Regulator",
+            "Manufacturing": "3 $1013.00"
+          },
+          {
+            "Customer": "SKU-6392",
+            "Quantum": "Memory Module DDR5",
+            "Manufacturing": "17 $223.00"
+          }
+        ]
+      }
+    ]
+  },
+  "tokens_used": {
+    "calls": 1,
+    "prompt": 678,
+    "completion": 90,
+    "total": 768
+  }
+}

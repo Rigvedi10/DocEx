@@ -1,0 +1,189 @@
+{
+  "session_id": "e860c4b8-f27",
+  "created_at": "2026-04-21T15:14:00.444318",
+  "status": "approved",
+  "auto_approved": false,
+  "refine_passes": 3,
+  "schema_id": "standard_invoice",
+  "document": {
+    "filename": "graingerfive_3.pdf",
+    "file_type": "pdf",
+    "doc_type": "flat",
+    "doc_info_type": "INVOICE"
+  },
+  "source_filepath": "C:\\Users\\raama\\ui\\backend\\Final_pdf_planer\\intelligent_v1\\review_sessions\\uploads\\graingerfive_3.pdf",
+  "party": {
+    "party_id": "acme_corp",
+    "party_name": "acme_corp",
+    "signal": null,
+    "confidence": 0.0
+  },
+  "fields": [
+    {
+      "field_key": "invoice_number",
+      "raw_value": "INV-001",
+      "raw_source": "invoice_number",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "From \"invoice number\". passes all 1 validation rules. math checks out",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "subtotal",
+      "raw_value": "1234.56",
+      "raw_source": "subtotal",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "currency",
+      "ai_reasoning": "From \"subtotal\". math checks out",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "total",
+      "raw_value": "1279.23",
+      "raw_source": "total",
+      "confidence": 0.85,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "currency",
+      "ai_reasoning": "From \"total\". passes all 1 validation rules. math does NOT add up \u2014 verify",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "invoice_date",
+      "raw_value": "2026-01-15",
+      "raw_source": "invoice_date",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": "date_parse",
+      "transform_config": {
+        "input_format": "%m/%d/%Y",
+        "output_format": "%Y-%m-%d"
+      },
+      "required": true,
+      "canonical_type": "date",
+      "ai_reasoning": "From \"invoice date\". math checks out",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "vendor_name",
+      "raw_value": "ABC Corporation",
+      "raw_source": "vendor_name",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "From \"vendor name\". math checks out",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "customer_name",
+      "raw_value": "XYZ Inc.",
+      "raw_source": "customer_name",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "From \"customer name\". math checks out",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "tax",
+      "raw_value": "45.67",
+      "raw_source": "tax",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "currency",
+      "ai_reasoning": "From \"tax\". math checks out",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "shipping",
+      "raw_value": "44.71",
+      "raw_source": "shipping",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "currency",
+      "ai_reasoning": "From \"shipping\". math checks out",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "payment_terms",
+      "raw_value": "Net 30",
+      "raw_source": "payment_terms",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "From \"payment terms\". math checks out",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "po_number",
+      "raw_value": "",
+      "raw_source": null,
+      "confidence": 0.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Value is null \u2014 not found in the document",
+      "status": "pending",
+      "edited_value": null
+    }
+  ],
+  "records_count": 0,
+  "extraction": {
+    "profile_id": "flat_invoice_algo",
+    "fields": {
+      "invoice_number": "INV-001",
+      "invoice_date": "01/15/2026",
+      "vendor_name": "ABC Corporation",
+      "customer_name": "XYZ Inc.",
+      "subtotal": "1234.56",
+      "tax": "45.67",
+      "total": "1279.23",
+      "shipping": "44.71",
+      "payment_terms": "Net 30"
+    },
+    "records": []
+  },
+  "tokens_used": {
+    "calls": 3,
+    "prompt": 2584,
+    "completion": 567,
+    "total": 3151
+  },
+  "approved_at": "2026-04-21T15:14:06.006486"
+}

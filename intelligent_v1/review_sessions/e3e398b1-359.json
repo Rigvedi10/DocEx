@@ -1,0 +1,227 @@
+{
+  "session_id": "e3e398b1-359",
+  "created_at": "2026-04-14T16:28:15.646742",
+  "status": "pending_review",
+  "schema_id": "",
+  "document": {
+    "filename": "invoice_3.pdf",
+    "file_type": "pdf",
+    "doc_type": "flat",
+    "doc_info_type": "INVOICE"
+  },
+  "source_filepath": "C:\\Users\\raama\\AppData\\Local\\Temp\\batch_extract_8756t5xu\\invoice_3.pdf",
+  "party": {
+    "party_id": null,
+    "party_name": null,
+    "signal": null,
+    "confidence": 0.0
+  },
+  "fields": [
+    {
+      "field_key": "inv_number",
+      "raw_value": "INV143852",
+      "raw_source": "invoice_number",
+      "confidence": 0.5733,
+      "bounding_box": [
+        494,
+        274,
+        594,
+        294
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 57% confidence",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "date",
+      "raw_value": "2026-01-02",
+      "raw_source": "invoice_date",
+      "confidence": 0.5733,
+      "bounding_box": [
+        494,
+        310,
+        596,
+        330
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "date",
+      "ai_reasoning": "Extracted with 57% confidence",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "total_amount_usd",
+      "raw_value": "63244.34",
+      "raw_source": "total",
+      "confidence": 0.7333,
+      "bounding_box": [
+        840,
+        973,
+        934,
+        993
+      ],
+      "transform_type": "regex_capture",
+      "transform_config": {
+        "pattern": "[\\d,]+\\.?\\d*",
+        "group": 0
+      },
+      "required": true,
+      "canonical_type": "currency",
+      "ai_reasoning": "Extracted via gap-split heuristic (large x-gap between label and value)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "po_number",
+      "raw_value": "",
+      "raw_source": null,
+      "confidence": 0.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 0% confidence",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "payment_term",
+      "raw_value": "",
+      "raw_source": null,
+      "confidence": 0.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 0% confidence",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "term_of_sale",
+      "raw_value": "",
+      "raw_source": null,
+      "confidence": 0.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 0% confidence",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "country_of_origin",
+      "raw_value": "",
+      "raw_source": null,
+      "confidence": 0.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 0% confidence",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "bl_number",
+      "raw_value": "",
+      "raw_source": null,
+      "confidence": 0.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 0% confidence",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "total_qty",
+      "raw_value": "",
+      "raw_source": null,
+      "confidence": 0.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "integer",
+      "ai_reasoning": "Extracted with 0% confidence",
+      "status": "pending",
+      "edited_value": null
+    }
+  ],
+  "records_count": 1,
+  "extraction": {
+    "profile_id": "flat_invoice_algo",
+    "fields": {
+      "invoice_number": "INV143852",
+      "invoice_date": "2026-01-02",
+      "subtotal": "$58204.00",
+      "tax": "$4947.34",
+      "shipping": "$93.00",
+      "total": "$63244.34",
+      "remittance": "ACH Bank Transfer | Bank: Silicon Valley Business Bank | Routing 121000358 | Account",
+      "terms": "Payment due within 30 days. Late payments may incur finance charges. All goods subject to"
+    },
+    "records": [
+      {
+        "section": "#",
+        "line_items": [
+          {
+            "Customer": "SKU-1821",
+            "Advanced": "Embedded ARM Processor",
+            "Corp": "20 $1024.00"
+          },
+          {
+            "Customer": "SKU-8176",
+            "Advanced": "Voltage Regulator",
+            "Corp": "22 $659.00"
+          },
+          {
+            "Customer": "SKU-8937",
+            "Advanced": "High Speed ADC",
+            "Corp": "13 $159.00"
+          },
+          {
+            "Customer": "SKU-3507",
+            "Advanced": "Power Management IC",
+            "Corp": "31 $509.00"
+          },
+          {
+            "Customer": "SKU-4048",
+            "Advanced": "Embedded ARM Processor",
+            "Corp": "5 $372.00"
+          },
+          {
+            "Customer": "SKU-2679",
+            "Advanced": "Memory Module DDR5",
+            "Corp": "4 $782.00"
+          },
+          {
+            "Customer": "SKU-2038",
+            "Advanced": "High Speed ADC",
+            "Corp": "4 $98.00"
+          }
+        ]
+      }
+    ]
+  },
+  "tokens_used": {
+    "calls": 2,
+    "prompt": 624,
+    "completion": 307,
+    "total": 931
+  }
+}

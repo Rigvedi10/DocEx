@@ -1,0 +1,251 @@
+{
+  "session_id": "d9620e4e-6d8",
+  "created_at": "2026-04-16T13:54:03.864705",
+  "status": "approved",
+  "auto_approved": true,
+  "refine_passes": 2,
+  "schema_id": "supplier_invoice",
+  "document": {
+    "filename": "invoice_59.pdf",
+    "file_type": "pdf",
+    "doc_type": "flat",
+    "doc_info_type": "INVOICE"
+  },
+  "source_filepath": "REALISTIC_SUPPLIER_INVOICE_DATASET\\invoice_59.pdf",
+  "party": {
+    "party_id": null,
+    "party_name": null,
+    "signal": null,
+    "confidence": 0.0
+  },
+  "fields": [
+    {
+      "field_key": "invoice_number",
+      "raw_value": "INV131699",
+      "raw_source": "invoice_number",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "po_number",
+      "raw_value": "PO947766",
+      "raw_source": "po_number",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "vendor",
+      "raw_value": "DigiKey Electronics",
+      "raw_source": "vendor",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "customer",
+      "raw_value": "Advanced Robotics Corp",
+      "raw_source": "customer",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "date",
+      "raw_value": "2026-01-14",
+      "raw_source": "date",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "date",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "subtotal",
+      "raw_value": "22116.00",
+      "raw_source": "subtotal",
+      "confidence": 1.0,
+      "bounding_box": [
+        840,
+        793,
+        934,
+        813
+      ],
+      "transform_type": "regex_capture",
+      "transform_config": {
+        "pattern": "[\\d,]+\\.?\\d*",
+        "group": 0
+      },
+      "required": true,
+      "canonical_type": "currency",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "tax",
+      "raw_value": "1879.86",
+      "raw_source": "tax",
+      "confidence": 1.0,
+      "bounding_box": [
+        840,
+        829,
+        923,
+        849
+      ],
+      "transform_type": "regex_capture",
+      "transform_config": {
+        "pattern": "[\\d,]+\\.?\\d*",
+        "group": 0
+      },
+      "required": true,
+      "canonical_type": "currency",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "shipping",
+      "raw_value": "64.00",
+      "raw_source": "shipping",
+      "confidence": 1.0,
+      "bounding_box": [
+        840,
+        865,
+        901,
+        885
+      ],
+      "transform_type": "regex_capture",
+      "transform_config": {
+        "pattern": "[\\d,]+\\.?\\d*",
+        "group": 0
+      },
+      "required": false,
+      "canonical_type": "currency",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "total",
+      "raw_value": "24059.86",
+      "raw_source": "total",
+      "confidence": 1.0,
+      "bounding_box": [
+        840,
+        901,
+        934,
+        921
+      ],
+      "transform_type": "regex_capture",
+      "transform_config": {
+        "pattern": "[\\d,]+\\.?\\d*",
+        "group": 0
+      },
+      "required": true,
+      "canonical_type": "currency",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    }
+  ],
+  "records_count": 1,
+  "extraction": {
+    "profile_id": "flat_invoice_algo",
+    "fields": {
+      "subtotal": "$22116.00",
+      "tax": "$1879.86",
+      "shipping": "$64.00",
+      "total": "$24059.86",
+      "remittance": "ACH Bank Transfer | Bank: Silicon Valley Business Bank | Routing 121000358 | Account",
+      "terms": "Payment due within 30 days. Late payments may incur finance charges. All goods subject to",
+      "invoice_number": "INV131699",
+      "po_number": "PO947766",
+      "vendor": "DigiKey Electronics",
+      "customer": "Advanced Robotics Corp",
+      "date": "2026-01-14"
+    },
+    "records": [
+      {
+        "section": "#",
+        "line_items": [
+          {
+            "Brooks": "Invoice",
+            "Ave": "Number",
+            "MN": "INV131699"
+          },
+          {
+            "Brooks": "Purchase",
+            "Ave": "Order",
+            "MN": "PO947766"
+          },
+          {
+            "701": "SKU-9983",
+            "Thief": "Memory",
+            "Falls": "Module",
+            "MN": "DDR5"
+          },
+          {
+            "701": "SKU-4656",
+            "Thief": "FPGA",
+            "River": "Controller",
+            "MN": "Board"
+          },
+          {
+            "701": "SKU-2264",
+            "Thief": "High",
+            "River": "Speed",
+            "Falls": "ADC"
+          },
+          {
+            "701": "SKU-2554",
+            "Thief": "FPGA",
+            "River": "Controller",
+            "MN": "Board"
+          },
+          {
+            "701": "SKU-1834",
+            "Thief": "Industrial",
+            "Falls": "Sensor",
+            "MN": "Unit"
+          }
+        ]
+      }
+    ]
+  },
+  "tokens_used": {
+    "calls": 2,
+    "prompt": 1192,
+    "completion": 164,
+    "total": 1356
+  }
+}

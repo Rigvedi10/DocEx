@@ -1,0 +1,21 @@
+{
+  "input_file": "invoice_13.pdf",
+  "file_type": "pdf",
+  "doc_type": "flat",
+  "total_fields": 11,
+  "total_records": 1,
+  "tokens_used": {
+    "calls": 3,
+    "prompt": 1105,
+    "completion": 219,
+    "total": 1324
+  },
+  "total_elapsed_s": 3.9,
+  "stage_times": {
+    "tokenize": 0.047,
+    "classify": 0.0,
+    "fields": 0.001,
+    "layout": 0.026,
+    "llm": 3.821
+  }
+}

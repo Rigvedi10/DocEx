@@ -1,0 +1,595 @@
+{
+  "session_id": "b1f02aeb-8eb",
+  "created_at": "2026-04-13T18:23:59.412146",
+  "status": "pending_review",
+  "schema_id": "gold_proud_commercial_invoice",
+  "document": {
+    "filename": "GP.xlsx.pdf",
+    "file_type": "pdf",
+    "doc_type": "flat",
+    "doc_info_type": "INVOICE"
+  },
+  "source_filepath": "C:\\Users\\raama\\Downloads\\Final_pdf_planer\\Final_pdf_planer\\intelligent_v1\\review_sessions\\uploads\\GP.xlsx.pdf",
+  "party": {
+    "party_id": null,
+    "party_name": null,
+    "signal": null,
+    "confidence": 0.0
+  },
+  "fields": [
+    {
+      "field_key": "invoice_number",
+      "raw_value": "NO.:GP-204/2025",
+      "raw_source": "america_inv_number",
+      "confidence": 0.8631,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Matched date to column header above (date-column alignment)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "invoice_date",
+      "raw_value": "Date:2025.12.30",
+      "raw_source": "igloo_road_date",
+      "confidence": 0.8427,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "date",
+      "ai_reasoning": "Matched date to column header above (date-column alignment)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "po_numbers",
+      "raw_value": "NO.:460483/460484/460487\u2026",
+      "raw_source": "po_number",
+      "confidence": 0.8369,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "array",
+      "ai_reasoning": "Matched date to column header above (date-column alignment)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "payment_terms",
+      "raw_value": "T/T 60 Days",
+      "raw_source": "united_states_payment_term",
+      "confidence": 0.8631,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Matched date to column header above (date-column alignment)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "term_of_sale",
+      "raw_value": "FOB SHENZHEN",
+      "raw_source": "depart_from_shenzhen_china_to_wca_term_of_sale",
+      "confidence": 0.8481,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Matched date to column header above (date-column alignment)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "country_of_origin",
+      "raw_value": "China",
+      "raw_source": "country_of_origin",
+      "confidence": 0.8481,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Matched date to column header above (date-column alignment)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "port_of_departure",
+      "raw_value": "Igloo Products Corp",
+      "raw_source": "to",
+      "confidence": 0.8481,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Matched date to column header above (date-column alignment)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "vendor_name",
+      "raw_value": "Name:CMA CGM TENERE 0PP9E1M",
+      "raw_source": "vessel_name",
+      "confidence": 0.8606,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Matched date to column header above (date-column alignment)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "customer_name",
+      "raw_value": "HANG SENG BANK LTD.",
+      "raw_source": "bank_name",
+      "confidence": 0.8563,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Matched date to column header above (date-column alignment)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "vessel_name",
+      "raw_value": "Name:CMA CGM TENERE 0PP9E1M",
+      "raw_source": "name_of_account",
+      "confidence": 0.8413,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Matched date to column header above (date-column alignment)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "total_quantity_pcs",
+      "raw_value": "192780",
+      "raw_source": "total",
+      "confidence": 0.8094,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "number",
+      "ai_reasoning": "Extracted parenthesized ID from surrounding context",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "destination",
+      "raw_value": "WCA (Walmart Central America)",
+      "raw_source": "destination",
+      "confidence": 0.645,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 64% confidence",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "bill_of_lading_number",
+      "raw_value": "NO.:YAX3253924",
+      "raw_source": "bill_of_lading_number",
+      "confidence": 0.6625,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "etd",
+      "raw_value": "2026-01-07",
+      "raw_source": "etd",
+      "confidence": 0.645,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "date",
+      "ai_reasoning": "Extracted with 64% confidence",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "total_amount_usd",
+      "raw_value": "89098.26",
+      "raw_source": "total_amount_usd",
+      "confidence": 0.6625,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "currency",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "total_cartons",
+      "raw_value": "13912",
+      "raw_source": "total_cartons",
+      "confidence": 0.6525,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "number",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "total_gross_weight_kgs",
+      "raw_value": "26860.29",
+      "raw_source": "total_gross_weight_kgs",
+      "confidence": 0.6525,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "number",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "total_net_weight_kgs",
+      "raw_value": "22099.09",
+      "raw_source": "total_net_weight_kgs",
+      "confidence": 0.6525,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "number",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "total_cbm",
+      "raw_value": "331.35",
+      "raw_source": "total_cbm",
+      "confidence": 0.6525,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "number",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "line_items",
+      "raw_value": "Date:2025.12.30",
+      "raw_source": "line_items",
+      "confidence": 0.665,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "array",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    }
+  ],
+  "records_count": 1,
+  "extraction": {
+    "profile_id": "flat_invoice_algo",
+    "fields": {
+      "unit_10_5_f_wing_on_plaza_62_mody_road_tst_east_kowloon_hongkong_tel": "(852) 2595-9133 Fax: (852) 2595-1652",
+      "wesley": "Chang / wesley@gpd.com.hk",
+      "america_inv_number": "GP-204/2025",
+      "to": "Igloo Products Corp -WM CENTRAL AMERICA INV NO.:GP-204/2025",
+      "igloo_road_date": "2025.12.30",
+      "po_number": "460483/460484/460487\u2026",
+      "united_states_payment_term": "T/T 60 Days",
+      "country_of_origin": "China",
+      "depart_from_shenzhen_china_to_wca_term_of_sale": "FOB SHENZHEN",
+      "qty_pcs": "or MP",
+      "total": "192780 13912 26860.29 22099.09 331.35",
+      "shipping_marks": "PO NO. : 460483/460484/460487\u2026",
+      "b_l_number": "YAX3253924",
+      "vessel_name": "CMA",
+      "etd": "1/7",
+      "bank_name": "HANG SENG BANK LTD.",
+      "name_of_account": "GOLD PROUD DEVELOPMENT LTD.",
+      "account_number": "263-118887-201",
+      "swift_code": "HASEHKHH"
+    },
+    "records": [
+      {
+        "section": "#",
+        "line_items": [
+          {
+            "PO": "460483",
+            "Item": "B02681W1 PET NO FS 12P",
+            "#": "64 OZ Z BTL",
+            "Description": "DI",
+            "on": "3264",
+            "Price(USD)": "0.8480",
+            "Amount(USD)": "2767.87"
+          },
+          {
+            "PO": "460483",
+            "Item": "V02678W1 PET SIP 12P",
+            "#": "28 OZ MIDWAY",
+            "Description": "DI",
+            "on": "6408",
+            "Price(USD)": "0.4570",
+            "Amount(USD)": "2928.46"
+          },
+          {
+            "PO": "460483",
+            "Item": "V02679W1 PET SIP 12P DI",
+            "#": "16 OZ STWL",
+            "on": "8880",
+            "Price(USD)": "0.2716",
+            "Amount(USD)": "2411.81"
+          },
+          {
+            "PO": "460483",
+            "Item": "V03520W1 CHUG SOLID 12P",
+            "#": "25 OZ BLISS",
+            "Description": "DI",
+            "on": "1800",
+            "Price(USD)": "0.3770",
+            "Amount(USD)": "678.60"
+          },
+          {
+            "PO": "460483",
+            "Item": "V03736W1 PRNT CLIP STRIP",
+            "#": "16 OZ ABSORB",
+            "Description": "12P DI",
+            "on": "1008",
+            "Price(USD)": "0.3986",
+            "Amount(USD)": "401.79"
+          },
+          {
+            "PO": "460483",
+            "Item": "V51560W1 SIPPER - CLIPSTRIP",
+            "#": "24 OZ MIRROR",
+            "Description": "16P DI",
+            "on": "12000",
+            "Price(USD)": "0.5020",
+            "Amount(USD)": "6024.00"
+          },
+          {
+            "PO": "460484",
+            "Item": "B02681W1 PET NO FS 12P",
+            "#": "64 OZ Z BTL",
+            "Description": "DI",
+            "on": "6120",
+            "Price(USD)": "0.8480",
+            "Amount(USD)": "5189.76"
+          },
+          {
+            "PO": "460484",
+            "Item": "V02678W1 PET SIP 12P",
+            "#": "28 OZ MIDWAY",
+            "Description": "DI",
+            "on": "5604",
+            "Price(USD)": "0.4570",
+            "Amount(USD)": "2561.03"
+          },
+          {
+            "PO": "460484",
+            "Item": "V02679W1 PET SIP 12P DI",
+            "#": "16 OZ STWL",
+            "on": "4320",
+            "Price(USD)": "0.2716",
+            "Amount(USD)": "1173.31"
+          },
+          {
+            "PO": "460484",
+            "Item": "V03520W1 CHUG SOLID 12P",
+            "#": "25 OZ BLISS",
+            "Description": "DI",
+            "on": "336",
+            "Price(USD)": "0.3770",
+            "Amount(USD)": "126.67"
+          },
+          {
+            "PO": "460484",
+            "Item": "V03736W1 PRNT CLIP STRIP",
+            "#": "16 OZ ABSORB",
+            "Description": "12P DI",
+            "on": "1200",
+            "Price(USD)": "0.3986",
+            "Amount(USD)": "478.32"
+          },
+          {
+            "PO": "460484",
+            "Item": "V51560W1 SIPPER - CLIPSTRIP",
+            "#": "24 OZ MIRROR",
+            "Description": "16P DI",
+            "on": "9936",
+            "Price(USD)": "0.5020",
+            "Amount(USD)": "4987.87"
+          },
+          {
+            "PO": "460487",
+            "Item": "B02681W1 PET NO FS 12P",
+            "#": "64 OZ Z BTL",
+            "Description": "DI",
+            "on": "288",
+            "Price(USD)": "0.8480",
+            "Amount(USD)": "244.22"
+          },
+          {
+            "PO": "460487",
+            "Item": "V02678W1 PET SIP 12P",
+            "#": "28 OZ MIDWAY",
+            "Description": "DI",
+            "on": "3804",
+            "Price(USD)": "0.4570",
+            "Amount(USD)": "1738.43"
+          },
+          {
+            "PO": "460487",
+            "Item": "V02679W1 PET SIP 12P DI",
+            "#": "16 OZ STWL",
+            "on": "5856",
+            "Price(USD)": "0.2716",
+            "Amount(USD)": "1590.49"
+          },
+          {
+            "PO": "460487",
+            "Item": "V03736W1 PRNT CLIP STRIP",
+            "#": "16 OZ ABSORB",
+            "Description": "12P DI",
+            "on": "1392",
+            "Price(USD)": "0.3986",
+            "Amount(USD)": "554.85"
+          },
+          {
+            "PO": "460487",
+            "Item": "V51560W1 SIPPER - CLIPSTRIP",
+            "#": "24 OZ MIRROR",
+            "Description": "16P DI",
+            "on": "20000",
+            "Price(USD)": "0.5020",
+            "Amount(USD)": "10040.00"
+          },
+          {
+            "PO": "460488",
+            "Item": "B02681W1 PET NO FS 12P",
+            "#": "64 OZ Z BTL",
+            "Description": "DI",
+            "on": "4740",
+            "Price(USD)": "0.8480",
+            "Amount(USD)": "4019.52"
+          },
+          {
+            "PO": "460488",
+            "Item": "V02678W1 PET SIP 12P",
+            "#": "28 OZ MIDWAY",
+            "Description": "DI",
+            "on": "10644",
+            "Price(USD)": "0.4570",
+            "Amount(USD)": "4864.31"
+          },
+          {
+            "PO": "460488",
+            "Item": "V02679W1 PET SIP 12P DI",
+            "#": "16 OZ STWL",
+            "on": "14820",
+            "Price(USD)": "0.2716",
+            "Amount(USD)": "4025.11"
+          },
+          {
+            "PO": "460488",
+            "Item": "V03520W1 CHUG SOLID 12P",
+            "#": "25 OZ BLISS",
+            "Description": "DI",
+            "on": "4392",
+            "Price(USD)": "0.3770",
+            "Amount(USD)": "1655.78"
+          },
+          {
+            "PO": "460488",
+            "Item": "V03736W1 PRNT CLIP STRIP",
+            "#": "16 OZ ABSORB",
+            "Description": "12P DI",
+            "on": "1656",
+            "Price(USD)": "0.3986",
+            "Amount(USD)": "660.08"
+          },
+          {
+            "PO": "460488",
+            "Item": "V51560W1 SIPPER - CLIPSTRIP",
+            "#": "24 OZ MIRROR",
+            "Description": "16P DI",
+            "on": "25600",
+            "Price(USD)": "0.5020",
+            "Amount(USD)": "12851.20"
+          },
+          {
+            "PO": "460489",
+            "Item": "B02681W1 PET NO FS 12P",
+            "#": "64 OZ Z BTL",
+            "Description": "DI",
+            "on": "420",
+            "Price(USD)": "0.8480",
+            "Amount(USD)": "356.16"
+          },
+          {
+            "PO": "460489",
+            "Item": "V02678W1 PET SIP 12P",
+            "#": "28 OZ MIDWAY",
+            "Description": "DI",
+            "on": "936",
+            "Price(USD)": "0.4570",
+            "Amount(USD)": "427.75"
+          },
+          {
+            "PO": "460489",
+            "Item": "V02679W1 PET SIP 12P DI",
+            "#": "16 OZ STWL",
+            "on": "7176",
+            "Price(USD)": "0.2716",
+            "Amount(USD)": "1949.00"
+          },
+          {
+            "PO": "460489",
+            "Item": "V03520W1 CHUG SOLID 12P",
+            "#": "25 OZ BLISS",
+            "Description": "DI",
+            "on": "5532",
+            "Price(USD)": "0.3770",
+            "Amount(USD)": "2085.56"
+          },
+          {
+            "PO": "460489",
+            "Item": "V03736W1 PRNT CLIP STRIP",
+            "#": "16 OZ ABSORB",
+            "Description": "12P DI",
+            "on": "648",
+            "Price(USD)": "0.3986",
+            "Amount(USD)": "258.29"
+          },
+          {
+            "PO": "460489",
+            "Item": "V51560W1 SIPPER - CLIPSTRIP",
+            "#": "24 OZ MIRROR",
+            "Description": "16P DI",
+            "on": "24000",
+            "Price(USD)": "0.5020",
+            "Amount(USD)": "12048.00"
+          }
+        ]
+      }
+    ]
+  },
+  "tokens_used": {
+    "calls": 0,
+    "prompt": 0,
+    "completion": 0,
+    "total": 0
+  }
+}

@@ -1,0 +1,589 @@
+{
+  "party_id": "GP",
+  "profile_id": "gp_invoice_20260412_152333",
+  "version": 1,
+  "status": "active",
+  "doc_info_type": "INVOICE",
+  "file_type": "pdf",
+  "schema_id": "gold_proud_commercial_invoice",
+  "schema_version": null,
+  "anchor_mappings": [
+    {
+      "source_key": "america_inv_number",
+      "canonical_key": "invoice_number",
+      "approved_value": "GP-204/2025",
+      "confidence": 0.7925,
+      "anchor_context": {
+        "label_text": "To: Igloo Products Corp -WM CENTRAL AMERICA INV",
+        "label_position": "left",
+        "row_text": "To: Igloo Products Corp -WM CENTRAL AMERICA INV NO.:GP-204/2025",
+        "page_number": 1,
+        "region": "header",
+        "nearby_tokens": [
+          "AMERICA",
+          "INV"
+        ],
+        "value_index": 0
+      },
+      "transform_type": "strip_currency",
+      "transform_config": {},
+      "bounding_box": [
+        766,
+        206,
+        874,
+        220
+      ]
+    },
+    {
+      "source_key": "igloo_road_date",
+      "canonical_key": "invoice_date",
+      "approved_value": "2025.12.30",
+      "confidence": 0.7108,
+      "anchor_context": {
+        "label_text": "777 Igloo Road",
+        "label_position": "left",
+        "row_text": "777 Igloo Road Date:2025.12.30",
+        "page_number": 1,
+        "region": "header",
+        "nearby_tokens": [
+          "Igloo",
+          "Road"
+        ],
+        "value_index": 0
+      },
+      "transform_type": "strip_currency",
+      "transform_config": {},
+      "bounding_box": [
+        761,
+        225,
+        862,
+        239
+      ]
+    },
+    {
+      "source_key": "po_number",
+      "canonical_key": "po_numbers",
+      "approved_value": "460483/460484/460487…",
+      "confidence": 0.6875,
+      "anchor_context": {
+        "label_text": "KATY,TX 77494 PO",
+        "label_position": "left",
+        "row_text": "KATY,TX 77494 PO NO.:460483/460484/460487…",
+        "page_number": 1,
+        "region": "header",
+        "nearby_tokens": [
+          "77494",
+          "PO"
+        ],
+        "value_index": 0
+      },
+      "transform_type": "strip_currency",
+      "transform_config": {},
+      "bounding_box": [
+        766,
+        243,
+        947,
+        257
+      ]
+    },
+    {
+      "source_key": "united_states_payment_term",
+      "canonical_key": "payment_terms",
+      "approved_value": "T/T 60 Days",
+      "confidence": 0.7925,
+      "anchor_context": {
+        "label_text": "UNITED STATES Payment Term:",
+        "label_position": "left",
+        "row_text": "UNITED STATES Payment Term: T/T 60 Days",
+        "page_number": 1,
+        "region": "header",
+        "nearby_tokens": [
+          "Payment",
+          "Term:",
+          "60",
+          "Days"
+        ],
+        "value_index": 0
+      },
+      "transform_type": "strip_currency",
+      "transform_config": {},
+      "bounding_box": [
+        797,
+        261,
+        817,
+        275
+      ]
+    },
+    {
+      "source_key": "depart_from_shenzhen_china_to_wca_term_of_sale",
+      "canonical_key": "term_of_sale",
+      "approved_value": "FOB SHENZHEN",
+      "confidence": 0.7325,
+      "anchor_context": {
+        "label_text": "Depart from SHENZHEN, CHINA to WCA Term of Sale:",
+        "label_position": "left",
+        "row_text": "Depart from SHENZHEN, CHINA to WCA Term of Sale: FOB SHENZHEN",
+        "page_number": 1,
+        "region": "header",
+        "nearby_tokens": [
+          "of",
+          "Sale:",
+          "SHENZHEN"
+        ],
+        "value_index": 0
+      },
+      "transform_type": "strip_currency",
+      "transform_config": {},
+      "bounding_box": [
+        797,
+        298,
+        821,
+        312
+      ]
+    },
+    {
+      "source_key": "country_of_origin",
+      "canonical_key": "country_of_origin",
+      "approved_value": "China",
+      "confidence": 0.7325,
+      "anchor_context": {
+        "label_text": "Country of Origin:",
+        "label_position": "left",
+        "row_text": "Country of Origin: China",
+        "page_number": 1,
+        "region": "header",
+        "nearby_tokens": [
+          "of",
+          "Origin:"
+        ],
+        "value_index": 0
+      },
+      "transform_type": "strip_currency",
+      "transform_config": {},
+      "bounding_box": [
+        797,
+        280,
+        829,
+        294
+      ]
+    },
+    {
+      "source_key": "to",
+      "canonical_key": "port_of_departure",
+      "approved_value": "Shenzhen , China",
+      "confidence": 0.7325,
+      "anchor_context": {
+        "label_text": "To:",
+        "label_position": "left",
+        "row_text": "To: Igloo Products Corp -WM CENTRAL AMERICA INV NO.:GP-204/2025",
+        "page_number": 1,
+        "region": "header",
+        "nearby_tokens": [
+          "To:",
+          "Products",
+          "Corp"
+        ],
+        "value_index": 0
+      },
+      "transform_type": null,
+      "transform_config": {},
+      "bounding_box": [
+        217,
+        206,
+        246,
+        220
+      ]
+    },
+    {
+      "source_key": "vessel_name",
+      "canonical_key": "vendor_name",
+      "approved_value": "Gold Proud Development Ltd.",
+      "confidence": 0.7925,
+      "anchor_context": {
+        "label_text": "DEPT # 14 Vessel",
+        "label_position": "left",
+        "row_text": "DEPT # 14 Vessel Name:CMA CGM TENERE 0PP9E1M",
+        "page_number": 1,
+        "region": "body",
+        "nearby_tokens": [
+          "14",
+          "Vessel",
+          "CGM",
+          "TENERE"
+        ],
+        "value_index": 0
+      },
+      "transform_type": null,
+      "transform_config": {},
+      "bounding_box": [
+        754,
+        1071,
+        825,
+        1085
+      ]
+    },
+    {
+      "source_key": "bank_name",
+      "canonical_key": "customer_name",
+      "approved_value": "Igloo Products Corp - WM Central America",
+      "confidence": 0.775,
+      "anchor_context": {
+        "label_text": "Bank Name:",
+        "label_position": "left",
+        "row_text": "Bank Name: HANG SENG BANK LTD.",
+        "page_number": 1,
+        "region": "body",
+        "nearby_tokens": [
+          "Bank",
+          "Name:",
+          "SENG",
+          "BANK"
+        ],
+        "value_index": 0
+      },
+      "transform_type": null,
+      "transform_config": {},
+      "bounding_box": [
+        205,
+        1237,
+        240,
+        1251
+      ]
+    },
+    {
+      "source_key": "name_of_account",
+      "canonical_key": "vessel_name",
+      "approved_value": "CMA CGM TENERE 0PP9E1M",
+      "confidence": 0.715,
+      "anchor_context": {
+        "label_text": "DEPT # 14 Vessel",
+        "label_position": "left",
+        "row_text": "DEPT # 14 Vessel Name:CMA CGM TENERE 0PP9E1M",
+        "page_number": 1,
+        "region": "body",
+        "nearby_tokens": [
+          "14",
+          "Vessel",
+          "CGM",
+          "TENERE"
+        ],
+        "value_index": 0
+      },
+      "transform_type": null,
+      "transform_config": {},
+      "bounding_box": [
+        754,
+        1071,
+        825,
+        1085
+      ]
+    },
+    {
+      "source_key": "total",
+      "canonical_key": "total_quantity_pcs",
+      "approved_value": "192,780",
+      "confidence": 0.5875,
+      "anchor_context": {
+        "label_text": "TOTAL:",
+        "label_position": "left",
+        "row_text": "TOTAL: 192780 89098.26",
+        "page_number": 1,
+        "region": "body",
+        "nearby_tokens": [
+          "TOTAL:",
+          "89098.26"
+        ],
+        "value_index": 0
+      },
+      "transform_type": "regex_capture",
+      "transform_config": {
+        "pattern": "[\\d,]+\\.?\\d*",
+        "group": 0
+      },
+      "bounding_box": [
+        708,
+        997,
+        751,
+        1011
+      ]
+    },
+    {
+      "source_key": "destination",
+      "canonical_key": "destination",
+      "approved_value": "WCA (Walmart Central America)",
+      "confidence": 0.0,
+      "anchor_context": null,
+      "transform_type": null,
+      "transform_config": {},
+      "bounding_box": null
+    },
+    {
+      "source_key": "bill_of_lading_number",
+      "canonical_key": "bill_of_lading_number",
+      "approved_value": "YAX3253924",
+      "confidence": 0.0,
+      "anchor_context": {
+        "label_text": "PO # B/L",
+        "label_position": "left",
+        "row_text": "PO # B/L NO.:YAX3253924",
+        "page_number": 1,
+        "region": "body",
+        "nearby_tokens": [
+          "#",
+          "B/L"
+        ],
+        "value_index": 0
+      },
+      "transform_type": null,
+      "transform_config": {},
+      "bounding_box": [
+        766,
+        1052,
+        870,
+        1066
+      ]
+    },
+    {
+      "source_key": "etd",
+      "canonical_key": "etd",
+      "approved_value": "2026-01-07",
+      "confidence": 0.0,
+      "anchor_context": null,
+      "transform_type": null,
+      "transform_config": {},
+      "bounding_box": null
+    },
+    {
+      "source_key": "total_amount_usd",
+      "canonical_key": "total_amount_usd",
+      "approved_value": "$89,098.26",
+      "confidence": 0.0,
+      "anchor_context": {
+        "label_text": "TOTAL: 192780",
+        "label_position": "left",
+        "row_text": "TOTAL: 192780 89098.26",
+        "page_number": 1,
+        "region": "body",
+        "nearby_tokens": [
+          "TOTAL:",
+          "192780"
+        ],
+        "value_index": 0
+      },
+      "transform_type": null,
+      "transform_config": {},
+      "bounding_box": [
+        959,
+        997,
+        1013,
+        1011
+      ]
+    },
+    {
+      "source_key": "total_cartons",
+      "canonical_key": "total_cartons",
+      "approved_value": "13,912",
+      "confidence": 0.0,
+      "anchor_context": {
+        "label_text": "Total: 192780",
+        "label_position": "left",
+        "row_text": "Total: 192780 13912 26860.29 22099.09 331.35",
+        "page_number": 2,
+        "region": "body",
+        "nearby_tokens": [
+          "Total:",
+          "192780",
+          "26860.29",
+          "22099.09"
+        ],
+        "value_index": 0
+      },
+      "transform_type": null,
+      "transform_config": {},
+      "bounding_box": [
+        681,
+        925,
+        711,
+        937
+      ]
+    },
+    {
+      "source_key": "total_gross_weight_kgs",
+      "canonical_key": "total_gross_weight_kgs",
+      "approved_value": "26,860.29",
+      "confidence": 0.0,
+      "anchor_context": {
+        "label_text": "Total: 192780 13912",
+        "label_position": "left",
+        "row_text": "Total: 192780 13912 26860.29 22099.09 331.35",
+        "page_number": 2,
+        "region": "body",
+        "nearby_tokens": [
+          "192780",
+          "13912",
+          "22099.09",
+          "331.35"
+        ],
+        "value_index": 0
+      },
+      "transform_type": null,
+      "transform_config": {},
+      "bounding_box": [
+        787,
+        925,
+        833,
+        937
+      ]
+    },
+    {
+      "source_key": "total_net_weight_kgs",
+      "canonical_key": "total_net_weight_kgs",
+      "approved_value": "22,099.09",
+      "confidence": 0.0,
+      "anchor_context": {
+        "label_text": "Total: 192780 13912 26860.29",
+        "label_position": "left",
+        "row_text": "Total: 192780 13912 26860.29 22099.09 331.35",
+        "page_number": 2,
+        "region": "body",
+        "nearby_tokens": [
+          "13912",
+          "26860.29",
+          "331.35"
+        ],
+        "value_index": 0
+      },
+      "transform_type": null,
+      "transform_config": {},
+      "bounding_box": [
+        898,
+        925,
+        943,
+        937
+      ]
+    },
+    {
+      "source_key": "total_cbm",
+      "canonical_key": "total_cbm",
+      "approved_value": "331.35",
+      "confidence": 0.0,
+      "anchor_context": {
+        "label_text": "Total: 192780 13912 26860.29 22099.09",
+        "label_position": "left",
+        "row_text": "Total: 192780 13912 26860.29 22099.09 331.35",
+        "page_number": 2,
+        "region": "body",
+        "nearby_tokens": [
+          "26860.29",
+          "22099.09"
+        ],
+        "value_index": 0
+      },
+      "transform_type": null,
+      "transform_config": {},
+      "bounding_box": [
+        1095,
+        925,
+        1128,
+        937
+      ]
+    },
+    {
+      "source_key": "line_items",
+      "canonical_key": "line_items",
+      "approved_value": "30",
+      "confidence": 0.0,
+      "anchor_context": {
+        "label_text": "777 Igloo Road",
+        "label_position": "left",
+        "row_text": "777 Igloo Road Date:2025.12.30",
+        "page_number": 1,
+        "region": "header",
+        "nearby_tokens": [
+          "Igloo",
+          "Road"
+        ],
+        "value_index": 0
+      },
+      "transform_type": null,
+      "transform_config": {},
+      "bounding_box": [
+        761,
+        225,
+        862,
+        239
+      ]
+    }
+  ],
+  "fallback_chains": [],
+  "section_anchors": [],
+  "row_filters": [],
+  "transforms": [
+    {
+      "type": "strip_currency",
+      "source_key": "america_inv_number",
+      "config": {}
+    },
+    {
+      "type": "strip_currency",
+      "source_key": "igloo_road_date",
+      "config": {}
+    },
+    {
+      "type": "strip_currency",
+      "source_key": "po_number",
+      "config": {}
+    },
+    {
+      "type": "strip_currency",
+      "source_key": "united_states_payment_term",
+      "config": {}
+    },
+    {
+      "type": "strip_currency",
+      "source_key": "depart_from_shenzhen_china_to_wca_term_of_sale",
+      "config": {}
+    },
+    {
+      "type": "strip_currency",
+      "source_key": "country_of_origin",
+      "config": {}
+    },
+    {
+      "type": "regex_capture",
+      "source_key": "total",
+      "config": {
+        "pattern": "[\\d,]+\\.?\\d*",
+        "group": 0
+      }
+    }
+  ],
+  "confidence_overrides": {},
+  "min_confidences": {
+    "invoice_number": 0.63,
+    "invoice_date": 0.57,
+    "po_numbers": 0.55,
+    "payment_terms": 0.63,
+    "term_of_sale": 0.59,
+    "country_of_origin": 0.59,
+    "port_of_departure": 0.59,
+    "vendor_name": 0.63,
+    "customer_name": 0.62,
+    "vessel_name": 0.57,
+    "total_quantity_pcs": 0.47,
+    "destination": 0.0,
+    "bill_of_lading_number": 0.0,
+    "etd": 0.0,
+    "total_amount_usd": 0.0,
+    "total_cartons": 0.0,
+    "total_gross_weight_kgs": 0.0,
+    "total_net_weight_kgs": 0.0,
+    "total_cbm": 0.0,
+    "line_items": 0.0
+  },
+  "validation_rules": {},
+  "mappings": [],
+  "document_fingerprints": [],
+  "created_at": "2026-04-12T15:23:33.456555",
+  "last_updated": "2026-04-12T15:30:57.479543"
+}

@@ -1,0 +1,249 @@
+{
+  "session_id": "eaa6f235-648",
+  "created_at": "2026-04-16T14:12:13.690255",
+  "status": "approved",
+  "auto_approved": true,
+  "refine_passes": 1,
+  "schema_id": "supplier_invoice",
+  "document": {
+    "filename": "invoice_27.pdf",
+    "file_type": "pdf",
+    "doc_type": "flat",
+    "doc_info_type": "INVOICE"
+  },
+  "source_filepath": "REALISTIC_SUPPLIER_INVOICE_DATASET\\invoice_27.pdf",
+  "party": {
+    "party_id": null,
+    "party_name": null,
+    "signal": null,
+    "confidence": 0.0
+  },
+  "fields": [
+    {
+      "field_key": "invoice_number",
+      "raw_value": "INV306997",
+      "raw_source": "invoice_number",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "po_number",
+      "raw_value": "PO778387",
+      "raw_source": "po_number",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "vendor",
+      "raw_value": "DigiKey Electronics",
+      "raw_source": "vendor",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "customer",
+      "raw_value": "NanoFab Technologies",
+      "raw_source": "customer",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "date",
+      "raw_value": "2026-02-22",
+      "raw_source": "date",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "date",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "subtotal",
+      "raw_value": "170287",
+      "raw_source": "subtotal",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "currency",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "tax",
+      "raw_value": "14474.4",
+      "raw_source": "tax",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "currency",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "shipping",
+      "raw_value": "117",
+      "raw_source": "shipping",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "currency",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "total",
+      "raw_value": "184878.4",
+      "raw_source": "total",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "currency",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    }
+  ],
+  "records_count": 1,
+  "extraction": {
+    "profile_id": "flat_invoice_algo",
+    "fields": {
+      "subtotal": "170287",
+      "tax": "14474.4",
+      "shipping": "117",
+      "total": "184878.4",
+      "remittance": "ACH Bank Transfer | Bank: Silicon Valley Business Bank | Routing 121000358 | Account",
+      "terms": "Payment due within 30 days. Late payments may incur finance charges. All goods subject to",
+      "invoice_number": "INV306997",
+      "po_number": "PO778387",
+      "vendor": "DigiKey Electronics",
+      "customer": "NanoFab Technologies",
+      "date": "2026-02-22"
+    },
+    "records": [
+      {
+        "section": "#",
+        "line_items": [
+          {
+            "Brooks": "Invoice",
+            "Ave": "Number",
+            "MN": "INV306997"
+          },
+          {
+            "Brooks": "Purchase",
+            "Ave": "Order",
+            "MN": "PO778387"
+          },
+          {
+            "701": "SKU-9843",
+            "Thief": "Memory",
+            "Falls": "Module",
+            "MN": "DDR5"
+          },
+          {
+            "701": "SKU-7180",
+            "Thief": "High",
+            "River": "Speed",
+            "Falls": "ADC"
+          },
+          {
+            "701": "SKU-4065",
+            "Thief": "FPGA",
+            "River": "Controller",
+            "MN": "Board"
+          },
+          {
+            "701": "SKU-3464",
+            "Thief": "Memory",
+            "Falls": "Module",
+            "MN": "DDR5"
+          },
+          {
+            "701": "SKU-9323",
+            "Thief": "Industrial",
+            "Falls": "Sensor",
+            "MN": "Unit"
+          },
+          {
+            "701": "SKU-5826",
+            "Thief": "Signal",
+            "River": "Amplifier",
+            "MN": "Module"
+          },
+          {
+            "701": "SKU-8779",
+            "Thief": "High",
+            "River": "Speed",
+            "Falls": "ADC"
+          },
+          {
+            "701": "SKU-9647",
+            "Thief": "Memory",
+            "Falls": "Module",
+            "MN": "DDR5"
+          },
+          {
+            "701": "SKU-7960",
+            "Thief": "Industrial",
+            "Falls": "Sensor",
+            "MN": "Unit"
+          },
+          {
+            "701": "SKU-1430",
+            "Thief": "Power",
+            "River": "Management",
+            "MN": "IC"
+          }
+        ]
+      }
+    ]
+  },
+  "tokens_used": {
+    "calls": 1,
+    "prompt": 1069,
+    "completion": 206,
+    "total": 1275
+  }
+}

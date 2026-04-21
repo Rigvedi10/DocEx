@@ -1,0 +1,60 @@
+{
+  "fields_count": 8,
+  "records_count": 1,
+  "extraction": {
+    "profile_id": "flat_invoice_algo",
+    "fields": {
+      "invoice_number": "INV318528",
+      "invoice_date": "2026-01-06",
+      "subtotal": "$88393.00",
+      "tax": "$7513.41",
+      "shipping": "$21.00",
+      "total": "$95927.41",
+      "remittance": "ACH Bank Transfer | Bank: Silicon Valley Business Bank | Routing 121000358 | Account",
+      "terms": "Payment due within 30 days. Late payments may incur finance charges. All goods subject to"
+    },
+    "records": [
+      {
+        "section": "#",
+        "line_items": [
+          {
+            "Customer": "SKU-3591",
+            "NanoFab": "FPGA Controller Board",
+            "Technologies": "17"
+          },
+          {
+            "Customer": "SKU-7078",
+            "NanoFab": "Memory Module DDR5",
+            "Technologies": "18"
+          },
+          {
+            "Customer": "SKU-9337",
+            "NanoFab": "Embedded ARM Processor",
+            "Technologies": "18"
+          },
+          {
+            "Customer": "SKU-7801",
+            "NanoFab": "Voltage Regulator",
+            "Technologies": "20"
+          },
+          {
+            "Customer": "SKU-2778",
+            "NanoFab": "FPGA Controller Board",
+            "Technologies": "9"
+          },
+          {
+            "Customer": "SKU-5553",
+            "NanoFab": "Voltage Regulator",
+            "Technologies": "27"
+          },
+          {
+            "Customer": "SKU-6682",
+            "NanoFab": "Embedded ARM Processor",
+            "Technologies": "1"
+          }
+        ]
+      }
+    ]
+  },
+  "elapsed_s": 0.026
+}

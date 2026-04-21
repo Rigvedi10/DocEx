@@ -23,9 +23,9 @@ import json, os, tempfile
 from pathlib import Path
 from typing import Optional
 
-from fastapi import FastAPI, File, UploadFile, HTTPException, Header, Body
+from fastapi import FastAPI, File, UploadFile, HTTPException, Header, Body, Form
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, FileResponse
 from pydantic import BaseModel
 
 from ..general_pipeline.tokenizer import detect_file_type
@@ -44,12 +44,24 @@ app.add_middleware(CORSMiddleware, allow_origins=["*"],
                    allow_methods=["*"], allow_headers=["*"])
 
 
+_UPLOADS_DIR = Path(__file__).parent.parent / "review_sessions" / "uploads"
+
+
 def _save_upload(file: UploadFile, content: bytes) -> str:
-    tmp_dir = tempfile.mkdtemp()
-    tmp_path = os.path.join(tmp_dir, file.filename)
-    with open(tmp_path, "wb") as f:
-        f.write(content)
-    return tmp_path
+    """Persist the upload under review_sessions/uploads/ so later endpoints
+    (e.g. /review/{id}/document, /review/{id}/tokens) can serve it back.
+    Names colliding with an existing file get a numeric suffix."""
+    _UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
+    name = file.filename or "upload.bin"
+    target = _UPLOADS_DIR / name
+    if target.exists():
+        stem, suffix = Path(name).stem, Path(name).suffix
+        i = 1
+        while (_UPLOADS_DIR / f"{stem}_{i}{suffix}").exists():
+            i += 1
+        target = _UPLOADS_DIR / f"{stem}_{i}{suffix}"
+    target.write_bytes(content)
+    return str(target)
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -72,13 +84,17 @@ def health():
 @app.post("/extract")
 async def extract(
     file: UploadFile = File(...),
+    party_id: Optional[str] = Form(None),
+    doc_type: Optional[str] = Form(None),
+    schema_id: Optional[str] = Form(None),
     x_submitter: Optional[str] = Header(None),
     x_sender_email: Optional[str] = Header(None),
 ):
     """Upload any file → full pipeline (stages 1-7) + review session (stage 8).
 
-    Returns the extraction results plus a review session_id for human review.
-    Use the /review/{session_id} endpoints to inspect and correct fields.
+    Optional form fields override the auto-detected party, document type,
+    and canonical schema. These propagate into the review session and the
+    saved LayoutProfile after approval.
     """
     content = await file.read()
     tmp_path = _save_upload(file, content)
@@ -86,17 +102,54 @@ async def extract(
         ctx = {}
         if x_submitter:    ctx["submitter"] = x_submitter
         if x_sender_email: ctx["sender_email"] = x_sender_email
+        if party_id:       ctx["submitter"] = party_id  # party_id wins over header
+        if doc_type:       ctx["doc_info_type"] = doc_type
+        if schema_id:      ctx["schema_id"] = schema_id
 
         stages = run_pipeline(tmp_path, **ctx)
         stages["filename"] = file.filename
         ext = stages.get("extraction", {})
         stages["extraction"] = {k: v for k, v in ext.items()
                                  if not k.startswith("_")}
+
+        # Cache tokens as a sidecar next to the session JSON so
+        # /review/{id}/tokens can serve them instantly. The tokens were
+        # already computed in stage 1 of the pipeline — we just persist
+        # them. No second tokenization pass.
+        sid = stages.get("review", {}).get("session_id")
+        tokens_in_mem = stages.pop("_tokens_data", None)
+        if sid and tokens_in_mem is not None:
+            try:
+                _tokens_sidecar_path(sid).write_text(
+                    json.dumps(tokens_in_mem, default=str), encoding="utf-8"
+                )
+            except Exception:
+                pass  # sidecar is a perf optimisation, not required
+
+        # If the caller forced a party_id/schema_id/doc_type, make sure
+        # the session JSON reflects those even if the pipeline auto-detected
+        # something else (so approval saves a profile under the right key).
+        if sid and (party_id or schema_id or doc_type):
+            from ..general_pipeline.human_review import (
+                get_session, _save_session,
+            )
+            sess = get_session(sid)
+            if sess:
+                if party_id:
+                    sess.setdefault("party", {})["party_id"] = party_id
+                    sess["party"]["party_name"] = party_id
+                if schema_id:
+                    sess["schema_id"] = schema_id
+                if doc_type:
+                    sess.setdefault("document", {})["doc_info_type"] = doc_type
+                _save_session(sess)
+
         return JSONResponse(
             content=json.loads(json.dumps(stages, default=str)))
     finally:
-        try: os.unlink(tmp_path)
-        except OSError: pass
+        # Keep the uploaded file — it's needed by /review/{id}/document
+        # and /review/{id}/tokens for the viewer + tracing.
+        pass
 
 
 @app.post("/extract/up-to/{stage}")
@@ -125,8 +178,9 @@ async def extract_up_to(
         return JSONResponse(
             content=json.loads(json.dumps(output, default=str)))
     finally:
-        try: os.unlink(tmp_path)
-        except OSError: pass
+        # Keep the uploaded file — it's needed by /review/{id}/document
+        # and /review/{id}/tokens for the viewer + tracing.
+        pass
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -243,6 +297,276 @@ def review_final(session_id: str):
 
     extraction = get_final_extraction(session_id)
     return JSONResponse(content=json.loads(json.dumps(extraction, default=str)))
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+#  Schema listing (for profile-creation dropdown)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+
+def _schema_summary(s) -> dict:
+    """Serialize a CanonicalSchema for the frontend."""
+    return {
+        "schema_id": s.schema_id,
+        "doc_info_type": s.doc_info_type,
+        "version": s.version,
+        "field_count": len(s.fields),
+        "fields": [
+            {
+                "field_key": f.field_key,
+                "type": f.type,
+                "required_for_delivery": f.required_for_delivery,
+                "confidence_threshold": f.confidence_threshold,
+                "validation_rules": list(f.validation_rules or []),
+                "normalize": f.normalize,
+            }
+            for f in s.fields
+        ],
+    }
+
+
+@app.get("/api/schemas")
+def list_schemas():
+    """Return every canonical schema on disk with its fields summarised."""
+    from ..schema.schema import schema_store
+    return [_schema_summary(s) for s in schema_store.list_all()]
+
+
+@app.get("/api/schemas/{schema_id}")
+def get_schema(schema_id: str):
+    """Return a single schema (latest version)."""
+    from ..schema.schema import schema_store
+    s = schema_store.get(schema_id)
+    if not s:
+        raise HTTPException(404, f"Schema not found: {schema_id}")
+    return _schema_summary(s)
+
+
+@app.post("/api/schemas", status_code=201)
+def create_schema(body: dict):
+    """Create a new canonical schema.
+
+    Body shape::
+
+        {
+            "schema_id": "remittance_v1",
+            "doc_info_type": "REMITTANCE",
+            "fields": [
+                {"field_key": "total", "type": "currency",
+                 "required_for_delivery": true, "confidence_threshold": 0.85,
+                 "validation_rules": ["format_numeric", "range_positive"]}
+            ]
+        }
+    """
+    from ..schema.schema import schema_store, CanonicalSchema, CanonicalField
+
+    schema_id = (body.get("schema_id") or "").strip()
+    if not schema_id:
+        raise HTTPException(422, "schema_id is required")
+    if schema_store.get(schema_id):
+        raise HTTPException(409, f"Schema {schema_id!r} already exists")
+
+    fields = []
+    for f in body.get("fields", []) or []:
+        try:
+            fields.append(CanonicalField(**f))
+        except Exception as e:
+            raise HTTPException(422, f"Invalid field: {e}")
+
+    schema = CanonicalSchema(
+        schema_id=schema_id,
+        doc_info_type=(body.get("doc_info_type") or "").strip(),
+        version=int(body.get("version") or 1),
+        fields=fields,
+    )
+    schema_store.save(schema)
+    return _schema_summary(schema)
+
+
+@app.put("/api/schemas/{schema_id}")
+def update_schema(schema_id: str, body: dict):
+    """Replace the fields list (and optionally doc_info_type) of a schema.
+
+    Body::
+
+        {
+            "doc_info_type": "INVOICE",     # optional
+            "fields": [ ... same shape as create ... ]
+        }
+    """
+    from ..schema.schema import schema_store, CanonicalSchema, CanonicalField
+
+    existing = schema_store.get(schema_id)
+    if not existing:
+        raise HTTPException(404, f"Schema not found: {schema_id}")
+
+    raw_fields = body.get("fields")
+    fields = existing.fields
+    if raw_fields is not None:
+        fields = []
+        for f in raw_fields:
+            try:
+                fields.append(CanonicalField(**f))
+            except Exception as e:
+                raise HTTPException(422, f"Invalid field: {e}")
+
+    updated = CanonicalSchema(
+        schema_id=existing.schema_id,
+        doc_info_type=body.get("doc_info_type", existing.doc_info_type),
+        version=existing.version,
+        fields=fields,
+    )
+    schema_store.save(updated)
+    return _schema_summary(updated)
+
+
+@app.post("/api/profiles", status_code=201)
+def create_profile(body: dict):
+    """Create an empty LayoutProfile for a party.
+
+    Body::
+
+        {
+            "party_id": "acme_corp",
+            "doc_info_type": "INVOICE",      # optional
+            "schema_id": "standard_invoice", # optional
+            "file_type": "pdf"               # optional, default pdf
+        }
+
+    The profile is created with no anchor mappings — the reviewer will
+    populate them by uploading a sample document and approving the
+    review (the approval flow auto-promotes mappings into this profile).
+    """
+    from ..general_pipeline.store import profile_store
+    from ..general_pipeline.models import LayoutProfile
+
+    party_id = (body.get("party_id") or "").strip()
+    if not party_id:
+        raise HTTPException(422, "party_id is required")
+    if profile_store.get(party_id):
+        raise HTTPException(409, f"Profile already exists for {party_id!r}")
+
+    profile = LayoutProfile(
+        party_id=party_id,
+        profile_id=f"{party_id.lower().replace(' ', '_')}_empty",
+        doc_info_type=(body.get("doc_info_type") or "").strip(),
+        schema_id=(body.get("schema_id") or "").strip() or None,
+        file_type=(body.get("file_type") or "pdf").strip(),
+    )
+    profile_store.put(profile)
+    return {
+        "party_id": profile.party_id,
+        "profile_id": profile.profile_id,
+        "doc_info_type": profile.doc_info_type,
+        "schema_id": profile.schema_id,
+    }
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+#  Document serving endpoints (for frontend viewer)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+UPLOADS_DIR = Path(__file__).parent.parent / "review_sessions" / "uploads"
+
+
+@app.get("/review/{session_id}/document")
+def review_document(session_id: str):
+    """Serve the original uploaded document file for the review viewer.
+
+    Looks up the source_filepath stored in the session JSON. If the
+    original path no longer exists, falls back to review_sessions/uploads/.
+    """
+    session = get_session(session_id)
+    if not session:
+        raise HTTPException(404, f"Session not found: {session_id}")
+
+    filename = session.get("document", {}).get("filename", "")
+    src = session.get("source_filepath", "")
+
+    # Try the stored path first, then uploads dir
+    for candidate in [src, str(UPLOADS_DIR / filename)]:
+        p = Path(candidate)
+        if p.exists() and p.is_file():
+            media = "application/pdf"
+            low = p.name.lower()
+            if low.endswith(".png"):
+                media = "image/png"
+            elif low.endswith((".jpg", ".jpeg")):
+                media = "image/jpeg"
+            elif low.endswith((".tiff", ".tif")):
+                media = "image/tiff"
+            elif low.endswith((".xlsx",)):
+                media = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+            elif low.endswith((".csv",)):
+                media = "text/csv"
+            return FileResponse(str(p), media_type=media, filename=filename)
+
+    raise HTTPException(404, f"Document file not found for session {session_id}")
+
+
+def _tokens_sidecar_path(session_id: str) -> Path:
+    """Sidecar file path where tokens are cached alongside the session."""
+    from ..general_pipeline.human_review import SESSIONS_DIR
+    return SESSIONS_DIR / f"{session_id}.tokens.json"
+
+
+@app.get("/review/{session_id}/tokens")
+def review_tokens(session_id: str):
+    """Return tokenized text with bounding boxes for the source document.
+
+    Tokens are cached as a sidecar JSON file ({session_id}.tokens.json)
+    that is written during /extract. This endpoint reads the cache; it
+    only falls back to re-tokenising the source document if the sidecar
+    is missing (older sessions, manual recovery).
+    """
+    session = get_session(session_id)
+    if not session:
+        raise HTTPException(404, f"Session not found: {session_id}")
+
+    # Fast path: serve cached tokens
+    sidecar = _tokens_sidecar_path(session_id)
+    if sidecar.exists():
+        try:
+            return JSONResponse(
+                content=json.loads(sidecar.read_text(encoding="utf-8"))
+            )
+        except Exception:
+            pass  # fall through to re-tokenise on corruption
+
+    # Slow fallback: re-run the tokenizer and cache the result
+    filename = session.get("document", {}).get("filename", "")
+    ftype = session.get("document", {}).get("file_type", "")
+    src = session.get("source_filepath", "")
+
+    doc_path = None
+    for candidate in [src, str(UPLOADS_DIR / filename)]:
+        p = Path(candidate)
+        if p.exists() and p.is_file():
+            doc_path = str(p)
+            break
+    if not doc_path:
+        raise HTTPException(404, f"Document file not found for session {session_id}")
+
+    from ..general_pipeline.tokenizer import pdf_to_tokens, image_to_tokens
+    try:
+        if ftype == "pdf":
+            tokens = pdf_to_tokens(doc_path)
+        elif ftype == "image":
+            tokens = image_to_tokens(doc_path)
+        else:
+            tokens = {"pages": []}
+    except Exception as e:
+        raise HTTPException(500, f"Token extraction failed: {e}")
+
+    # Persist so subsequent opens skip the tokenizer entirely
+    try:
+        sidecar.write_text(
+            json.dumps(tokens, default=str), encoding="utf-8"
+        )
+    except Exception:
+        pass  # cache-write failure should not break the response
+
+    return JSONResponse(content=json.loads(json.dumps(tokens, default=str)))
 
 
 # ═══════════════════════════════════════════════════════════════════════════════

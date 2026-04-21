@@ -1,0 +1,291 @@
+{
+  "session_id": "5aed0585-278",
+  "created_at": "2026-04-16T13:51:42.124743",
+  "status": "approved",
+  "auto_approved": true,
+  "refine_passes": 2,
+  "schema_id": "supplier_invoice",
+  "document": {
+    "filename": "invoice_42.pdf",
+    "file_type": "pdf",
+    "doc_type": "flat",
+    "doc_info_type": "INVOICE"
+  },
+  "source_filepath": "REALISTIC_SUPPLIER_INVOICE_DATASET\\invoice_42.pdf",
+  "party": {
+    "party_id": null,
+    "party_name": null,
+    "signal": null,
+    "confidence": 0.0
+  },
+  "fields": [
+    {
+      "field_key": "invoice_number",
+      "raw_value": "INV593878",
+      "raw_source": "invoice_number",
+      "confidence": 1.0,
+      "bounding_box": [
+        494,
+        274,
+        594,
+        294
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "po_number",
+      "raw_value": "PO320408",
+      "raw_source": "po_number",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "vendor",
+      "raw_value": "Future Electronics",
+      "raw_source": "vendor",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "customer",
+      "raw_value": "Silicon Systems Inc.",
+      "raw_source": "customer",
+      "confidence": 1.0,
+      "bounding_box": [
+        494,
+        346,
+        673,
+        366
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "date",
+      "raw_value": "2026-03-01",
+      "raw_source": "invoice_date",
+      "confidence": 1.0,
+      "bounding_box": [
+        494,
+        310,
+        596,
+        330
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "date",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "subtotal",
+      "raw_value": "80649.00",
+      "raw_source": "subtotal",
+      "confidence": 1.0,
+      "bounding_box": [
+        840,
+        973,
+        934,
+        993
+      ],
+      "transform_type": "regex_capture",
+      "transform_config": {
+        "pattern": "[\\d,]+\\.?\\d*",
+        "group": 0
+      },
+      "required": true,
+      "canonical_type": "currency",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "tax",
+      "raw_value": "6855.17",
+      "raw_source": "tax",
+      "confidence": 1.0,
+      "bounding_box": [
+        840,
+        1009,
+        923,
+        1029
+      ],
+      "transform_type": "regex_capture",
+      "transform_config": {
+        "pattern": "[\\d,]+\\.?\\d*",
+        "group": 0
+      },
+      "required": true,
+      "canonical_type": "currency",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "shipping",
+      "raw_value": "84.00",
+      "raw_source": "shipping",
+      "confidence": 1.0,
+      "bounding_box": [
+        840,
+        1045,
+        901,
+        1065
+      ],
+      "transform_type": "regex_capture",
+      "transform_config": {
+        "pattern": "[\\d,]+\\.?\\d*",
+        "group": 0
+      },
+      "required": false,
+      "canonical_type": "currency",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "total",
+      "raw_value": "87588.17",
+      "raw_source": "total",
+      "confidence": 1.0,
+      "bounding_box": [
+        840,
+        1081,
+        934,
+        1101
+      ],
+      "transform_type": "regex_capture",
+      "transform_config": {
+        "pattern": "[\\d,]+\\.?\\d*",
+        "group": 0
+      },
+      "required": true,
+      "canonical_type": "currency",
+      "ai_reasoning": "Extracted with 100% confidence",
+      "status": "accepted",
+      "edited_value": null
+    }
+  ],
+  "records_count": 1,
+  "extraction": {
+    "profile_id": "flat_invoice_algo",
+    "fields": {
+      "invoice_number": "INV593878",
+      "invoice_date": "2026-03-01",
+      "customer": "Silicon Systems Inc.",
+      "subtotal": "$80649.00",
+      "tax": "$6855.17",
+      "shipping": "$84.00",
+      "total": "$87588.17",
+      "remittance": "ACH Bank Transfer | Bank: Silicon Valley Business Bank | Routing 121000358 | Account",
+      "terms": "Payment due within 30 days. Late payments may incur finance charges. All goods subject to",
+      "po_number": "PO320408",
+      "vendor": "Future Electronics"
+    },
+    "records": [
+      {
+        "section": "#",
+        "line_items": [
+          {
+            "Ship": "Purchase",
+            "To": "Order",
+            "Santa": "PO320408"
+          },
+          {
+            "Ship": "SKU-8514",
+            "To": "Power",
+            "Santa": "Management IC",
+            "CA": "39"
+          },
+          {
+            "Ship": "SKU-3507",
+            "To": "Signal",
+            "Santa": "Amplifier Module",
+            "CA": "4"
+          },
+          {
+            "Ship": "SKU-2492",
+            "To": "Memory",
+            "Santa": "Module DDR5",
+            "CA": "17"
+          },
+          {
+            "Ship": "SKU-9612",
+            "To": "Embedded",
+            "Santa": "ARM Processor",
+            "CA": "22"
+          },
+          {
+            "Ship": "SKU-4394",
+            "To": "Embedded",
+            "Santa": "ARM Processor",
+            "CA": "16"
+          },
+          {
+            "Ship": "SKU-7407",
+            "To": "Memory",
+            "Santa": "Module DDR5",
+            "CA": "8"
+          },
+          {
+            "Ship": "SKU-8721",
+            "To": "Signal",
+            "Santa": "Amplifier Module",
+            "CA": "10"
+          },
+          {
+            "Ship": "SKU-5273",
+            "To": "Memory",
+            "Santa": "Module DDR5",
+            "CA": "10"
+          },
+          {
+            "Ship": "SKU-6786",
+            "To": "Memory",
+            "Santa": "Module DDR5",
+            "CA": "10"
+          },
+          {
+            "Ship": "SKU-4162",
+            "To": "Signal",
+            "Santa": "Amplifier Module",
+            "CA": "12"
+          }
+        ]
+      }
+    ]
+  },
+  "tokens_used": {
+    "calls": 2,
+    "prompt": 1344,
+    "completion": 176,
+    "total": 1520
+  }
+}

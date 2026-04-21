@@ -1,0 +1,321 @@
+{
+  "party_id": "test_inv13",
+  "profile_id": "test_inv13_invoice_20260413_140231",
+  "version": 1,
+  "status": "draft",
+  "doc_info_type": "INVOICE",
+  "file_type": "pdf",
+  "schema_id": "standard_invoice",
+  "schema_version": null,
+  "anchor_mappings": [
+    {
+      "source_key": "invoice_number",
+      "canonical_key": "invoice_number",
+      "approved_value": "INV318528",
+      "confidence": 0.8525,
+      "anchor_context": {
+        "label_text": "Invoice Number",
+        "label_position": "left",
+        "row_text": "Invoice Number INV318528",
+        "page_number": 1,
+        "region": "header",
+        "nearby_tokens": [
+          "Invoice",
+          "Number"
+        ],
+        "value_index": 0
+      },
+      "transform_type": "strip_currency",
+      "transform_config": {},
+      "bounding_box": [
+        494,
+        274,
+        594,
+        294
+      ]
+    },
+    {
+      "source_key": "invoice_date",
+      "canonical_key": "invoice_date",
+      "approved_value": "2026-01-06",
+      "confidence": 0.8375,
+      "anchor_context": {
+        "label_text": "Invoice Date",
+        "label_position": "left",
+        "row_text": "Invoice Date 2026-01-06",
+        "page_number": 1,
+        "region": "header",
+        "nearby_tokens": [
+          "Invoice",
+          "Date"
+        ],
+        "value_index": 0
+      },
+      "transform_type": "strip_currency",
+      "transform_config": {},
+      "bounding_box": [
+        494,
+        310,
+        596,
+        330
+      ]
+    },
+    {
+      "source_key": "subtotal",
+      "canonical_key": "subtotal",
+      "approved_value": "88393.00",
+      "confidence": 0.905,
+      "anchor_context": {
+        "label_text": "Subtotal",
+        "label_position": "left",
+        "row_text": "Subtotal $88393.00",
+        "page_number": 1,
+        "region": "body",
+        "nearby_tokens": [
+          "Subtotal"
+        ],
+        "value_index": 0
+      },
+      "transform_type": "strip_currency",
+      "transform_config": {},
+      "bounding_box": [
+        840,
+        865,
+        934,
+        885
+      ]
+    },
+    {
+      "source_key": "tax",
+      "canonical_key": "tax",
+      "approved_value": "7513.41",
+      "confidence": 0.905,
+      "anchor_context": {
+        "label_text": "Tax",
+        "label_position": "left",
+        "row_text": "Tax $7513.41",
+        "page_number": 1,
+        "region": "body",
+        "nearby_tokens": [
+          "Tax"
+        ],
+        "value_index": 0
+      },
+      "transform_type": "strip_currency",
+      "transform_config": {},
+      "bounding_box": [
+        840,
+        901,
+        923,
+        921
+      ]
+    },
+    {
+      "source_key": "total",
+      "canonical_key": "total",
+      "approved_value": "95927.41",
+      "confidence": 0.915,
+      "anchor_context": {
+        "label_text": "TOTAL",
+        "label_position": "left",
+        "row_text": "TOTAL $95927.41",
+        "page_number": 1,
+        "region": "body",
+        "nearby_tokens": [
+          "TOTAL"
+        ],
+        "value_index": 0
+      },
+      "transform_type": "strip_currency",
+      "transform_config": {},
+      "bounding_box": [
+        840,
+        973,
+        934,
+        993
+      ]
+    },
+    {
+      "source_key": "shipping",
+      "canonical_key": "shipping",
+      "approved_value": "21.00",
+      "confidence": 0.905,
+      "anchor_context": {
+        "label_text": "Shipping",
+        "label_position": "left",
+        "row_text": "Shipping $21.00",
+        "page_number": 1,
+        "region": "body",
+        "nearby_tokens": [
+          "Shipping"
+        ],
+        "value_index": 0
+      },
+      "transform_type": "strip_currency",
+      "transform_config": {},
+      "bounding_box": [
+        840,
+        937,
+        901,
+        957
+      ]
+    },
+    {
+      "source_key": "terms",
+      "canonical_key": "payment_terms",
+      "approved_value": "Net 30",
+      "confidence": 0.835,
+      "anchor_context": {
+        "label_text": "Payment Terms",
+        "label_position": "left",
+        "row_text": "Payment Terms Net 30",
+        "page_number": 1,
+        "region": "body",
+        "nearby_tokens": [
+          "Payment",
+          "Terms",
+          "30"
+        ],
+        "value_index": 0
+      },
+      "transform_type": null,
+      "transform_config": {},
+      "bounding_box": [
+        494,
+        454,
+        525,
+        474
+      ]
+    },
+    {
+      "source_key": "po_number",
+      "canonical_key": "po_number",
+      "approved_value": "PO658242",
+      "confidence": 0.0,
+      "anchor_context": {
+        "label_text": "Purchase Order",
+        "label_position": "left",
+        "row_text": "Purchase Order PO658242",
+        "page_number": 1,
+        "region": "body",
+        "nearby_tokens": [
+          "Purchase",
+          "Order"
+        ],
+        "value_index": 0
+      },
+      "transform_type": null,
+      "transform_config": {},
+      "bounding_box": [
+        494,
+        418,
+        590,
+        438
+      ]
+    },
+    {
+      "source_key": "vendor_name",
+      "canonical_key": "vendor_name",
+      "approved_value": "Microchip Direct",
+      "confidence": 0.0,
+      "anchor_context": {
+        "label_text": "Microchip Direct",
+        "label_position": "same_row",
+        "row_text": "Microchip Direct",
+        "page_number": 1,
+        "region": "header",
+        "nearby_tokens": [
+          "Direct"
+        ],
+        "value_index": 0
+      },
+      "transform_type": null,
+      "transform_config": {},
+      "bounding_box": [
+        470,
+        163,
+        640,
+        199
+      ]
+    },
+    {
+      "source_key": "customer_name",
+      "canonical_key": "customer_name",
+      "approved_value": "NanoFab Technologies",
+      "confidence": 0.0,
+      "anchor_context": {
+        "label_text": "Customer",
+        "label_position": "left",
+        "row_text": "Customer NanoFab Technologies",
+        "page_number": 1,
+        "region": "header",
+        "nearby_tokens": [
+          "Customer",
+          "Technologies"
+        ],
+        "value_index": 0
+      },
+      "transform_type": null,
+      "transform_config": {},
+      "bounding_box": [
+        494,
+        346,
+        576,
+        366
+      ]
+    }
+  ],
+  "fallback_chains": [],
+  "section_anchors": [],
+  "row_filters": [],
+  "transforms": [
+    {
+      "type": "strip_currency",
+      "source_key": "invoice_number",
+      "config": {}
+    },
+    {
+      "type": "strip_currency",
+      "source_key": "invoice_date",
+      "config": {}
+    },
+    {
+      "type": "strip_currency",
+      "source_key": "subtotal",
+      "config": {}
+    },
+    {
+      "type": "strip_currency",
+      "source_key": "tax",
+      "config": {}
+    },
+    {
+      "type": "strip_currency",
+      "source_key": "total",
+      "config": {}
+    },
+    {
+      "type": "strip_currency",
+      "source_key": "shipping",
+      "config": {}
+    }
+  ],
+  "confidence_overrides": {},
+  "min_confidences": {
+    "invoice_number": 0.68,
+    "invoice_date": 0.67,
+    "subtotal": 0.72,
+    "tax": 0.72,
+    "total": 0.73,
+    "shipping": 0.72,
+    "payment_terms": 0.67,
+    "po_number": 0.0,
+    "vendor_name": 0.0,
+    "customer_name": 0.0
+  },
+  "validation_rules": {},
+  "mappings": [],
+  "document_fingerprints": [],
+  "created_at": "2026-04-13T14:02:31.859334",
+  "last_updated": "2026-04-13T14:02:31.859334"
+}

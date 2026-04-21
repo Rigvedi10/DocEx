@@ -1,0 +1,22 @@
+{
+  "party_id": "graingerfive",
+  "profile_id": "graingerfive_invoice_20260421_143609",
+  "version": 1,
+  "status": "draft",
+  "doc_info_type": "INVOICE",
+  "file_type": "pdf",
+  "schema_id": "grainger_invoice",
+  "schema_version": null,
+  "anchor_mappings": [],
+  "fallback_chains": [],
+  "section_anchors": [],
+  "row_filters": [],
+  "transforms": [],
+  "confidence_overrides": {},
+  "min_confidences": {},
+  "validation_rules": {},
+  "mappings": [],
+  "document_fingerprints": [],
+  "created_at": "2026-04-21T14:36:09.102566",
+  "last_updated": "2026-04-21T14:36:09.102570"
+}

@@ -1,0 +1,275 @@
+{
+  "session_id": "1b0c52a3-1da",
+  "created_at": "2026-04-21T14:56:36.271516",
+  "status": "approved",
+  "auto_approved": false,
+  "refine_passes": 4,
+  "schema_id": "supplier_invoice",
+  "document": {
+    "filename": "invoice_7.pdf",
+    "file_type": "pdf",
+    "doc_type": "flat",
+    "doc_info_type": "INVOICE"
+  },
+  "source_filepath": "C:\\Users\\raama\\ui\\backend\\Final_pdf_planer\\intelligent_v1\\review_sessions\\uploads\\invoice_7.pdf",
+  "party": {
+    "party_id": "INVOICE7_MANUAL",
+    "party_name": "INVOICE7_MANUAL",
+    "signal": null,
+    "confidence": 0.0
+  },
+  "fields": [
+    {
+      "field_key": "invoice_number",
+      "raw_value": "INV506554",
+      "raw_source": "invoice_number",
+      "confidence": 1.0,
+      "bounding_box": [
+        494,
+        274,
+        594,
+        294
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "From \"invoice number\". math checks out",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "po_number",
+      "raw_value": "PO996521",
+      "raw_source": "po_number",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "From \"po number\". math checks out",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "vendor",
+      "raw_value": "Mouser Electronics",
+      "raw_source": "vendor",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "From \"vendor\". math checks out",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "customer",
+      "raw_value": "NextGen Semiconductor",
+      "raw_source": "customer",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "From \"customer\". math checks out",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "date",
+      "raw_value": "2026-02-09",
+      "raw_source": "invoice_date",
+      "confidence": 1.0,
+      "bounding_box": [
+        494,
+        310,
+        596,
+        330
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "date",
+      "ai_reasoning": "From \"invoice date\". math checks out",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "subtotal",
+      "raw_value": "125295.00",
+      "raw_source": "subtotal",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "currency",
+      "ai_reasoning": "From \"subtotal\". passes all 2 validation rules. math checks out",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "tax",
+      "raw_value": "10650.08",
+      "raw_source": "tax",
+      "confidence": 1.0,
+      "bounding_box": [
+        840,
+        937,
+        934,
+        957
+      ],
+      "transform_type": "regex_capture",
+      "transform_config": {
+        "pattern": "[\\d,]+\\.?\\d*",
+        "group": 0
+      },
+      "required": true,
+      "canonical_type": "currency",
+      "ai_reasoning": "From \"tax\". passes all 2 validation rules. math checks out",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "shipping",
+      "raw_value": "78.00",
+      "raw_source": "shipping",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "currency",
+      "ai_reasoning": "From \"shipping\". passes all 2 validation rules. math checks out",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "total",
+      "raw_value": "136023.08",
+      "raw_source": "total",
+      "confidence": 1.0,
+      "bounding_box": [
+        840,
+        1009,
+        945,
+        1029
+      ],
+      "transform_type": "regex_capture",
+      "transform_config": {
+        "pattern": "[\\d,]+\\.?\\d*",
+        "group": 0
+      },
+      "required": true,
+      "canonical_type": "currency",
+      "ai_reasoning": "From \"total\". passes all 2 validation rules. math checks out",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "part_number",
+      "raw_value": "['SKU-2138', 'SKU-9280', 'SKU-1429', 'SKU-6144', 'SKU-5627', 'SKU-7241', 'SKU-7506', 'SKU-6771']",
+      "raw_source": "part_number",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "From \"part number\". math checks out",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "new_field",
+      "raw_value": "",
+      "raw_source": null,
+      "confidence": 0.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "integer",
+      "ai_reasoning": "Value is null \u2014 not found in the document",
+      "status": "pending",
+      "edited_value": null
+    }
+  ],
+  "records_count": 1,
+  "extraction": {
+    "profile_id": "flat_invoice_algo",
+    "fields": {
+      "invoice_number": "INV506554",
+      "invoice_date": "2026-02-09",
+      "subtotal": "125295.00",
+      "tax": "$10650.08",
+      "shipping": "78.00",
+      "total": "$136023.08",
+      "remittance": "ACH Bank Transfer | Bank: Silicon Valley Business Bank | Routing 121000358 | Account",
+      "terms": "Payment due within 30 days. Late payments may incur finance charges. All goods subject to",
+      "po_number": "PO996521",
+      "vendor": "Mouser Electronics",
+      "customer": "NextGen Semiconductor",
+      "part_number": "['SKU-2138', 'SKU-9280', 'SKU-1429', 'SKU-6144', 'SKU-5627', 'SKU-7241', 'SKU-7506', 'SKU-6771']"
+    },
+    "records": [
+      {
+        "section": "#",
+        "line_items": [
+          {
+            "Customer": "SKU-2138",
+            "NextGen": "Memory Module DDR5",
+            "Semiconductor": "34"
+          },
+          {
+            "Customer": "SKU-9280",
+            "NextGen": "Signal Amplifier Module",
+            "Semiconductor": "30"
+          },
+          {
+            "Customer": "SKU-1429",
+            "NextGen": "Signal Amplifier Module",
+            "Semiconductor": "10"
+          },
+          {
+            "Customer": "SKU-6144",
+            "NextGen": "Power Management IC",
+            "Semiconductor": "24"
+          },
+          {
+            "Customer": "SKU-5627",
+            "NextGen": "Power Management IC",
+            "Semiconductor": "37"
+          },
+          {
+            "Customer": "SKU-7241",
+            "NextGen": "Voltage Regulator",
+            "Semiconductor": "8"
+          },
+          {
+            "Customer": "SKU-7506",
+            "NextGen": "Power Management IC",
+            "Semiconductor": "31"
+          },
+          {
+            "Customer": "SKU-6771",
+            "NextGen": "Signal Amplifier Module",
+            "Semiconductor": "15"
+          }
+        ]
+      }
+    ]
+  },
+  "tokens_used": {
+    "calls": 4,
+    "prompt": 4739,
+    "completion": 1099,
+    "total": 5838
+  },
+  "approved_at": "2026-04-21T14:56:40.388723"
+}

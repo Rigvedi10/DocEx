@@ -1,19 +1,22 @@
 """
-llm_phases.py — Stage 6: LLM blueprint, audit, and repair.
+llm_phases.py — LLM extraction, audit, repair, and holistic refinement.
 
-Three phases (each optional, each a single LLM call):
-  Blueprint  — Ask LLM to describe the document's structure from page 1-2 text
-  Audit      — Compare the algorithmic extraction digest to the blueprint
-  Repair     — Extract any fields the audit flagged as missing
+Architecture (after consolidation)
+-----------------------------------
+  phase_blueprint       — document structure description (used for debugging)
+  phase_audit           — compare extraction to blueprint (used for debugging)
+  phase_repair_fields   — fill missing fields from audit (used for debugging)
+  phase_refine_canonical — **THE production LLM step**: holistic, iterative,
+                           schema-aware refinement with cumulative context.
 
 Default: Ollama at localhost:11434. Override with .env or env vars.
-Token-minimised: each prompt sends only compact page text, not full document.
+Token-minimised: prompts are structured, typed, and constraint-annotated.
 
 Standalone usage:
     python -m final_general.llm_phases tokens.json extraction.json
 """
 
-import json, os, sys
+import json, os, re, sys
 from pathlib import Path
 
 from .tokenizer import page_lines
@@ -40,11 +43,18 @@ class Tokens:
         return {"calls": self.calls, "prompt": self.prompt,
                 "completion": self.completion, "total": self.total}
 
+
 # ── Client factory ────────────────────────────────────────────────────────────
 
+_cached_client = None
+_cached_model = None
+
 def make_client(model_hint="llama3"):
-    """Create OpenAI-compatible client. Default: Ollama at localhost:11434.
-    Set OPENAI_API_KEY / GROQ_API_KEY in env or .env to use cloud providers."""
+    """Create OpenAI-compatible client. Cached after first call."""
+    global _cached_client, _cached_model
+    if _cached_client is not None:
+        return _cached_client, _cached_model
+
     env_path = Path(__file__).resolve().parent.parent / ".env"
     env = {}
     if env_path.exists():
@@ -60,7 +70,6 @@ def make_client(model_hint="llama3"):
     base_url = os.environ.get("OPENAI_BASE_URL") or env.get("OPENAI_BASE_URL")
     model = env.get("LLM_MODEL", "") or model_hint
 
-    # Default to Ollama if no explicit key
     if not api_key:
         base_url = base_url or "http://localhost:11434/v1"
         api_key = "ollama"
@@ -69,121 +78,102 @@ def make_client(model_hint="llama3"):
     kw = {"api_key": api_key}
     if base_url:
         kw["base_url"] = base_url
-    return OpenAI(**kw), model
+    _cached_client = OpenAI(**kw)
+    _cached_model = model
+    return _cached_client, _cached_model
 
 # ── LLM call + JSON parser ───────────────────────────────────────────────────
 
-def llm_call(client, model, prompt, tracker, max_tok=400):
+_SYSTEM_MSG = (
+    "You are a precise document data extraction system. You read document "
+    "text carefully, match values to field labels, and return structured "
+    "JSON. You never guess — if a value is not in the document, you say "
+    "null. You never confuse vendors with customers, subtotals with totals, "
+    "or dates with amounts. You always verify arithmetic constraints before "
+    "returning your answer."
+)
+
+
+def llm_call(client, model, prompt, tracker, max_tok=400, system=None):
     """Single LLM call. Returns raw text response."""
+    msgs = []
+    if system:
+        msgs.append({"role": "system", "content": system})
+    msgs.append({"role": "user", "content": prompt})
     r = client.chat.completions.create(
-        model=model, messages=[{"role": "user", "content": prompt}],
-        temperature=0, max_tokens=max_tok)
+        model=model, messages=msgs, temperature=0, max_tokens=max_tok)
     tracker.add(r.usage)
     return r.choices[0].message.content
 
 def parse_json(text):
-    """Robustly extract JSON from LLM response (handles markdown fences)."""
+    """Robust JSON extractor: handles markdown fences, trailing commas."""
     if not text:
         return None
-    t = text.strip()
-    # Try markdown code blocks first
-    if "```" in t:
-        for p in t.split("```")[1:]:
-            p = p.strip()
-            if p.startswith("json"):
-                p = p[4:].strip()
-            try:
-                return json.loads(p)
-            except Exception:
-                continue
+    # Strip markdown
+    text = re.sub(r'^```(?:json)?\s*', '', text.strip())
+    text = re.sub(r'\s*```\s*$', '', text.strip())
+    # Try direct parse
     try:
-        return json.loads(t)
-    except Exception:
+        return json.loads(text)
+    except json.JSONDecodeError:
         pass
-    # Fallback: find first JSON object or array
-    for a, b in [("[", "]"), ("{", "}")]:
-        s, e = t.find(a), t.rfind(b)
-        if s != -1 and e > s:
-            try:
-                return json.loads(t[s:e + 1])
-            except Exception:
-                continue
-    return None
+    # Try extracting JSON object substring
+    m = re.search(r'\{[^{}]*\}', text, re.DOTALL)
+    if m:
+        try:
+            return json.loads(m.group())
+        except json.JSONDecodeError:
+            pass
+    # Try with trailing comma fix
+    fixed = re.sub(r',\s*}', '}', text)
+    fixed = re.sub(r',\s*]', ']', fixed)
+    try:
+        return json.loads(fixed)
+    except json.JSONDecodeError:
+        return None
 
-# ── Phase: Blueprint ──────────────────────────────────────────────────────────
+
+# ═══════════════════════════════════════════════════════════════════════════════
+#  Legacy phases (kept for debugging / offline use — NOT called by pipeline)
+# ═══════════════════════════════════════════════════════════════════════════════
 
 def phase_blueprint(td, client, model, tracker):
-    """One LLM call: page 1-2 text → structural blueprint JSON."""
-    n = len(td["pages"])
-    pg0 = "\n".join(page_lines(td["pages"][0])[:35])
-    pg1 = "\n".join(page_lines(td["pages"][1])[:30]) if n > 1 else ""
-    prompt = f"""Analyze this document and return a JSON blueprint of its structure.
-Page 1 ({n} total pages):
-{pg0}
-{"Page 2:" if pg1 else ""}
-{pg1}
+    """Ask LLM to describe the document's structure from page 1-2 text."""
+    lines = []
+    for p in td["pages"][:2]:
+        lines.extend(page_lines(p))
+    text = "\n".join(lines[:40])
+    prompt = ("Describe the structure of this document in JSON. "
+              "Include: document_type, has_header, has_table, has_footer, "
+              "key_labels_seen (list of label strings like 'Invoice Number', 'Total').\n\n"
+              f"Document:\n{text}")
+    raw = llm_call(client, model, prompt, tracker, max_tok=300)
+    return parse_json(raw) or {}
 
-Return ONLY a JSON object:
-{{"doc_type":"block_repeat" or "flat","header_fields":["field_name",...],"n_header_fields":<int>,"record_type":"po_blocks" or "line_items_table","estimated_record_count":<int>,"notes":"<any special observations>"}}"""
-    raw = llm_call(client, model, prompt, tracker, max_tok=400)
-    bp = parse_json(raw)
-    if not bp or not isinstance(bp, dict):
-        bp = {"doc_type": "unknown", "header_fields": [],
-              "n_header_fields": 0, "estimated_record_count": 0, "notes": ""}
-    return bp
-
-# ── Phase: Audit ──────────────────────────────────────────────────────────────
 
 def _extraction_digest(result):
-    """One-screen summary of extraction for the audit prompt."""
-    fields = result.get("fields", {})
-    records = result.get("records", [])
-    fstrs = [f"{k}={str(v)[:25]}" for k, v in list(fields.items())[:15]]
-    lines = [f"Fields extracted ({len(fields)}): {', '.join(fstrs)}"]
-    is_block = records and isinstance(records[0], dict) and "block_id" in records[0]
-    if is_block:
-        lines.append(f"Blocks: {len(records)}")
-        for r in records[:5]:
-            bid = r.get("block_id", "?")
-            lines.append(f"  Block {bid}: inv={len(r.get('section_1',[]))} li={len(r.get('section_2',[]))}")
-        if len(records) > 5:
-            lines.append(f"  ... {len(records) - 5} more")
-    else:
-        for i, sec in enumerate(records):
-            if isinstance(sec, dict) and "line_items" in sec:
-                lines.append(f"Section {i}: {len(sec['line_items'])} line items")
-    return "\n".join(lines)
+    """Compact digest of an extraction result for audit."""
+    fs = result.get("fields", {})
+    lines = []
+    for k, v in list(fs.items())[:20]:
+        lines.append(f'"{k}": "{str(v)[:30]}"')
+    return "{\n  " + ",\n  ".join(lines) + "\n}"
+
 
 def phase_audit(bp, result, td, client, model, tracker):
-    """One LLM call: compare extraction digest to blueprint → issues list."""
+    """Compare extraction digest to blueprint. Find missing / wrong fields."""
     digest = _extraction_digest(result)
-    bp_json = json.dumps(bp, indent=1)
-    prompt = f"""You are a document-extraction auditor. Compare the extraction digest to the blueprint and report ONLY actionable data-completeness problems.
-IGNORE format/naming differences. ONLY flag:
-1. A specific block_id where data rows look wrong (type: block_issue).
-2. A header field that exists in the document but was NOT extracted (type: missing_field).
-Do NOT flag count mismatches if extraction has MORE data than estimated.
+    bp_text = json.dumps(bp, indent=2)[:300]
+    prompt = (f"Blueprint:\n{bp_text}\n\nExtraction:\n{digest}\n\n"
+              "Is the extraction complete? Return JSON: "
+              '{"is_complete": true/false, "issues": [{"type": "missing_field", '
+              '"detail": "field_name"}, ...]}')
+    raw = llm_call(client, model, prompt, tracker, max_tok=300)
+    return parse_json(raw) or {"is_complete": True, "issues": []}
 
-Blueprint:
-{bp_json}
-
-Extraction digest:
-{digest}
-
-Return ONLY JSON:
-{{"is_complete":true/false,"issues":[{{"type":"missing_field"|"block_issue","detail":"...","block_id":"..." or null}}]}}
-If everything looks reasonable return {{"is_complete":true,"issues":[]}}.
-"""
-    raw = llm_call(client, model, prompt, tracker, max_tok=500)
-    audit = parse_json(raw)
-    if not audit or not isinstance(audit, dict):
-        audit = {"is_complete": True, "issues": []}
-    return audit
-
-# ── Phase: Repair ─────────────────────────────────────────────────────────────
 
 def phase_repair_fields(issues, td, result, client, model, tracker):
-    """One LLM call: extract fields the audit flagged as missing."""
+    """Extract fields the audit flagged as missing."""
     missing = [i for i in issues if i.get("type") == "missing_field"]
     if not missing:
         return {}
@@ -197,6 +187,275 @@ def phase_repair_fields(issues, td, result, client, model, tracker):
               f"Document:\n{raw_text}\n\nFields: {names}")
     content = llm_call(client, model, prompt, tracker, max_tok=300)
     return parse_json(content) or {}
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+#  phase_refine_canonical — THE production LLM refinement step
+# ═══════════════════════════════════════════════════════════════════════════════
+
+
+def _type_hint(field_type: str) -> str:
+    """Return a format example for each canonical type. Generic — derived
+    from the type name, not from any specific document."""
+    hints = {
+        "string": "plain text value",
+        "date": "date like 01/15/2026 or 2026-01-15",
+        "currency": "dollar amount like 1234.56 (digits and decimal only, no $ or commas)",
+        "integer": "whole number like 42",
+        "float": "decimal number like 3.14",
+    }
+    return hints.get(field_type, "text value")
+
+
+def _cross_field_constraints(schema) -> list[str]:
+    """Generate cross-field constraint sentences from the schema's field set.
+    Purely generic — derived from field names, never from any specific doc."""
+    fields = {f.field_key for f in schema.fields}
+    field_types = {f.field_key: f.type for f in schema.fields}
+    constraints = []
+
+    # Arithmetic: total = subtotal + tax + shipping
+    if "total" in fields and "subtotal" in fields:
+        parts = ["subtotal"]
+        if "tax" in fields:
+            parts.append("tax")
+        if "shipping" in fields:
+            parts.append("shipping")
+        constraints.append(
+            f"CRITICAL MATH: total MUST equal {' + '.join(parts)}. "
+            f"If your values don't add up, the WRONG document value "
+            f"was assigned to one of these fields."
+        )
+        constraints.append(
+            "total and subtotal MUST be DIFFERENT numbers. "
+            "If your total equals your subtotal, you've assigned the "
+            "same line in the document to both — re-read labels carefully."
+        )
+
+    # Uniqueness: no two currency fields should have the same value
+    currency_fields = [fk for fk, ft in field_types.items() if ft == "currency"]
+    if len(currency_fields) >= 2:
+        constraints.append(
+            "Each currency field (subtotal, tax, shipping, total, etc.) must "
+            "come from a DIFFERENT line or label in the document. If two "
+            "fields have the same number, one is wrong."
+        )
+
+    # Date disambiguation
+    date_fields = [fk for fk, ft in field_types.items() if ft == "date"]
+    if date_fields:
+        constraints.append(
+            "For date fields: if the document shows a date RANGE (e.g. "
+            "'Date from: X  Date to: Y'), the invoice/bill date is the "
+            "FIRST date (from), not the end date. A 'due date' or "
+            "'bill due on' is payment_terms, not the invoice date."
+        )
+
+    # Payment terms
+    if "payment_terms" in fields:
+        constraints.append(
+            "payment_terms: look for 'Due on', 'Net 30', 'payment due', "
+            "or similar. It can be a date or a text term."
+        )
+
+    return constraints
+
+
+def phase_refine_canonical(
+    schema,
+    current_mapped: dict,
+    problems: list[dict],
+    td: dict,
+    client,
+    model,
+    tracker,
+    pass_num: int = 1,
+    prior_corrections: list[dict] | None = None,
+) -> dict:
+    """Single holistic LLM pass — verifies/corrects EVERY canonical field.
+
+    Key design: the prompt is structured, typed, and constraint-annotated
+    so the model can reason about value plausibility even on complex
+    multi-page documents where many similar numbers appear.
+
+    `prior_corrections` carries the cumulative correction log from
+    earlier passes so the model learns from its own mistakes.
+    """
+    if not schema or not getattr(schema, "fields", None):
+        return {}
+
+    problem_keys = {p["field_key"] for p in (problems or [])}
+    is_first_pass = (pass_num == 1)
+
+    # ── Build the field checklist with typed examples ─────────────────
+    field_lines: list[str] = []
+    for f in schema.fields:
+        fk = f.field_key
+        t = f.type or "string"
+        rules = list(f.validation_rules or [])
+        type_ex = _type_hint(t)
+
+        rule_desc = ""
+        if rules:
+            human_rules = [r.replace("_", " ") for r in rules
+                           if not r.startswith("regex:") and r != "presence"]
+            if human_rules:
+                rule_desc = f"  (must be: {', '.join(human_rules)})"
+
+        if is_first_pass:
+            # Pass 1: clean-slate — NO current values shown, so the LLM
+            # reads the document without bias from bad algo-mapper seeds.
+            field_lines.append(
+                f"- {fk} ({t}, expects {type_ex}){rule_desc}"
+            )
+        else:
+            # Passes 2+: show the current value from the previous pass
+            # so the LLM can iterate on its own output.
+            cur = current_mapped.get(fk) or {}
+            cur_val = str(cur.get("value") or "").strip()
+
+            flag = ""
+            if fk in problem_keys:
+                if not cur_val:
+                    flag = " ** MISSING — find this **"
+                else:
+                    flag = " ** SUSPICIOUS — re-check **"
+
+            cur_display = f'"{cur_val[:60]}"' if cur_val else "(empty)"
+            field_lines.append(
+                f"- {fk} ({t}, expects {type_ex}){rule_desc}\n"
+                f"    current: {cur_display}{flag}"
+            )
+
+    # ── Cross-field constraints ──────────────────────────────────────
+    constraints = _cross_field_constraints(schema)
+    constraint_block = ""
+    if constraints:
+        constraint_block = (
+            "\nCROSS-FIELD RULES (check these BEFORE returning):\n"
+            + "\n".join(f"  {c}" for c in constraints)
+            + "\n"
+        )
+
+    # ── Cumulative correction log ────────────────────────────────────
+    correction_block = ""
+    if prior_corrections:
+        lines = []
+        for c in prior_corrections[-8:]:  # last 8 to keep prompt bounded
+            lines.append(
+                f"  pass {c['pass']}: {c['field']} changed from "
+                f"{c['from']!r} to {c['to']!r}"
+                f"{' (was flagged)' if c.get('was_flagged') else ' (silent fix)'}"
+            )
+        correction_block = (
+            "\nPREVIOUS CORRECTIONS in this extraction session:\n"
+            + "\n".join(lines)
+            + "\nUse these to avoid repeating earlier mistakes.\n"
+        )
+
+    # ── Document text ───────────────────────────────────────────────
+    # EVERY pass gets page 1 (where headers / summaries / totals live
+    # on most business documents). Passes 2+ also get a supplementary
+    # rotating window from later pages, so fields that live elsewhere
+    # (e.g. payment terms on the last page) can still be found.
+    # Page 1 is NEVER dropped — otherwise later-pass text from detail
+    # pages can corrupt summary fields (e.g. block-level amounts
+    # overriding the document-level total).
+    all_lines: list[str] = []
+    page_boundaries: list[int] = []
+    for p in td.get("pages", []):
+        page_boundaries.append(len(all_lines))
+        all_lines.extend(page_lines(p))
+
+    page1_end = page_boundaries[1] if len(page_boundaries) > 1 else len(all_lines)
+    page1_text = "\n".join(all_lines[:page1_end])
+
+    if pass_num == 1 or len(all_lines) <= page1_end + 10:
+        # Pass 1 or short doc: just page 1 (+ peek into page 2)
+        end = min(page1_end + 20, len(all_lines))
+        doc_text = "\n".join(all_lines[:end])
+    else:
+        # Later passes: page 1 always included, plus a rotating window
+        # from deeper pages (for finding fields that live further down).
+        supplement_start = page1_end
+        supplement_lines = all_lines[supplement_start:]
+        window = 60
+        if len(supplement_lines) > window:
+            offset = ((pass_num - 2) * 25) % max(1, len(supplement_lines) - window + 1)
+        else:
+            offset = 0
+        extra = "\n".join(supplement_lines[offset:offset + window])
+        doc_text = (
+            page1_text
+            + "\n\n--- [additional pages, lines "
+            + f"{supplement_start + offset}-{supplement_start + offset + window}] ---\n"
+            + extra
+        )
+
+    # ── Assemble the prompt ──────────────────────────────────────────
+    if is_first_pass:
+        intro = (
+            "You are a document extraction expert. Read the document text "
+            "below and extract the value for EVERY field listed in the "
+            "schema. This is a FRESH extraction — ignore any pre-existing "
+            "values and find each field by reading the document.\n\n"
+            "IMPORTANT RULES:\n"
+            "- Read labels carefully: 'NET INVOICE AMOUNT' is the subtotal, "
+            "'PLEASE PAY THIS AMOUNT' or 'TOTAL' is the total, "
+            "'SHIPPING CHARGES' is shipping.\n"
+            "- The vendor is the company SENDING the invoice (often at the "
+            "top or in the return address). The customer is the company "
+            "RECEIVING the invoice (often next to 'Bill To' or 'Customer').\n"
+            "- An invoice number is an IDENTIFIER (letters/digits), never "
+            "a dollar amount.\n"
+            "- An account number or department number is NOT a shipping "
+            "cost or invoice number.\n"
+            "- Return values exactly as they appear in the document. "
+            "For currency, return just the number (no $ or commas).\n"
+            "- If a field genuinely does not appear, set it to null.\n"
+        )
+    else:
+        intro = (
+            "You are refining a document extraction. Your previous pass "
+            "produced the 'current' values shown below. Some may be wrong "
+            "or missing. Re-read the document text and correct any errors.\n\n"
+            "IMPORTANT: Do NOT blindly echo current values. Re-verify "
+            "each one against the document text. If a current value "
+            "doesn't match what the document says, CHANGE it.\n"
+        )
+
+    prompt = (
+        intro
+        + f"SCHEMA: {schema.schema_id} ({schema.doc_info_type})\n\n"
+        "FIELDS TO EXTRACT:\n"
+        + "\n".join(field_lines)
+        + "\n"
+        + constraint_block
+        + correction_block
+        + "\n"
+        f"DOCUMENT TEXT:\n{doc_text}\n\n"
+        "Return ONLY a JSON object: {\"field_key\": \"value\", ...}. "
+        "Include every field. Use null for genuinely absent fields."
+    )
+
+    raw = llm_call(client, model, prompt, tracker, max_tok=500,
+                   system=_SYSTEM_MSG)
+    parsed = parse_json(raw)
+    if not isinstance(parsed, dict):
+        return {}
+
+    canonical_keys = {f.field_key for f in schema.fields}
+    out: dict = {}
+    for k, v in parsed.items():
+        if k not in canonical_keys:
+            continue
+        if v is None:
+            continue
+        if isinstance(v, str) and not v.strip():
+            continue
+        out[k] = v
+    return out
+
 
 # ── CLI ──────────────────────────────────────────────────────────────────────
 

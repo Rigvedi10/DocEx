@@ -57,10 +57,31 @@ class SchemaStore:
                 continue
 
     def save(self, schema: CanonicalSchema):
-        """Save to memory and persist to disk."""
+        """Save to memory and persist to disk.
+
+        Cleans up any other .json files in schema_store/ that contain the
+        same schema_id — this prevents stale duplicates when the original
+        file was named differently (e.g. `standard_grainger.json` vs the
+        canonical `grainger_invoice_v1.json` we write here). Without this,
+        _load_from_disk would load both on restart and the glob order
+        would decide which one wins — making schema edits appear to vanish.
+        """
         self._schemas[(schema.schema_id, schema.version)] = schema
         SCHEMA_DIR.mkdir(parents=True, exist_ok=True)
-        path = SCHEMA_DIR / f"{schema.schema_id}_v{schema.version}.json"
+
+        canonical_name = f"{schema.schema_id}_v{schema.version}.json"
+        # Remove any OTHER file that carries the same schema_id
+        for f in SCHEMA_DIR.glob("*.json"):
+            if f.name == canonical_name:
+                continue
+            try:
+                data = json.loads(f.read_text(encoding="utf-8"))
+                if data.get("schema_id") == schema.schema_id:
+                    f.unlink()
+            except Exception:
+                continue
+
+        path = SCHEMA_DIR / canonical_name
         path.write_text(schema.model_dump_json(indent=2), encoding="utf-8")
 
     def get(self, schema_id: str, version: int | None = None) -> CanonicalSchema | None:

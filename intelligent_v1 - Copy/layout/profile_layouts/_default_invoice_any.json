@@ -1,0 +1,36 @@
+{
+  "party_id": "_default",
+  "profile_id": "default_invoice",
+  "version": 1,
+  "status": "draft",
+  "doc_info_type": "INVOICE",
+  "file_type": null,
+  "schema_id": "standard_invoice",
+  "schema_version": 1,
+  "anchor_mappings": [],
+  "fallback_chains": [
+    {
+      "canonical_key": "invoice_number",
+      "source_keys": [
+        "inv_number",
+        "invoice_no"
+      ]
+    },
+    {
+      "canonical_key": "total",
+      "source_keys": [
+        "total_amount",
+        "grand_total"
+      ]
+    }
+  ],
+  "section_anchors": [],
+  "row_filters": [],
+  "transforms": [],
+  "confidence_overrides": {},
+  "min_confidences": {},
+  "mappings": [],
+  "document_fingerprints": [],
+  "created_at": "2026-04-10T15:31:39.001658",
+  "last_updated": "2026-04-10T15:31:39.001659"
+}

@@ -1,0 +1,79 @@
+{
+  "schema_id": "target_payment",
+  "doc_info_type": "STATEMENT",
+  "version": 1,
+  "fields": [
+    {
+      "field_key": "VENDOR NUMBER",
+      "type": "string",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.75,
+      "normalize": null,
+      "validation_rules": []
+    },
+    {
+      "field_key": "VENDOR NAME",
+      "type": "string",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.75,
+      "normalize": null,
+      "validation_rules": []
+    },
+    {
+      "field_key": "PAYMENT DATE",
+      "type": "date",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.75,
+      "normalize": null,
+      "validation_rules": []
+    },
+    {
+      "field_key": "PAYMENT NUMBER",
+      "type": "string",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.75,
+      "normalize": null,
+      "validation_rules": []
+    },
+    {
+      "field_key": "DOCUMENT NUMBER",
+      "type": "string",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.75,
+      "normalize": null,
+      "validation_rules": []
+    },
+    {
+      "field_key": "DOCUMENT DATE",
+      "type": "date",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.75,
+      "normalize": null,
+      "validation_rules": []
+    },
+    {
+      "field_key": "DOCUMENT AMOUNT",
+      "type": "currency",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.75,
+      "normalize": null,
+      "validation_rules": []
+    },
+    {
+      "field_key": "DISCOUNT AMOUNT",
+      "type": "currency",
+      "required_for_delivery": false,
+      "confidence_threshold": 0.75,
+      "normalize": null,
+      "validation_rules": []
+    },
+    {
+      "field_key": "NET AMOUNT",
+      "type": "currency",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.75,
+      "normalize": null,
+      "validation_rules": []
+    }
+  ]
+}

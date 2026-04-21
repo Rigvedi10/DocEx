@@ -44,11 +44,26 @@ from .llm_phases import (
 )
 from .party_identifier import stage_party_id
 from ..layout.layout_profiler import stage_layout_profile
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+#  Pipeline hyperparameters
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# Maximum number of LLM refinement passes before the document is handed to
+# a human reviewer. Each pass re-examines only the fields that are still
+# null or below their canonical threshold — cost scales with field count,
+# not with pass number. Tune down for speed, up for stubborn document types.
+LLM_REFINE_MAX_PASSES = 12
+
+# Global minimum confidence for "resolved". When a field's canonical
+# schema specifies its own `confidence_threshold`, that takes precedence.
+LLM_REFINE_DEFAULT_THRESHOLD = 0.85
 from .human_review import create_session as _create_review_session
 
 # ── Stage names (in execution order) ─────────────────────────────────────────
 
-STAGES = ["tokenize", "classify", "party_id", "profile", "fields", "layout", "llm", "review"]
+STAGES = ["tokenize", "classify", "party_id", "profile", "fields", "layout", "llm", "refine", "review"]
 
 def _stage_index(name: str) -> int:
     """Map a stage name (or alias) to its index. Raises on unknown."""
@@ -60,7 +75,8 @@ def _stage_index(name: str) -> int:
         "fields": 4, "field": 4, "extract_fields": 4, "5": 4,
         "layout": 5, "extract": 5, "table": 5, "6": 5,
         "llm": 6, "audit": 6, "repair": 6, "7": 6,
-        "review": 7, "human": 7, "hitl": 7, "8": 7,
+        "refine": 7, "llm_refine": 7, "loop": 7, "8": 7,
+        "review": 8, "human": 8, "hitl": 8, "9": 8,
     }
     idx = aliases.get(name.lower())
     if idx is not None:
@@ -267,80 +283,354 @@ def stage_layout(data: dict) -> dict:
 
 
 def stage_llm(data: dict) -> dict:
-    """Stage 7: LLM audit + repair.
+    """Stage 6 — pass-through.
 
-    Profile-aware enhancement:
-      - If resolution_strategy == AI_FALLBACK:
-        * Build zero-shot prompt from canonical_schema fields
-        * Subtract confidence_penalty from all LLM scores
-        * Add "ai_fallback" badge to ReviewJob
-      - Otherwise: use existing profile-guided audit logic
+    Historical note:
+    ----------------
+    This stage used to run `phase_blueprint` + `phase_audit` +
+    `phase_repair_fields` — up to three LLM calls on a fixed 60-line
+    window of the document, touching only fields the audit thought were
+    missing. That flow is now redundant:
+
+      • Stage 7 (`stage_refine`) runs a single **holistic** LLM pass on
+        pass #1 that shows the model every canonical field AND every
+        current extraction. Its refinement loop (passes 2..N) then
+        iteratively corrects anything still null, low-confidence, or
+        mis-extracted — including high-confidence-but-wrong values
+        that the old stage_llm repair could never catch.
+      • Running the old audit/repair before stage_refine burns tokens
+        and can seed stage_refine with bad values (e.g. ai_fallback
+        zero-shot guesses that then need to be corrected).
+
+    So stage 6 is now a no-op. Stage 7 is the sole LLM canonical-mapping
+    step. The pipeline reads as:
+
+        extract (stages 0-5) → LLM holistic refine (stage 7) → review (8)
+
+    If you want the legacy blueprint/audit phases for debugging, call
+    `phase_blueprint` / `phase_audit` / `phase_repair_fields` from
+    `llm_phases.py` directly — they still exist untouched.
     """
-    if data["_ftype"] not in ("pdf", "image"):
-        data["_tokens_used"] = Tokens().to_dict()
+    data["_tokens_used"] = data.get("_tokens_used") or Tokens().to_dict()
+    # Explicit flag so downstream telemetry shows the stage ran but
+    # intentionally did no LLM work.
+    data["_stage_llm_skipped"] = True
+    return data
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+#  Stage 7.5: iterative canonical refinement
+# ═══════════════════════════════════════════════════════════════════════════════
+
+
+def _normalise(s: str) -> str:
+    """Loose equality for values we're comparing across passes — an LLM
+    echo of '$ 1,600.55' should count as identical to the stored
+    '1600.55'. Lowercase, strip whitespace and common currency noise."""
+    if not s:
+        return ""
+    return (
+        str(s).lower()
+        .replace("$", "")
+        .replace("€", "")
+        .replace("£", "")
+        .replace(",", "")
+        .replace(" ", "")
+        .strip()
+    )
+
+
+def _current_canonical_snapshot(data: dict) -> tuple[dict, object]:
+    """Compute current canonical mapping using the same logic the review
+    page uses. Returns (mapped_dict, schema_or_None)."""
+    from .human_review import _build_mapped_fields, _resolve_schema
+
+    phase0 = {
+        "filename": data.get("_filename", ""),
+        "file_type": data.get("_ftype", ""),
+        "doc_type": data.get("_doc_type", ""),
+        "doc_info_type": data.get("_doc_info_type", _PIPELINE_CTX.get("doc_info_type", "")),
+    }
+    schema_id = _PIPELINE_CTX.get("schema_id", "") or data.get("_schema_id", "")
+
+    # Build a minimal pipeline_result-like dict so _build_mapped_fields can
+    # read what it needs (extraction, fields_schema, tokens, forced party).
+    result = data.get("_result", {}) or {}
+    pseudo = {
+        "phase0": phase0,
+        "extraction": {k: v for k, v in result.items() if not k.startswith("_")},
+        "fields_schema": data.get("_fields_schema", {}),
+        "_tokens_data": data.get("_tokens"),
+        "forced_party_id": _PIPELINE_CTX.get("submitter", "")
+                          or (data.get("_party") or {}).get("party_id", ""),
+        "phase1_party": data.get("_party") or {},
+        "schema_id": schema_id,
+    }
+    mapped = _build_mapped_fields(pseudo, phase0, schema_id)
+    schema = _resolve_schema(schema_id, phase0.get("doc_info_type", ""))
+    return mapped, schema
+
+
+def _extract_num(val):
+    try:
+        return float(str(val).replace(",", "").replace("$", "").strip())
+    except (ValueError, TypeError):
+        return None
+
+
+def _collect_refinement_problems(mapped: dict, schema) -> list[dict]:
+    """Return a list of fields that still need work. Includes:
+      - Null / empty values
+      - Values below confidence threshold
+      - Cross-field math failures (e.g. total != subtotal + tax + shipping)
+    Each entry becomes visible in the prompt so the LLM knows what to fix."""
+    problems: list[dict] = []
+    if not schema:
+        return problems
+
+    field_set = {f.field_key for f in schema.fields}
+
+    for f in schema.fields:
+        info = mapped.get(f.field_key) or {}
+        val = str(info.get("value") or "").strip()
+        conf = float(info.get("confidence", 0.0) or 0.0)
+        threshold = f.confidence_threshold or LLM_REFINE_DEFAULT_THRESHOLD
+
+        if not val:
+            problems.append({
+                "field_key": f.field_key,
+                "type": f.type,
+                "rules": list(f.validation_rules or []),
+                "reason": "value is null — find it in the document",
+            })
+        elif conf < threshold:
+            problems.append({
+                "field_key": f.field_key,
+                "type": f.type,
+                "rules": list(f.validation_rules or []),
+                "reason": (
+                    f"current='{val[:40]}' confidence={conf:.2f} "
+                    f"below threshold={threshold:.2f}"
+                ),
+            })
+
+    # Cross-field math check: flag total if it doesn't add up.
+    if "total" in field_set and "subtotal" in field_set:
+        total_v = _extract_num((mapped.get("total") or {}).get("value"))
+        sub_v = _extract_num((mapped.get("subtotal") or {}).get("value"))
+        tax_v = _extract_num((mapped.get("tax") or {}).get("value")) if "tax" in field_set else None
+        ship_v = _extract_num((mapped.get("shipping") or {}).get("value")) if "shipping" in field_set else None
+
+        if total_v is not None and sub_v is not None:
+            expected = sub_v + (tax_v or 0) + (ship_v or 0)
+            if expected > 0 and abs(total_v - expected) / expected >= 0.02:
+                # Flag total AND subtotal — we don't know which is wrong
+                problem_keys = {p["field_key"] for p in problems}
+                math_msg = (
+                    f"MATH FAILURE: total={total_v} but "
+                    f"subtotal({sub_v})+tax({tax_v or 0})+shipping({ship_v or 0})"
+                    f"={expected:.2f}. One of these values is wrong."
+                )
+                if "total" not in problem_keys:
+                    problems.append({
+                        "field_key": "total",
+                        "type": "currency",
+                        "rules": [],
+                        "reason": math_msg,
+                    })
+                if "subtotal" not in problem_keys:
+                    problems.append({
+                        "field_key": "subtotal",
+                        "type": "currency",
+                        "rules": [],
+                        "reason": math_msg,
+                    })
+
+    return problems
+
+
+def stage_refine(data: dict) -> dict:
+    """Stage 7 — THE sole LLM canonical-mapping step.
+
+    Single-responsibility contract after stage_llm was retired:
+
+        Pass 1 is the **comprehensive initial LLM pass**. It shows the
+        model every canonical field defined in the schema, every raw
+        extraction we currently have (with confidences), and the
+        document text. The model returns a value for each canonical
+        field — either confirming the current one or supplying a
+        correction. This replaces what stage_llm used to do
+        (blueprint + audit + repair) with a single holistic call.
+
+        Passes 2..N run the same holistic prompt again, each time
+        seeing the updates merged in from the previous pass. They
+        exist to drive null counts and low-confidence fields down.
+        The loop stops early when:
+          - no field is null or below its schema threshold, OR
+          - two consecutive passes return identical output
+            (convergence), OR
+          - two consecutive passes return nothing usable.
+
+    Upper bound: LLM_REFINE_MAX_PASSES (default 9). Each pass costs
+    roughly one LLM call.
+
+    The loop is holistic end-to-end — high-confidence wrong values get
+    corrected on pass 1 just as readily as null fields do.
+
+    Side effects on `data`:
+      - `_result["fields"]` / `_fields_schema` patched with corrected
+        values from successful refinements
+      - `_refine_passes`          : int, how many passes actually ran
+      - `_refine_problems_initial`: fields flagged BEFORE any LLM work
+      - `_refine_problems_final`  : fields still flagged at exit
+      - `_refine_corrections`     : every change the loop applied,
+                                    with was_flagged telling you which
+                                    ones were silent (high-conf wrong)
+      - `_needs_human_review`     : True iff problems remain after N
+                                    passes; False on clean exit
+      - Token usage accumulates into `_tokens_used`
+    """
+    if data.get("_ftype") not in ("pdf", "image"):
+        # Non-visual documents don't use the iterative LLM loop; trust
+        # whatever map_to_schema produced and let a human triage if needed.
+        mapped, schema = _current_canonical_snapshot(data)
+        problems = _collect_refinement_problems(mapped, schema)
+        data["_needs_human_review"] = bool(problems)
+        data["_refine_passes"] = 0
+        data["_refine_problems_final"] = problems
         return data
 
-    td = data["_tokens"]
-    result = data["_result"]
-    tk = Tokens()
-    strategy = data.get("_resolution_strategy", "")
-    penalty = data.get("_confidence_penalty", 0.0)
-    canonical = data.get("_canonical_schema")
+    mapped, schema = _current_canonical_snapshot(data)
+    problems = _collect_refinement_problems(mapped, schema)
+
+    data["_refine_passes"] = 0
+    data["_refine_problems_initial"] = list(problems)
+
+    if not schema:
+        # No schema available — nothing to verify against
+        data["_needs_human_review"] = bool(problems)
+        data["_refine_problems_final"] = problems
+        return data
 
     client, model = make_client()
     if not client:
-        data["_tokens_used"] = tk.to_dict()
+        # No LLM available — can't verify, must defer to human
+        data["_needs_human_review"] = bool(problems)
+        data["_refine_problems_final"] = problems
         return data
 
-    if strategy == "ai_fallback" and canonical:
-        # Zero-shot extraction: ask LLM to find fields listed in the schema
-        field_list = "\n".join(
-            f"- {f.field_key} ({f.type})" for f in canonical.fields
+    # Holistic rule: ALWAYS run at least one LLM pass, even when no
+    # fields are flagged. A high-confidence-but-wrong value looks
+    # indistinguishable from a correct one at the snapshot stage; the
+    # only way to catch it is to ask the LLM to verify every field
+    # against the document text. If the first pass confirms everything
+    # (zero corrections, zero remaining problems), we exit after just
+    # that one call — cheap insurance against silent failure.
+
+    from .llm_phases import phase_refine_canonical
+
+    tk_total = Tokens()
+    # Fold in any tokens already tracked on this run
+    prev = data.get("_tokens_used") or {}
+    tk_total.calls = prev.get("calls", 0)
+    tk_total.prompt = prev.get("prompt", 0)
+    tk_total.completion = prev.get("completion", 0)
+
+    td = data["_tokens"]
+    result = data["_result"]
+    fields_schema = data.setdefault("_fields_schema", {})
+
+    # Track the LLM's output across passes so we can detect convergence
+    # (two identical outputs in a row → no point continuing).
+    last_signature: str | None = None
+    # All high-to-low corrections the loop applied, for the telemetry.
+    # Each entry: {field, from, to, pass, was_flagged}
+    all_corrections: list[dict] = []
+
+    for pass_num in range(1, LLM_REFINE_MAX_PASSES + 1):
+        tk_pass = Tokens()
+        patches = phase_refine_canonical(
+            schema=schema,
+            current_mapped=mapped,
+            problems=problems,
+            td=td,
+            client=client,
+            model=model,
+            tracker=tk_pass,
+            pass_num=pass_num,
+            prior_corrections=all_corrections,
         )
-        from .tokenizer import page_lines as _pl
-        all_lines = []
-        for p in td.get("pages", []):
-            all_lines.extend(_pl(p))
-        doc_text = "\n".join(all_lines[:60])
+        tk_total.calls += tk_pass.calls
+        tk_total.prompt += tk_pass.prompt
+        tk_total.completion += tk_pass.completion
+        data["_refine_passes"] = pass_num
 
-        prompt = (
-            "Extract these fields from the document. "
-            "Return ONLY a JSON object {field_key: value}.\n\n"
-            f"Fields:\n{field_list}\n\nDocument:\n{doc_text}"
-        )
-        from .llm_phases import llm_call, parse_json
-        raw = llm_call(client, model, prompt, tk, max_tok=400)
-        parsed = parse_json(raw)
-        if parsed and isinstance(parsed, dict):
-            for k, v in parsed.items():
-                if v is not None:
-                    result.setdefault("fields", {})[k] = v
-        data["_repair"] = parsed
-        data["_ai_fallback_badge"] = True
+        # Holistic merge: the LLM returns values for EVERY canonical field
+        # (or omits the ones it considers genuinely absent). Any value that
+        # differs from what we currently have is a correction — apply it
+        # whether the old value was high or low confidence. Identical
+        # echoes are no-ops.
+        applied_changes: list[str] = []
+        flagged_keys = {p["field_key"] for p in problems}
+        if patches:
+            for k, v in patches.items():
+                if v is None:
+                    continue
+                new_val = str(v).strip()
+                if not new_val:
+                    continue
+                cur_val = str((mapped.get(k) or {}).get("value") or "").strip()
+                if _normalise(new_val) == _normalise(cur_val):
+                    continue  # LLM confirmed our value — no change
+                applied_changes.append(k)
+                all_corrections.append({
+                    "field": k,
+                    "from": cur_val or None,
+                    "to": new_val,
+                    "pass": pass_num,
+                    "was_flagged": k in flagged_keys,  # True = was null/low-conf
+                                                       # False = silent correction of
+                                                       # a supposedly-confident value
+                })
+                result.setdefault("fields", {})[k] = new_val
+                fields_schema[k] = {
+                    "raw_value": new_val,
+                    "confidence": 0.90,  # rescorer will replace this
+                    "bounding_box": None,
+                    "source": "llm_refine",
+                }
 
-        # Apply penalty to all schema confidence scores
-        schema = data.get("_fields_schema", {})
-        if penalty > 0:
-            for key in schema:
-                schema[key]["confidence"] = max(0.0, schema[key]["confidence"] - penalty)
-    else:
-        # Standard profile-guided audit
-        bp = phase_blueprint(td, client, model, tk)
-        data["_blueprint"] = bp
-        audit = phase_audit(bp, result, td, client, model, tk)
-        data["_audit"] = audit
-        issues = audit.get("issues", [])
-        if not audit.get("is_complete", True) and issues:
-            af = [i for i in issues if i.get("type") == "missing_field"]
-            if af:
-                fp = phase_repair_fields(issues, td, result, client, model, tk)
-                if fp:
-                    for k, v in fp.items():
-                        if v is not None:
-                            result.setdefault("fields", {})[k] = v
-                data["_repair"] = fp
+        # Recompute canonical mapping & problems for the next iteration
+        mapped, _ = _current_canonical_snapshot(data)
+        problems = _collect_refinement_problems(mapped, schema)
 
-    data["_tokens_used"] = tk.to_dict()
+        # Convergence detection: if the LLM's full output this pass is
+        # identical to its previous full output AND no problems remain,
+        # we're done. If it's identical but problems remain, more passes
+        # won't help either — exit anyway.
+        signature = json.dumps(patches, sort_keys=True, default=str) if patches else ""
+        if signature and signature == last_signature:
+            break
+        last_signature = signature
+
+        if not problems:
+            break  # all fields resolved — early exit
+
+        if not applied_changes:
+            # No corrections AND LLM returned nothing — two such passes
+            # in a row means further passes on the same text window are
+            # unlikely to help.
+            streak = data.get("_refine_empty_streak", 0) + 1
+            data["_refine_empty_streak"] = streak
+            if streak >= 2:
+                break
+        else:
+            data["_refine_empty_streak"] = 0
+
+    data["_tokens_used"] = tk_total.to_dict()
+    data["_refine_problems_final"] = problems
+    data["_refine_corrections"] = all_corrections
+    data["_needs_human_review"] = bool(problems)
     return data
 
 
@@ -370,6 +660,8 @@ def _run_stage(idx: int, data):
     elif idx == 6:
         return stage_llm(data)
     elif idx == 7:
+        return stage_refine(data)
+    elif idx == 8:
         # Review is a no-op in the stage chain — it just marks that the
         # pipeline reached review stage. Actual review happens via API.
         data["_review_ready"] = True
@@ -404,18 +696,39 @@ def run_from_stage(stage_name: str, precomputed: dict, **ctx) -> dict:
 # ── Full pipeline ─────────────────────────────────────────────────────────────
 
 def run_pipeline(filepath: str, **ctx) -> dict:
-    """Run all 8 stages. Returns clean stage-by-stage results dict.
+    """Run the full extraction + refinement pipeline.
 
-    Stages 1-7 run synchronously. Stage 8 (review) creates an async
-    review session — the reviewer interacts via API endpoints.
+    Stage layout (after stage_llm was retired to a pass-through):
+
+        0  tokenize        raw bytes → word/box tokens
+        1  classify        detect file type, doc_type, doc_info_type
+        2  party_id        identify the sending party
+        3  profile         resolve a saved LayoutProfile (if any)
+        4  fields          algorithmic key/value + record extraction
+        5  layout          apply profile transforms, section anchors
+        6  llm             (pass-through — historical audit/repair,
+                            now consolidated into stage 7)
+        7  refine          HOLISTIC LLM CANONICAL-MAPPING LOOP
+                             • Pass 1: model sees every canonical field
+                               and every current extraction, returns a
+                               value per field (confirm or correct).
+                             • Passes 2..N: iterate until every field
+                               clears its schema `confidence_threshold`
+                               or the loop hits LLM_REFINE_MAX_PASSES.
+        8  review          create the human review session (status is
+                             "approved" iff refine cleared everything,
+                             else "pending_review").
 
     Optional context kwargs:
       submitter      — HTTP header token for party identification
       sender_email   — Forwarding email address for party identification
       doc_info_type  — Document information type: "INVOICE", "PO", etc.
+      schema_id      — Canonical schema to bind the extraction to
     """
     t0 = time.time()
-    data = run_up_to_stage("llm", filepath, **ctx)
+    # Run through stage 7.5 (refine) — the iterative LLM loop that fills
+    # null / low-confidence canonical fields before any human is asked.
+    data = run_up_to_stage("refine", filepath, **ctx)
 
     result = data.get("_result", {})
     recs = result.get("records", [])
@@ -439,10 +752,32 @@ def run_pipeline(filepath: str, **ctx) -> dict:
             "fields_count": len(result.get("fields", {})),
             "records_count": rec_count,
         },
-        "phase3_audit": data.get("_audit", {"name": "LLM Audit", "skipped": True}),
-        "phase3_repair": {"name": "LLM Repair",
-                          **({"fields_added": list((data.get("_repair") or {}).keys())}
-                             if data.get("_repair") else {"skipped": True})},
+        "phase3_audit": {
+            "name": "LLM Audit",
+            "skipped": True,
+            "note": "stage_llm is now a pass-through; see phase3_5_refine",
+        },
+        "phase3_repair": {
+            "name": "LLM Repair",
+            "skipped": True,
+            "note": "stage_llm is now a pass-through; see phase3_5_refine",
+        },
+        "phase3_5_refine": {
+            "name": "LLM Refinement Loop (holistic)",
+            "passes": data.get("_refine_passes", 0),
+            "max_passes": LLM_REFINE_MAX_PASSES,
+            "initial_problems": [
+                p["field_key"] for p in data.get("_refine_problems_initial", [])
+            ],
+            "final_problems": [
+                p["field_key"] for p in data.get("_refine_problems_final", [])
+            ],
+            # Includes BOTH flagged fields that got filled AND high-
+            # confidence fields the LLM decided were wrong. The latter
+            # is the whole point of holistic refinement.
+            "corrections": data.get("_refine_corrections", []),
+            "needs_human_review": bool(data.get("_needs_human_review")),
+        },
         "phase4": {
             "name": "Output Summary",
             "fields_count": len(result.get("fields", {})),
@@ -453,6 +788,22 @@ def run_pipeline(filepath: str, **ctx) -> dict:
         "extraction": {k: v for k, v in result.items() if not k.startswith("_")},
         "fields_schema": data.get("_fields_schema", {}),
         "source_filepath": str(filepath),
+        # Propagate explicit schema_id so human_review.create_session can
+        # restrict the review to canonical fields only.
+        "schema_id": ctx.get("schema_id", "") or data.get("_schema_id", "") or "",
+        # Caller-forced party_id (e.g. "Apply profile to new document").
+        # Lets create_session look up the saved LayoutProfile and reuse
+        # its anchor_mappings for direct source→canonical translation.
+        "forced_party_id": ctx.get("submitter", "") or "",
+        # The tokenized source document — kept out of the session JSON
+        # (too large) but available to /extract for one-shot sidecar
+        # caching so the reviewer never triggers a second tokenization.
+        "_tokens_data": data.get("_tokens"),
+        # True when the refinement loop couldn't resolve every canonical
+        # field inside LLM_REFINE_MAX_PASSES. create_session uses this
+        # to auto-approve clean sessions (skip human review) or keep
+        # them as pending_review otherwise.
+        "_needs_human_review": bool(data.get("_needs_human_review", True)),
     }
 
     # Stage 8: Create a review session for human-in-the-loop

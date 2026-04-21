@@ -1,0 +1,22 @@
+{
+  "party_id": "ANK",
+  "profile_id": "ank_empty",
+  "version": 1,
+  "status": "draft",
+  "doc_info_type": "INVOICE",
+  "file_type": "pdf",
+  "schema_id": "grainger_invoice",
+  "schema_version": null,
+  "anchor_mappings": [],
+  "fallback_chains": [],
+  "section_anchors": [],
+  "row_filters": [],
+  "transforms": [],
+  "confidence_overrides": {},
+  "min_confidences": {},
+  "validation_rules": {},
+  "mappings": [],
+  "document_fingerprints": [],
+  "created_at": "2026-04-15T18:41:33.356459",
+  "last_updated": "2026-04-15T18:41:33.356466"
+}

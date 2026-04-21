@@ -46,17 +46,25 @@ def list_profiles():
     ]
 
 
-@router.get("/{party_id}", response_model=PartyProfile)
+@router.get("/{party_id}")
 def get_profile(party_id: str):
     """Screen 3 — Get a full party profile with all field mappings.
 
-    Each mapping shows source_key, canonical_key, transform,
-    confidence_threshold, origin (ai/human), and ai_reasoning.
+    Returns the profile as-stored so callers see every field the model
+    defines — for a LayoutProfile that includes `schema_id`,
+    `doc_info_type`, `file_type`, `anchor_mappings`, etc. The previous
+    `response_model=PartyProfile` silently stripped those extras, which
+    broke the Party Setup tab: uploading from there would hand the
+    pipeline an empty doc_type/schema_id because the frontend had
+    nothing to forward.
+
+    Response shape is a plain dict — the frontend's `ProfileDetail`
+    type already accounts for the optional LayoutProfile fields.
     """
     profile = profile_store.get(party_id)
     if not profile:
         raise HTTPException(404, detail=f"Profile not found: {party_id}")
-    return profile
+    return profile.model_dump(mode="json")
 
 
 # ── Replace all mappings ──────────────────────────────────────────────────────

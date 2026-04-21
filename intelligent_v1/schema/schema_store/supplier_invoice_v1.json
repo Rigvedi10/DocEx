@@ -86,6 +86,22 @@
         "format_numeric",
         "range_positive"
       ]
+    },
+    {
+      "field_key": "part_number",
+      "type": "string",
+      "required_for_delivery": false,
+      "confidence_threshold": 0.8,
+      "normalize": null,
+      "validation_rules": []
+    },
+    {
+      "field_key": "new_field",
+      "type": "integer",
+      "required_for_delivery": false,
+      "confidence_threshold": 0.8,
+      "normalize": null,
+      "validation_rules": []
     }
   ]
 }

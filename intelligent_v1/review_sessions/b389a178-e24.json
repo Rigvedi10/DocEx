@@ -1,0 +1,4776 @@
+{
+  "session_id": "b389a178-e24",
+  "created_at": "2026-04-14T14:22:52.556217",
+  "status": "pending_review",
+  "schema_id": "grainger_invoice",
+  "document": {
+    "filename": "grainger_1.pdf",
+    "file_type": "pdf",
+    "doc_type": "block_repeat",
+    "doc_info_type": "INVOICE"
+  },
+  "source_filepath": "C:\\Users\\raama\\ui\\backend\\Final_pdf_planer\\intelligent_v1\\review_sessions\\uploads\\grainger_1.pdf",
+  "party": {
+    "party_id": "JOE",
+    "party_name": "JOE",
+    "signal": null,
+    "confidence": 0.0
+  },
+  "fields": [
+    {
+      "field_key": "katy",
+      "raw_value": "TX 77494",
+      "raw_source": "katy",
+      "confidence": 0.95,
+      "bounding_box": [
+        910,
+        369,
+        1002,
+        389
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted via colon-label pattern (e.g. 'Key: Value')",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "net_invoice_amount",
+      "raw_value": "$ 30,707.60",
+      "raw_source": "net_invoice_amount",
+      "confidence": 0.95,
+      "bounding_box": [
+        708,
+        201,
+        934,
+        221
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted via colon-label pattern (e.g. 'Key: Value')",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "shipping_charges",
+      "raw_value": "$ 595.10",
+      "raw_source": "shipping_charges",
+      "confidence": 0.95,
+      "bounding_box": [
+        708,
+        237,
+        934,
+        257
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted via colon-label pattern (e.g. 'Key: Value')",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "tax",
+      "raw_value": "$ 2,575.42",
+      "raw_source": "tax",
+      "confidence": 0.95,
+      "bounding_box": [
+        708,
+        273,
+        934,
+        293
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted via colon-label pattern (e.g. 'Key: Value')",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "please_pay_this_amount",
+      "raw_value": "$ 33,878.12",
+      "raw_source": "please_pay_this_amount",
+      "confidence": 0.95,
+      "bounding_box": [
+        708,
+        309,
+        934,
+        329
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted via colon-label pattern (e.g. 'Key: Value')",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "dept",
+      "raw_value": "804433613",
+      "raw_source": "dept",
+      "confidence": 0.95,
+      "bounding_box": [
+        707,
+        844,
+        807,
+        864
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted via colon-label pattern (e.g. 'Key: Value')",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "p_o",
+      "raw_value": "Box 419267",
+      "raw_source": "p_o",
+      "confidence": 0.95,
+      "bounding_box": [
+        697,
+        868,
+        807,
+        888
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted via colon-label pattern (e.g. 'Key: Value')",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "kansas",
+      "raw_value": "City, MO 64141-6267",
+      "raw_source": "kansas",
+      "confidence": 0.95,
+      "bounding_box": [
+        728,
+        892,
+        927,
+        912
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted via colon-label pattern (e.g. 'Key: Value')",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "please_direct_financial_accounting",
+      "raw_value": "QUESTIONS ON THIS SUMMARY BILL TO CUSTOMER SERVICE.",
+      "raw_source": "please_direct_financial_accounting",
+      "confidence": 0.95,
+      "bounding_box": [
+        618,
+        971,
+        1233,
+        991
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted via colon-label pattern (e.g. 'Key: Value')",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "date_from",
+      "raw_value": "01/01/2026",
+      "raw_source": "date_from",
+      "confidence": 0.85,
+      "bounding_box": [
+        464,
+        217,
+        564,
+        237
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Matched date to column header above (date-column alignment)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "date_to",
+      "raw_value": "01/15/2026",
+      "raw_source": "date_to",
+      "confidence": 0.85,
+      "bounding_box": [
+        606,
+        217,
+        706,
+        237
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Matched date to column header above (date-column alignment)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "7135182082",
+      "raw_value": "01/01/2026",
+      "raw_source": "7135182082",
+      "confidence": 0.7,
+      "bounding_box": [
+        464,
+        217,
+        564,
+        237
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "7135182082_01_01_2026",
+      "raw_value": "01/15/2026",
+      "raw_source": "7135182082_01_01_2026",
+      "confidence": 0.7,
+      "bounding_box": [
+        606,
+        217,
+        706,
+        237
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "bill_due_on",
+      "raw_value": "03/16/2026",
+      "raw_source": "bill_due_on",
+      "confidence": 0.7,
+      "bounding_box": [
+        734,
+        374,
+        874,
+        402
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "the_summary_bill_number",
+      "raw_value": "7135182082",
+      "raw_source": "the_summary_bill_number",
+      "confidence": 0.8,
+      "bounding_box": [
+        153,
+        214,
+        286,
+        238
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted parenthesized ID from surrounding context",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "and_your_account_number",
+      "raw_value": "804433613",
+      "raw_source": "and_your_account_number",
+      "confidence": 0.8,
+      "bounding_box": [
+        707,
+        844,
+        807,
+        864
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted parenthesized ID from surrounding context",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "summary",
+      "raw_value": "BILL NUMBER",
+      "raw_source": "summary",
+      "confidence": 0.95,
+      "bounding_box": [
+        1215,
+        43,
+        1381,
+        67
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted via colon-label pattern (e.g. 'Key: Value')",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "purchase_order_number",
+      "raw_value": "463301 DEPARTMENT:",
+      "raw_source": "purchase_order_number",
+      "confidence": 0.95,
+      "bounding_box": [
+        203,
+        1057,
+        391,
+        1073
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted via colon-label pattern (e.g. 'Key: Value')",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "po_line_number_quantity_item_number_description",
+      "raw_value": "CUST MATL# UNIT PRICE TOTAL PRICE",
+      "raw_source": "po_line_number_quantity_item_number_description",
+      "confidence": 0.95,
+      "bounding_box": [
+        844,
+        230,
+        1422,
+        246
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted via colon-label pattern (e.g. 'Key: Value')",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "grainger_part_number",
+      "raw_value": "4NE96 Customer UOM: EA ROP UOM: TOOL SELF IGNITING",
+      "raw_source": "grainger_part_number",
+      "confidence": 0.95,
+      "bounding_box": [
+        163,
+        266,
+        615,
+        282
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted via colon-label pattern (e.g. 'Key: Value')",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "delivery_number",
+      "raw_value": "6698745152 TRACKING #:110147345",
+      "raw_source": "delivery_number",
+      "confidence": 0.95,
+      "bounding_box": [
+        90,
+        518,
+        439,
+        534
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted via colon-label pattern (e.g. 'Key: Value')",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "ship_to",
+      "raw_value": "IGLOO TOOL CRIB , 777 IGLOO RD , KATY , TX , 77494",
+      "raw_source": "ship_to",
+      "confidence": 0.95,
+      "bounding_box": [
+        101,
+        565,
+        520,
+        581
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted via colon-label pattern (e.g. 'Key: Value')",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "po_number",
+      "raw_value": "463301 CALLER: MRS. CHRISTINA RANGEL PHONE#: 1120004170",
+      "raw_source": "po_number",
+      "confidence": 0.95,
+      "bounding_box": [
+        69,
+        584,
+        904,
+        600
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted via colon-label pattern (e.g. 'Key: Value')",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "p_o_r_e_l_e_a_s_e",
+      "raw_value": "_0________________________________________________________________________________________________________________",
+      "raw_source": "p_o_r_e_l_e_a_s_e",
+      "confidence": 0.95,
+      "bounding_box": [
+        464,
+        604,
+        1470,
+        622
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted via colon-label pattern (e.g. 'Key: Value')",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "t_o_t_a_l_f_o_r_d_e_p_a_r_t_m_e_n_t",
+      "raw_value": "__________________________________________________ _ _1_,5_1_1_._6_2_ _____________ _ _ _ _0_.0_0_ ____________ _ _ _1_2_4_.7_1_ ______________ _ _ 1_,_6_3_6_.3_3_ _",
+      "raw_source": "t_o_t_a_l_f_o_r_d_e_p_a_r_t_m_e_n_t",
+      "confidence": 0.95,
+      "bounding_box": [
+        383,
+        923,
+        1478,
+        942
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted via colon-label pattern (e.g. 'Key: Value')",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "t_o_t_a_l_f_o_r_p_u_r_c_h_a_s_e_o_r_d_e_r",
+      "raw_value": "_4_6_3_3_0_1____________________________________________ _ _ 1_,_5_1_1_.6_2_ _____________ _ _ _ _0_.0_0_ ____________ _ _ _ 1_2_4_._7_1_ ______________ _ _1_,6_3_6_._3_3_ _",
+      "raw_source": "t_o_t_a_l_f_o_r_p_u_r_c_h_a_s_e_o_r_d_e_r",
+      "confidence": 0.95,
+      "bounding_box": [
+        380,
+        951,
+        1483,
+        969
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted via colon-label pattern (e.g. 'Key: Value')",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "d_a_t_e_f_r_o_m_d_a_t_e",
+      "raw_value": "01/01/2026",
+      "raw_source": "d_a_t_e_f_r_o_m_d_a_t_e",
+      "confidence": 0.85,
+      "bounding_box": [
+        1031,
+        145,
+        1131,
+        165
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Matched date to column header above (date-column alignment)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "to_p_a_g_e",
+      "raw_value": "01/15/2026",
+      "raw_source": "to_p_a_g_e",
+      "confidence": 0.85,
+      "bounding_box": [
+        1173,
+        145,
+        1273,
+        165
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Matched date to column header above (date-column alignment)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "01_01_2026",
+      "raw_value": "01/15/2026",
+      "raw_source": "01_01_2026",
+      "confidence": 0.7,
+      "bounding_box": [
+        1173,
+        145,
+        1273,
+        165
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9757329207",
+      "raw_value": "01/02/2026",
+      "raw_source": "804433613_9757329207",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        278,
+        391,
+        294
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9757344131",
+      "raw_value": "01/02/2026",
+      "raw_source": "804433613_9757344131",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        278,
+        391,
+        294
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9760400565",
+      "raw_value": "01/06/2026",
+      "raw_source": "804433613_9760400565",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        206,
+        391,
+        222
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9757344149",
+      "raw_value": "01/02/2026",
+      "raw_source": "804433613_9757344149",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        599,
+        391,
+        615
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9758035803",
+      "raw_value": "01/02/2026",
+      "raw_source": "804433613_9758035803",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        206,
+        391,
+        222
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9757860797",
+      "raw_value": "01/02/2026",
+      "raw_source": "804433613_9757860797",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        206,
+        391,
+        222
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "propane",
+      "raw_value": "4NE96 90001787 EACH",
+      "raw_source": "propane",
+      "confidence": 0.95,
+      "bounding_box": [
+        110,
+        284,
+        284,
+        300
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted via colon-label pattern (e.g. 'Key: Value')",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9758704788",
+      "raw_value": "01/05/2026",
+      "raw_source": "804433613_9758704788",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        206,
+        391,
+        222
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9757860771",
+      "raw_value": "01/02/2026",
+      "raw_source": "804433613_9757860771",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        206,
+        391,
+        222
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9758035811",
+      "raw_value": "01/02/2026",
+      "raw_source": "804433613_9758035811",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        206,
+        391,
+        222
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9758704762",
+      "raw_value": "01/05/2026",
+      "raw_source": "804433613_9758704762",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        206,
+        391,
+        222
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9757329215",
+      "raw_value": "01/02/2026",
+      "raw_source": "804433613_9757329215",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        599,
+        391,
+        615
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9759296289",
+      "raw_value": "01/05/2026",
+      "raw_source": "804433613_9759296289",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        206,
+        391,
+        222
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9760787169",
+      "raw_value": "01/06/2026",
+      "raw_source": "804433613_9760787169",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        473,
+        391,
+        489
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "ust_preventive",
+      "raw_value": "5U705 90000410 EACH",
+      "raw_source": "ust_preventive",
+      "confidence": 0.95,
+      "bounding_box": [
+        170,
+        925,
+        342,
+        941
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted via colon-label pattern (e.g. 'Key: Value')",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9759731467",
+      "raw_value": "01/05/2026",
+      "raw_source": "804433613_9759731467",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        206,
+        391,
+        222
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9759819650",
+      "raw_value": "01/05/2026",
+      "raw_source": "804433613_9759819650",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        206,
+        391,
+        222
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9760400557",
+      "raw_value": "01/06/2026",
+      "raw_source": "804433613_9760400557",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        357,
+        391,
+        373
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9762047133",
+      "raw_value": "01/07/2026",
+      "raw_source": "804433613_9762047133",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        785,
+        391,
+        801
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9760869876",
+      "raw_value": "01/06/2026",
+      "raw_source": "804433613_9760869876",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        230,
+        391,
+        246
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9761346221",
+      "raw_value": "01/06/2026",
+      "raw_source": "804433613_9761346221",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        230,
+        391,
+        246
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9760869868",
+      "raw_value": "01/06/2026",
+      "raw_source": "804433613_9760869868",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        206,
+        391,
+        222
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9760869884",
+      "raw_value": "01/06/2026",
+      "raw_source": "804433613_9760869884",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        206,
+        391,
+        222
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9760787151",
+      "raw_value": "01/06/2026",
+      "raw_source": "804433613_9760787151",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        206,
+        391,
+        222
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9760787177",
+      "raw_value": "01/06/2026",
+      "raw_source": "804433613_9760787177",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        206,
+        391,
+        222
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9762047141",
+      "raw_value": "01/07/2026",
+      "raw_source": "804433613_9762047141",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        206,
+        391,
+        222
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9762477199",
+      "raw_value": "01/07/2026",
+      "raw_source": "804433613_9762477199",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        206,
+        391,
+        222
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9762999036",
+      "raw_value": "01/07/2026",
+      "raw_source": "804433613_9762999036",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        206,
+        391,
+        222
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9763120798",
+      "raw_value": "01/07/2026",
+      "raw_source": "804433613_9763120798",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        206,
+        391,
+        222
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9762999069",
+      "raw_value": "01/07/2026",
+      "raw_source": "804433613_9762999069",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        206,
+        391,
+        222
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9762999051",
+      "raw_value": "01/07/2026",
+      "raw_source": "804433613_9762999051",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        206,
+        391,
+        222
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9764735313",
+      "raw_value": "01/08/2026",
+      "raw_source": "804433613_9764735313",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        206,
+        391,
+        222
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9764733953",
+      "raw_value": "01/08/2026",
+      "raw_source": "804433613_9764733953",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        206,
+        391,
+        222
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9766215256",
+      "raw_value": "01/09/2026",
+      "raw_source": "804433613_9766215256",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        206,
+        391,
+        222
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9766266226",
+      "raw_value": "01/09/2026",
+      "raw_source": "804433613_9766266226",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        206,
+        391,
+        222
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9767461370",
+      "raw_value": "01/12/2026",
+      "raw_source": "804433613_9767461370",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        847,
+        391,
+        863
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9765843447",
+      "raw_value": "01/09/2026",
+      "raw_source": "804433613_9765843447",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        333,
+        391,
+        349
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9766266218",
+      "raw_value": "01/09/2026",
+      "raw_source": "804433613_9766266218",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        333,
+        391,
+        349
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9766266234",
+      "raw_value": "01/09/2026",
+      "raw_source": "804433613_9766266234",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        206,
+        391,
+        222
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9766106117",
+      "raw_value": "01/09/2026",
+      "raw_source": "804433613_9766106117",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        206,
+        391,
+        222
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9767702641",
+      "raw_value": "01/12/2026",
+      "raw_source": "804433613_9767702641",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        206,
+        391,
+        222
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9767461388",
+      "raw_value": "01/12/2026",
+      "raw_source": "804433613_9767461388",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        206,
+        391,
+        222
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9767784276",
+      "raw_value": "01/12/2026",
+      "raw_source": "804433613_9767784276",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        254,
+        391,
+        270
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9767702658",
+      "raw_value": "01/12/2026",
+      "raw_source": "804433613_9767702658",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        254,
+        391,
+        270
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9767784284",
+      "raw_value": "01/12/2026",
+      "raw_source": "804433613_9767784284",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        206,
+        391,
+        222
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9771023661",
+      "raw_value": "01/14/2026",
+      "raw_source": "804433613_9771023661",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        473,
+        391,
+        489
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9768867427",
+      "raw_value": "01/13/2026",
+      "raw_source": "804433613_9768867427",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        206,
+        391,
+        222
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9768867435",
+      "raw_value": "01/13/2026",
+      "raw_source": "804433613_9768867435",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        206,
+        391,
+        222
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9768867443",
+      "raw_value": "01/13/2026",
+      "raw_source": "804433613_9768867443",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        206,
+        391,
+        222
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9769772147",
+      "raw_value": "01/13/2026",
+      "raw_source": "804433613_9769772147",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        206,
+        391,
+        222
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9770288745",
+      "raw_value": "01/14/2026",
+      "raw_source": "804433613_9770288745",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        357,
+        391,
+        373
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9770886472",
+      "raw_value": "01/14/2026",
+      "raw_source": "804433613_9770886472",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        357,
+        391,
+        373
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9770886464",
+      "raw_value": "01/14/2026",
+      "raw_source": "804433613_9770886464",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        206,
+        391,
+        222
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9771467785",
+      "raw_value": "01/14/2026",
+      "raw_source": "804433613_9771467785",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        206,
+        391,
+        222
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9770886480",
+      "raw_value": "01/14/2026",
+      "raw_source": "804433613_9770886480",
+      "confidence": 0.7,
+      "bounding_box": [
+        311,
+        206,
+        391,
+        222
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9771639623",
+      "raw_value": "01/15/2026",
+      "raw_source": "804433613_9771639623",
+      "confidence": 0.7,
+      "bounding_box": [
+        1173,
+        145,
+        1273,
+        165
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9771639631",
+      "raw_value": "01/15/2026",
+      "raw_source": "804433613_9771639631",
+      "confidence": 0.7,
+      "bounding_box": [
+        1173,
+        145,
+        1273,
+        165
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9773055711",
+      "raw_value": "01/15/2026",
+      "raw_source": "804433613_9773055711",
+      "confidence": 0.7,
+      "bounding_box": [
+        1173,
+        145,
+        1273,
+        165
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "804433613_9773055729",
+      "raw_value": "01/15/2026",
+      "raw_source": "804433613_9773055729",
+      "confidence": 0.7,
+      "bounding_box": [
+        1173,
+        145,
+        1273,
+        165
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted date from freeform text context (low confidence)",
+      "status": "pending",
+      "edited_value": null
+    }
+  ],
+  "records_count": 41,
+  "extraction": {
+    "profile_id": "block_repeat_algo",
+    "doc_structure": {
+      "block_anchor": [
+        "PURCHASE",
+        "ORDER",
+        "#:"
+      ],
+      "block_count": 41
+    },
+    "fields": {
+      "katy": "TX 77494",
+      "net_invoice_amount": "$ 30,707.60",
+      "shipping_charges": "$ 595.10",
+      "tax": "$ 2,575.42",
+      "please_pay_this_amount": "$ 33,878.12",
+      "dept": "804433613",
+      "p_o": "Box 419267",
+      "kansas": "City, MO 64141-6267",
+      "please_direct_financial_accounting": "QUESTIONS ON THIS SUMMARY BILL TO CUSTOMER SERVICE.",
+      "the_summary_bill_number": "7135182082",
+      "and_your_account_number": "804433613",
+      "date_from": "01/01/2026",
+      "date_to": "01/15/2026",
+      "7135182082": "01/01/2026",
+      "7135182082_01_01_2026": "01/15/2026",
+      "bill_due_on": "03/16/2026"
+    },
+    "records": [
+      {
+        "block_id": "461155",
+        "4_4_8_8_total": "44.88",
+        "0_0_0_total": "0.00",
+        "tax_total": "3.71",
+        "4_8_5_9_total": "48.59",
+        "section_1": [
+          {
+            "account": "804433613",
+            "inv_date": "01/02/2026",
+            "order": "1567054158",
+            "net_amount": "44.88",
+            "shipping": "0.00",
+            "tax": "3.71",
+            "invoice": "48.59"
+          }
+        ],
+        "section_2": [
+          {
+            "po_line_number": "7",
+            "quantity": "12",
+            "item_number": "6P757",
+            "description": "Nipple,1/4\",1-1/2\",Galv",
+            "unit_price": "3.74",
+            "total_price": "44.88"
+          }
+        ],
+        "section_3": [
+          {
+            "grainger_part": "ALV WELD",
+            "number_6p757": "STEEL 6P757",
+            "customer_uom": "90017331",
+            "ea_rop": "EACH"
+          },
+          {
+            "grainger_part": "Delivery",
+            "number_6p757": "#: 6697151252",
+            "customer_uom": "TRACKING",
+            "ea_rop": "#:490478564594"
+          }
+        ],
+        "section_4": [],
+        "section_5": [
+          {
+            "po_number_461155": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          }
+        ],
+        "section_6": [],
+        "section_7": []
+      },
+      {
+        "block_id": "461951",
+        "1_8_1_3_6_total": "181.36",
+        "0_0_0_total": "0.00",
+        "1_4_9_7_total": "14.97",
+        "1_9_6_3_3_total": "196.33",
+        "section_1": [
+          {
+            "account": "804433613",
+            "inv_date": "01/02/2026",
+            "order": "1569071983",
+            "net_amount": "181.36",
+            "shipping": "0.00",
+            "tax": "14.97",
+            "invoice": "196.33"
+          }
+        ],
+        "section_2": [
+          {
+            "po_line_number": "2",
+            "quantity": "8",
+            "item_number": "24T316",
+            "description": "Glue Gun,Finger Trigger,",
+            "unit_price": "22.67",
+            "total_price": "181.36"
+          }
+        ],
+        "section_3": [
+          {
+            "grainger_part": "16 90024100",
+            "number_24t316": "EACH"
+          },
+          {
+            "grainger_part": "Delivery",
+            "number_24t316": "#: 6697120982",
+            "customer_uom": "TRACKING",
+            "ea_rop": "#:490478561985"
+          }
+        ],
+        "section_4": [],
+        "section_5": [
+          {
+            "po_number_461951": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          }
+        ],
+        "section_6": [],
+        "section_7": [],
+        "section_8": []
+      },
+      {
+        "block_id": "462061",
+        "3_9_9_9_5_total": "399.95",
+        "0_0_0_total": "0.00",
+        "3_3_0_0_total": "33.00",
+        "4_3_2_9_5_total": "432.95",
+        "section_1": [
+          {
+            "account": "804433613",
+            "inv_date": "01/06/2026",
+            "order": "1569519759",
+            "net_amount": "399.95",
+            "shipping": "0.00",
+            "tax": "33.00",
+            "invoice": "432.95"
+          }
+        ],
+        "section_2": [
+          {
+            "po_line_number": "1",
+            "quantity": "5",
+            "item_number": "845TN9",
+            "description": "Disposable Carry-Out",
+            "unit_price": "79.99",
+            "total_price": "399.95"
+          }
+        ],
+        "section_3": [
+          {
+            "grainger_part": "T 83OZ",
+            "number_845tn9": "100PK 845TN9",
+            "customer_uom": "90005858 EACH"
+          }
+        ],
+        "section_4": [],
+        "section_5": [],
+        "section_6": [
+          {
+            "po_number_462061": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          }
+        ],
+        "section_7": [],
+        "section_8": []
+      },
+      {
+        "block_id": "462497",
+        "1_1_0_8_8_total": "110.88",
+        "0_0_0_total": "0.00",
+        "tax_total": "9.15",
+        "1_2_0_0_3_total": "120.03",
+        "section_1": [
+          {
+            "account": "804433613",
+            "inv_date": "01/02/2026",
+            "order": "1570600338",
+            "net_amount": "110.88",
+            "shipping": "0.00",
+            "tax": "9.15",
+            "invoice": "120.03"
+          }
+        ],
+        "section_2": [
+          {
+            "po_line_number": "5",
+            "quantity": "6",
+            "item_number": "24T316",
+            "description": "Glue Gun,Finger Trigger,",
+            "unit_price": "18.48",
+            "total_price": "110.88"
+          }
+        ],
+        "section_3": [
+          {
+            "grainger_part": "16 90024100",
+            "number_24t316": "EACH"
+          },
+          {
+            "grainger_part": "Delivery",
+            "number_24t316": "#: 6697130552",
+            "customer_uom": "TRACKING",
+            "ea_rop": "#:490478562250"
+          }
+        ],
+        "section_4": [],
+        "section_5": [
+          {
+            "po_number_462497": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          }
+        ],
+        "section_6": [],
+        "section_7": [],
+        "section_8": []
+      },
+      {
+        "block_id": "462852",
+        "cust_matl_number_total": "845.12",
+        "0_0_0_total": "0.00",
+        "6_9_7_3_total": "69.73",
+        "9_1_4_8_5_total": "914.85",
+        "section_1": [
+          {
+            "account": "804433613",
+            "inv_date": "01/02/2026",
+            "order": "1571647339",
+            "net_amount": "845.12",
+            "shipping": "0.00",
+            "tax": "69.73",
+            "invoice": "914.85"
+          }
+        ],
+        "section_2": [
+          {
+            "po_line_number": "1",
+            "quantity": "8",
+            "item_number": "5P885",
+            "description": "Hex Bushing, Malleable",
+            "unit_price": "4.36",
+            "total_price": "34.88"
+          }
+        ],
+        "section_3": [
+          {
+            "grainger_part": "3",
+            "customer_uom": "6",
+            "ea_rop": "5P888",
+            "1_x": "Hex Bushing,Malleable",
+            "3": "Ir"
+          }
+        ],
+        "section_4": [
+          {
+            "grainger_part": "4",
+            "customer_uom": "10",
+            "ea_rop": "6P837",
+            "1_1_4x": "Nipple,1-1/4\".,Close,Gal"
+          }
+        ],
+        "section_5": [
+          {
+            "grainger_part": "5",
+            "customer_uom": "4",
+            "ea_rop": "436F20",
+            "1_1_4": "Abrasive",
+            "x_clo": "Utility Roll, 2"
+          }
+        ],
+        "section_6": [
+          {
+            "grainger_part": "6",
+            "customer_uom": "12",
+            "ea_rop": "4LRF8",
+            "grit_p3": "Lubricant,11oz,Aerosol,1"
+          }
+        ],
+        "section_7": [
+          {
+            "grainger_part": "7",
+            "customer_uom": "10",
+            "ea_rop": "6A659",
+            "pb_blast": "LckPlg,Strt;30 A;Blk;"
+          }
+        ],
+        "section_8": [
+          {
+            "grainger_part": "0A 3P 480V",
+            "number_6a659": "6A659 90023388",
+            "customer_uom": "EACH"
+          },
+          {
+            "grainger_part": "Delivery",
+            "number_6a659": "#: 6697156625",
+            "customer_uom": "TRACKING",
+            "ea_rop": "#:490478569151"
+          }
+        ],
+        "section_9": [],
+        "section_10": [
+          {
+            "po_number_462852": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "noe_villarreal": "_0________________________________________________________________________________________________________________"
+          }
+        ],
+        "section_11": [],
+        "section_12": [],
+        "section_13": []
+      },
+      {
+        "block_id": "462854",
+        "3_6_4_9_0_4_total": "2,632.98",
+        "5_5_0_0_total": "0.00",
+        "3_0_5_6_1_total": "217.23",
+        "4_0_0_9_6_5_total": "2,850.21",
+        "section_1": [
+          {
+            "account": "804433613",
+            "inv_date": "01/02/2026",
+            "order": "1571614759",
+            "net_amount": "1,016.06",
+            "shipping": "55.00",
+            "tax": "88.38",
+            "invoice": "1,159.44"
+          },
+          {
+            "account": "804433613",
+            "inv_date": "01/05/2026",
+            "order": "1571614759",
+            "net_amount": "2,632.98",
+            "shipping": "0.00",
+            "tax": "217.23",
+            "invoice": "2,850.21"
+          }
+        ],
+        "section_2": [
+          {
+            "po_line_number": "2",
+            "quantity": "72",
+            "item_number": "5UX34",
+            "description": "BERNZOMATIC 14.1oz",
+            "unit_price": "8.07",
+            "total_price": "581.04"
+          },
+          {
+            "po_line_number": "1",
+            "quantity": "12",
+            "item_number": "4NE96",
+            "description": "BERNZOMATIC TS4000T",
+            "cust_matl_number": "Hand 1787",
+            "unit_price": "60.45",
+            "total_price": "725.40"
+          }
+        ],
+        "section_3": [
+          {
+            "grainger_part": "3",
+            "customer_uom": "12",
+            "ea_rop": "53DA95",
+            "propane": "Silicone",
+            "fuelc": "Sealant,Clear,7"
+          }
+        ],
+        "section_4": [
+          {
+            "grainger_part": "5",
+            "customer_uom": "6",
+            "ea_rop": "6P877",
+            "clear_sil": "Nipple,2\",6\",Galvanized"
+          }
+        ],
+        "section_5": [
+          {
+            "grainger_part": "6",
+            "customer_uom": "8",
+            "ea_rop": "6P822",
+            "6_galvs": "Nipple,1\",2\",Galvanized"
+          }
+        ],
+        "section_6": [
+          {
+            "grainger_part": "7",
+            "customer_uom": "8",
+            "ea_rop": "6P824",
+            "2_galvw": "Nipple,1\",3\",Galvanized"
+          }
+        ],
+        "section_7": [
+          {
+            "grainger_part": "8",
+            "customer_uom": "8",
+            "ea_rop": "6P830",
+            "3_galvw": "Nipple,1\",6\",Galvanized"
+          }
+        ],
+        "section_8": [
+          {
+            "grainger_part": "9",
+            "customer_uom": "8",
+            "ea_rop": "6P757",
+            "6_galvw": "Nipple,1/4\",1-1/2\",Galv"
+          }
+        ],
+        "section_9": [
+          {
+            "grainger_part": "ALV WELD",
+            "number_6p757": "STEEL 6P757",
+            "customer_uom": "90017331",
+            "ea_rop": "EACH"
+          }
+        ],
+        "section_10": [],
+        "section_11": [],
+        "section_12": [
+          {
+            "po_number_462854": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          },
+          {
+            "po_number_462854": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          }
+        ],
+        "section_13": [
+          {
+            "grainger_part": "4",
+            "customer_uom": "3",
+            "ea_rop": "4XH42",
+            "self_igniting": "Fuse,250VAC,gls,Cyl,2A,0"
+          }
+        ],
+        "section_14": [
+          {
+            "grainger_part": "10",
+            "customer_uom": "4",
+            "ea_rop": "24T316",
+            "glass_agc2": "Glue",
+            "2a": "Gun,Finger Trigger,"
+          }
+        ],
+        "section_15": [
+          {
+            "grainger_part": "11",
+            "customer_uom": "60",
+            "ea_rop": "1HUC4",
+            "hot_glue": "Absorbent",
+            "24t3": "Pad,Universal,"
+          }
+        ],
+        "section_16": [
+          {
+            "grainger_part": "9 BRDGP500",
+            "number_1huc4": "1HUC4",
+            "customer_uom": "90025349 EACH"
+          },
+          {
+            "grainger_part": "Delivery",
+            "number_1huc4": "#: 6697304609",
+            "customer_uom": "TRACKING",
+            "ea_rop": "#:110092980"
+          }
+        ],
+        "section_17": [],
+        "section_18": [],
+        "section_19": []
+      },
+      {
+        "block_id": "462861",
+        "cust_matl_number_total": "169.60",
+        "0_0_0_total": "0.00",
+        "1_0_6_0_9_total": "13.99",
+        "1_3_9_2_0_2_total": "183.59",
+        "section_1": [
+          {
+            "account": "804433613",
+            "inv_date": "01/02/2026",
+            "order": "1571614774",
+            "net_amount": "860.77",
+            "shipping": "0.00",
+            "tax": "71.02",
+            "invoice": "931.79"
+          },
+          {
+            "account": "804433613",
+            "inv_date": "01/02/2026",
+            "order": "1571614774",
+            "net_amount": "255.56",
+            "shipping": "0.00",
+            "tax": "21.08",
+            "invoice": "276.64"
+          },
+          {
+            "account": "804433613",
+            "inv_date": "01/05/2026",
+            "order": "1571614774",
+            "net_amount": "169.60",
+            "shipping": "0.00",
+            "tax": "13.99",
+            "invoice": "183.59"
+          }
+        ],
+        "section_2": [
+          {
+            "po_line_number": "2",
+            "quantity": "4",
+            "item_number": "36J159",
+            "description": "Cable Tie,PK500",
+            "unit_price": "41.23",
+            "total_price": "164.92"
+          },
+          {
+            "po_line_number": "5",
+            "quantity": "4",
+            "item_number": "1CKD5",
+            "description": "Manual 2-Way Ball",
+            "unit_price": "63.89",
+            "total_price": "255.56"
+          },
+          {
+            "po_line_number": "1",
+            "quantity": "4",
+            "item_number": "1UYH2",
+            "description": "HARRIS 50/50 Solder",
+            "unit_price": "42.40",
+            "total_price": "169.60"
+          }
+        ],
+        "section_3": [
+          {
+            "grainger_part": "3",
+            "customer_uom": "8",
+            "ea_rop": "26W990",
+            "cable_ty": "Duct",
+            "527m": "Tape, Gray, 60 yd"
+          }
+        ],
+        "section_4": [
+          {
+            "grainger_part": "4",
+            "customer_uom": "15",
+            "ea_rop": "1VEH7",
+            "duct_2": "Coiled",
+            "26w99": "Air Hose,1/4\" ID"
+          }
+        ],
+        "section_5": [
+          {
+            "grainger_part": "6",
+            "customer_uom": "5",
+            "ea_rop": "436F15",
+            "air_coiled": "Abrasive",
+            "ye": "Utility Roll, 2"
+          }
+        ],
+        "section_6": [
+          {
+            "grainger_part": "7",
+            "customer_uom": "20",
+            "ea_rop": "5X786",
+            "grit_2x": "Air Gun,Thumb Lever,Nick"
+          }
+        ],
+        "section_7": [
+          {
+            "grainger_part": "/4 5X786",
+            "number_5x786": "90023925",
+            "customer_uom": "EACH"
+          }
+        ],
+        "section_8": [],
+        "section_9": [],
+        "section_10": [
+          {
+            "po_number_462861": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          },
+          {
+            "po_number_462861": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          },
+          {
+            "po_number_462861": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          }
+        ],
+        "section_11": [
+          {
+            "grainger_part": "1/2 600WOG",
+            "number_1ckd5": "1CKD5",
+            "customer_uom": "90014203 EACH"
+          },
+          {
+            "grainger_part": "Delivery",
+            "number_1ckd5": "#: 6697203293",
+            "customer_uom": "TRACKING",
+            "ea_rop": "#:490478570258"
+          }
+        ],
+        "section_12": [
+          {
+            "grainger_part": "UYH2 90001958",
+            "number_1uyh2": "EACH"
+          },
+          {
+            "grainger_part": "Delivery",
+            "number_1uyh2": "#: 6697238743",
+            "customer_uom": "TRACKING",
+            "ea_rop": "#:490478578064"
+          }
+        ],
+        "section_13": [],
+        "section_14": []
+      },
+      {
+        "block_id": "462863",
+        "2_4_1_1_1_total": "241.11",
+        "0_0_0_total": "0.00",
+        "1_9_8_9_total": "19.89",
+        "2_6_1_0_0_total": "261.00",
+        "section_1": [
+          {
+            "account": "804433613",
+            "inv_date": "01/02/2026",
+            "order": "1571647318",
+            "net_amount": "241.11",
+            "shipping": "0.00",
+            "tax": "19.89",
+            "invoice": "261.00"
+          }
+        ],
+        "section_2": [
+          {
+            "po_line_number": "1",
+            "quantity": "1",
+            "item_number": "30C482",
+            "description": "Manual 2-Way Ball",
+            "unit_price": "241.11",
+            "total_price": "241.11"
+          }
+        ],
+        "section_3": [],
+        "section_4": [
+          {
+            "5_7755": "Delivery",
+            "0000_1001": "#: 6697156620",
+            "valve_1": "TRACKING",
+            "30c482_each": "#:490478566119"
+          }
+        ],
+        "section_5": [],
+        "section_6": [
+          {
+            "po_number_462863": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "noe_villarreal": "_0________________________________________________________________________________________________________________"
+          }
+        ],
+        "section_7": [],
+        "section_8": [],
+        "section_9": []
+      },
+      {
+        "block_id": "462888",
+        "2_5_8_6_4_total": "243.44",
+        "0_0_0_total": "0.00",
+        "2_1_3_4_total": "20.09",
+        "2_7_9_9_8_total": "263.53",
+        "section_1": [
+          {
+            "account": "804433613",
+            "inv_date": "01/05/2026",
+            "order": "1571761251",
+            "net_amount": "15.20",
+            "shipping": "0.00",
+            "tax": "1.25",
+            "invoice": "16.45"
+          },
+          {
+            "account": "804433613",
+            "inv_date": "01/06/2026",
+            "order": "1571761251",
+            "net_amount": "243.44",
+            "shipping": "0.00",
+            "tax": "20.09",
+            "invoice": "263.53"
+          }
+        ],
+        "section_2": [
+          {
+            "po_line_number": "1",
+            "quantity": "20",
+            "item_number": "6P756",
+            "description": "Nipple,1/4\".,Close,Galv",
+            "unit_price": "0.76",
+            "total_price": "15.20"
+          },
+          {
+            "po_line_number": "2",
+            "quantity": "8",
+            "item_number": "36FM02",
+            "description": "Putty,Dark Gray,Strong",
+            "unit_price": "30.43",
+            "total_price": "243.44"
+          }
+        ],
+        "section_3": [
+          {
+            "grainger_part": "GALV WELD",
+            "number_6p756": "STEEL",
+            "customer_uom": "6P756 90017330",
+            "ea_rop": "EACH"
+          },
+          {
+            "grainger_part": "Delivery",
+            "number_6p756": "#: 6697349364",
+            "customer_uom": "TRACKING",
+            "ea_rop": "#:490478584666"
+          }
+        ],
+        "section_4": [],
+        "section_5": [
+          {
+            "po_number_462888": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "noe_villarreal": "_0________________________________________________________________________________________________________________"
+          },
+          {
+            "po_number_462888": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "noe_villarreal": "_0________________________________________________________________________________________________________________"
+          }
+        ],
+        "section_6": [
+          {
+            "grainger_part": "PS 60159",
+            "number_36fm02": "36FM02 90019289",
+            "customer_uom": "EACH"
+          },
+          {
+            "grainger_part": "Delivery",
+            "number_36fm02": "#: 6697544249",
+            "customer_uom": "TRACKING",
+            "ea_rop": "#:490478610818"
+          }
+        ],
+        "section_7": [],
+        "section_8": [],
+        "section_9": []
+      },
+      {
+        "block_id": "462890",
+        "1_0_2_2_2_8_total": "1,022.28",
+        "0_0_0_total": "0.00",
+        "8_4_3_4_total": "84.34",
+        "1_1_0_6_6_2_total": "1,106.62",
+        "section_1": [
+          {
+            "account": "804433613",
+            "inv_date": "01/05/2026",
+            "order": "1571814038",
+            "net_amount": "1,022.28",
+            "shipping": "0.00",
+            "tax": "84.34",
+            "invoice": "1,106.62"
+          }
+        ],
+        "section_2": [
+          {
+            "po_line_number": "1",
+            "quantity": "8",
+            "item_number": "5U705",
+            "description": "Rust Preventative",
+            "unit_price": "9.07",
+            "total_price": "72.56"
+          }
+        ],
+        "section_3": [
+          {
+            "grainger_part": "2",
+            "customer_uom": "8",
+            "ea_rop": "1D262",
+            "gray_primerr": "Contact Clnr,Aero"
+          }
+        ],
+        "section_4": [
+          {
+            "grainger_part": "3",
+            "customer_uom": "16",
+            "ea_rop": "36J169",
+            "contact": "Cable",
+            "cr": "Tie,PK50"
+          }
+        ],
+        "section_5": [
+          {
+            "grainger_part": "4",
+            "customer_uom": "14",
+            "ea_rop": "5P995",
+            "cable_ty": "Nipple,1/8\".,5\".,Galv",
+            "nylo": "We"
+          }
+        ],
+        "section_6": [
+          {
+            "grainger_part": "5",
+            "customer_uom": "8",
+            "ea_rop": "5H903",
+            "1_8_x": "Rust",
+            "5_gal": "Preventative Spray"
+          }
+        ],
+        "section_7": [
+          {
+            "grainger_part": "6",
+            "customer_uom": "50",
+            "ea_rop": "2YJL7",
+            "spray": "T-Slot",
+            "blackr": "Nut,3/4\"-10,Steel"
+          }
+        ],
+        "section_8": [
+          {
+            "grainger_part": "90024139",
+            "number_2yjl7": "EACH"
+          }
+        ],
+        "section_9": [],
+        "section_10": [],
+        "section_11": [
+          {
+            "po_number_462890": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          }
+        ],
+        "section_12": [],
+        "section_13": [],
+        "section_14": []
+      },
+      {
+        "block_id": "462906",
+        "cust_matl_number_total": "429.40",
+        "0_0_0_total": "0.00",
+        "3_5_4_3_total": "35.43",
+        "4_6_4_8_3_total": "464.83",
+        "section_1": [
+          {
+            "account": "804433613",
+            "inv_date": "01/05/2026",
+            "order": "1571826272",
+            "net_amount": "429.40",
+            "shipping": "0.00",
+            "tax": "35.43",
+            "invoice": "464.83"
+          }
+        ],
+        "section_2": [
+          {
+            "po_line_number": "1",
+            "quantity": "20",
+            "item_number": "788VN5",
+            "description": "Hard Hat,Ratchet,13",
+            "unit_price": "21.47",
+            "total_price": "429.40"
+          }
+        ],
+        "section_3": [],
+        "section_4": [],
+        "section_5": [
+          {
+            "oint_ratchet": "1SFV UV",
+            "hdpe_3m": "EACH"
+          },
+          {
+            "oint_ratchet": "Delivery",
+            "hdpe_3m": "#: 6697366428",
+            "points_ratchet": "TRACKING #:490478593888"
+          }
+        ],
+        "section_6": [],
+        "section_7": [
+          {
+            "po_number_462906": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "martinez": "_0________________________________________________________________________________________________________________"
+          }
+        ],
+        "section_8": [],
+        "section_9": [],
+        "section_10": []
+      },
+      {
+        "block_id": "462914",
+        "8_2_9_7_4_total": "25.95",
+        "0_0_0_total": "0.00",
+        "tax_total": "2.14",
+        "8_9_8_2_0_total": "28.09",
+        "section_1": [
+          {
+            "account": "804433613",
+            "inv_date": "01/06/2026",
+            "order": "1571851496",
+            "net_amount": "803.79",
+            "shipping": "0.00",
+            "tax": "66.32",
+            "invoice": "870.11"
+          },
+          {
+            "account": "804433613",
+            "inv_date": "01/07/2026",
+            "order": "1571851496",
+            "net_amount": "25.95",
+            "shipping": "0.00",
+            "tax": "2.14",
+            "invoice": "28.09"
+          }
+        ],
+        "section_2": [
+          {
+            "po_line_number": "2",
+            "quantity": "11",
+            "item_number": "1FX42",
+            "description": "HexKeySt, L, 1 29/32",
+            "unit_price": "5.55",
+            "total_price": "61.05"
+          },
+          {
+            "po_line_number": "1",
+            "quantity": "15",
+            "item_number": "4LW11",
+            "description": "Coin Battery,Lithium,3VD",
+            "unit_price": "1.73",
+            "total_price": "25.95"
+          }
+        ],
+        "section_3": [],
+        "section_4": [
+          {
+            "6111_1503": "3",
+            "1fx42_proto": "1",
+            "hex_key": "52NA71",
+            "each": "Battery"
+          }
+        ],
+        "section_5": [],
+        "section_6": [
+          {
+            "0_6111": "4",
+            "0000_52na71": "11",
+            "dewalt": "5MZL9",
+            "pack_each": "Black,Tool"
+          }
+        ],
+        "section_7": [
+          {
+            "grainger_part": "5",
+            "customer_uom": "2",
+            "ea_rop": "6AWL4",
+            "412_00": "Drill,",
+            "1530": "0.375 in, 1500 RP"
+          }
+        ],
+        "section_8": [],
+        "section_9": [
+          {
+            "6111_1503": "Delivery",
+            "1001_00": "#: 6697415056",
+            "6awl4_milwaukee": "TRACKING",
+            "tool_only": "#:483172686994"
+          }
+        ],
+        "section_10": [],
+        "section_11": [
+          {
+            "po_number_462914": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          },
+          {
+            "po_number_462914": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          }
+        ],
+        "section_12": [],
+        "section_13": [
+          {
+            "6111_1503": "Delivery",
+            "1001_00": "#: 6697543809",
+            "4lw11_cr2325": "TRACKING",
+            "3v_battery": "#:483172716795"
+          }
+        ],
+        "section_14": [],
+        "section_15": [],
+        "section_16": []
+      },
+      {
+        "block_id": "462940",
+        "cust_matl_number_total": "87.30",
+        "0_0_0_total": "0.00",
+        "tax_total": "0.00",
+        "1_9_8_2_6_4_total": "87.30",
+        "section_1": [
+          {
+            "account": "804433613",
+            "inv_date": "01/06/2026",
+            "order": "1571958102",
+            "net_amount": "1,750.87",
+            "shipping": "0.00",
+            "tax": "144.47",
+            "invoice": "1,895.34"
+          },
+          {
+            "account": "804433613",
+            "inv_date": "01/06/2026",
+            "order": "1571958102",
+            "net_amount": "87.30",
+            "shipping": "0.00",
+            "tax": "0.00",
+            "invoice": "87.30"
+          }
+        ],
+        "section_2": [
+          {
+            "po_line_number": "2",
+            "quantity": "11",
+            "item_number": "2CYC7",
+            "description": "HexKeySt, L, 2 3/4",
+            "unit_price": "29.12",
+            "total_price": "320.32"
+          },
+          {
+            "po_line_number": "1",
+            "quantity": "1",
+            "item_number": "26ZL37",
+            "description": "French Vanilla Creamer,1",
+            "unit_price": "87.30",
+            "total_price": "87.30"
+          }
+        ],
+        "section_3": [
+          {
+            "grainger_part": "3",
+            "customer_uom": "11",
+            "ea_rop": "401L21",
+            "412_00": "Solid",
+            "1530": "Round Nut Driver,"
+          }
+        ],
+        "section_4": [
+          {
+            "grainger_part": "4",
+            "customer_uom": "11",
+            "ea_rop": "53KG40",
+            "412_00": "Insulated",
+            "153": "Screwdriver Se"
+          }
+        ],
+        "section_5": [],
+        "section_6": [
+          {
+            "0_6111": "5",
+            "0000_screwdriver": "11",
+            "set_53kg40": "3KGX8",
+            "each": "Tongue and"
+          }
+        ],
+        "section_7": [],
+        "section_8": [],
+        "section_9": [],
+        "section_10": [],
+        "section_11": [
+          {
+            "po_number_462940": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          },
+          {
+            "po_number_462940": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          }
+        ],
+        "section_12": [],
+        "section_13": [
+          {
+            "0_6111": "Delivery",
+            "1503_1001": "#: 6697527175",
+            "0000_creamer": "TRACKING",
+            "pump_top": "#:492663947440"
+          }
+        ],
+        "section_14": [],
+        "section_15": [],
+        "section_16": []
+      },
+      {
+        "block_id": "462945",
+        "7_4_1_1_6_total": "741.16",
+        "0_0_0_total": "0.00",
+        "6_1_1_4_total": "61.14",
+        "8_0_2_3_0_total": "802.30",
+        "section_1": [
+          {
+            "account": "804433613",
+            "inv_date": "01/06/2026",
+            "order": "1571959003",
+            "net_amount": "741.16",
+            "shipping": "0.00",
+            "tax": "61.14",
+            "invoice": "802.30"
+          }
+        ],
+        "section_2": [
+          {
+            "po_line_number": "1",
+            "quantity": "14",
+            "item_number": "796JL7",
+            "description": "Rechargeable Battery",
+            "unit_price": "52.94",
+            "total_price": "741.16"
+          }
+        ],
+        "section_3": [],
+        "section_4": [
+          {
+            "0_6111": "Delivery",
+            "1503_1001": "#: 6697505798",
+            "0000_796jl7": "TRACKING",
+            "rechargeable": "#:494878235622"
+          }
+        ],
+        "section_5": [],
+        "section_6": [
+          {
+            "po_number_462945": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          }
+        ],
+        "section_7": [],
+        "section_8": []
+      },
+      {
+        "block_id": "462946",
+        "1_5_9_0_0_total": "159.00",
+        "0_0_0_total": "0.00",
+        "1_3_1_2_total": "13.12",
+        "1_7_2_1_2_total": "172.12",
+        "section_1": [
+          {
+            "account": "804433613",
+            "inv_date": "01/06/2026",
+            "order": "1571959025",
+            "net_amount": "159.00",
+            "shipping": "0.00",
+            "tax": "13.12",
+            "invoice": "172.12"
+          }
+        ],
+        "section_2": [
+          {
+            "po_line_number": "1",
+            "quantity": "1",
+            "item_number": "832UJ7",
+            "description": "Impact Driver, 2800",
+            "unit_price": "159.00",
+            "total_price": "159.00"
+          }
+        ],
+        "section_3": [],
+        "section_4": [
+          {
+            "0_6101": "Delivery",
+            "0000_1001": "#: 6697505817",
+            "0000_dewalt": "TRACKING",
+            "impact": "#:490478612659"
+          }
+        ],
+        "section_5": [],
+        "section_6": [
+          {
+            "po_number_462946": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          }
+        ],
+        "section_7": [],
+        "section_8": [],
+        "section_9": []
+      },
+      {
+        "block_id": "462948",
+        "cust_matl_number_total": "481.65",
+        "1_6_9_0_0_total": "0.00",
+        "9_1_5_5_total": "39.74",
+        "1_2_0_1_1_2_total": "521.39",
+        "section_1": [
+          {
+            "account": "804433613",
+            "inv_date": "01/06/2026",
+            "order": "1571959023",
+            "net_amount": "458.92",
+            "shipping": "169.00",
+            "tax": "51.81",
+            "invoice": "679.73"
+          },
+          {
+            "account": "804433613",
+            "inv_date": "01/06/2026",
+            "order": "1571959023",
+            "net_amount": "481.65",
+            "shipping": "0.00",
+            "tax": "39.74",
+            "invoice": "521.39"
+          }
+        ],
+        "section_2": [
+          {
+            "po_line_number": "3",
+            "quantity": "2",
+            "item_number": "1VCE9",
+            "description": "Stndrd Dty Indstrl",
+            "unit_price": "229.46",
+            "total_price": "458.92"
+          },
+          {
+            "po_line_number": "1",
+            "quantity": "6",
+            "item_number": "4NE96",
+            "description": "BERNZOMATIC TS4000T",
+            "cust_matl_number": "Hand 1787",
+            "unit_price": "49.67",
+            "total_price": "298.02"
+          }
+        ],
+        "section_3": [
+          {
+            "grainger_part": "MOUNT",
+            "number_1vce9": "1VCE9 90003082",
+            "customer_uom": "EACH"
+          }
+        ],
+        "section_4": [],
+        "section_5": [],
+        "section_6": [
+          {
+            "po_number_462948": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          },
+          {
+            "po_number_462948": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          }
+        ],
+        "section_7": [
+          {
+            "grainger_part": "2",
+            "customer_uom": "3",
+            "ea_rop": "1NNV5",
+            "self_igniting": "Adhesive Remover,33.3"
+          }
+        ],
+        "section_8": [
+          {
+            "grainger_part": "4",
+            "customer_uom": "6",
+            "ea_rop": "26W990",
+            "goo_gone": "Duct Tape, Gray, 60 yd"
+          }
+        ],
+        "section_9": [
+          {
+            "grainger_part": "5",
+            "customer_uom": "6",
+            "ea_rop": "490T13",
+            "duct_2": "Rust",
+            "26w99": "Preventative Spray"
+          }
+        ],
+        "section_10": [
+          {
+            "grainger_part": "LEUM GRAY",
+            "number_490t13": "490T13",
+            "customer_uom": "6PK 90026339",
+            "ea_rop": "EACH"
+          },
+          {
+            "grainger_part": "Delivery",
+            "number_490t13": "#: 6697544304",
+            "customer_uom": "TRACKING",
+            "ea_rop": "#:490478611159"
+          }
+        ],
+        "section_11": [],
+        "section_12": [],
+        "section_13": []
+      },
+      {
+        "block_id": "462959",
+        "cust_matl_number_total": "412.62",
+        "3_0_0_0_total": "30.00",
+        "3_6_5_1_total": "36.51",
+        "4_7_9_1_3_total": "479.13",
+        "section_1": [
+          {
+            "account": "804433613",
+            "inv_date": "01/07/2026",
+            "order": "1572037616",
+            "net_amount": "412.62",
+            "shipping": "30.00",
+            "tax": "36.51",
+            "invoice": "479.13"
+          }
+        ],
+        "section_2": [
+          {
+            "po_line_number": "1",
+            "quantity": "24",
+            "item_number": "4HXW2",
+            "description": "Clevis Hanger,2\"Pipe,4.5",
+            "unit_price": "6.08",
+            "total_price": "145.92"
+          }
+        ],
+        "section_3": [],
+        "section_4": [
+          {
+            "7755_0000": "2",
+            "4hxw2": "6",
+            "clevis_hanger": "5YB88",
+            "each": "Strut"
+          }
+        ],
+        "section_5": [],
+        "section_6": [],
+        "section_7": [],
+        "section_8": [],
+        "section_9": [
+          {
+            "po_number_462959": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          }
+        ],
+        "section_10": [],
+        "section_11": [],
+        "section_12": []
+      },
+      {
+        "block_id": "462965",
+        "6_1_4_6_6_total": "614.66",
+        "0_0_0_total": "0.00",
+        "5_0_7_2_total": "50.72",
+        "6_6_5_3_8_total": "665.38",
+        "section_1": [
+          {
+            "account": "804433613",
+            "inv_date": "01/07/2026",
+            "order": "1571385989",
+            "net_amount": "614.66",
+            "shipping": "0.00",
+            "tax": "50.72",
+            "invoice": "665.38"
+          }
+        ],
+        "section_2": [
+          {
+            "po_line_number": "1",
+            "quantity": "6",
+            "item_number": "4NE96",
+            "description": "BERNZOMATIC TS4000T",
+            "cust_matl_number": "Hand 1787",
+            "unit_price": "49.67",
+            "total_price": "298.02"
+          }
+        ],
+        "section_3": [
+          {
+            "grainger_part": "2",
+            "customer_uom": "10",
+            "ea_rop": "6XC48",
+            "self_igniting": "Elbow,Zinc,Overall"
+          }
+        ],
+        "section_4": [
+          {
+            "grainger_part": "3",
+            "customer_uom": "8",
+            "ea_rop": "5KPY2",
+            "conduit": "Lacquer",
+            "jake": "Thinner,1 gal,Ca"
+          }
+        ],
+        "section_5": [],
+        "section_6": [],
+        "section_7": [],
+        "section_8": [],
+        "section_9": [
+          {
+            "po_number_462965": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          }
+        ],
+        "section_10": [],
+        "section_11": [],
+        "section_12": []
+      },
+      {
+        "block_id": "462992",
+        "2_2_0_7_2_total": "220.72",
+        "0_0_0_total": "0.00",
+        "1_8_2_1_total": "18.21",
+        "2_3_8_9_3_total": "238.93",
+        "section_1": [
+          {
+            "account": "804433613",
+            "inv_date": "01/07/2026",
+            "order": "1572141815",
+            "net_amount": "220.72",
+            "shipping": "0.00",
+            "tax": "18.21",
+            "invoice": "238.93"
+          }
+        ],
+        "section_2": [
+          {
+            "po_line_number": "1",
+            "quantity": "1",
+            "item_number": "408L77",
+            "description": "Ratchet, 0.375 in,",
+            "unit_price": "220.72",
+            "total_price": "220.72"
+          }
+        ],
+        "section_3": [],
+        "section_4": [
+          {
+            "0_6101": "Delivery",
+            "0000_1001": "#: 6697723101",
+            "0000_milwaukee": "TRACKING",
+            "right_angle": "#:490478643820"
+          }
+        ],
+        "section_5": [],
+        "section_6": [
+          {
+            "po_number_462992": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          }
+        ],
+        "section_7": [],
+        "section_8": []
+      },
+      {
+        "block_id": "463004",
+        "2_9_1_4_8_total": "291.48",
+        "3_0_0_0_total": "30.00",
+        "2_6_5_2_total": "26.52",
+        "3_4_8_0_0_total": "348.00",
+        "section_1": [
+          {
+            "account": "804433613",
+            "inv_date": "01/07/2026",
+            "order": "1572144277",
+            "net_amount": "291.48",
+            "shipping": "30.00",
+            "tax": "26.52",
+            "invoice": "348.00"
+          }
+        ],
+        "section_2": [
+          {
+            "po_line_number": "1",
+            "quantity": "12",
+            "item_number": "53UJ45",
+            "description": "Push Broom,60 in",
+            "unit_price": "24.29",
+            "total_price": "291.48"
+          }
+        ],
+        "section_3": [],
+        "section_4": [],
+        "section_5": [],
+        "section_6": [],
+        "section_7": [
+          {
+            "po_number_463004": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          }
+        ],
+        "section_8": [],
+        "section_9": [],
+        "section_10": []
+      },
+      {
+        "block_id": "463006",
+        "cust_matl_number_total": "444.62",
+        "0_0_0_total": "0.00",
+        "3_6_6_8_total": "36.68",
+        "4_8_1_3_0_total": "481.30",
+        "section_1": [
+          {
+            "account": "804433613",
+            "inv_date": "01/07/2026",
+            "order": "1572149517",
+            "net_amount": "444.62",
+            "shipping": "0.00",
+            "tax": "36.68",
+            "invoice": "481.30"
+          }
+        ],
+        "section_2": [
+          {
+            "po_line_number": "1",
+            "quantity": "5",
+            "item_number": "36RE91",
+            "description": "Vacuum Cleaner",
+            "unit_price": "2.14",
+            "total_price": "10.70"
+          }
+        ],
+        "section_3": [],
+        "section_4": [
+          {
+            "0_6111": "2",
+            "0000_36re91": "24",
+            "vac_cleaner": "2G031",
+            "belt_each": "PlateCaster,Swivel,Polyu"
+          }
+        ],
+        "section_5": [],
+        "section_6": [],
+        "section_7": [],
+        "section_8": [],
+        "section_9": [
+          {
+            "po_number_463006": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          }
+        ],
+        "section_10": [],
+        "section_11": [],
+        "section_12": []
+      },
+      {
+        "block_id": "463012",
+        "cust_matl_number_total": "107.53",
+        "0_0_0_total": "0.00",
+        "tax_total": "8.87",
+        "1_1_6_4_0_total": "116.40",
+        "section_1": [
+          {
+            "account": "804433613",
+            "inv_date": "01/07/2026",
+            "order": "1571751780",
+            "net_amount": "107.53",
+            "shipping": "0.00",
+            "tax": "8.87",
+            "invoice": "116.40"
+          }
+        ],
+        "section_2": [
+          {
+            "po_line_number": "1",
+            "quantity": "12",
+            "item_number": "5P921",
+            "description": "Coupling, Malleable",
+            "unit_price": "3.88",
+            "total_price": "46.56"
+          }
+        ],
+        "section_3": [
+          {
+            "grainger_part": "2",
+            "customer_uom": "13",
+            "ea_rop": "6P821",
+            "1_galv": "Nipple,1\",Close,Galv",
+            "5p": "Wel"
+          }
+        ],
+        "section_4": [
+          {
+            "grainger_part": "ALV WELD",
+            "number_6p821": "STEEL 6P821",
+            "customer_uom": "90017302",
+            "ea_rop": "EACH"
+          },
+          {
+            "grainger_part": "Delivery",
+            "number_6p821": "#: 6697750453",
+            "customer_uom": "TRACKING",
+            "ea_rop": "#:490478643934"
+          }
+        ],
+        "section_5": [],
+        "section_6": [
+          {
+            "po_number_463012": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          }
+        ],
+        "section_7": [],
+        "section_8": [],
+        "section_9": []
+      },
+      {
+        "block_id": "463036",
+        "cust_matl_number_total": "865.00",
+        "0_0_0_total": "0.00",
+        "7_1_3_7_total": "71.37",
+        "9_3_6_3_7_total": "936.37",
+        "section_1": [
+          {
+            "account": "804433613",
+            "inv_date": "01/08/2026",
+            "order": "1572260479",
+            "net_amount": "865.00",
+            "shipping": "0.00",
+            "tax": "71.37",
+            "invoice": "936.37"
+          }
+        ],
+        "section_2": [
+          {
+            "po_line_number": "1",
+            "quantity": "30",
+            "item_number": "1HUC4",
+            "description": "Absorbent Pad,Universal,",
+            "unit_price": "27.00",
+            "total_price": "810.00"
+          }
+        ],
+        "section_3": [
+          {
+            "grainger_part": "2",
+            "customer_uom": "25",
+            "ea_rop": "1XJR3",
+            "sorbent": "Beam",
+            "15_x": "C-Clamp,C-Clamp,0.8"
+          }
+        ],
+        "section_4": [],
+        "section_5": [
+          {
+            "1431_0000": "Delivery",
+            "1001_00": "#: 6697874737",
+            "1_4_beam": "TRACKING",
+            "clamp": "#:110093793"
+          }
+        ],
+        "section_6": [],
+        "section_7": [
+          {
+            "po_number_463036": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          }
+        ],
+        "section_8": [],
+        "section_9": [],
+        "section_10": []
+      },
+      {
+        "block_id": "463059",
+        "cust_matl_number_total": "866.31",
+        "0_0_0_total": "0.00",
+        "7_1_4_7_total": "71.47",
+        "9_3_7_7_8_total": "937.78",
+        "section_1": [
+          {
+            "account": "804433613",
+            "inv_date": "01/08/2026",
+            "order": "1572265674",
+            "net_amount": "866.31",
+            "shipping": "0.00",
+            "tax": "71.47",
+            "invoice": "937.78"
+          }
+        ],
+        "section_2": [
+          {
+            "po_line_number": "1",
+            "quantity": "8",
+            "item_number": "4F963",
+            "description": "Cutting Oil,16 oz,Squeez",
+            "unit_price": "10.74",
+            "total_price": "85.92"
+          }
+        ],
+        "section_3": [
+          {
+            "grainger_part": "2",
+            "customer_uom": "3",
+            "ea_rop": "1TDT3",
+            "tap_magic": "Blower,559",
+            "16": "cfm,230V,0.98"
+          }
+        ],
+        "section_4": [
+          {
+            "grainger_part": "N 230V",
+            "number_1tdt3": "1TDT3 90013158",
+            "customer_uom": "EACH"
+          }
+        ],
+        "section_5": [],
+        "section_6": [],
+        "section_7": [
+          {
+            "po_number_463059": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          }
+        ],
+        "section_8": [],
+        "section_9": [],
+        "section_10": []
+      },
+      {
+        "block_id": "463081",
+        "cust_matl_number_total": "193.54",
+        "3_0_0_0_total": "0.00",
+        "2_1_4_1_9_total": "15.97",
+        "2_8_1_0_2_7_total": "209.51",
+        "section_1": [
+          {
+            "account": "804433613",
+            "inv_date": "01/09/2026",
+            "order": "1572378872",
+            "net_amount": "363.90",
+            "shipping": "0.00",
+            "tax": "30.03",
+            "invoice": "393.93"
+          },
+          {
+            "account": "804433613",
+            "inv_date": "01/09/2026",
+            "order": "1572378872",
+            "net_amount": "2,008.64",
+            "shipping": "30.00",
+            "tax": "168.19",
+            "invoice": "2,206.83"
+          },
+          {
+            "account": "804433613",
+            "inv_date": "01/12/2026",
+            "order": "1572378872",
+            "net_amount": "193.54",
+            "shipping": "0.00",
+            "tax": "15.97",
+            "invoice": "209.51"
+          }
+        ],
+        "section_2": [
+          {
+            "po_line_number": "4",
+            "quantity": "12",
+            "item_number": "5H898",
+            "description": "Spray Paint,Safety",
+            "unit_price": "8.33",
+            "total_price": "99.96"
+          },
+          {
+            "po_line_number": "3",
+            "quantity": "16",
+            "item_number": "53UJ45",
+            "description": "Push Broom,60 in",
+            "unit_price": "24.29",
+            "total_price": "388.64"
+          },
+          {
+            "po_line_number": "1",
+            "quantity": "10",
+            "item_number": "5U705",
+            "description": "Rust Preventative",
+            "unit_price": "9.07",
+            "total_price": "90.70"
+          }
+        ],
+        "section_3": [
+          {
+            "grainger_part": "5",
+            "customer_uom": "6",
+            "ea_rop": "4YR50",
+            "spray": "Hot",
+            "safety": "Melt Adhesive,7/16\""
+          }
+        ],
+        "section_4": [
+          {
+            "grainger_part": "10 LONG",
+            "number_4yr50": "4YR50 100PK",
+            "customer_uom": "90019187",
+            "ea_rop": "EACH"
+          },
+          {
+            "grainger_part": "Delivery",
+            "number_4yr50": "#: 6698051950",
+            "customer_uom": "TRACKING",
+            "ea_rop": "#:492633949679"
+          }
+        ],
+        "section_5": [],
+        "section_6": [
+          {
+            "po_number_463081": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          },
+          {
+            "po_number_463081": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          },
+          {
+            "po_number_463081": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          }
+        ],
+        "section_7": [
+          {
+            "grainger_part": "6",
+            "customer_uom": "60",
+            "ea_rop": "1HUC4",
+            "push_head": "Absorbent",
+            "w": "Pad,Universal,"
+          }
+        ],
+        "section_8": [
+          {
+            "grainger_part": "9 BRDGP500",
+            "number_1huc4": "1HUC4",
+            "customer_uom": "90025349 EACH"
+          },
+          {
+            "grainger_part": "Delivery",
+            "number_1huc4": "#: 6698038167",
+            "customer_uom": "TRACKING",
+            "ea_rop": "#:110145371"
+          }
+        ],
+        "section_9": [
+          {
+            "grainger_part": "2",
+            "customer_uom": "12",
+            "ea_rop": "5H896",
+            "gray_primerr": "Spray Paint,Safety"
+          }
+        ],
+        "section_10": [
+          {
+            "grainger_part": "BLUE 5H896",
+            "number_5h896": "90001026",
+            "customer_uom": "EACH"
+          },
+          {
+            "grainger_part": "Delivery",
+            "number_5h896": "#: 6698189208",
+            "customer_uom": "TRACKING",
+            "ea_rop": "#:492633956394"
+          }
+        ],
+        "section_11": [],
+        "section_12": [],
+        "section_13": []
+      },
+      {
+        "block_id": "463084",
+        "1_4_3_8_5_6_total": "1,438.56",
+        "1_6_9_0_0_total": "169.00",
+        "1_3_2_6_2_total": "132.62",
+        "1_7_4_0_1_8_total": "1,740.18",
+        "section_1": [
+          {
+            "account": "804433613",
+            "inv_date": "01/09/2026",
+            "order": "1572378860",
+            "net_amount": "1,438.56",
+            "shipping": "169.00",
+            "tax": "132.62",
+            "invoice": "1,740.18"
+          }
+        ],
+        "section_2": [
+          {
+            "po_line_number": "1",
+            "quantity": "8",
+            "item_number": "38D182",
+            "description": "Bale Ties,Wire Ties,Galv",
+            "unit_price": "179.82",
+            "total_price": "1,438.56"
+          }
+        ],
+        "section_3": [],
+        "section_4": [],
+        "section_5": [],
+        "section_6": [],
+        "section_7": [
+          {
+            "po_number_463084": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          }
+        ],
+        "section_8": [],
+        "section_9": []
+      },
+      {
+        "block_id": "463087",
+        "7_7_6_6_4_total": "616.28",
+        "0_0_0_total": "0.00",
+        "6_4_0_7_total": "50.84",
+        "8_4_0_7_1_total": "667.12",
+        "section_1": [
+          {
+            "account": "804433613",
+            "inv_date": "01/09/2026",
+            "order": "1572405480",
+            "net_amount": "160.36",
+            "shipping": "0.00",
+            "tax": "13.23",
+            "invoice": "173.59"
+          },
+          {
+            "account": "804433613",
+            "inv_date": "01/09/2026",
+            "order": "1572405480",
+            "net_amount": "616.28",
+            "shipping": "0.00",
+            "tax": "50.84",
+            "invoice": "667.12"
+          }
+        ],
+        "section_2": [
+          {
+            "po_line_number": "4",
+            "quantity": "2",
+            "item_number": "2ZZE5",
+            "description": "Flexible Cyl Hone,Bore",
+            "unit_price": "80.18",
+            "total_price": "160.36"
+          },
+          {
+            "po_line_number": "1",
+            "quantity": "2",
+            "item_number": "2ZZF4",
+            "description": "Flexible Cyl Hone,BoreDi",
+            "unit_price": "83.41",
+            "total_price": "166.82"
+          }
+        ],
+        "section_3": [
+          {
+            "grainger_part": "6111 1503",
+            "number_2zze5": "1001 00 000",
+            "customer_uom": "0000 FLEX",
+            "ea_rop": "HONE 3 2ZZE5",
+            "uom_charge": "EACH"
+          },
+          {
+            "grainger_part": "Delivery",
+            "number_2zze5": "#: 6697980951",
+            "customer_uom": "TRACKING",
+            "ea_rop": "#:499452945082"
+          }
+        ],
+        "section_4": [],
+        "section_5": [
+          {
+            "po_number_463087": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          },
+          {
+            "po_number_463087": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          }
+        ],
+        "section_6": [],
+        "section_7": [
+          {
+            "6111_1503": "3",
+            "hone_cylinder": "2",
+            "2zzf4_each": "467H68"
+          }
+        ],
+        "section_8": [],
+        "section_9": [
+          {
+            "0_6111": "5",
+            "0000_flex": "2",
+            "cyl_hone": "2ZYX5"
+          }
+        ],
+        "section_10": [],
+        "section_11": [
+          {
+            "6111_1503": "6",
+            "hone_cylinder": "2",
+            "2zyx5_each": "2ZZC3"
+          }
+        ],
+        "section_12": [],
+        "section_13": [
+          {
+            "6111_1503": "Delivery",
+            "1001_00": "#: 6698068988",
+            "hone_cylinder": "TRACKING",
+            "2zzc3_each": "#:492633950683"
+          }
+        ],
+        "section_14": [],
+        "section_15": [],
+        "section_16": []
+      },
+      {
+        "block_id": "463089",
+        "6_5_0_0_total": "65.00",
+        "0_0_0_total": "0.00",
+        "tax_total": "5.36",
+        "7_0_3_6_total": "70.36",
+        "section_1": [
+          {
+            "account": "804433613",
+            "inv_date": "01/09/2026",
+            "order": "1572410021",
+            "net_amount": "65.00",
+            "shipping": "0.00",
+            "tax": "5.36",
+            "invoice": "70.36"
+          }
+        ],
+        "section_2": [
+          {
+            "po_line_number": "1",
+            "quantity": "2",
+            "item_number": "55HD92",
+            "description": "Vacuum Bag,8 1/2",
+            "unit_price": "32.50",
+            "total_price": "65.00"
+          }
+        ],
+        "section_3": [],
+        "section_4": [
+          {
+            "0_6111": "Delivery",
+            "1503_1001": "#: 6698054394",
+            "0000_55hd92": "TRACKING",
+            "bissell_vac": "#:499452939260"
+          }
+        ],
+        "section_5": [],
+        "section_6": [
+          {
+            "po_number_463089": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          }
+        ],
+        "section_7": [],
+        "section_8": [],
+        "section_9": []
+      },
+      {
+        "block_id": "463112",
+        "1_3_9_6_0_4_total": "1,396.04",
+        "5_5_0_0_total": "55.00",
+        "1_1_9_7_3_total": "119.73",
+        "1_5_7_0_7_7_total": "1,570.77",
+        "section_1": [
+          {
+            "account": "804433613",
+            "inv_date": "01/12/2026",
+            "order": "1572568059",
+            "net_amount": "1,396.04",
+            "shipping": "55.00",
+            "tax": "119.73",
+            "invoice": "1,570.77"
+          }
+        ],
+        "section_2": [
+          {
+            "po_line_number": "1",
+            "quantity": "8",
+            "item_number": "4NE96",
+            "description": "BERNZOMATIC TS4000T",
+            "cust_matl_number": "Hand 1787",
+            "unit_price": "49.67",
+            "total_price": "397.36"
+          }
+        ],
+        "section_3": [
+          {
+            "grainger_part": "2",
+            "customer_uom": "96",
+            "ea_rop": "5UX34",
+            "self_igniting": "BERNZOMATIC"
+          }
+        ],
+        "section_4": [
+          {
+            "grainger_part": "3",
+            "customer_uom": "4",
+            "ea_rop": "1RF82",
+            "propane": "Air",
+            "fuelc": "Gun,Pistol Grip,Cast"
+          }
+        ],
+        "section_5": [
+          {
+            "grainger_part": "4",
+            "customer_uom": "13",
+            "ea_rop": "6P758",
+            "1rf82_9": "Nipple,1/4\".,2\".,Galv"
+          }
+        ],
+        "section_6": [
+          {
+            "grainger_part": "V WELD",
+            "number_6p758": "STEEL 6P758",
+            "customer_uom": "90017332",
+            "ea_rop": "EACH"
+          }
+        ],
+        "section_7": [],
+        "section_8": [],
+        "section_9": [
+          {
+            "po_number_463112": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          }
+        ],
+        "section_10": [],
+        "section_11": [],
+        "section_12": []
+      },
+      {
+        "block_id": "463114",
+        "3_2_9_7_3_total": "329.73",
+        "0_0_0_total": "0.00",
+        "2_7_2_0_total": "27.20",
+        "3_5_6_9_3_total": "356.93",
+        "section_1": [
+          {
+            "account": "804433613",
+            "inv_date": "01/12/2026",
+            "order": "1572543171",
+            "net_amount": "329.73",
+            "shipping": "0.00",
+            "tax": "27.20",
+            "invoice": "356.93"
+          }
+        ],
+        "section_2": [
+          {
+            "po_line_number": "1",
+            "quantity": "6",
+            "item_number": "4NE96",
+            "description": "BERNZOMATIC TS4000T",
+            "cust_matl_number": "Hand 1787",
+            "unit_price": "49.67",
+            "total_price": "298.02"
+          }
+        ],
+        "section_3": [
+          {
+            "grainger_part": "2",
+            "customer_uom": "3",
+            "ea_rop": "491G07",
+            "self_igniting": "Pressure Gauge,2\""
+          }
+        ],
+        "section_4": [
+          {
+            "grainger_part": "/4 BACK",
+            "number_491g07": "MT 491G07",
+            "customer_uom": "90024075 EACH"
+          },
+          {
+            "grainger_part": "Delivery",
+            "number_491g07": "#: 6698196688",
+            "customer_uom": "TRACKING",
+            "ea_rop": "#:490478704150"
+          }
+        ],
+        "section_5": [],
+        "section_6": [
+          {
+            "po_number_463114": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          }
+        ],
+        "section_7": [],
+        "section_8": [],
+        "section_9": []
+      },
+      {
+        "block_id": "463126",
+        "cust_matl_number_total": "221.40",
+        "0_0_0_total": "0.00",
+        "1_8_2_6_total": "18.26",
+        "2_3_9_6_6_total": "239.66",
+        "section_1": [
+          {
+            "account": "804433613",
+            "inv_date": "01/12/2026",
+            "order": "1572592362",
+            "net_amount": "221.40",
+            "shipping": "0.00",
+            "tax": "18.26",
+            "invoice": "239.66"
+          }
+        ],
+        "section_2": [
+          {
+            "po_line_number": "2",
+            "quantity": "20",
+            "item_number": "5P842",
+            "description": "Tee,Malleable Iron,",
+            "unit_price": "3.46",
+            "total_price": "69.20"
+          }
+        ],
+        "section_3": [
+          {
+            "grainger_part": "3",
+            "customer_uom": "20",
+            "ea_rop": "6P756",
+            "5p842": "Nipple,1/4\".,Close,Galv"
+          }
+        ],
+        "section_4": [
+          {
+            "grainger_part": "4",
+            "customer_uom": "10",
+            "ea_rop": "1YCK8",
+            "1_4_x": "General",
+            "close": "Purpose Relay,"
+          }
+        ],
+        "section_5": [
+          {
+            "grainger_part": "24VDC",
+            "number_1yck8": "G2R 1 SN DC24",
+            "customer_uom": "S 1YCK8 90024372",
+            "ea_rop": "EACH"
+          },
+          {
+            "grainger_part": "Delivery",
+            "number_1yck8": "#: 6698246681",
+            "customer_uom": "TRACKING",
+            "ea_rop": "#:490478711184"
+          }
+        ],
+        "section_6": [],
+        "section_7": [
+          {
+            "po_number_463126": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "noe_villarreal": "_0________________________________________________________________________________________________________________"
+          }
+        ],
+        "section_8": [],
+        "section_9": [],
+        "section_10": []
+      },
+      {
+        "block_id": "463140",
+        "7_4_7_0_0_total": "492.00",
+        "3_0_0_0_total": "30.00",
+        "6_4_1_1_total": "43.07",
+        "8_4_1_1_1_total": "565.07",
+        "section_1": [
+          {
+            "account": "804433613",
+            "inv_date": "01/12/2026",
+            "order": "1572595314",
+            "net_amount": "747.00",
+            "shipping": "0.00",
+            "tax": "61.63",
+            "invoice": "808.63"
+          },
+          {
+            "account": "804433613",
+            "inv_date": "01/12/2026",
+            "order": "1572595314",
+            "net_amount": "492.00",
+            "shipping": "30.00",
+            "tax": "43.07",
+            "invoice": "565.07"
+          },
+          {
+            "account": "804433613",
+            "inv_date": "01/14/2026",
+            "order": "1572680861",
+            "net_amount": "492.00-",
+            "shipping": "0.00",
+            "tax": "40.59-",
+            "invoice": "532.59-"
+          }
+        ],
+        "section_2": [
+          {
+            "po_line_number": "2",
+            "quantity": "60",
+            "item_number": "2VLY3",
+            "description": "DisposableGloves,Blue,M,",
+            "unit_price": "12.45",
+            "total_price": "747.00"
+          },
+          {
+            "po_line_number": "1",
+            "quantity": "100",
+            "item_number": "493U34",
+            "description": "Shipping Box,26x26x12",
+            "unit_price": "4.92",
+            "total_price": "492.00"
+          },
+          {
+            "po_line_number": "1",
+            "quantity": "100",
+            "item_number": "493U34",
+            "description": "Shipping Box,26x26x12",
+            "unit_price": "4.92",
+            "total_price": "492.00-"
+          }
+        ],
+        "section_3": [],
+        "section_4": [],
+        "section_5": [],
+        "section_6": [],
+        "section_7": [
+          {
+            "po_number_463140": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          },
+          {
+            "po_number_463140": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          }
+        ],
+        "section_8": [],
+        "section_9": [],
+        "section_10": [],
+        "section_11": [
+          {
+            "6111_1503": "Delivery",
+            "1001_00": "#: 4043681682"
+          }
+        ],
+        "section_12": [
+          {
+            "po_number_463140": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "rangel": "_0________________________________________________________________________________________________________________"
+          }
+        ],
+        "section_13": [],
+        "section_14": [],
+        "section_15": []
+      },
+      {
+        "block_id": "463173",
+        "6_9_7_8_0_total": "697.80",
+        "0_0_0_total": "0.00",
+        "5_7_5_7_total": "57.57",
+        "7_5_5_3_7_total": "755.37",
+        "section_1": [
+          {
+            "account": "804433613",
+            "inv_date": "01/13/2026",
+            "order": "1572702149",
+            "net_amount": "697.80",
+            "shipping": "0.00",
+            "tax": "57.57",
+            "invoice": "755.37"
+          }
+        ],
+        "section_2": [
+          {
+            "po_line_number": "1",
+            "quantity": "6",
+            "item_number": "4A416",
+            "description": "Barricade Tape, Yellow,",
+            "unit_price": "7.63",
+            "total_price": "45.78"
+          }
+        ],
+        "section_3": [
+          {
+            "grainger_part": "2",
+            "customer_uom": "6",
+            "ea_rop": "6HH09",
+            "tape_yello": "Tool Balancer,6 ft"
+          }
+        ],
+        "section_4": [
+          {
+            "grainger_part": "3",
+            "customer_uom": "5",
+            "ea_rop": "2D746",
+            "balancer": "Abrasive",
+            "6hh0": "Utility Roll, 2"
+          }
+        ],
+        "section_5": [
+          {
+            "grainger_part": "4",
+            "customer_uom": "10",
+            "ea_rop": "5H903",
+            "2_x": "Rust Preventative",
+            "150c": "Spray"
+          }
+        ],
+        "section_6": [
+          {
+            "grainger_part": "UST OLEUM",
+            "number_5h903": "5H903",
+            "customer_uom": "90019263 EACH"
+          }
+        ],
+        "section_7": [],
+        "section_8": [],
+        "section_9": [
+          {
+            "po_number_463173": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          }
+        ],
+        "section_10": [],
+        "section_11": [],
+        "section_12": []
+      },
+      {
+        "block_id": "463175",
+        "1_2_5_5_4_0_total": "1,042.40",
+        "0_0_0_total": "0.00",
+        "1_0_3_5_8_total": "86.01",
+        "1_3_5_8_9_8_total": "1,128.41",
+        "section_1": [
+          {
+            "account": "804433613",
+            "inv_date": "01/13/2026",
+            "order": "1572702153",
+            "net_amount": "213.00",
+            "shipping": "0.00",
+            "tax": "17.57",
+            "invoice": "230.57"
+          },
+          {
+            "account": "804433613",
+            "inv_date": "01/13/2026",
+            "order": "1572702153",
+            "net_amount": "1,042.40",
+            "shipping": "0.00",
+            "tax": "86.01",
+            "invoice": "1,128.41"
+          }
+        ],
+        "section_2": [
+          {
+            "po_line_number": "2",
+            "quantity": "20",
+            "item_number": "1XPZ8",
+            "description": "OneHoleLugCmprsnConn,Lon",
+            "unit_price": "10.65",
+            "total_price": "213.00"
+          },
+          {
+            "po_line_number": "1",
+            "quantity": "20",
+            "item_number": "1XPZ5",
+            "description": "OneHoleLugCmprsnConn,Lon",
+            "unit_price": "10.07",
+            "total_price": "201.40"
+          }
+        ],
+        "section_3": [
+          {
+            "grainger_part": "7755 0000",
+            "number_1xpz8": "1001 00 000",
+            "customer_uom": "0000 1XPZ8",
+            "ea_rop": "6 LUG EACH"
+          },
+          {
+            "grainger_part": "Delivery",
+            "number_1xpz8": "#: 6698376521",
+            "customer_uom": "TRACKING",
+            "ea_rop": "#:476564984383"
+          }
+        ],
+        "section_4": [],
+        "section_5": [
+          {
+            "po_number_463175": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          },
+          {
+            "po_number_463175": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          }
+        ],
+        "section_6": [
+          {
+            "grainger_part": "3",
+            "customer_uom": "20",
+            "ea_rop": "1XRA2",
+            "412_00": "OneHoleLugCmprsnConn,Lon"
+          }
+        ],
+        "section_7": [
+          {
+            "grainger_part": "4",
+            "customer_uom": "20",
+            "ea_rop": "3LM82",
+            "412_00": "OneHoleLugCmprsnConn,Lon"
+          }
+        ],
+        "section_8": [
+          {
+            "grainger_part": "5",
+            "customer_uom": "20",
+            "ea_rop": "3LM85",
+            "412_00": "OneHoleLugCmprsnConn,Lon"
+          }
+        ],
+        "section_9": [],
+        "section_10": [
+          {
+            "7755_0000": "Delivery",
+            "1001_00": "#: 6698401953",
+            "3lm85_2": "TRACKING",
+            "lug_ship": "#:473957002893"
+          }
+        ],
+        "section_11": [],
+        "section_12": [],
+        "section_13": []
+      },
+      {
+        "block_id": "463211",
+        "cust_matl_number_total": "456.76",
+        "2_7_1_0_total": "27.10",
+        "3_9_9_1_total": "39.91",
+        "5_2_3_7_7_total": "523.77",
+        "section_1": [
+          {
+            "account": "804433613",
+            "inv_date": "01/13/2026",
+            "order": "1572764259",
+            "net_amount": "456.76",
+            "shipping": "27.10",
+            "tax": "39.91",
+            "invoice": "523.77"
+          }
+        ],
+        "section_2": [
+          {
+            "po_line_number": "1",
+            "quantity": "50",
+            "item_number": "24C318",
+            "description": "OneHoleLugCmprsnConn,Lon",
+            "unit_price": "2.31",
+            "total_price": "115.50"
+          }
+        ],
+        "section_3": [
+          {
+            "grainger_part": "2",
+            "customer_uom": "1",
+            "ea_rop": "4AAZ9",
+            "cable_n": "Utility Cart,500 lb. Loa"
+          }
+        ],
+        "section_4": [
+          {
+            "grainger_part": "4",
+            "customer_uom": "1",
+            "ea_rop": "31CN02",
+            "412_00": "Box",
+            "1515": "Beam Level,Aluminum,"
+          }
+        ],
+        "section_5": [
+          {
+            "grainger_part": "5",
+            "customer_uom": "3",
+            "ea_rop": "3LFP9",
+            "412_00": "TriggrSprayBottle,24oz,1"
+          }
+        ],
+        "section_6": [],
+        "section_7": [],
+        "section_8": [],
+        "section_9": [],
+        "section_10": [
+          {
+            "po_number_463211": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          }
+        ],
+        "section_11": [],
+        "section_12": [],
+        "section_13": []
+      },
+      {
+        "block_id": "463216",
+        "1_6_8_5_3_0_total": "1,685.30",
+        "0_0_0_total": "0.00",
+        "1_3_9_0_4_total": "139.04",
+        "1_8_2_4_3_4_total": "1,824.34",
+        "section_1": [
+          {
+            "account": "804433613",
+            "inv_date": "01/14/2026",
+            "order": "1572776003",
+            "net_amount": "1,685.30",
+            "shipping": "0.00",
+            "tax": "139.04",
+            "invoice": "1,824.34"
+          }
+        ],
+        "section_2": [
+          {
+            "po_line_number": "1",
+            "quantity": "10",
+            "item_number": "6YLP9",
+            "description": "Ceiling Tile,24 in L,24",
+            "unit_price": "168.53",
+            "total_price": "1,685.30"
+          }
+        ],
+        "section_3": [],
+        "section_4": [
+          {
+            "7755_0000": "Delivery",
+            "1001_00": "#: 6698450410",
+            "6ylp9_ceiling": "TRACKING",
+            "tile_16pk": "#:8323636893"
+          }
+        ],
+        "section_5": [],
+        "section_6": [
+          {
+            "po_number_463216": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          }
+        ],
+        "section_7": [],
+        "section_8": []
+      },
+      {
+        "block_id": "463239",
+        "5_4_8_3_total": "54.83",
+        "0_0_0_total": "0.00",
+        "tax_total": "4.53",
+        "5_9_3_6_total": "59.36",
+        "section_1": [
+          {
+            "account": "804433613",
+            "inv_date": "01/14/2026",
+            "order": "1572873598",
+            "net_amount": "54.83",
+            "shipping": "0.00",
+            "tax": "4.53",
+            "invoice": "59.36"
+          }
+        ],
+        "section_2": [
+          {
+            "po_line_number": "2",
+            "quantity": "1",
+            "item_number": "44D340",
+            "description": "Transmission Jaw",
+            "unit_price": "54.83",
+            "total_price": "54.83"
+          }
+        ],
+        "section_3": [],
+        "section_4": [
+          {
+            "0_6111": "Delivery",
+            "1503_1001": "#: 6698592792",
+            "0000_44d340": "TRACKING",
+            "posi_lock": "#:492633989098"
+          }
+        ],
+        "section_5": [],
+        "section_6": [
+          {
+            "po_number_463239": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          }
+        ],
+        "section_7": [],
+        "section_8": []
+      },
+      {
+        "block_id": "463241",
+        "2_3_6_7_0_total": "236.70",
+        "0_0_0_total": "0.00",
+        "1_9_5_2_total": "19.52",
+        "2_5_6_2_2_total": "256.22",
+        "section_1": [
+          {
+            "account": "804433613",
+            "inv_date": "01/14/2026",
+            "order": "1572519892",
+            "net_amount": "236.70",
+            "shipping": "0.00",
+            "tax": "19.52",
+            "invoice": "256.22"
+          }
+        ],
+        "section_2": [
+          {
+            "po_line_number": "1",
+            "quantity": "2",
+            "item_number": "45J214",
+            "description": "Hand Ratchet, 19",
+            "unit_price": "118.35",
+            "total_price": "236.70"
+          }
+        ],
+        "section_3": [],
+        "section_4": [
+          {
+            "1_6111": "Delivery",
+            "1503_1001": "#: 6698549087",
+            "0000_westward": "TRACKING",
+            "hand_ratchet": "#:490478761524"
+          }
+        ],
+        "section_5": [],
+        "section_6": [
+          {
+            "po_number_463241": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          }
+        ],
+        "section_7": [],
+        "section_8": []
+      },
+      {
+        "block_id": "463250",
+        "cust_matl_number_total": "182.25",
+        "0_0_0_total": "0.00",
+        "1_5_0_4_total": "15.04",
+        "1_9_7_2_9_total": "197.29",
+        "section_1": [
+          {
+            "account": "804433613",
+            "inv_date": "01/14/2026",
+            "order": "1572902430",
+            "net_amount": "182.25",
+            "shipping": "0.00",
+            "tax": "15.04",
+            "invoice": "197.29"
+          }
+        ],
+        "section_2": [
+          {
+            "po_line_number": "1",
+            "quantity": "3",
+            "item_number": "1RPF1",
+            "description": "Cap, Copper, Press-fit",
+            "unit_price": "13.83",
+            "total_price": "41.49"
+          }
+        ],
+        "section_3": [
+          {
+            "grainger_part": "2",
+            "customer_uom": "3",
+            "ea_rop": "1RPF2",
+            "412_00": "Cap,",
+            "1075": "Copper, Press-fit 1"
+          }
+        ],
+        "section_4": [
+          {
+            "grainger_part": "4",
+            "customer_uom": "1",
+            "ea_rop": "435X97",
+            "412_00": "Plate",
+            "1075": "Casters,Rigid,Swiv"
+          }
+        ],
+        "section_5": [],
+        "section_6": [],
+        "section_7": [],
+        "section_8": [],
+        "section_9": [
+          {
+            "po_number_463250": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          }
+        ],
+        "section_10": [],
+        "section_11": [],
+        "section_12": []
+      },
+      {
+        "block_id": "463255",
+        "2_8_6_3_2_total": "35.79",
+        "0_0_0_total": "0.00",
+        "tax_total": "2.96",
+        "3_0_9_9_5_total": "38.75",
+        "section_1": [
+          {
+            "account": "804433613",
+            "inv_date": "01/14/2026",
+            "order": "1572902387",
+            "net_amount": "119.30",
+            "shipping": "0.00",
+            "tax": "9.85",
+            "invoice": "129.15"
+          },
+          {
+            "account": "804433613",
+            "inv_date": "01/15/2026",
+            "order": "1572902387",
+            "net_amount": "131.23",
+            "shipping": "0.00",
+            "tax": "10.82",
+            "invoice": "142.05"
+          },
+          {
+            "account": "804433613",
+            "inv_date": "01/15/2026",
+            "order": "1572902387",
+            "net_amount": "35.79",
+            "shipping": "0.00",
+            "tax": "2.96",
+            "invoice": "38.75"
+          }
+        ],
+        "section_2": [
+          {
+            "po_line_number": "1",
+            "quantity": "10",
+            "item_number": "39R569",
+            "description": "Straight,Copper,FTG11/2i",
+            "unit_price": "11.93",
+            "total_price": "119.30"
+          },
+          {
+            "po_line_number": "1",
+            "quantity": "11",
+            "item_number": "39R569",
+            "description": "Straight,Copper,FTG11/2in",
+            "unit_price": "11.93",
+            "total_price": "131.23"
+          },
+          {
+            "po_line_number": "1",
+            "quantity": "3",
+            "item_number": "39R569",
+            "description": "Straight,Copper,FTG11/2in",
+            "unit_price": "11.93",
+            "total_price": "35.79"
+          }
+        ],
+        "section_3": [],
+        "section_4": [
+          {
+            "0_6111": "Delivery",
+            "1503_1001": "#: 6698598472",
+            "0000_39r569": "TRACKING",
+            "fitting_coupling": "#:490478759513"
+          }
+        ],
+        "section_5": [],
+        "section_6": [
+          {
+            "po_number_463255": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          },
+          {
+            "po_number_463255": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          },
+          {
+            "po_number_463255": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          }
+        ],
+        "section_7": [
+          {
+            "6111_1503": "Delivery",
+            "1001_00": "#: 6698666755",
+            "39r569_sweat": "TRACKING",
+            "fitting_coupling": "#:500155721684"
+          },
+          {
+            "6111_1503": "Delivery",
+            "1001_00": "#: 6698667744",
+            "39r569_sweat": "TRACKING",
+            "fitting_coupling": "#:473957037269"
+          }
+        ],
+        "section_8": [],
+        "section_9": [],
+        "section_10": []
+      },
+      {
+        "block_id": "463301",
+        "exclusively_total": "53.64",
+        "0_0_0_total": "0.00",
+        "tax_total": "4.42",
+        "1_6_3_6_3_3_total": "58.06",
+        "section_1": [
+          {
+            "account": "804433613",
+            "inv_date": "01/15/2026",
+            "order": "1572986684",
+            "net_amount": "1,457.98",
+            "shipping": "0.00",
+            "tax": "120.29",
+            "invoice": "1,578.27"
+          },
+          {
+            "account": "804433613",
+            "inv_date": "01/15/2026",
+            "order": "1572986684",
+            "net_amount": "53.64",
+            "shipping": "0.00",
+            "tax": "4.42",
+            "invoice": "58.06"
+          }
+        ],
+        "section_2": [
+          {
+            "po_line_number": "1",
+            "quantity": "6",
+            "item_number": "4NE96",
+            "description": "BERNZOMATIC TS4000T",
+            "cust_matl_number": "Hand 1787",
+            "unit_price": "49.67",
+            "total_price": "298.02"
+          },
+          {
+            "po_line_number": "5",
+            "quantity": "3",
+            "item_number": "6F041",
+            "description": "250VAC,Crmc,Cyl,3A,0.25i",
+            "unit_price": "17.88",
+            "total_price": "53.64"
+          }
+        ],
+        "section_3": [
+          {
+            "grainger_part": "2",
+            "customer_uom": "12",
+            "ea_rop": "3EA98",
+            "self_igniting": "Extension Cord,25ft,16Ga"
+          }
+        ],
+        "section_4": [
+          {
+            "grainger_part": "4",
+            "customer_uom": "8",
+            "ea_rop": "26W990",
+            "extension": "Duct",
+            "ele": "Tape, Gray, 60 yd L"
+          }
+        ],
+        "section_5": [
+          {
+            "grainger_part": "6",
+            "customer_uom": "10",
+            "ea_rop": "4LRF8",
+            "duct_2": "Lubricant,11oz,Aerosol,1"
+          }
+        ],
+        "section_6": [
+          {
+            "grainger_part": "7",
+            "customer_uom": "30",
+            "ea_rop": "1HUC4",
+            "pb_blast": "Absorbent Pad,Universal,"
+          }
+        ],
+        "section_7": [
+          {
+            "grainger_part": "9 BRDGP500",
+            "number_1huc4": "1HUC4",
+            "customer_uom": "90025349 EACH"
+          },
+          {
+            "grainger_part": "Delivery",
+            "number_1huc4": "#: 6698745152",
+            "customer_uom": "TRACKING",
+            "ea_rop": "#:110147345"
+          }
+        ],
+        "section_8": [],
+        "section_9": [
+          {
+            "po_number_463301": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          },
+          {
+            "po_number_463301": "____________________________________P_O__",
+            "caller": "R__E_L_E_A_S_E__#_:",
+            "mrs_christina": "_0________________________________________________________________________________________________________________"
+          }
+        ],
+        "section_10": [
+          {
+            "grainger_part": "A 250V",
+            "number_6f041": "6F041 5PK 90015293",
+            "customer_uom": "EACH"
+          },
+          {
+            "grainger_part": "Delivery",
+            "number_6f041": "#: 6698765325",
+            "customer_uom": "TRACKING",
+            "ea_rop": "#:490478785315"
+          }
+        ],
+        "section_11": [],
+        "section_12": [],
+        "section_13": [],
+        "section_14": [],
+        "section_15": [],
+        "section_16": []
+      }
+    ]
+  },
+  "tokens_used": {
+    "calls": 2,
+    "prompt": 1617,
+    "completion": 267,
+    "total": 1884
+  }
+}

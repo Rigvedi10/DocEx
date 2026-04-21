@@ -1,0 +1,1472 @@
+{
+  "session_id": "12dc040d-887",
+  "created_at": "2026-04-13T14:04:44.368937",
+  "status": "approved",
+  "schema_id": "cash_statement",
+  "document": {
+    "filename": "Cash 10.31.25.pdf",
+    "file_type": "pdf",
+    "doc_type": "flat",
+    "doc_info_type": "STATEMENT"
+  },
+  "source_filepath": "Cash 10.31.25.pdf",
+  "party": {
+    "party_id": "tc"
+  },
+  "fields": [
+    {
+      "field_key": "bank",
+      "raw_value": "Wells Fargo",
+      "raw_source": "igloo_products_corp_bank_of_origin",
+      "confidence": 0.8714,
+      "bounding_box": [
+        867,
+        249,
+        965,
+        269
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted from footer region below the table as a summary amount",
+      "status": "edited",
+      "edited_value": "Nordea"
+    },
+    {
+      "field_key": "report_date",
+      "raw_value": "2025-10-30",
+      "raw_source": "check_date",
+      "confidence": 0.9014,
+      "bounding_box": [
+        347,
+        262,
+        451,
+        284
+      ],
+      "transform_type": "date_parse",
+      "transform_config": {
+        "input_format": "%m/%d/%Y",
+        "output_format": "%Y-%m-%d"
+      },
+      "required": true,
+      "canonical_type": "date",
+      "ai_reasoning": "Extracted via embedded colon (e.g. 'Date:2025.12.30')",
+      "status": "edited",
+      "edited_value": "11/1/2025"
+    },
+    {
+      "field_key": "account_name",
+      "raw_value": "# 128644",
+      "raw_source": "account",
+      "confidence": 0.8714,
+      "bounding_box": [
+        237,
+        464,
+        317,
+        486
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted from footer region below the table as a summary amount",
+      "status": "edited",
+      "edited_value": "IGLOO PRODUCTS CORP. - LOCKBOX"
+    },
+    {
+      "field_key": "account_number",
+      "raw_value": "Laura Gaudette; Meaghan Palardy",
+      "raw_source": "cc",
+      "confidence": 0.8714,
+      "bounding_box": [
+        303,
+        168,
+        517,
+        183
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted from footer region below the table as a summary amount",
+      "status": "edited",
+      "edited_value": "4172533004"
+    },
+    {
+      "field_key": "country",
+      "raw_value": "United States",
+      "raw_source": "country",
+      "confidence": 0.8714,
+      "bounding_box": [
+        255,
+        267,
+        353,
+        283
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted from footer region below the table as a summary amount",
+      "status": "edited",
+      "edited_value": "United States"
+    },
+    {
+      "field_key": "currency",
+      "raw_value": "USA",
+      "raw_source": "currency",
+      "confidence": 0.8714,
+      "bounding_box": [
+        867,
+        362,
+        907,
+        382
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted from footer region below the table as a summary amount",
+      "status": "edited",
+      "edited_value": "USD"
+    },
+    {
+      "field_key": "period_from",
+      "raw_value": "2025-10-31",
+      "raw_source": "advice_sending_date",
+      "confidence": 0.9014,
+      "bounding_box": [
+        1502,
+        404,
+        1607,
+        425
+      ],
+      "transform_type": "date_parse",
+      "transform_config": {
+        "input_format": "%m/%d/%Y",
+        "output_format": "%Y-%m-%d"
+      },
+      "required": true,
+      "canonical_type": "date",
+      "ai_reasoning": "Extracted via embedded colon (e.g. 'Date:2025.12.30')",
+      "status": "edited",
+      "edited_value": "10/31/2025"
+    },
+    {
+      "field_key": "period_to",
+      "raw_value": "11/12/25",
+      "raw_source": "due_date",
+      "confidence": 0.8314,
+      "bounding_box": [
+        861,
+        787,
+        965,
+        809
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "date",
+      "ai_reasoning": "Matched date to column header above (date-column alignment)",
+      "status": "edited",
+      "edited_value": "10/31/2025"
+    },
+    {
+      "field_key": "swift_address",
+      "raw_value": "",
+      "raw_source": null,
+      "confidence": 0.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Extracted with 0% confidence",
+      "status": "edited",
+      "edited_value": "NDEAUS3N"
+    }
+  ],
+  "records_count": 0,
+  "extraction": {
+    "profile_id": "flat_invoice_algo",
+    "fields": {
+      "from": "PayTrace",
+      "to": "Kristi Denardo; Bryant Thompson; Alma Caldito; AR",
+      "country": "United States",
+      "trace": "091000018875865",
+      "orig": "Target AP",
+      "ref": "EDI PYMNTS/2000799931",
+      "details_of_payment": "2624926",
+      "pi": "39",
+      "beneficiary_customer": "11651592",
+      "details": "2626153",
+      "vendor_number": "34223",
+      "amount_paid": "2 ,125.68",
+      "check_number": "2000799931",
+      "check_date": "10/30/2025",
+      "subject": "Settlement Report for Batch 649 for Igloo Products on October 29 2025",
+      "date": "Wednesday, October 29, 2025 10:06:38 PM",
+      "attachments": "image001.png",
+      "caution": "This email originated from outside Dometic. Do not click links or open",
+      "account": "# 128644",
+      "gemline_domestic": "Accounts Payable",
+      "check_out_our_new_summer_collection_and_follow_us_on": "Facebook | Instagram | LinkedIn.",
+      "quarter": "Total License Sales Royalty % Royalty",
+      "q1": "$ 1,495,428 7% $ 1 04,680",
+      "q2": "$ 1,862,591 7% $ 1 30,381",
+      "q3": "$ 1,474,659 7% $ 1 03,226",
+      "q4": "$ - 7% $ -",
+      "ytd": "$ 4,832,678 7% $ 338,287",
+      "cc": "Laura Gaudette; Meaghan Palardy",
+      "natalie_rosado_sr_financial_analyst_www_gemline_com_o": "(978)-691-2020",
+      "total_net_payment": "65,810.30",
+      "advice_sending_date": "10/31/2025",
+      "supplier_reference_number": "36131526",
+      "supplier_company": "IGLOO PRODUCTS CORP",
+      "buyer_company": "COMERCIALIZADORA MEXICO AMERICANA,",
+      "payment_reference": "STAM100000982414 Payment Due Date: 10/31/2025",
+      "gross_amount": "60771.00 Payment Value Date: 10/31/2025",
+      "total_fees": "110.00 Currency: USD",
+      "net_remittance_amount": "60661.00 Payment Account: ******3004",
+      "maturity_payment": "Request Breakdown",
+      "credit": "Note Applied",
+      "katy_tx": "77494",
+      "telephone": "+1 281/394-6663",
+      "fax": "+1 281/394-6058",
+      "e_mail": "knies@igloocorp.com",
+      "pt_kawan": "LAMA INOVASI",
+      "jl_puri_kencana": "NO. 1",
+      "gedung": "KAWAN LAMA 2ND FLOOR",
+      "kembangan": "SELATEN, KEMBANGAN",
+      "jararta": "BARAT, 11610",
+      "acct_number": "382027",
+      "statement": "OF ACCOUNT AS OF October 31, 2025",
+      "customer": "No. Invoice Date Purchase Order Due Date Balance",
+      "total": "$1,433.78",
+      "due_date": "11/12/25",
+      "from_payer_fleet_farm": "Supplier IGLOO PRODUCTS CORP",
+      "payment_amount": "1,640.14",
+      "payment_made_to": "IGLOO PRODUCTS CORP.(IGLA9)",
+      "our_supplier_number": "11686017",
+      "supplier_site_name": "IGLA9",
+      "payment_number": "349642949",
+      "payment_date": "31-OCT-2025",
+      "payment_currency": "USD",
+      "p_o": "Box 1938",
+      "sumner": "WA 98390-0800",
+      "page": "1 of 1",
+      "scheels": "All Sports CO",
+      "fargo": "ND 58103",
+      "igloo_products_corp_bank_of_origin": "Wells Fargo",
+      "dept_ch_18088_issue_date": "2025/10/30",
+      "palatine_il_60055_8088_advice_number": "00071399/12",
+      "currency": "USA",
+      "katy": "TX 77494",
+      "reference_number": "672999035",
+      "transaction_type": "Sale",
+      "transaction_status": "Pending Settlement",
+      "card_brand": "Visa",
+      "card_number": "xxxxxxxxxxxx4511",
+      "entry_method": "Keyed",
+      "approval_code": "00548G",
+      "approval_message": "CAPTURE 00548G",
+      "avs_result": "Full Exact Match",
+      "csc_result": "Match",
+      "customer_name": "Beth Keaton",
+      "company": "Name : Branded Designe Inc",
+      "invoice": "144114",
+      "please": "sign here to agree to payment.",
+      "paytrace": "Batch Report",
+      "net_bankcard": "AMOUNT = $1,433.78",
+      "phone": "888-806-6545",
+      "email": "support@paytrace.com",
+      "website": "https://www.paytrace.com/support.html"
+    },
+    "records": [
+      {
+        "section": "#1",
+        "line_items": [
+          {
+            "Posting": "10/31/2025",
+            "Value": "10/31/2025",
+            "Narrative": "ACH Receive #AAG379",
+            "Credit": "263,506.90"
+          },
+          {
+            "Posting": "10/31/2025",
+            "Value": "11/3/2025",
+            "Narrative": "MELLON LOCKBOX",
+            "Credit": "149,123.93"
+          },
+          {
+            "Posting": "10/31/2025",
+            "Value": "10/31/2025",
+            "Narrative": "ACH Receive #AAE412",
+            "Credit": "103,226.00"
+          },
+          {
+            "Posting": "10/31/2025",
+            "Value": "10/31/2025",
+            "Narrative": "ACH Receive #AAD164",
+            "amount": "65,810.30"
+          },
+          {
+            "Posting": "10/31/2025",
+            "Value": "10/31/2025",
+            "Narrative": "COMERCIALIZADORA",
+            "amount": "60,636.00"
+          },
+          {
+            "Posting": "DOMETIC",
+            "date": "CORPORATION",
+            "Credit": "Page",
+            "amount": "1 of 6"
+          }
+        ]
+      },
+      {
+        "section": "#2",
+        "line_items": [
+          {
+            "Posting": "10/31/2025",
+            "Value": "10/31/2025",
+            "Narrative": "ACH Receive #AAH805",
+            "amount": "46,579.68"
+          },
+          {
+            "Posting": "10/31/2025",
+            "Value": "10/31/2025",
+            "Narrative": "1/PT. ASPIRASI HIDUP",
+            "amount": "45,446.80"
+          },
+          {
+            "Posting": "10/31/2025",
+            "Value": "10/31/2025",
+            "Narrative": "DISTRICOMEX SA DE",
+            "amount": "36,448.93"
+          },
+          {
+            "Posting": "DOMETIC",
+            "date": "CORPORATION",
+            "Credit": "Page",
+            "amount": "2 of 6"
+          }
+        ]
+      },
+      {
+        "section": "#3",
+        "line_items": [
+          {
+            "Posting": "10/31/2025",
+            "Value": "10/31/2025",
+            "Narrative": "ACH Receive #AAI197",
+            "amount": "35,841.31"
+          },
+          {
+            "Posting": "10/31/2025",
+            "Value": "10/31/2025",
+            "Narrative": "FARMACIA ARROCHA",
+            "amount": "23,982.96"
+          },
+          {
+            "Posting": "10/31/2025",
+            "Value": "11/3/2025",
+            "Narrative": "MELLON LOCKBOX",
+            "amount": "23,784.40"
+          },
+          {
+            "Posting": "10/31/2025",
+            "Value": "10/31/2025",
+            "Narrative": "HOMECENTERS PERUANOS",
+            "amount": "21,886.38"
+          },
+          {
+            "Posting": "10/31/2025",
+            "Value": "10/31/2025",
+            "Narrative": "HOLDSPORT GROUP",
+            "amount": "20,036.86"
+          },
+          {
+            "Posting": "DOMETIC",
+            "date": "CORPORATION",
+            "Credit": "Page",
+            "amount": "3 of 6"
+          }
+        ]
+      },
+      {
+        "section": "#4",
+        "line_items": [
+          {
+            "Posting": "10/31/2025",
+            "Value": "10/31/2025",
+            "Narrative": "ACH Receive #AAG521",
+            "amount": "19,733.69"
+          },
+          {
+            "Posting": "10/31/2025",
+            "Value": "10/31/2025",
+            "Narrative": "ACH Receive #AAG143",
+            "amount": "15,890.50"
+          },
+          {
+            "Posting": "10/31/2025",
+            "Value": "10/31/2025",
+            "Narrative": "LOGOMARK INC OPERATING",
+            "amount": "15,530.84"
+          },
+          {
+            "Posting": "DOMETIC",
+            "date": "CORPORATION",
+            "Credit": "Page",
+            "amount": "4 of 6"
+          }
+        ]
+      },
+      {
+        "section": "#5",
+        "line_items": [
+          {
+            "Posting": "10/31/2025",
+            "Value": "11/3/2025",
+            "Narrative": "MELLON LOCKBOX",
+            "amount": "13,858.25"
+          },
+          {
+            "Posting": "10/31/2025",
+            "Value": "11/3/2025",
+            "Narrative": "MELLON LOCKBOX",
+            "amount": "10,950.92"
+          },
+          {
+            "Posting": "10/31/2025",
+            "Value": "10/31/2025",
+            "Narrative": "ACH Receive #AAF101",
+            "amount": "10,496.48"
+          },
+          {
+            "Posting": "10/31/2025",
+            "Value": "10/31/2025",
+            "Narrative": "ACH Receive #AAG740",
+            "amount": "4,151.81"
+          },
+          {
+            "Posting": "10/31/2025",
+            "Value": "10/31/2025",
+            "Narrative": "ACH Receive #AAD948",
+            "amount": "2,930.10"
+          },
+          {
+            "Posting": "10/31/2025",
+            "Value": "10/31/2025",
+            "Narrative": "ACH Receive #AAE916",
+            "amount": "2,736.00"
+          },
+          {
+            "Posting": "10/31/2025",
+            "Value": "10/31/2025",
+            "Narrative": "ACH Receive #AAE215",
+            "amount": "2,400.04"
+          },
+          {
+            "Posting": "10/31/2025",
+            "Value": "10/31/2025",
+            "Narrative": "ACH Receive #AAE946",
+            "amount": "2,398.01"
+          },
+          {
+            "Posting": "10/31/2025",
+            "Value": "10/31/2025",
+            "Narrative": "ACH Receive #AAG703",
+            "amount": "2,125.68"
+          },
+          {
+            "Posting": "DOMETIC",
+            "date": "CORPORATION",
+            "Credit": "Page",
+            "amount": "5 of 6"
+          }
+        ]
+      },
+      {
+        "section": "#6",
+        "line_items": [
+          {
+            "Posting": "10/31/2025",
+            "Value": "11/3/2025",
+            "Narrative": "MELLON LOCKBOX",
+            "amount": "2,055.57"
+          },
+          {
+            "Posting": "10/31/2025",
+            "Value": "10/31/2025",
+            "Narrative": "ACH Receive #AAH610",
+            "amount": "1,640.14"
+          },
+          {
+            "Posting": "10/31/2025",
+            "Value": "10/31/2025",
+            "Narrative": "ACH Receive #AAI164",
+            "amount": "1,433.78"
+          },
+          {
+            "Posting": "10/31/2025",
+            "Value": "10/31/2025",
+            "Narrative": "ACH Receive #AAQ055",
+            "amount": "516.54"
+          },
+          {
+            "Posting": "10/31/2025",
+            "Value": "10/31/2025",
+            "Narrative": "CMS 4172533001",
+            "Debit": "805,385.73"
+          },
+          {
+            "Posting": "Closing",
+            "date": "booked",
+            "Value": "balance",
+            "Narrative": "10/31/2025",
+            "Credit": "199,773.07"
+          },
+          {
+            "Posting": "DOMETIC",
+            "date": "CORPORATION",
+            "Credit": "Page",
+            "amount": "6 of 6"
+          }
+        ]
+      },
+      {
+        "section": "#7",
+        "line_items": [
+          {
+            "Doc.Header": "2617907",
+            "Doc": "5/29/2025",
+            "Amount": "4 ,870.57 4,773.16",
+            "Discount": "( 97.41)"
+          },
+          {
+            "Doc.Header": "2622423",
+            "Date": "7/2/2025",
+            "Amount": "19,011.44 1 8,631.21",
+            "Discount": "(380.23)"
+          },
+          {
+            "Doc.Header": "2623851",
+            "Doc": "7/21/2025",
+            "Amount": "11,378.08 1 1,150.52",
+            "Discount": "(227.56)"
+          },
+          {
+            "Doc.Header": "2623852",
+            "Doc": "7/21/2025",
+            "Amount": "3 ,180.00 3,116.40",
+            "Discount": "( 63.60)"
+          },
+          {
+            "Doc.Header": "2623856",
+            "Doc": "7/21/2025",
+            "Amount": "15,644.96 1 5,332.06",
+            "Discount": "(312.90)"
+          },
+          {
+            "Doc.Header": "2623857",
+            "Doc": "7/21/2025",
+            "Amount": "3 ,806.40 3,730.27",
+            "Discount": "( 76.13)"
+          },
+          {
+            "Doc.Header": "2623902",
+            "Doc": "7/21/2025",
+            "Amount": "38,308.98 3 7,542.80",
+            "Discount": "(766.18)"
+          },
+          {
+            "Doc.Header": "2624042",
+            "Doc": "7/22/2025",
+            "Amount": "2 ,659.60 2,606.41",
+            "Discount": "( 53.19)"
+          },
+          {
+            "Doc.Header": "2624044",
+            "Doc": "7/22/2025",
+            "Amount": "2 ,708.40 2,654.23",
+            "Discount": "( 54.17)"
+          },
+          {
+            "Doc.Header": "2624126",
+            "Doc": "7/23/2025",
+            "Amount": "805.20 789.10",
+            "Discount": "( 16.10)"
+          },
+          {
+            "Doc.Header": "2624154",
+            "Doc": "7/23/2025",
+            "Amount": "16,916.40 1 6,578.07",
+            "Discount": "(338.33)"
+          },
+          {
+            "Doc.Header": "2624376",
+            "Doc": "7/28/2025",
+            "Amount": "6 ,812.47 6,676.22",
+            "Discount": "(136.25)"
+          },
+          {
+            "Doc.Header": "2624392",
+            "Doc": "7/28/2025",
+            "Amount": "4 ,622.42 4,529.97",
+            "Discount": "( 92.45)"
+          },
+          {
+            "Doc.Header": "2624423",
+            "Doc": "7/29/2025",
+            "Amount": "17,720.28 1 7,365.87",
+            "Discount": "(354.41)"
+          },
+          {
+            "Doc.Header": "2624458",
+            "Doc": "7/29/2025",
+            "Amount": "20,182.64 1 9,778.99",
+            "Discount": "(403.65)"
+          },
+          {
+            "Doc.Header": "2624459",
+            "Doc": "7/29/2025",
+            "Amount": "10,844.02 1 0,627.14",
+            "Discount": "(216.88)"
+          },
+          {
+            "Doc.Header": "2624477",
+            "Doc": "7/29/2025",
+            "Amount": "22,847.83 2 2,390.87",
+            "Discount": "(456.96)"
+          },
+          {
+            "Doc.Header": "2624488",
+            "Doc": "7/30/2025",
+            "Amount": "4 ,162.42 4,079.17",
+            "Discount": "( 83.25)"
+          },
+          {
+            "Doc.Header": "2624522",
+            "Doc": "7/30/2025",
+            "Amount": "13,386.04 1 3,118.32",
+            "Discount": "(267.72)"
+          },
+          {
+            "Doc.Header": "2624532",
+            "Doc": "7/30/2025",
+            "Amount": "19,310.82 1 8,924.60",
+            "Discount": "(386.22)"
+          },
+          {
+            "Doc.Header": "2624671",
+            "Date": "8/1/2025",
+            "Amount": "15,714.58 1 5,400.29",
+            "Discount": "(314.29)"
+          },
+          {
+            "Doc.Header": "2624798",
+            "Date": "8/4/2025",
+            "Amount": "5 ,574.48 5,462.99",
+            "Discount": "(111.49)"
+          },
+          {
+            "Doc.Header": "2624928",
+            "Date": "8/5/2025",
+            "Amount": "6 ,434.08 6,305.40",
+            "Discount": "(128.68)"
+          },
+          {
+            "Doc.Header": "2625091",
+            "Date": "8/6/2025",
+            "Amount": "8 ,810.64 8,634.43",
+            "Cash": "e d",
+            "Discount": "(176.21)"
+          },
+          {
+            "Doc.Header": "CB501-6370696",
+            "Item": "Allowance",
+            "Text": "- Defective",
+            "Doc": "10/15/2025",
+            "Amount": "(8,151.91) ( 8,151.91)",
+            "Net": "-"
+          },
+          {
+            "Doc.Header": "CB501-6370700",
+            "Item": "Allowance",
+            "Text": "- Defective",
+            "Doc": "10/15/2025",
+            "Amount": "( 4.80) (4.80)",
+            "Net": "-"
+          },
+          {
+            "Doc.Header": "DMCB-797852039",
+            "Item": "Receipt",
+            "Text": "Found",
+            "Doc": "4/15/2025",
+            "Amount": "617.12 617.12",
+            "Cash": "8100851"
+          },
+          {
+            "Doc.Header": "DMCB-800618361",
+            "Item": "Receipt",
+            "Text": "Found",
+            "Doc": "5/27/2025",
+            "Amount": "848.00 848.00",
+            "Cash": "8102331"
+          }
+        ]
+      },
+      {
+        "section": "#8",
+        "line_items": [
+          {
+            "Vendor": "2375",
+            "Voucher": "26074593",
+            "Invoice": "CENT9/2/25-01 9/11/2025",
+            "Original": "5 4,247.50",
+            "Amount": "5 4,247.50",
+            "Net": "1,084.95",
+            "Payment": "53,162.55"
+          },
+          {
+            "Vendor": "2375",
+            "Voucher": "26074594",
+            "Invoice": "CENT9/2/25-02 9/11/2025",
+            "Original": "6 3,614.70",
+            "Amount": "6 3,614.70",
+            "Net": "1,272.29",
+            "Payment": "62,342.41"
+          },
+          {
+            "Vendor": "2375",
+            "Voucher": "26126488",
+            "Invoice": "DNT1258146 9/20/2025",
+            "Original": "( 3,053.51)",
+            "Amount": "( 2,043.80)",
+            "Discount": "4040967",
+            "Payment": "(2,043.80)"
+          },
+          {
+            "Vendor": "2375",
+            "Voucher": "26126489",
+            "Invoice": "DNT1258147 9/20/2025",
+            "Original": "( 1,526.75)",
+            "Amount": "( 1,526.75)",
+            "Discount": "4040967",
+            "Payment": "(1,526.75)"
+          },
+          {
+            "Vendor": "2375",
+            "Voucher": "26126490",
+            "Invoice": "DNT1258148 9/20/2025",
+            "Original": "(381.69)",
+            "Amount": "(381.69)",
+            "Discount": "4040967",
+            "Payment": "(381.69)"
+          },
+          {
+            "Vendor": "2375",
+            "Voucher": "26126491",
+            "Invoice": "DNT1258149 9/20/2025",
+            "Original": "(426.79)",
+            "Amount": "(426.79)",
+            "Discount": "4040720",
+            "Payment": "(426.79)"
+          },
+          {
+            "Vendor": "2375",
+            "Voucher": "26165660",
+            "Invoice": "DNT1267841 9/27/2025",
+            "Original": "( 4,486.01)",
+            "Amount": "( 1,928.36)",
+            "Discount": "4040720",
+            "Payment": "(1,928.36)"
+          },
+          {
+            "Vendor": "2375",
+            "Voucher": "26165661",
+            "Invoice": "DNT1267842 9/27/2025",
+            "Original": "( 2,243.01)",
+            "Amount": "( 2,243.01)",
+            "Discount": "4040720",
+            "Payment": "(2,243.01)"
+          },
+          {
+            "Vendor": "2375",
+            "Voucher": "26165662",
+            "Invoice": "DNT1267843 9/27/2025",
+            "Original": "(560.75)",
+            "Amount": "(560.75)",
+            "Discount": "4040720",
+            "Payment": "(560.75)"
+          },
+          {
+            "Vendor": "2375",
+            "Voucher": "26165663",
+            "Invoice": "DNT1267844 9/27/2025",
+            "Original": "(627.01)",
+            "Amount": "(627.01)",
+            "Discount": "4041058",
+            "Payment": "(627.01)"
+          },
+          {
+            "Vendor": "2375",
+            "Voucher": "26169492",
+            "Invoice": "DNT1271673 9/27/2025",
+            "Original": "(156.29)",
+            "Amount": "(156.29)",
+            "Discount": "4040720",
+            "Payment": "(156.29)"
+          },
+          {
+            "Vendor": "2375",
+            "Voucher": "26169493",
+            "Invoice": "DNT1271674 9/27/2025",
+            "Original": "( 78.15)",
+            "Amount": "( 78.15)",
+            "Discount": "4040720",
+            "Payment": "(78.15) (5,498.20)"
+          },
+          {
+            "Vendor": "2375",
+            "Voucher": "26169494",
+            "Invoice": "DNT1271675 9/27/2025",
+            "Original": "( 19.54)",
+            "Amount": "( 19.54)",
+            "Discount": "4040720",
+            "Payment": "(19.54)"
+          },
+          {
+            "Vendor": "2375",
+            "Voucher": "26169495",
+            "Invoice": "DNT1271676 9/27/2025",
+            "Original": "( 33.64)",
+            "Amount": "( 33.64)",
+            "Discount": "4041058",
+            "Payment": "(33.64)"
+          },
+          {
+            "Vendor": "2375",
+            "Voucher": "26206988",
+            "Invoice": "DNT1278417 10/4/2025",
+            "Original": "( 52.50)",
+            "Amount": "( 52.50)",
+            "Discount": "4040720",
+            "Payment": "(52.50)"
+          },
+          {
+            "Vendor": "2375",
+            "Voucher": "26206990",
+            "Invoice": "DNT1278418 10/4/2025",
+            "Original": "( 26.25)",
+            "Amount": "( 26.25)",
+            "Discount": "4040720",
+            "Payment": "(26.25)"
+          },
+          {
+            "Vendor": "2375",
+            "Voucher": "26206991",
+            "Invoice": "DNT1278419 10/4/2025",
+            "Original": "(6.56)",
+            "Amount": "(6.56)",
+            "Discount": "4040720",
+            "Payment": "( 6.56)"
+          },
+          {
+            "Vendor": "2375",
+            "Voucher": "26206992",
+            "Invoice": "DNT1278420 10/4/2025",
+            "Original": "( 10.64)",
+            "Amount": "( 10.64)",
+            "Discount": "dg",
+            "Payment": "(10.64)"
+          },
+          {
+            "Vendor": "2375",
+            "Voucher": "26238888",
+            "Invoice": "DNT1281467 10/11/2025",
+            "Original": "( 7,623.62)",
+            "Amount": "( 7,623.62)",
+            "Discount": "4041138",
+            "Payment": "(7,623.62)"
+          },
+          {
+            "Vendor": "2375",
+            "Voucher": "26238889",
+            "Invoice": "DNT1281468 10/11/2025",
+            "Original": "( 3,811.81)",
+            "Amount": "( 3,811.81)",
+            "Discount": "4041139",
+            "Payment": "(3,811.81)"
+          },
+          {
+            "Vendor": "2375",
+            "Voucher": "26238890",
+            "Invoice": "DNT1281469 10/11/2025",
+            "Original": "(952.95)",
+            "Amount": "(952.95)",
+            "Discount": "4041139",
+            "Payment": "(952.95)"
+          },
+          {
+            "Vendor": "2375",
+            "Voucher": "26238891",
+            "Invoice": "DNT1281470 10/11/2025",
+            "Original": "( 1,058.39)",
+            "Amount": "( 1,058.39)",
+            "Discount": "4041137",
+            "Payment": "(1,058.39)"
+          },
+          {
+            "Vendor": "2375",
+            "Voucher": "26272218",
+            "Invoice": "DNT1288257 10/18/2025",
+            "Original": "( 1,805.36)",
+            "Amount": "( 1,805.36)",
+            "Discount": "4041180",
+            "Payment": "(1,805.36)"
+          },
+          {
+            "Vendor": "2375",
+            "Voucher": "26272219",
+            "Invoice": "DNT1288258 10/18/2025",
+            "Original": "(902.68)",
+            "Amount": "(902.68)",
+            "Discount": "4041180",
+            "Payment": "(902.68)"
+          },
+          {
+            "Vendor": "2375",
+            "Voucher": "26272220",
+            "Invoice": "DNT1288259 10/18/2025",
+            "Original": "(225.67)",
+            "Amount": "(225.67)",
+            "Discount": "4041180",
+            "Payment": "(225.67)"
+          },
+          {
+            "Vendor": "2375",
+            "Voucher": "26272221",
+            "Invoice": "DNT1288260 10/18/2025",
+            "Original": "(247.23)",
+            "Amount": "(247.23)",
+            "Discount": "4041179",
+            "Payment": "(247.23)"
+          },
+          {
+            "Vendor": "2375",
+            "Voucher": "26275825",
+            "Invoice": "DNT1291864 10/18/2025",
+            "Original": "(254.62)",
+            "Amount": "(254.62)",
+            "Discount": "4041180",
+            "Payment": "(254.62)"
+          },
+          {
+            "Vendor": "2375",
+            "Voucher": "26275826",
+            "Invoice": "DNT1291865 10/18/2025",
+            "Original": "(127.31)",
+            "Amount": "(127.31)",
+            "Discount": "4041180",
+            "Payment": "(127.31)"
+          },
+          {
+            "Vendor": "2375",
+            "Voucher": "26275827",
+            "Invoice": "DNT1291866 10/18/2025",
+            "Original": "( 31.83)",
+            "Amount": "( 31.83)",
+            "Discount": "4041180",
+            "Payment": "(31.83)"
+          },
+          {
+            "Vendor": "2375",
+            "Voucher": "26275828",
+            "Invoice": "DNT1291867 10/18/2025",
+            "Original": "( 47.06)",
+            "Amount": "( 47.06)",
+            "Discount": "4041179",
+            "Payment": "(47.06)"
+          },
+          {
+            "Vendor": "2375",
+            "Voucher": "26321942",
+            "Invoice": "DNT1300956 10/25/2025",
+            "Original": "(436.72)",
+            "Amount": "(436.72)",
+            "Discount": "4041263",
+            "Payment": "(436.72)"
+          },
+          {
+            "Vendor": "2375",
+            "Voucher": "26321943",
+            "Invoice": "DNT1300957 10/25/2025",
+            "Original": "(218.36)",
+            "Amount": "(218.36)",
+            "Discount": "4041263",
+            "Payment": "(218.36)"
+          },
+          {
+            "Vendor": "2375",
+            "Voucher": "26321944",
+            "Invoice": "DNT1300958 10/25/2025",
+            "Original": "( 54.59)",
+            "Amount": "( 54.59)",
+            "Discount": "4041263",
+            "Payment": "(54.59)"
+          },
+          {
+            "Vendor": "2375",
+            "Voucher": "26321945",
+            "Invoice": "DNT1300959 10/25/2025",
+            "Original": "( 76.08)",
+            "Amount": "( 76.08)",
+            "Discount": "dg",
+            "Payment": "(76.08)"
+          }
+        ]
+      },
+      {
+        "section": "#9",
+        "line_items": [
+          {
+            "Reference": "2624465-a",
+            "Document": "Invoice 27986.00",
+            "Issuance": "07/29/2025",
+            "Due": "10/31/2025",
+            "Approved": "27986.00",
+            "Credit": "0.00"
+          },
+          {
+            "Reference": "2624457",
+            "Document": "Invoice 32785.00",
+            "Issuance": "07/29/2025",
+            "Due": "10/31/2025",
+            "Approved": "32785.00",
+            "Credit": "0.00"
+          },
+          {
+            "Reference": "AUH",
+            "Document": "Handling",
+            "Type": "Fee",
+            "Date": "110.00"
+          },
+          {
+            "Reference": "The amount",
+            "Number": "remitted",
+            "Document": "by HSBC may banks.",
+            "Type": "be subject",
+            "Issuance": "to charges",
+            "Date": "you your account",
+            "Due": "incur with",
+            "Approved": "holding",
+            "invoice": "bank",
+            "Amount": "and/ or correspondent/",
+            "Applied": "intermediary"
+          },
+          {
+            "Reference": "This advice",
+            "Number": "is issued",
+            "Document": "at the request This is NOT",
+            "Type": "of the",
+            "Issuance": "Buyer. It purports",
+            "Date": "to certain details",
+            "Due": "set out",
+            "Approved": "of the",
+            "invoice": "transaction",
+            "Amount": "that HSBC",
+            "Credit": "is",
+            "Note": "instructed",
+            "Applied": "to effect.",
+            "Balance": "a confirmation"
+          },
+          {
+            "Reference": "be secure",
+            "Number": "or error or",
+            "Document": "virus-free as liability whatsoever",
+            "Type": "information",
+            "Issuance": "could",
+            "Date": "be intercepted,",
+            "Due": "corrupted,",
+            "Approved": "lost, arrive late",
+            "invoice": "or contain",
+            "Amount": "viruses.",
+            "Credit": "HSBC",
+            "Note": "shall",
+            "Applied": "bear no",
+            "Balance": "for any"
+          },
+          {
+            "Reference": "direct,",
+            "Number": "indirect or consequential",
+            "Document": "loss other third parties.",
+            "Type": "arising",
+            "Issuance": "out of this",
+            "Date": "advice being by facsimile",
+            "Due": "sent",
+            "Approved": "or over",
+            "invoice": "the internet",
+            "Amount": "whether",
+            "Credit": "caused",
+            "Note": "by",
+            "Applied": "HSBC or",
+            "Balance": "The"
+          }
+        ]
+      },
+      {
+        "section": "#10",
+        "line_items": [
+          {
+            "2401": "Supplier 901671",
+            "IGLOO": "Bank Name NORDEA",
+            "18088": "BANK",
+            "CORP": "ABP"
+          },
+          {
+            "2401": "Standard 11636573",
+            "Memorial": "Sep",
+            "Dr": "15, 2025 4763431",
+            "IGLOO": "CFDC",
+            "CH": "14,414.72",
+            "CORP": "144.15 14,270.57"
+          },
+          {
+            "2401": "Standard 11636598",
+            "Memorial": "Sep",
+            "Dr": "15, 2025 4756833",
+            "IGLOO": "CFDC",
+            "CH": "2,085.12",
+            "CORP": "20.85 2,064.27"
+          },
+          {
+            "2401": "Mixed DD102025",
+            "Memorial": "Oct",
+            "Dr": "27, 2025",
+            "IGLOO": "DEST DEF OCT",
+            "CH": "-444.34",
+            "CORP": ".00 -444.34 UD"
+          },
+          {
+            "IGLOO": "Total",
+            "CH": "16,055.50",
+            "CORP": "165.00 15,890.50"
+          }
+        ]
+      },
+      {
+        "section": "#11",
+        "line_items": [
+          {
+            "issued": "30-",
+            "the": "Missed",
+            "payment": "Adjustment"
+          },
+          {
+            "Amazon.com": "11172065TSC-",
+            "issued": "MAY-",
+            "the": "Claim",
+            "following": "Recovery",
+            "payment": "for",
+            "transfer": "(2.77)",
+            "directly": "(135.55)",
+            "bank": "0.00"
+          },
+          {
+            "Amazon.com": "11177863SCRTSC-",
+            "transfer": "(0.38)",
+            "directly": "(18.70)",
+            "bank": "0.00"
+          },
+          {
+            "Amazon.com": "11192561SCRTSC-",
+            "transfer": "(0.60)",
+            "directly": "(29.41)",
+            "bank": "0.00"
+          }
+        ]
+      },
+      {
+        "section": "#12",
+        "line_items": [
+          {
+            "Date": "09/03/2025",
+            "Invoice/Packing": "11626257",
+            "Gross": "2,400.04",
+            "Discount": "0.00",
+            "Net": "2,400.04"
+          },
+          {
+            "Date": "Total",
+            "Gross": "2,400.04",
+            "Discount": "0.00",
+            "Net": "2,400.04"
+          },
+          {
+            "Date": "IN THE",
+            "Invoice/Packing": "IGLOO",
+            "Slip": "PRODUCTS",
+            "No": "CORP.",
+            "Discount": "Amount In",
+            "Net": "Words"
+          },
+          {
+            "Date": "ACCOUNT",
+            "Invoice/Packing": "777 IGLOO",
+            "Slip": "ROAD",
+            "Discount": "TWO THOUSAND FOUR",
+            "Net": "HUNDRED"
+          },
+          {
+            "Date": "OF",
+            "Invoice/Packing": "KATY TX",
+            "Slip": "77494",
+            "Discount": "04/100"
+          },
+          {
+            "Date": "2000392904",
+            "Gross": "10/31/2025",
+            "Amount": "USD",
+            "Discount": "*********2,400.04*"
+          },
+          {
+            "Gross": "P.O. Box",
+            "Amount": "1938,Sumner,",
+            "Discount": "WA 98390-0800"
+          }
+        ]
+      },
+      {
+        "section": "#13",
+        "line_items": [
+          {
+            "Text": "8260695586",
+            "Date": "10/1/2025",
+            "Amount": "60.64"
+          },
+          {
+            "Text": "8251456764",
+            "Date": "10/1/2025",
+            "Amount": "64.20"
+          },
+          {
+            "Text": "8251464710",
+            "Date": "10/1/2025",
+            "Amount": "32.10"
+          },
+          {
+            "Text": "8269466976",
+            "Date": "10/1/2025",
+            "Amount": "99.23"
+          },
+          {
+            "Text": "8269717482",
+            "Date": "10/1/2025",
+            "Amount": "28.89"
+          },
+          {
+            "Text": "8274816619",
+            "Date": "10/1/2025",
+            "Amount": "32.10"
+          },
+          {
+            "Text": "8251473110",
+            "Date": "10/1/2025",
+            "Amount": "99.23"
+          },
+          {
+            "Text": "8251511760",
+            "Date": "10/1/2025",
+            "Amount": "24.92"
+          },
+          {
+            "Text": "8274583575",
+            "Date": "10/1/2025",
+            "Amount": "78.38"
+          },
+          {
+            "Text": "8251229131",
+            "Date": "10/1/2025",
+            "Amount": "32.10"
+          },
+          {
+            "Text": "8251173042",
+            "Date": "10/1/2025",
+            "Amount": "32.10"
+          },
+          {
+            "Text": "8269734709",
+            "Date": "10/1/2025",
+            "Amount": "54.41"
+          },
+          {
+            "Text": "8260760082",
+            "Date": "10/1/2025",
+            "Amount": "28.89"
+          },
+          {
+            "Text": "8269872471",
+            "Date": "10/2/2025",
+            "Amount": "60.64"
+          },
+          {
+            "Text": "8260921017",
+            "Date": "10/2/2025",
+            "Amount": "28.89"
+          },
+          {
+            "Text": "8270059226",
+            "Date": "10/2/2025",
+            "Amount": "32.10"
+          },
+          {
+            "Text": "8261059839",
+            "Date": "10/2/2025",
+            "Amount": "35.96"
+          },
+          {
+            "Text": "8261054680",
+            "Date": "10/2/2025",
+            "Amount": "60.64"
+          },
+          {
+            "Text": "8251794267",
+            "Date": "10/2/2025",
+            "Amount": "60.64"
+          },
+          {
+            "Text": "8251722433",
+            "Date": "10/3/2025",
+            "Amount": "317.79"
+          },
+          {
+            "Text": "8261003916",
+            "Date": "10/2/2025",
+            "Amount": "44.94"
+          },
+          {
+            "Text": "8275028427",
+            "Date": "10/2/2025",
+            "Amount": "32.10"
+          },
+          {
+            "Text": "8275131066",
+            "Date": "10/2/2025",
+            "Amount": "28.89"
+          },
+          {
+            "Text": "8275045775",
+            "Date": "10/2/2025",
+            "Amount": "32.10"
+          },
+          {
+            "Text": "8274994378",
+            "Date": "10/2/2025",
+            "Amount": "28.89"
+          },
+          {
+            "Text": "8260997628",
+            "Date": "10/2/2025",
+            "Amount": "22.67"
+          },
+          {
+            "Text": "8251706754",
+            "Date": "10/2/2025",
+            "Amount": "29.96"
+          },
+          {
+            "Text": "8251636278",
+            "Date": "10/2/2025",
+            "Amount": "24.92"
+          },
+          {
+            "Text": "8251640069",
+            "Date": "10/2/2025",
+            "Amount": "78.38"
+          },
+          {
+            "Text": "8269848490",
+            "Date": "10/2/2025",
+            "Amount": "147.03"
+          },
+          {
+            "Text": "8269865458",
+            "Date": "10/2/2025",
+            "Amount": "21.00"
+          },
+          {
+            "Text": "8274865356",
+            "Date": "10/2/2025",
+            "Amount": "32.10"
+          },
+          {
+            "Text": "8269807229",
+            "Date": "10/2/2025",
+            "Amount": "24.92"
+          },
+          {
+            "Text": "8270266394",
+            "Date": "10/3/2025",
+            "Amount": "60.64"
+          },
+          {
+            "Text": "8252148585",
+            "Date": "10/3/2025",
+            "Amount": "24.92"
+          },
+          {
+            "Text": "8261210003",
+            "Date": "10/3/2025",
+            "Amount": "58.80"
+          },
+          {
+            "Text": "8261156877",
+            "Date": "10/3/2025",
+            "Amount": "32.10"
+          },
+          {
+            "Text": "8275190846",
+            "Date": "10/3/2025",
+            "Amount": "32.10"
+          }
+        ]
+      },
+      {
+        "section": "#14",
+        "line_items": [
+          {
+            "Invoice": "This is to inform an attempt to your bank account",
+            "Date": "notice",
+            "#": "you that",
+            "Description": "has been or will be made",
+            "Net": "via ACH",
+            "Amount": "or"
+          },
+          {
+            "Invoice": "please our Department at co_ap@scheels.com.",
+            "Date": "contact",
+            "#": "Accounts Payable",
+            "Description": "via Phone (701)"
+          },
+          {
+            "Invoice": "Vendor 34223 Total",
+            "Date": "#",
+            "Description": "Issue Date",
+            "Amount": "1,640.14"
+          }
+        ]
+      }
+    ]
+  },
+  "tokens_used": {
+    "calls": 0,
+    "prompt": 0,
+    "completion": 0,
+    "total": 0
+  },
+  "approved_at": "2026-04-13T14:04:44.546496"
+}
