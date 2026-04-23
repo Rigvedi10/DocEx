@@ -44,6 +44,7 @@ from .llm_phases import (
 )
 from .party_identifier import stage_party_id
 from ..layout.layout_profiler import stage_layout_profile
+from ..logger.trace import trace
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -65,6 +66,7 @@ from .human_review import create_session as _create_review_session
 
 STAGES = ["tokenize", "classify", "party_id", "profile", "fields", "layout", "llm", "refine", "review"]
 
+@trace
 def _stage_index(name: str) -> int:
     """Map a stage name (or alias) to its index. Raises on unknown."""
     aliases = {
@@ -86,6 +88,7 @@ def _stage_index(name: str) -> int:
 
 # ── Single-stage runners ─────────────────────────────────────────────────────
 
+@trace
 def stage_tokenize(filepath: str) -> dict:
     """Stage 1: Detect file type and tokenize."""
     ftype = detect_file_type(filepath)
@@ -109,6 +112,7 @@ def stage_tokenize(filepath: str) -> dict:
                 "_source": filepath}
 
 
+@trace
 def stage_classify(data: dict) -> dict:
     """Stage 2: Classify document type."""
     td = data.get("_tokens")
@@ -127,6 +131,7 @@ def stage_classify(data: dict) -> dict:
 # stage_layout_profile is imported from layout_profiler.py
 
 
+@trace
 def stage_fields(data: dict) -> dict:
     """Stage 5: Extract header fields with confidence scores.
 
@@ -200,6 +205,7 @@ def stage_fields(data: dict) -> dict:
     return data
 
 
+@trace
 def _apply_transform(value: str, transform) -> str:
     """Apply a single Transform to a raw value string."""
     import re as _re
@@ -236,6 +242,7 @@ def _apply_transform(value: str, transform) -> str:
     return str(value)
 
 
+@trace
 def stage_layout(data: dict) -> dict:
     """Stage 6: Extract tables/blocks, then apply transforms + confidence tuning.
 
@@ -282,6 +289,7 @@ def stage_layout(data: dict) -> dict:
     return data
 
 
+@trace
 def stage_llm(data: dict) -> dict:
     """Stage 6 — pass-through.
 
@@ -323,6 +331,7 @@ def stage_llm(data: dict) -> dict:
 # ═══════════════════════════════════════════════════════════════════════════════
 
 
+@trace
 def _normalise(s: str) -> str:
     """Loose equality for values we're comparing across passes — an LLM
     echo of '$ 1,600.55' should count as identical to the stored
@@ -340,6 +349,7 @@ def _normalise(s: str) -> str:
     )
 
 
+@trace
 def _current_canonical_snapshot(data: dict) -> tuple[dict, object]:
     """Compute current canonical mapping using the same logic the review
     page uses. Returns (mapped_dict, schema_or_None)."""
@@ -371,6 +381,7 @@ def _current_canonical_snapshot(data: dict) -> tuple[dict, object]:
     return mapped, schema
 
 
+@trace
 def _extract_num(val):
     try:
         return float(str(val).replace(",", "").replace("$", "").strip())
@@ -378,6 +389,7 @@ def _extract_num(val):
         return None
 
 
+@trace
 def _collect_refinement_problems(mapped: dict, schema) -> list[dict]:
     """Return a list of fields that still need work. Includes:
       - Null / empty values
@@ -449,6 +461,7 @@ def _collect_refinement_problems(mapped: dict, schema) -> list[dict]:
     return problems
 
 
+@trace
 def stage_refine(data: dict) -> dict:
     """Stage 7 — THE sole LLM canonical-mapping step.
 
@@ -639,6 +652,7 @@ def stage_refine(data: dict) -> dict:
 # Context kwargs that stage_party_id needs (submitter, sender_email)
 _PIPELINE_CTX: dict = {}
 
+@trace
 def _run_stage(idx: int, data):
     """Dispatch to the right stage function."""
     if idx == 0:
@@ -671,6 +685,7 @@ def _run_stage(idx: int, data):
 
 # ── Auto-prerequisite runners ─────────────────────────────────────────────────
 
+@trace
 def run_up_to_stage(stage_name: str, filepath: str, **ctx) -> dict:
     """Run from raw file up to and including the named stage.
     Pass submitter= or sender_email= as context for party identification."""
@@ -683,6 +698,7 @@ def run_up_to_stage(stage_name: str, filepath: str, **ctx) -> dict:
     return data
 
 
+@trace
 def run_from_stage(stage_name: str, precomputed: dict, **ctx) -> dict:
     """Run a single stage on already-computed input."""
     global _PIPELINE_CTX
@@ -695,6 +711,7 @@ def run_from_stage(stage_name: str, precomputed: dict, **ctx) -> dict:
 
 # ── Full pipeline ─────────────────────────────────────────────────────────────
 
+@trace
 def run_pipeline(filepath: str, **ctx) -> dict:
     """Run the full extraction + refinement pipeline.
 

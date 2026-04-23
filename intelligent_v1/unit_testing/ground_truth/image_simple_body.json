@@ -1,0 +1,7 @@
+{
+  "_fixture": "REALISTIC_SUPPLIER_INVOICE_DATASET/invoice_scan_1.png",
+  "_schema": "supplier_invoice",
+  "_note": "Body totals on the clean scanned invoice_1.",
+  "subtotal":       31191,
+  "total":          33929.24
+}

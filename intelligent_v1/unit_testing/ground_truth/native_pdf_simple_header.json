@@ -1,0 +1,8 @@
+{
+  "_fixture": "REALISTIC_SUPPLIER_INVOICE_DATASET/invoice_1.pdf",
+  "_note": "Clean DigiKey invoice. Focus on explicit 1-token labels.",
+  "invoice_number": "INV770958",
+  "date":           "2026-02-22",
+  "vendor":         "DigiKey Electronics",
+  "total":          33929.24
+}

@@ -1,0 +1,397 @@
+{
+  "session_id": "4e63b797-f20",
+  "created_at": "2026-04-22T18:00:18.395061",
+  "status": "pending_review",
+  "auto_approved": false,
+  "refine_passes": 2,
+  "schema_id": "sierra_packaging__purchase_order_extraction",
+  "document": {
+    "filename": "sierra_po_22768_2.pdf",
+    "file_type": "pdf",
+    "doc_type": "flat",
+    "doc_info_type": "PO"
+  },
+  "source_filepath": "C:\\Users\\raama\\ui\\backend\\Final_pdf_planer\\intelligent_v1\\review_sessions\\uploads\\sierra_po_22768_2.pdf",
+  "party": {
+    "party_id": "sierra_packaging",
+    "party_name": "sierra_packaging",
+    "signal": null,
+    "confidence": 0.0
+  },
+  "fields": [
+    {
+      "field_key": "customer_name",
+      "raw_value": "GREEN VALLEY FARM SUPPLY INC",
+      "raw_source": "customer_name",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Read from the \"Customer Name\" field",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "po_number",
+      "raw_value": "22768",
+      "raw_source": "po_number",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Read from the \"Po Number\" field",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "po_date",
+      "raw_value": "2026-01-27",
+      "raw_source": "po_date",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "date",
+      "ai_reasoning": "Read from the \"Po Date\" field",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "ship_to_location",
+      "raw_value": "2475 AVE. 400, KINGSBURG, CA 93631",
+      "raw_source": "ship_to_location",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Read from the \"Ship To Location\" field",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "customer_contact",
+      "raw_value": "NOE 831-675-0202",
+      "raw_source": "customer_contact",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Read from the \"Customer Contact\" field",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "freight_terms",
+      "raw_value": "Ship Via Other1",
+      "raw_source": "freight_terms",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Read from the \"Freight Terms\" field",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "carrier",
+      "raw_value": "DPA #2248",
+      "raw_source": "carrier",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Read from the \"Carrier\" field",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "requested_date",
+      "raw_value": "",
+      "raw_source": null,
+      "confidence": 0.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "date",
+      "ai_reasoning": "Value is empty \u2014 not present in the document",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "shipping_instructions",
+      "raw_value": "",
+      "raw_source": null,
+      "confidence": 0.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Value is empty \u2014 not present in the document",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "packing_instructions",
+      "raw_value": "",
+      "raw_source": null,
+      "confidence": 0.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Value is empty \u2014 not present in the document",
+      "status": "pending",
+      "edited_value": null
+    }
+  ],
+  "records_count": 1,
+  "extraction": {
+    "profile_id": "flat_invoice_algo",
+    "fields": {
+      "date": "P.O. No.",
+      "vendor": "Ship To",
+      "igloo_products_corp": "GREEN VALLEY FARM SUPPLY INC",
+      "noe": "831-675-0202",
+      "customer_name": "GREEN VALLEY FARM SUPPLY INC",
+      "po_number": "22768",
+      "po_date": "2026-01-27",
+      "ship_to_location": "2475 AVE. 400, KINGSBURG, CA 93631",
+      "customer_contact": "NOE 831-675-0202",
+      "freight_terms": "Ship Via Other1",
+      "carrier": "DPA #2248"
+    },
+    "records": [
+      {
+        "section": "#",
+        "line_items": [
+          {
+            "Terms": "Net 30",
+            "Ship": "PPD",
+            "Other1": "CPO 322770"
+          },
+          {
+            "DPA": "I-8242",
+            "Terms": "4-4.5 OZ. PLASTIC CUP DISPENSER",
+            "Via": "600 EA",
+            "Other1": "10.42 6,252.00"
+          },
+          {
+            "DPA": "I-20016",
+            "Terms": "BRACKET CUP DISP 10P 10/BX",
+            "Via": "300 EA",
+            "Other1": "5.51 1,653.00"
+          },
+          {
+            "DPA": "I-24009",
+            "Terms": "IGLOO SPIGOT",
+            "Via": "500 EA",
+            "Other1": "5.55 2,775.00"
+          },
+          {
+            "DPA": "I-48154",
+            "Terms": "10 GALLON 400 SERIES IGLOO",
+            "Ship": "COOLER",
+            "Via": "350 EA",
+            "Other1": "43.26 15,141.00"
+          },
+          {
+            "DPA": "I-48153",
+            "Terms": "5 GALLON IGLOO COOLER WITH",
+            "Ship": "HEAT",
+            "Via": "150 EA",
+            "Other1": "28.33 4,249.50"
+          },
+          {
+            "DPA": "I-421",
+            "Terms": "2 GALLON IGLOO COOLER",
+            "Via": "50 EA",
+            "Other1": "20.84 1,042.00"
+          },
+          {
+            "DPA": "I-431",
+            "Terms": "3 GALLON IGLOO COOLER",
+            "Via": "50 EA",
+            "Other1": "24.70 1,235.00"
+          },
+          {
+            "DPA": "I-8090",
+            "Terms": "IGLOO 8090 WATER COOLER CUP",
+            "Via": "250 EA",
+            "Other1": "10.82 2,705.00"
+          }
+        ]
+      }
+    ]
+  },
+  "tokens_used": {
+    "calls": 2,
+    "prompt": 2877,
+    "completion": 566,
+    "total": 3443
+  },
+  "_live_json_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://example.com/schemas/purchase-order-extraction.schema.json",
+    "title": "Purchase Order Extraction",
+    "description": "Schema for extracting header and line-item details from a purchase order PDF.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "header",
+      "line_items"
+    ],
+    "properties": {
+      "header": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "customer_name",
+          "po_number",
+          "po_date",
+          "requested_date",
+          "ship_to_location",
+          "customer_contact",
+          "freight_terms",
+          "shipping_instructions",
+          "packing_instructions",
+          "carrier"
+        ],
+        "properties": {
+          "customer_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Name of the customer placing the purchase order."
+          },
+          "po_number": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Purchase order number."
+          },
+          "po_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Purchase order date in ISO 8601 when possible."
+          },
+          "requested_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Requested delivery or ship date."
+          },
+          "ship_to_location": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Ship-to location or address."
+          },
+          "customer_contact": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Customer contact name and/or details."
+          },
+          "freight_terms": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Freight terms specified in the PO."
+          },
+          "shipping_instructions": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Shipping instructions if provided."
+          },
+          "packing_instructions": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Packing instructions if provided."
+          },
+          "carrier": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Carrier specified in the PO, if any."
+          }
+        }
+      },
+      "line_items": {
+        "type": "array",
+        "description": "Extracted purchase order line items.",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "item_description",
+            "unit_price",
+            "quantity",
+            "total_price"
+          ],
+          "properties": {
+            "item_description": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Description of the line item."
+            },
+            "unit_price": {
+              "type": [
+                "number",
+                "string",
+                "null"
+              ],
+              "description": "Unit price for the item."
+            },
+            "quantity": {
+              "type": [
+                "number",
+                "string",
+                "null"
+              ],
+              "description": "Ordered quantity."
+            },
+            "total_price": {
+              "type": [
+                "number",
+                "string",
+                "null"
+              ],
+              "description": "Total line price."
+            }
+          }
+        }
+      }
+    }
+  }
+}

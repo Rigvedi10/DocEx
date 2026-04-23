@@ -1,0 +1,7 @@
+{
+  "_fixture": "intelligent_v1/tests/fixtures/graingerfive.pdf",
+  "_schema": "grainger_invoice",
+  "_note": "Vendor + customer are hard on graingerfive — vendor is the GRAINGER logo (no explicit label), customer is an unlabelled BILL TO / SHIP TO block.",
+  "vendor_name":    "Grainger",
+  "customer_name":  "IGLOO CORP"
+}

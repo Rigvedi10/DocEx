@@ -17,6 +17,7 @@ from ..general_pipeline.models import (
 )
 from ..general_pipeline.store import job_store, profile_store
 from ..layout.promotion import promote_profile
+from ..logger.trace import trace
 
 router = APIRouter(prefix="/api/queue", tags=["Screen 2 — Review Queue"])
 
@@ -24,6 +25,7 @@ router = APIRouter(prefix="/api/queue", tags=["Screen 2 — Review Queue"])
 QUICK_APPROVE_THRESHOLD = 0.85
 
 
+@trace
 def _avg_confidence(job) -> float:
     """Mean confidence across all AI mappings on a job."""
     if not job.ai_mappings:
@@ -31,6 +33,7 @@ def _avg_confidence(job) -> float:
     return sum(m.confidence_threshold for m in job.ai_mappings) / len(job.ai_mappings)
 
 
+@trace
 def _compute_badges(job) -> list[str]:
     """Compute server-side badges for a job.
 
@@ -56,6 +59,7 @@ def _compute_badges(job) -> list[str]:
     return badges
 
 
+@trace
 def _job_to_summary(job) -> ReviewJobSummary:
     """Convert a ReviewJob to a ReviewJobSummary with computed fields."""
     now = datetime.now()
@@ -79,6 +83,7 @@ def _job_to_summary(job) -> ReviewJobSummary:
 
 
 @router.get("", response_model=list[ReviewJobSummary])
+@trace
 def list_queue(
     status: ReviewStatus = Query(default=ReviewStatus.PENDING,
                                   description="Filter by status"),
@@ -98,6 +103,7 @@ def list_queue(
 
 
 @router.get("/stats", response_model=QueueStats)
+@trace
 def queue_stats():
     """Screen 2 — Dashboard header stats for the review queue.
 
@@ -119,6 +125,7 @@ def queue_stats():
 
 
 @router.post("/{job_id}/quick-approve")
+@trace
 def quick_approve(job_id: str):
     """Screen 2 — Quick-approve a job without opening Screen 1.
 

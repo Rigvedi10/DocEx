@@ -1,0 +1,8 @@
+{
+  "_fixture": "REALISTIC_SUPPLIER_INVOICE_DATASET/invoice_scan_27.png",
+  "_schema": "supplier_invoice",
+  "_note": "Large-dollar scanned invoice — OCR'd numbers with more characters (comma separators) and more line items to distract the tax/total picker. invoice_27 from ground_truth.json.",
+  "subtotal":       170287,
+  "tax":            14474.4,
+  "total":          184878.4
+}

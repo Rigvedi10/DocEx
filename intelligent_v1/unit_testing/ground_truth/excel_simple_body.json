@@ -1,0 +1,9 @@
+{
+  "_fixture": "intelligent_v1/unit_testing/fixtures/invoice_1_simple.xlsx",
+  "_schema": "supplier_invoice",
+  "_note": "Body-level numeric values on canonical-column Excel.",
+  "subtotal":       31191.00,
+  "tax":            2651.24,
+  "shipping":       87.00,
+  "total":          33929.24
+}

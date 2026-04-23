@@ -1,0 +1,22 @@
+{
+  "party_id": "YULl",
+  "profile_id": "yull_empty",
+  "version": 1,
+  "status": "draft",
+  "doc_info_type": "COMMERCIAL_INVOICE_PACKING_LIST",
+  "file_type": "pdf",
+  "schema_id": "gold_proud_commercial_invoice",
+  "schema_version": null,
+  "anchor_mappings": [],
+  "fallback_chains": [],
+  "section_anchors": [],
+  "row_filters": [],
+  "transforms": [],
+  "confidence_overrides": {},
+  "min_confidences": {},
+  "validation_rules": {},
+  "mappings": [],
+  "document_fingerprints": [],
+  "created_at": "2026-04-22T21:35:31.692263",
+  "last_updated": "2026-04-22T21:35:31.692268"
+}

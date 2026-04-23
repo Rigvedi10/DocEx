@@ -1,0 +1,22 @@
+{
+  "party_id": "Target 10",
+  "profile_id": "target_10__20260421_182337",
+  "version": 1,
+  "status": "draft",
+  "doc_info_type": "",
+  "file_type": "csv",
+  "schema_id": "",
+  "schema_version": null,
+  "anchor_mappings": [],
+  "fallback_chains": [],
+  "section_anchors": [],
+  "row_filters": [],
+  "transforms": [],
+  "confidence_overrides": {},
+  "min_confidences": {},
+  "validation_rules": {},
+  "mappings": [],
+  "document_fingerprints": [],
+  "created_at": "2026-04-21T18:23:37.746547",
+  "last_updated": "2026-04-21T18:23:37.746638"
+}

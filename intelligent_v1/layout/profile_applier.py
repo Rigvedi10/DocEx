@@ -14,8 +14,10 @@ from collections import defaultdict
 from typing import Optional
 
 from ..general_pipeline.models import LayoutProfile, AnchorMapping, AnchorContext
+from ..logger.trace import trace
 
 
+@trace
 def _build_page_rows(page_dict):
     rows = defaultdict(list)
     for w, b in zip(page_dict.get("words", []), page_dict.get("boxes", [])):
@@ -23,6 +25,7 @@ def _build_page_rows(page_dict):
     return sorted([(y, sorted(toks, key=lambda t: t[0])) for y, toks in rows.items()])
 
 
+@trace
 def _apply_transform(raw_value, tfm_type, tfm_config):
     """Apply a transform to a raw value string."""
     if not tfm_type or not raw_value:
@@ -47,6 +50,7 @@ def _apply_transform(raw_value, tfm_type, tfm_config):
     return raw_value
 
 
+@trace
 def _find_label_end(toks, label_words):
     """Locate the token index immediately after the last label word on a row.
     Returns None if the label isn't a contiguous prefix of the row."""
@@ -61,6 +65,7 @@ def _find_label_end(toks, label_words):
     return None
 
 
+@trace
 def _harvest_row_value(toks, start_idx):
     """Take every remaining token on the row from start_idx onward, joined.
 
@@ -74,6 +79,7 @@ def _harvest_row_value(toks, start_idx):
     return " ".join(parts).strip() or None
 
 
+@trace
 def _strategy_1_transform_anchor(am: AnchorMapping, tokens_data: dict) -> Optional[str]:
     """Strategy 1: Find the anchor label text, extract the adjacent value,
     then apply the transform.
@@ -120,6 +126,7 @@ def _strategy_1_transform_anchor(am: AnchorMapping, tokens_data: dict) -> Option
     return None
 
 
+@trace
 def _strategy_2_anchor_only(am: AnchorMapping, tokens_data: dict) -> Optional[str]:
     """Strategy 2: Same positional logic as strategy 1, no transform."""
     ctx = am.anchor_context
@@ -158,6 +165,7 @@ def _strategy_2_anchor_only(am: AnchorMapping, tokens_data: dict) -> Optional[st
     return None
 
 
+@trace
 def _strategy_3_bounding_box(am: AnchorMapping, tokens_data: dict) -> Optional[str]:
     """Strategy 3: Collect every token whose own bounding box overlaps the
     stored bbox region (with generous horizontal tolerance to catch the
@@ -208,6 +216,7 @@ def _strategy_3_bounding_box(am: AnchorMapping, tokens_data: dict) -> Optional[s
     return None
 
 
+@trace
 def apply_profile(
     profile: LayoutProfile,
     tokens_data: dict,

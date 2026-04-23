@@ -1,0 +1,9 @@
+{
+  "_fixture": "REALISTIC_SUPPLIER_INVOICE_DATASET/invoice_1.pdf",
+  "_note": "All header-level canonical fields for invoice_1.pdf — mixes simple and difficult labels.",
+  "invoice_number": "INV770958",
+  "po_number":      "PO309321",
+  "vendor":         "DigiKey Electronics",
+  "customer":       "Advanced Robotics Corp",
+  "date":           "2026-02-22"
+}

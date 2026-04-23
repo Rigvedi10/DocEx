@@ -21,8 +21,10 @@ from .validation_models import (
     RuleScope,
     RuleSeverity,
 )
+from ..logger.trace import trace
 
 
+@trace
 def _stub_po_lookup(value: str) -> bool:
     """Stub integration hook: accepts any PO that starts with 'PO-'."""
     if not value or not isinstance(value, str):
@@ -30,6 +32,7 @@ def _stub_po_lookup(value: str) -> bool:
     return value.strip().upper().startswith("PO-")
 
 
+@trace
 def seed() -> None:
     """Register default validation rules and integration hooks."""
 

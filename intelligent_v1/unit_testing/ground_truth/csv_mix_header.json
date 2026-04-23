@@ -1,0 +1,11 @@
+{
+  "_fixture": "Target 10.31 Payment Information Details.csv",
+  "_schema": "target_payment",
+  "_note": "All header columns — mix of single-word and multi-word labels.",
+  "VENDOR NUMBER":   "2684547",
+  "VENDOR NAME":     "IGLOO PRODUCTS CORP",
+  "PAYMENT DATE":    "2025-10-30",
+  "PAYMENT NUMBER":  "2000803262",
+  "DOCUMENT NUMBER": "CB501-6370696",
+  "DOCUMENT DATE":   "2025-10-15"
+}

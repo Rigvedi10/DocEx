@@ -18,12 +18,14 @@ from ..general_pipeline.models import (
     FieldMapping, MappingOrigin,
 )
 from ..schema.schema import CanonicalSchema
+from ..logger.trace import trace
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
 #  First-pass schema mapping (for Screen 1 display, before human correction)
 # ═══════════════════════════════════════════════════════════════════════════════
 
+@trace
 def _guess_transform(raw_value, canonical_type):
     if canonical_type == "date":
         if re.match(r'^\d{1,2}/\d{1,2}/\d{4}$', str(raw_value)):
@@ -33,17 +35,43 @@ def _guess_transform(raw_value, canonical_type):
             return "regex_capture", {"pattern": r"[\d,]+\.?\d*", "group": 0}
     return None, {}
 
+@trace
 def _key_score(source_key, canonical_key):
-    sk = source_key.lower().replace("_", "")
-    ck = canonical_key.lower().replace("_", "")
-    if sk == ck: return 1.0
-    if sk in ck or ck in sk: return 0.8
-    sk_parts = set(source_key.lower().replace("_", " ").split())
-    ck_parts = set(canonical_key.lower().replace("_", " ").split())
-    overlap = sk_parts & ck_parts
-    if overlap: return 0.6 * len(overlap) / max(len(ck_parts), 1)
-    return 0.0
+    """Score how well a source column label matches a canonical key using
+    only generic string operations — no domain dictionary. Punctuation is
+    normalised so 'P.O.' and 'Bill-To' tokenise cleanly; any further
+    semantic resolution (abbreviations, synonyms) is handled by the LLM
+    matcher in _llm_match_unmatched.
 
+    Overlap is weighted by CHARACTER length of the shared tokens so that
+    'Description' → item_description wins over 'Item' → item_description
+    (overlap 'description' is 11 chars, 'item' is 4). Without this
+    weighting, single-token source labels tie on token-count overlap and
+    the wrong one can beat the correct one based on dict iteration order.
+
+    No substring fallback — it caused 'total' to falsely match 'subtotal'
+    and 'grand total'. If a raw label doesn't share a whole token with
+    the canonical key it falls through to the LLM pass.
+    """
+    import re as _re
+    sk_flat = _re.sub(r"[^a-z0-9]+", "", source_key.lower())
+    ck_flat = _re.sub(r"[^a-z0-9]+", "", canonical_key.lower())
+    if sk_flat and sk_flat == ck_flat:
+        return 1.0
+    sk_parts = {t for t in _re.split(r"[^a-z0-9]+", source_key.lower()) if t}
+    ck_parts = {t for t in _re.split(r"[^a-z0-9]+", canonical_key.lower()) if t}
+    if not sk_parts or not ck_parts:
+        return 0.0
+    overlap = sk_parts & ck_parts
+    if not overlap:
+        return 0.0
+    ck_total_chars = sum(len(t) for t in ck_parts)
+    overlap_chars = sum(len(t) for t in overlap)
+    if ck_total_chars == 0:
+        return 0.0
+    return 0.6 * overlap_chars / ck_total_chars
+
+@trace
 def _value_type_score(raw_value, canonical_type):
     v = str(raw_value).strip()
     if canonical_type == "currency" and re.match(r'^[\$\s]*[\d,]+\.?\d*$', v): return 0.3
@@ -51,6 +79,7 @@ def _value_type_score(raw_value, canonical_type):
     if canonical_type == "integer" and v.isdigit(): return 0.3
     return 0.0
 
+@trace
 def _llm_match_unmatched(unmatched_keys, available_fields, extracted_fields):
     """Small LLM call to match unmatched canonical fields to extracted fields.
     Token-minimal: sends only field keys + abbreviated values."""
@@ -71,11 +100,26 @@ def _llm_match_unmatched(unmatched_keys, available_fields, extracted_fields):
     canon_block = ", ".join(f'"{k}"' for k in unmatched_keys)
 
     prompt = (
-        f"Match extracted fields to canonical fields.\n"
-        f"Extracted:\n{ext_block}\n\n"
-        f"Canonical to find: [{canon_block}]\n\n"
-        f'Return JSON: {{"canonical_key": "extracted_key"}} for each match. '
-        f"Omit if no match."
+        "You are mapping raw column labels to canonical field keys.\n"
+        "\n"
+        "How to decide each mapping:\n"
+        "1. Compare the column label to the canonical key by meaning. Column "
+        "labels are often abbreviations, synonyms, or informal phrasings of "
+        "the canonical concept. Expand any abbreviation you recognise "
+        "before comparing.\n"
+        "2. Inspect the VALUE in the extracted field. Its shape (numeric, "
+        "date, alphanumeric identifier, plain text) must be consistent "
+        "with what the canonical key would hold. A canonical key naming a "
+        "monetary amount cannot map to a column whose value is a date; an "
+        "identifier canonical key cannot map to a column of dollar amounts.\n"
+        "3. A canonical key maps to at most one extracted column. Pick the "
+        "best one.\n"
+        "4. If no column is a reasonable match, OMIT that canonical key "
+        "from the result. Never guess.\n"
+        "\n"
+        f"EXTRACTED COLUMNS (label : value):\n{ext_block}\n\n"
+        f"CANONICAL KEYS TO FIND: [{canon_block}]\n\n"
+        'Return ONLY a JSON object: {"canonical_key": "extracted_label", ...}'
     )
     try:
         raw = llm_call(client, model, prompt, tk, max_tok=200)
@@ -88,6 +132,7 @@ def _llm_match_unmatched(unmatched_keys, available_fields, extracted_fields):
     return {}
 
 
+@trace
 def map_to_schema(schema, extracted_fields, fields_schema, skip_llm_matching=False):
     """Map extracted fields → canonical schema fields.
 
@@ -187,6 +232,7 @@ def map_to_schema(schema, extracted_fields, fields_schema, skip_llm_matching=Fal
     return result
 
 
+@trace
 def _build_result_entry(cf, src_key, raw, fields_schema):
     """Build a result dict entry for a matched field (pre-scoring)."""
     info = fields_schema.get(src_key, {})
@@ -214,6 +260,7 @@ def _build_result_entry(cf, src_key, raw, fields_schema):
 #  Anchor context inference — find WHERE a value lives using text
 # ═══════════════════════════════════════════════════════════════════════════════
 
+@trace
 def _build_page_rows(page_dict):
     rows = defaultdict(list)
     for w, b in zip(page_dict.get("words", []), page_dict.get("boxes", [])):
@@ -221,6 +268,7 @@ def _build_page_rows(page_dict):
     return sorted([(y, sorted(toks, key=lambda t: t[0])) for y, toks in rows.items()])
 
 
+@trace
 def _infer_anchor_context(value, tokens_data):
     """Find a value in the document and return (bbox, AnchorContext).
     The context describes the label text, position, row, region, and
@@ -299,6 +347,7 @@ def _infer_anchor_context(value, tokens_data):
     return None, None
 
 
+@trace
 def _infer_transform(raw_value, approved_value):
     """Infer what transform converts raw_value → approved_value."""
     if not raw_value or not approved_value:
@@ -338,6 +387,7 @@ def _infer_transform(raw_value, approved_value):
 #  Build profile from approved review — stores 3 strategies per field
 # ═══════════════════════════════════════════════════════════════════════════════
 
+@trace
 def build_profile_from_review(session, tokens_data=None):
     """Build a LayoutProfile from an approved review session.
 

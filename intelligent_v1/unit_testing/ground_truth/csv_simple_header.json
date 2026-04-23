@@ -1,0 +1,7 @@
+{
+  "_fixture": "Target 10.31 Payment Information Details.csv",
+  "_schema": "target_payment",
+  "_note": "Clean CSV with explicit column headers. Check the easiest columns.",
+  "VENDOR NUMBER":   "2684547",
+  "VENDOR NAME":     "IGLOO PRODUCTS CORP"
+}

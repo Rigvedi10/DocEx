@@ -1,0 +1,208 @@
+{
+  "session_id": "7ae4f10a-625",
+  "created_at": "2026-04-22T14:14:34.224141",
+  "status": "pending_review",
+  "auto_approved": false,
+  "refine_passes": 0,
+  "schema_id": "supplier_invoice",
+  "document": {
+    "filename": "invoice_1_simple.xlsx",
+    "file_type": "excel",
+    "doc_type": "excel",
+    "doc_info_type": "INVOICE"
+  },
+  "source_filepath": "C:\\Users\\raama\\ui\\backend\\Final_pdf_planer\\intelligent_v1\\unit_testing\\fixtures\\invoice_1_simple.xlsx",
+  "party": {
+    "party_id": null,
+    "party_name": null,
+    "signal": null,
+    "confidence": 0.0
+  },
+  "fields": [
+    {
+      "field_key": "subtotal",
+      "raw_value": "1",
+      "raw_source": "total_rows",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "currency",
+      "ai_reasoning": "Read from the \"Total Rows\" field",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "invoice_number",
+      "raw_value": "['Sheet1']",
+      "raw_source": "sheets",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Read from the \"Sheets\" field",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "po_number",
+      "raw_value": "",
+      "raw_source": null,
+      "confidence": 0.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Value is empty \u2014 not present in the document",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "vendor",
+      "raw_value": "",
+      "raw_source": null,
+      "confidence": 0.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Value is empty \u2014 not present in the document",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "customer",
+      "raw_value": "",
+      "raw_source": null,
+      "confidence": 0.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Value is empty \u2014 not present in the document",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "date",
+      "raw_value": "",
+      "raw_source": null,
+      "confidence": 0.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "date",
+      "ai_reasoning": "Value is empty \u2014 not present in the document",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "tax",
+      "raw_value": "",
+      "raw_source": null,
+      "confidence": 0.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "currency",
+      "ai_reasoning": "Value is empty \u2014 not present in the document",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "shipping",
+      "raw_value": "",
+      "raw_source": null,
+      "confidence": 0.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "currency",
+      "ai_reasoning": "Value is empty \u2014 not present in the document",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "total",
+      "raw_value": "",
+      "raw_source": null,
+      "confidence": 0.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "currency",
+      "ai_reasoning": "Value is empty \u2014 not present in the document",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "part_number",
+      "raw_value": "",
+      "raw_source": null,
+      "confidence": 0.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Value is empty \u2014 not present in the document",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "new_field",
+      "raw_value": "",
+      "raw_source": null,
+      "confidence": 0.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "integer",
+      "ai_reasoning": "Value is empty \u2014 not present in the document",
+      "status": "pending",
+      "edited_value": null
+    }
+  ],
+  "records_count": 1,
+  "extraction": {
+    "doc_type": "excel",
+    "fields": {
+      "sheets": [
+        "Sheet1"
+      ],
+      "total_rows": 1
+    },
+    "records": {
+      "Sheet1": [
+        {
+          "invoice_number": "INV770958",
+          "po_number": "PO309321",
+          "vendor": "DigiKey Electronics",
+          "customer": "Advanced Robotics Corp",
+          "date": "2026-02-22",
+          "subtotal": 31191,
+          "tax": 2651.24,
+          "shipping": 87,
+          "total": 33929.24
+        }
+      ]
+    }
+  },
+  "tokens_used": {
+    "calls": 0,
+    "prompt": 0,
+    "completion": 0,
+    "total": 0
+  }
+}

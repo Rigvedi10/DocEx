@@ -12,6 +12,7 @@ from enum import Enum
 from typing import Optional
 
 from pydantic import BaseModel, Field
+from ..logger.trace import trace
 
 
 # ── Enums ────────────────────────────────────────────────────────────────────

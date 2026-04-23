@@ -1,0 +1,298 @@
+{
+  "schema_id": "purchase-order-extraction",
+  "doc_info_type": "PO",
+  "version": 1,
+  "fields": [
+    {
+      "field_key": "customer_name",
+      "type": "string",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.75,
+      "normalize": null,
+      "validation_rules": [],
+      "description": "Name of the customer placing the purchase order."
+    },
+    {
+      "field_key": "po_number",
+      "type": "string",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.75,
+      "normalize": null,
+      "validation_rules": [],
+      "description": "Purchase order number."
+    },
+    {
+      "field_key": "po_date",
+      "type": "date",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.75,
+      "normalize": null,
+      "validation_rules": [
+        "format_iso_date"
+      ],
+      "description": "Purchase order date in ISO 8601 when possible."
+    },
+    {
+      "field_key": "requested_date",
+      "type": "date",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.75,
+      "normalize": null,
+      "validation_rules": [],
+      "description": "Requested delivery or ship date."
+    },
+    {
+      "field_key": "ship_to_location",
+      "type": "string",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.75,
+      "normalize": null,
+      "validation_rules": [],
+      "description": "Ship-to location or address."
+    },
+    {
+      "field_key": "customer_contact",
+      "type": "string",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.75,
+      "normalize": null,
+      "validation_rules": [],
+      "description": "Customer contact name and/or details."
+    },
+    {
+      "field_key": "freight_terms",
+      "type": "string",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.75,
+      "normalize": null,
+      "validation_rules": [],
+      "description": "Freight terms specified in the PO."
+    },
+    {
+      "field_key": "shipping_instructions",
+      "type": "string",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.75,
+      "normalize": null,
+      "validation_rules": [],
+      "description": "Shipping instructions if provided."
+    },
+    {
+      "field_key": "packing_instructions",
+      "type": "string",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.75,
+      "normalize": null,
+      "validation_rules": [],
+      "description": "Packing instructions if provided."
+    },
+    {
+      "field_key": "carrier",
+      "type": "string",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.75,
+      "normalize": null,
+      "validation_rules": [],
+      "description": "Carrier specified in the PO, if any."
+    }
+  ],
+  "line_item_fields": [
+    {
+      "field_key": "item_description",
+      "type": "string",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.7,
+      "normalize": null,
+      "validation_rules": [],
+      "description": "Description of the line item."
+    },
+    {
+      "field_key": "unit_price",
+      "type": "currency",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.7,
+      "normalize": null,
+      "validation_rules": [
+        "format_numeric",
+        "range_non_negative",
+        "prefer_numeric"
+      ],
+      "description": "Unit price for the item."
+    },
+    {
+      "field_key": "quantity",
+      "type": "float",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.7,
+      "normalize": null,
+      "validation_rules": [
+        "format_numeric",
+        "range_non_negative",
+        "prefer_numeric"
+      ],
+      "description": "Ordered quantity."
+    },
+    {
+      "field_key": "total_price",
+      "type": "currency",
+      "required_for_delivery": true,
+      "confidence_threshold": 0.7,
+      "normalize": null,
+      "validation_rules": [
+        "format_numeric",
+        "range_non_negative",
+        "prefer_numeric"
+      ],
+      "description": "Total line price."
+    }
+  ],
+  "source_json_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://example.com/schemas/purchase-order-extraction.schema.json",
+    "title": "Purchase Order Extraction",
+    "description": "Schema for extracting header and line-item details from a purchase order PDF.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "header",
+      "line_items"
+    ],
+    "properties": {
+      "header": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "customer_name",
+          "po_number",
+          "po_date",
+          "requested_date",
+          "ship_to_location",
+          "customer_contact",
+          "freight_terms",
+          "shipping_instructions",
+          "packing_instructions",
+          "carrier"
+        ],
+        "properties": {
+          "customer_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Name of the customer placing the purchase order."
+          },
+          "po_number": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Purchase order number."
+          },
+          "po_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Purchase order date in ISO 8601 when possible."
+          },
+          "requested_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Requested delivery or ship date."
+          },
+          "ship_to_location": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Ship-to location or address."
+          },
+          "customer_contact": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Customer contact name and/or details."
+          },
+          "freight_terms": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Freight terms specified in the PO."
+          },
+          "shipping_instructions": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Shipping instructions if provided."
+          },
+          "packing_instructions": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Packing instructions if provided."
+          },
+          "carrier": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Carrier specified in the PO, if any."
+          }
+        }
+      },
+      "line_items": {
+        "type": "array",
+        "description": "Extracted purchase order line items.",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "item_description",
+            "unit_price",
+            "quantity",
+            "total_price"
+          ],
+          "properties": {
+            "item_description": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Description of the line item."
+            },
+            "unit_price": {
+              "type": [
+                "number",
+                "string",
+                "null"
+              ],
+              "description": "Unit price for the item."
+            },
+            "quantity": {
+              "type": [
+                "number",
+                "string",
+                "null"
+              ],
+              "description": "Ordered quantity."
+            },
+            "total_price": {
+              "type": [
+                "number",
+                "string",
+                "null"
+              ],
+              "description": "Total line price."
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -9,70 +9,148 @@ inferred from the source document and saved in a LayoutProfile.
 import json, os, uuid
 from datetime import datetime
 from pathlib import Path
+from ..logger.trace import trace
 
 SESSIONS_DIR = Path(__file__).parent.parent / "review_sessions"
 
 # ── AI reasoning — contextual, human-readable ────────────────────────────────
 
 
+_TRANSFORM_LABELS = {
+    "strip_currency": "stripped the currency symbol",
+    "regex_capture":  "extracted via pattern match",
+    "date_parse":     "reformatted as an ISO date",
+    "lookup_table":   "translated via a lookup table",
+    "arithmetic":     "computed from other fields",
+    "slice":          "sliced to the relevant portion",
+}
+
+_POSITION_PHRASES = {
+    "left":     "next to",
+    "right":    "next to",
+    "above":    "just below",
+    "below":    "just above",
+    "same_row": "on the same row as",
+}
+
+
+@trace
+def _humanize_label(text: str) -> str:
+    """Convert 'NET_INVOICE_AMOUNT' / 'invoice_date' → 'Net Invoice Amount'."""
+    if not text:
+        return ""
+    cleaned = str(text).replace("_", " ").strip()
+    return " ".join(w.capitalize() if w.islower() or w.isupper() else w
+                    for w in cleaned.split())
+
+
+@trace
+def _location_phrase(info: dict) -> str:
+    """Short phrase saying *where on the page* the value was found, or ''
+    if we have no spatial context. Prefers a named anchor label; falls
+    back to a broad band (top/body/bottom)."""
+    anchor = info.get("_anchor_label")
+    if anchor:
+        pos = info.get("_anchor_position") or "left"
+        prep = _POSITION_PHRASES.get(pos, "next to")
+        return f'{prep} the "{_humanize_label(anchor)}" label'
+
+    region = info.get("_region")
+    if region:
+        return f"in the {region.lower()} of the page"
+
+    bbox = info.get("bounding_box")
+    if isinstance(bbox, (list, tuple)) and len(bbox) >= 4:
+        y_mid = (bbox[1] + bbox[3]) / 2
+        if y_mid < 500:
+            return "near the top of the page"
+        if y_mid > 1800:
+            return "near the bottom of the page"
+    return ""
+
+
+@trace
+def _transform_phrase(info: dict) -> str:
+    """Phrase describing what transform was applied, e.g.
+    'reformatted as an ISO date (01/15/2026 → 2026-01-15)'. Empty string
+    if no transform ran or the raw and final values are identical."""
+    transform = info.get("transform_type") or ""
+    if not transform:
+        return ""
+    raw_value = str(info.get("raw_value") or "").strip()
+    value = str(info.get("value") or "").strip()
+    label = _TRANSFORM_LABELS.get(transform, transform.replace("_", " "))
+    if raw_value and raw_value != value:
+        return f"{label} ({raw_value} → {value})"
+    return label
+
+
+@trace
 def _build_reasoning(info: dict) -> str:
-    """Build a short, human-readable reason for WHY a field was mapped
-    the way it was. Draws from the field's actual extraction context
-    (source key, page region, label text, confidence signals) rather
-    than a static lookup table keyed on confidence.
+    """One-sentence, plain-English explanation of how a value was found.
+
+    Structure is always:  <source>[, <location>][ — <transform>][. <warning>]
 
     Examples:
-        'Found next to label "Invoice Date" on page 1 header'
-        'Matched from source field "net_invoice_amount" via profile anchor'
-        'Filled by LLM refinement — value verified against document'
-        'Value is null — not found in the document'
+        'Read from the "Invoice Date" field, next to the "Invoice #" label — reformatted as an ISO date (01/15/2026 → 2026-01-15)'
+        'Found next to the "Net Invoice Amount" label'
+        'Filled in by the LLM after re-reading the document'
+        'Value is empty — not present in the document'
     """
     value = str(info.get("value") or "").strip()
     if not value:
-        return "Value is null — not found in the document"
+        return "Value is empty — not present in the document"
 
-    source = info.get("raw_source") or ""
-    conf = float(info.get("confidence", 0) or 0)
-    signals = info.get("confidence_signals") or {}
+    source    = info.get("raw_source") or ""
+    strategy  = info.get("_strategy") or ""
+    src_tag   = info.get("_source_tag") or ""
+    signals   = info.get("confidence_signals") or {}
+    location  = _location_phrase(info)
+    transform = _transform_phrase(info)
 
-    # Was this filled by the LLM refinement loop?
-    src_tag = info.get("_source_tag") or ""
-    if src_tag == "llm_refine" or (not source and conf >= 0.9):
-        return "Verified by LLM against the document text"
+    # ── 1. Where the value came from (source clause) ───────────────────
+    if src_tag == "llm_refine":
+        source_clause = "Filled in by the LLM after re-reading the document"
+    elif strategy == "bounding_box":
+        source_clause = "Re-read from the same spot as the trained example"
+    elif strategy == "static_approved":
+        source_clause = "Re-using the previously approved value"
+    elif strategy in ("transform_anchor", "anchor_only") and location:
+        source_clause = f"Found {location}"
+    elif source:
+        source_clause = f'Read from the "{_humanize_label(source)}" field'
+        if location:
+            source_clause = f"{source_clause}, {location}"
+    elif location:
+        source_clause = f"Found {location}"
+    else:
+        source_clause = f'Read directly as "{value}" from the document'
 
-    parts: list[str] = []
+    # ── 2. Transform clause (optional) ─────────────────────────────────
+    sentence = source_clause
+    if transform:
+        sentence = f"{sentence} — {transform}"
 
-    # Source key tells us where the value came from in the raw extraction
-    if source:
-        readable = source.replace("_", " ")
-        parts.append(f'from "{readable}"')
-
-    # Confidence signals (from the penalty-from-1.0 scorer)
+    # ── 3. Validation warning (optional) ───────────────────────────────
+    warnings: list[str] = []
     rules = signals.get("rules_passed", "")
     if rules and rules != "0/0":
         n, total = rules.split("/")
-        if n == total:
-            parts.append(f"passes all {total} validation rules")
-        else:
-            parts.append(f"passes {n} of {total} validation rules")
+        if n != total:
+            warnings.append(f"only {n} of {total} validation rules passed")
+    if signals.get("cross_field") == "inconsistent":
+        warnings.append("totals do not add up — please verify")
 
-    cross = signals.get("cross_field", "")
-    if cross == "consistent":
-        parts.append("math checks out")
-    elif cross == "inconsistent":
-        parts.append("math does NOT add up — verify")
+    if warnings:
+        sentence = f"{sentence}. {'; '.join(warnings)}"
 
-    if not parts:
-        if conf >= 0.95:
-            return "High confidence — value matches document text"
-        return f"Extracted with {conf:.0%} confidence"
-
-    return ". ".join(p.capitalize() if i == 0 else p for i, p in enumerate(parts))
+    return sentence
 
 
 # ── Schema-mapped field synthesis ─────────────────────────────────────────────
 
 
+@trace
 def _resolve_schema(schema_id: str, doc_info_type: str):
     """Find the right CanonicalSchema. Tries explicit schema_id first,
     then falls back to any schema whose doc_info_type matches."""
@@ -91,6 +169,7 @@ def _resolve_schema(schema_id: str, doc_info_type: str):
     return None
 
 
+@trace
 def _entry_from_profile_mapping(am, raw_value, fields_schema, canonical_field):
     """Build a mapped-field entry from a stored profile AnchorMapping.
     Applies the saved transform to the raw value so the user sees the
@@ -116,6 +195,7 @@ def _entry_from_profile_mapping(am, raw_value, fields_schema, canonical_field):
     except Exception:
         clean = raw
 
+    ctx = getattr(am, "anchor_context", None)
     return {
         "value": clean.strip() if isinstance(clean, str) else clean,
         "raw_value": raw,
@@ -126,9 +206,13 @@ def _entry_from_profile_mapping(am, raw_value, fields_schema, canonical_field):
         "transform_config": cfg,
         "required": getattr(canonical_field, "required_for_delivery", False),
         "canonical_type": getattr(canonical_field, "type", "string"),
+        "_anchor_label": getattr(ctx, "label_text", None) if ctx else None,
+        "_anchor_position": getattr(ctx, "label_position", None) if ctx else None,
+        "_region": getattr(ctx, "region", None) if ctx else None,
     }
 
 
+@trace
 def _build_mapped_fields(pipeline_result: dict, phase0: dict, schema_id: str) -> dict:
     """Reduce raw extraction → canonical schema fields.
 
@@ -202,9 +286,11 @@ def _build_mapped_fields(pipeline_result: dict, phase0: dict, schema_id: str) ->
                 #     already been classified and scored).
                 raw_value = raw_fields.get(am.source_key)
                 if raw_value is not None and str(raw_value).strip():
-                    result[am.canonical_key] = _entry_from_profile_mapping(
+                    entry = _entry_from_profile_mapping(
                         am, raw_value, fields_schema, cf
                     )
+                    entry["_strategy"] = "raw_field"
+                    result[am.canonical_key] = entry
                     continue
 
                 # 1b) Anchor / bbox lookup via the applier. We explicitly
@@ -227,6 +313,7 @@ def _build_mapped_fields(pipeline_result: dict, phase0: dict, schema_id: str) ->
                     entry["confidence"] = float(
                         ar.get("confidence", am.confidence or 0.5)
                     )
+                    entry["_strategy"] = ar_strategy
                     result[am.canonical_key] = entry
                     continue
 
@@ -241,10 +328,19 @@ def _build_mapped_fields(pipeline_result: dict, phase0: dict, schema_id: str) ->
     # their output over a second LLM pass). Setting skip_llm_matching
     # eliminates a redundant LLM round trip per extraction.
     if len(result) < len(canonical_keys):
+        # For PDFs / images the holistic refine pass in llm_phases handles
+        # canonical mapping via LLM, so skipping the mapper's own LLM call
+        # is just a duplication-avoidance optimisation. For tabular docs
+        # (CSV / Excel) the refine pass has no page text to operate on, so
+        # the mapper's LLM call is the *only* path that can match a
+        # source column like "Inv #" to the canonical "invoice_number".
+        tokens_pages = pipeline_result.get("_tokens_data") or {}
+        is_tabular = not bool(tokens_pages.get("pages") if isinstance(tokens_pages, dict) else False)
         try:
             from ..layout.profile_builder import map_to_schema
             algo_mapped = map_to_schema(
-                schema, raw_fields, fields_schema, skip_llm_matching=True
+                schema, raw_fields, fields_schema,
+                skip_llm_matching=not is_tabular,
             )
         except Exception:
             algo_mapped = {}
@@ -302,6 +398,7 @@ def _build_mapped_fields(pipeline_result: dict, phase0: dict, schema_id: str) ->
 
 # ── Session management ────────────────────────────────────────────────────────
 
+@trace
 def create_session(pipeline_result: dict) -> dict:
     """Create a review session from pipeline results.
 
@@ -423,11 +520,13 @@ _SESSION_CACHE_MAX = 64
 _session_cache: "OrderedDict[str, dict]" = OrderedDict()
 
 
+@trace
 def _cache_trim():
     while len(_session_cache) > _SESSION_CACHE_MAX:
         _session_cache.popitem(last=False)  # evict oldest
 
 
+@trace
 def get_session(session_id: str) -> dict | None:
     # Fast path
     cached = _session_cache.get(session_id)
@@ -448,6 +547,7 @@ def get_session(session_id: str) -> dict | None:
     return session
 
 
+@trace
 def _save_session(session: dict):
     path = SESSIONS_DIR / f"{session['session_id']}.json"
     path.write_text(json.dumps(session, indent=2, default=str), encoding="utf-8")
@@ -457,6 +557,7 @@ def _save_session(session: dict):
     _cache_trim()
 
 
+@trace
 def _dot_state_for_field(field: dict) -> str:
     """One-word state for the per-field dot next to each document card.
 
@@ -488,6 +589,7 @@ def _dot_state_for_field(field: dict) -> str:
     return "low"
 
 
+@trace
 def list_sessions() -> list[dict]:
     SESSIONS_DIR.mkdir(parents=True, exist_ok=True)
     sessions = []
@@ -532,6 +634,7 @@ def list_sessions() -> list[dict]:
 
 # ── Field-level operations ────────────────────────────────────────────────────
 
+@trace
 def update_field(session_id, field_key, action, new_value=None):
     session = get_session(session_id)
     if not session:
@@ -552,6 +655,7 @@ def update_field(session_id, field_key, action, new_value=None):
     return None
 
 
+@trace
 def bulk_accept(session_id, min_confidence=0.90):
     session = get_session(session_id)
     if not session:
@@ -567,6 +671,7 @@ def bulk_accept(session_id, min_confidence=0.90):
 
 # ── Approval → LayoutProfile with inferred bounding boxes ─────────────────────
 
+@trace
 def approve_session(session_id):
     """Approve session and save a LayoutProfile with bounding boxes inferred
     from the source document for each accepted/edited field."""
@@ -614,6 +719,7 @@ def approve_session(session_id):
     }
 
 
+@trace
 def reject_session(session_id):
     session = get_session(session_id)
     if not session:
@@ -624,18 +730,31 @@ def reject_session(session_id):
     return True
 
 
+@trace
 def get_final_extraction(session_id):
-    """Get final extraction with human corrections applied."""
+    """Return the complete session data: raw extraction, canonical fields,
+    party info, document metadata, and token usage. This gives downstream
+    consumers every field the pipeline produced, not just the canonical
+    subset shown in the review UI."""
     session = get_session(session_id)
     if not session:
         return None
-    result = {}
-    for field in session["fields"]:
-        key = field["field_key"]
-        if field["status"] == "edited" and field.get("edited_value") is not None:
-            result[key] = field["edited_value"]
-        elif field["status"] == "rejected":
-            continue
-        elif field.get("raw_value"):
-            result[key] = field["raw_value"]
-    return {"fields": result, "_reviewed": True, "_session_id": session_id}
+    return {
+        "session_id": session.get("session_id"),
+        "status": session.get("status"),
+        "document": session.get("document", {}),
+        "party": session.get("party", {}),
+        "schema_id": session.get("schema_id", ""),
+        "extraction": session.get("extraction", {}),
+        "canonical_fields": {
+            f["field_key"]: (f.get("edited_value") if f.get("status") == "edited"
+                             and f.get("edited_value") is not None
+                             else f.get("raw_value", ""))
+            for f in session.get("fields", [])
+            if f.get("status") != "rejected"
+        },
+        "fields_detail": session.get("fields", []),
+        "records_count": session.get("records_count", 0),
+        "tokens_used": session.get("tokens_used", {}),
+        "created_at": session.get("created_at"),
+    }

@@ -27,14 +27,17 @@ from .field_extractor import (
     extract_contextual_dates,
 )
 from .tokenizer import page_lines
+from ..logger.trace import trace
 
 # ── Shared helpers ────────────────────────────────────────────────────────────
 
+@trace
 def first_token_right_of(words, boxes, anchor_x, y, y_tol=8):
     cands = [(b[0], w) for w, b in zip(words, boxes)
              if abs(b[1] - y) <= y_tol and b[0] > anchor_x]
     return min(cands, key=lambda t: t[0])[1] if cands else None
 
+@trace
 def _col_headers_to_x_map(header_tokens):
     """Merge adjacent header tokens into compound column names → x positions."""
     toks = [(x, w) for x, w, _ in header_tokens]
@@ -53,6 +56,7 @@ def _col_headers_to_x_map(header_tokens):
 
 # ── Column header detection ───────────────────────────────────────────────────
 
+@trace
 def find_column_header_rows(sorted_rows, page_w):
     """Detect column-header rows: >=3 text tokens spanning >=25% page width."""
     headers = []
@@ -72,6 +76,7 @@ def find_column_header_rows(sorted_rows, page_w):
 
 # ── Row extraction by column map ──────────────────────────────────────────────
 
+@trace
 def extract_rows_for_columns(sorted_rows, y_after, y_before, col_map, page_w):
     """Map data rows between y_after and y_before to columns by nearest-x."""
     x_tol = page_w * 0.08
@@ -105,6 +110,7 @@ def extract_rows_for_columns(sorted_rows, y_after, y_before, col_map, page_w):
 
 # ── Section filtering ─────────────────────────────────────────────────────────
 
+@trace
 def filter_numbered_section(rows):
     """Keep only rows whose first value is a small integer (line number)."""
     if not rows:
@@ -116,12 +122,14 @@ def filter_numbered_section(rows):
 
 # ── Block totals extraction ───────────────────────────────────────────────────
 
+@trace
 def _find_block_totals_y(sorted_rows):
     for y, toks in reversed(sorted_rows):
         if sum(1 for _, w, _ in toks if AMOUNT_RE.match(w)) >= 3:
             return y
     return 9_999_999
 
+@trace
 def extract_block_totals(sorted_rows, col_map, page_w):
     """Extract per-column totals from the totals row of a block."""
     totals_y = _find_block_totals_y(sorted_rows)
@@ -147,6 +155,7 @@ def extract_block_totals(sorted_rows, col_map, page_w):
 
 # ── Block-repeat extraction ───────────────────────────────────────────────────
 
+@trace
 def extract_block_repeat(pages, structure):
     """Full extraction for block-repeat documents (e.g. Grainger PO blocks)."""
     page_w = pages[0].image_w
@@ -288,6 +297,7 @@ def extract_block_repeat(pages, structure):
 
 # ── Flat-document extraction ──────────────────────────────────────────────────
 
+@trace
 def detect_table_start_y(page):
     """Find y where the line-item table begins (column header row).
 
@@ -373,6 +383,7 @@ def detect_table_start_y(page):
             return y
     return int(page.image_h * 0.9)
 
+@trace
 def extract_line_items_table(page, table_start_y):
     """Extract line-item rows below the table header by nearest-x column mapping."""
     hdr_toks = page.tokens_at_y(table_start_y, tol=20)
@@ -410,6 +421,7 @@ def extract_line_items_table(page, table_start_y):
             records.append(row)
     return records
 
+@trace
 def extract_flat(pages):
     """Full extraction for flat invoices/forms."""
     fields = {}
@@ -431,6 +443,7 @@ def extract_flat(pages):
 
 # ── Orchestrator: auto-detect + extract ───────────────────────────────────────
 
+@trace
 def run_extraction(tokens_path, out_dir=None):
     """Load tokens, analyse structure, extract. Returns result dict."""
     data = json.loads(Path(tokens_path).read_text(encoding='utf-8'))

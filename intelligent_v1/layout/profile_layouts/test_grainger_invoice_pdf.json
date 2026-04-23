@@ -1,6 +1,6 @@
 {
   "party_id": "test_grainger",
-  "profile_id": "test_grainger_invoice_20260413_140208",
+  "profile_id": "test_grainger_invoice_20260422_151855",
   "version": 1,
   "status": "draft",
   "doc_info_type": "INVOICE",
@@ -11,66 +11,14 @@
     {
       "source_key": "net_invoice_amount",
       "canonical_key": "invoice_number",
-      "approved_value": "7135182082",
-      "confidence": 0.7042,
-      "anchor_context": {
-        "label_text": "___________________________________________________________________________",
-        "label_position": "above",
-        "row_text": "7135182082 01/01/2026 01/15/2026",
-        "page_number": 1,
-        "region": "header",
-        "nearby_tokens": [
-          "01/01/2026",
-          "01/15/2026"
-        ],
-        "value_index": 0
-      },
-      "transform_type": null,
-      "transform_config": {},
-      "bounding_box": [
-        153,
-        214,
-        286,
-        238
-      ]
-    },
-    {
-      "source_key": "date_from",
-      "canonical_key": "invoice_date",
-      "approved_value": "01/01/2026",
-      "confidence": 0.8092,
-      "anchor_context": {
-        "label_text": "7135182082",
-        "label_position": "left",
-        "row_text": "7135182082 01/01/2026 01/15/2026",
-        "page_number": 1,
-        "region": "header",
-        "nearby_tokens": [
-          "7135182082",
-          "01/15/2026"
-        ],
-        "value_index": 0
-      },
-      "transform_type": null,
-      "transform_config": {},
-      "bounding_box": [
-        464,
-        217,
-        564,
-        237
-      ]
-    },
-    {
-      "source_key": "shipping_charges",
-      "canonical_key": "subtotal",
-      "approved_value": "30707.60",
-      "confidence": 0.8742,
+      "approved_value": "$ 30,707.60",
+      "confidence": 0.92,
       "anchor_context": {
         "label_text": "NET INVOICE AMOUNT $",
         "label_position": "left",
         "row_text": "NET INVOICE AMOUNT $ 30,707.60",
         "page_number": 1,
-        "region": "body",
+        "region": "footer",
         "nearby_tokens": [
           "AMOUNT",
           "$"
@@ -80,75 +28,49 @@
       "transform_type": null,
       "transform_config": {},
       "bounding_box": [
-        1015,
-        511,
-        1104,
-        531
+        2820,
+        1426,
+        3064,
+        1474
       ]
     },
     {
-      "source_key": "tax",
-      "canonical_key": "tax",
-      "approved_value": "2575.42",
-      "confidence": 0.8692,
+      "source_key": "date_from",
+      "canonical_key": "invoice_date",
+      "approved_value": "01/01/2026 01/15/2026",
+      "confidence": 0.05,
       "anchor_context": {
-        "label_text": "TAX $",
+        "label_text": "7135182082",
         "label_position": "left",
-        "row_text": "TAX $ 2,575.42",
+        "row_text": "7135182082 01/01/2026 01/15/2026",
         "page_number": 1,
         "region": "body",
         "nearby_tokens": [
-          "TAX",
-          "$"
+          "7135182082",
+          "01/15/2026"
         ],
         "value_index": 0
       },
       "transform_type": "strip_currency",
       "transform_config": {},
       "bounding_box": [
-        1026,
-        583,
-        1104,
-        603
+        1288,
+        608,
+        1562,
+        650
       ]
     },
     {
-      "source_key": "please_pay_this_amount",
-      "canonical_key": "total",
-      "approved_value": "33878.12",
-      "confidence": 0.8142,
-      "anchor_context": {
-        "label_text": "PLEASE PAY THIS AMOUNT........... $",
-        "label_position": "left",
-        "row_text": "PLEASE PAY THIS AMOUNT........... $ 33,878.12",
-        "page_number": 1,
-        "region": "body",
-        "nearby_tokens": [
-          "AMOUNT...........",
-          "$"
-        ],
-        "value_index": 0
-      },
-      "transform_type": "strip_currency",
-      "transform_config": {},
-      "bounding_box": [
-        1015,
-        619,
-        1104,
-        639
-      ]
-    },
-    {
-      "source_key": "dept",
-      "canonical_key": "shipping",
-      "approved_value": "595.10",
-      "confidence": 0.7792,
+      "source_key": "shipping_charges",
+      "canonical_key": "subtotal",
+      "approved_value": "$ 595.10",
+      "confidence": 1.0,
       "anchor_context": {
         "label_text": "SHIPPING CHARGES $",
         "label_position": "left",
         "row_text": "SHIPPING CHARGES $ 595.10",
         "page_number": 1,
-        "region": "body",
+        "region": "footer",
         "nearby_tokens": [
           "CHARGES",
           "$"
@@ -158,90 +80,164 @@
       "transform_type": null,
       "transform_config": {},
       "bounding_box": [
-        1043,
-        547,
-        1104,
-        567
+        2898,
+        1526,
+        3064,
+        1568
+      ]
+    },
+    {
+      "source_key": "tax",
+      "canonical_key": "tax",
+      "approved_value": "2575.42",
+      "confidence": 1.0,
+      "anchor_context": {
+        "label_text": "TAX $",
+        "label_position": "left",
+        "row_text": "TAX $ 2,575.42",
+        "page_number": 1,
+        "region": "footer",
+        "nearby_tokens": [
+          "TAX",
+          "$"
+        ],
+        "value_index": 0
+      },
+      "transform_type": "strip_currency",
+      "transform_config": {},
+      "bounding_box": [
+        2850,
+        1628,
+        3064,
+        1676
+      ]
+    },
+    {
+      "source_key": "please_pay_this_amount",
+      "canonical_key": "total",
+      "approved_value": "33878.12",
+      "confidence": 0.85,
+      "anchor_context": {
+        "label_text": "PLEASE PAY THIS AMOUNT........... $",
+        "label_position": "left",
+        "row_text": "PLEASE PAY THIS AMOUNT........... $ 33,878.12",
+        "page_number": 1,
+        "region": "footer",
+        "nearby_tokens": [
+          "AMOUNT...........",
+          "$"
+        ],
+        "value_index": 0
+      },
+      "transform_type": "strip_currency",
+      "transform_config": {},
+      "bounding_box": [
+        2820,
+        1728,
+        3064,
+        1776
+      ]
+    },
+    {
+      "source_key": "dept",
+      "canonical_key": "shipping",
+      "approved_value": "804433613",
+      "confidence": 0.85,
+      "anchor_context": {
+        "label_text": "PLEASE INCLUDE THE SUMMARY BILL NUMBER (7135182082) AND YOUR ACCOUNT NUMBER",
+        "label_position": "left",
+        "row_text": "PLEASE INCLUDE THE SUMMARY BILL NUMBER (7135182082) AND YOUR ACCOUNT NUMBER (804433613) ON YOUR CHECK.",
+        "page_number": 1,
+        "region": "footer",
+        "nearby_tokens": [
+          "ACCOUNT",
+          "NUMBER",
+          "ON",
+          "YOUR"
+        ],
+        "value_index": 0
+      },
+      "transform_type": "strip_currency",
+      "transform_config": {},
+      "bounding_box": [
+        3102,
+        1928,
+        3412,
+        1980
       ]
     },
     {
       "source_key": "vendor_name",
       "canonical_key": "vendor_name",
-      "approved_value": "Grainger",
-      "confidence": 0.0,
+      "approved_value": "GRAINGER.",
+      "confidence": 1.0,
       "anchor_context": {
-        "label_text": "We at",
-        "label_position": "left",
-        "row_text": "We at Grainger appreciate your business!",
+        "label_text": "GRAINGER.",
+        "label_position": "same_row",
+        "row_text": "GRAINGER.",
         "page_number": 1,
-        "region": "body",
-        "nearby_tokens": [
-          "We",
-          "at",
-          "appreciate",
-          "your"
-        ],
+        "region": "header",
+        "nearby_tokens": [],
         "value_index": 0
       },
-      "transform_type": null,
+      "transform_type": "strip_currency",
       "transform_config": {},
       "bounding_box": [
-        127,
-        334,
-        227,
-        358
+        110,
+        140,
+        926,
+        258
       ]
     },
     {
       "source_key": "customer_name",
       "canonical_key": "customer_name",
       "approved_value": "IGLOO CORP",
-      "confidence": 0.0,
+      "confidence": 1.0,
       "anchor_context": {
         "label_text": "7135182082 01/01/2026 01/15/2026",
         "label_position": "above",
         "row_text": "IGLOO CORP",
         "page_number": 1,
-        "region": "header",
+        "region": "body",
         "nearby_tokens": [
           "CORP"
         ],
         "value_index": 0
       },
-      "transform_type": null,
+      "transform_type": "strip_currency",
       "transform_config": {},
       "bounding_box": [
-        850,
-        273,
-        914,
-        293
+        2362,
+        764,
+        2536,
+        806
       ]
     },
     {
       "source_key": "payment_terms",
       "canonical_key": "payment_terms",
-      "approved_value": "03/16/2026",
-      "confidence": 0.0,
+      "approved_value": "PLEASE PAY THIS AMOUNT........... $ 33,878.12",
+      "confidence": 1.0,
       "anchor_context": {
-        "label_text": "*** FULL SUMMARY BILL DUE ON",
-        "label_position": "left",
-        "row_text": "*** FULL SUMMARY BILL DUE ON 03/16/2026 ***",
+        "label_text": "TAX $ 2,575.42",
+        "label_position": "above",
+        "row_text": "PLEASE PAY THIS AMOUNT........... $ 33,878.12",
         "page_number": 1,
         "region": "footer",
         "nearby_tokens": [
-          "DUE",
-          "ON",
-          "***"
+          "PAY",
+          "THIS"
         ],
         "value_index": 0
       },
       "transform_type": null,
       "transform_config": {},
       "bounding_box": [
-        904,
-        1084,
-        1044,
-        1112
+        1020,
+        1726,
+        1238,
+        1768
       ]
     }
   ],
@@ -251,6 +247,11 @@
   "transforms": [
     {
       "type": "strip_currency",
+      "source_key": "date_from",
+      "config": {}
+    },
+    {
+      "type": "strip_currency",
       "source_key": "tax",
       "config": {}
     },
@@ -258,23 +259,111 @@
       "type": "strip_currency",
       "source_key": "please_pay_this_amount",
       "config": {}
+    },
+    {
+      "type": "strip_currency",
+      "source_key": "dept",
+      "config": {}
+    },
+    {
+      "type": "strip_currency",
+      "source_key": "vendor_name",
+      "config": {}
+    },
+    {
+      "type": "strip_currency",
+      "source_key": "customer_name",
+      "config": {}
     }
   ],
   "confidence_overrides": {},
   "min_confidences": {
-    "invoice_number": 0.56,
-    "invoice_date": 0.65,
-    "subtotal": 0.7,
-    "tax": 0.7,
-    "total": 0.65,
-    "shipping": 0.62,
-    "vendor_name": 0.0,
-    "customer_name": 0.0,
-    "payment_terms": 0.0
+    "invoice_number": 0.74,
+    "invoice_date": 0.04,
+    "subtotal": 0.8,
+    "tax": 0.8,
+    "total": 0.68,
+    "shipping": 0.68,
+    "vendor_name": 0.8,
+    "customer_name": 0.8,
+    "payment_terms": 0.8
   },
   "validation_rules": {},
-  "mappings": [],
+  "mappings": [
+    {
+      "source_key": "net_invoice_amount",
+      "canonical_key": "invoice_number",
+      "transform": null,
+      "confidence_threshold": 0.92,
+      "origin": "ai",
+      "ai_reasoning": "Read from the \"Net Invoice Amount\" field, just below the \"\" label. only 1 of 2 validation rules passed"
+    },
+    {
+      "source_key": "date_from",
+      "canonical_key": "invoice_date",
+      "transform": "strip_currency",
+      "confidence_threshold": 0.05,
+      "origin": "ai",
+      "ai_reasoning": "Found next to the \"7135182082\" label. only 0 of 2 validation rules passed"
+    },
+    {
+      "source_key": "shipping_charges",
+      "canonical_key": "subtotal",
+      "transform": null,
+      "confidence_threshold": 1.0,
+      "origin": "ai",
+      "ai_reasoning": "Read from the \"Shipping Charges\" field, next to the \"Net Invoice Amount $\" label"
+    },
+    {
+      "source_key": "tax",
+      "canonical_key": "tax",
+      "transform": "strip_currency",
+      "confidence_threshold": 1.0,
+      "origin": "ai",
+      "ai_reasoning": "Read from the \"Tax\" field, next to the \"Tax $\" label — stripped the currency symbol ($ 2,575.42 → 2575.42)"
+    },
+    {
+      "source_key": "please_pay_this_amount",
+      "canonical_key": "total",
+      "transform": "strip_currency",
+      "confidence_threshold": 0.85,
+      "origin": "ai",
+      "ai_reasoning": "Read from the \"Please Pay This Amount\" field, next to the \"Please Pay This Amount........... $\" label — stripped the currency symbol ($ 33,878.12 → 33878.12). totals do not add up — please verify"
+    },
+    {
+      "source_key": "dept",
+      "canonical_key": "shipping",
+      "transform": "strip_currency",
+      "confidence_threshold": 0.85,
+      "origin": "ai",
+      "ai_reasoning": "Read from the \"Dept\" field, next to the \"Shipping Charges $\" label. totals do not add up — please verify"
+    },
+    {
+      "source_key": "vendor_name",
+      "canonical_key": "vendor_name",
+      "transform": "strip_currency",
+      "confidence_threshold": 1.0,
+      "origin": "ai",
+      "ai_reasoning": "Read from the \"Vendor Name\" field, next to the \"We At\" label"
+    },
+    {
+      "source_key": "customer_name",
+      "canonical_key": "customer_name",
+      "transform": "strip_currency",
+      "confidence_threshold": 1.0,
+      "origin": "ai",
+      "ai_reasoning": "Found just below the \"7135182082 01/01/2026 01/15/2026\" label"
+    },
+    {
+      "source_key": "payment_terms",
+      "canonical_key": "payment_terms",
+      "transform": null,
+      "confidence_threshold": 1.0,
+      "origin": "ai",
+      "ai_reasoning": "Read from the \"Payment Terms\" field, next to the \"*** Full Summary Bill Due On\" label"
+    }
+  ],
   "document_fingerprints": [],
-  "created_at": "2026-04-13T14:02:08.104945",
-  "last_updated": "2026-04-13T14:02:08.104946"
+  "created_at": "2026-04-22T15:18:55.506092",
+  "last_updated": "2026-04-22T15:18:55.506093"
 }

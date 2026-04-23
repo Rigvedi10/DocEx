@@ -1,0 +1,9 @@
+{
+  "_fixture": "intelligent_v1/unit_testing/fixtures/invoice_1_hard.xlsx",
+  "_schema": "supplier_invoice",
+  "_note": "Abbreviated column labels (Inv #, P.O., VAT, Frt) and a leading blank row — tests non-canonical header inference.",
+  "invoice_number": "INV770958",
+  "po_number":      "PO309321",
+  "tax":            2651.24,
+  "shipping":       87.00
+}

@@ -29,6 +29,7 @@ from ..validation.validation_models import (
     ValidationResult,
     ValidationRule,
 )
+from ..logger.trace import trace
 
 router = APIRouter(prefix="/api/validation", tags=["validation"])
 
@@ -37,6 +38,7 @@ router = APIRouter(prefix="/api/validation", tags=["validation"])
 _failed_records: list[FailedRecord] = []
 
 
+@trace
 def _on_validation_failed(record: FailedRecord, **_: object) -> None:
     """Event handler: append failed record to the module-level list."""
     _failed_records.append(record)
@@ -59,6 +61,7 @@ _CATEGORY_TO_CLASS: dict[str, type[ValidationRule]] = {
 }
 
 
+@trace
 def _rule_from_dict(data: dict) -> ValidationRule:
     """Construct the correct ValidationRule subclass from a dict payload."""
     category = data.get("category", "")
@@ -72,6 +75,7 @@ def _rule_from_dict(data: dict) -> ValidationRule:
 
 
 @router.get("/rules", response_model=list[dict])
+@trace
 def list_rules(
     document_type: Optional[str] = Query(None),
     party_id: Optional[str] = Query(None),
@@ -87,6 +91,7 @@ def list_rules(
 
 
 @router.post("/rules", response_model=dict, status_code=201)
+@trace
 def create_rule(body: dict) -> dict:
     """Register a new validation rule.
 
@@ -103,6 +108,7 @@ def create_rule(body: dict) -> dict:
 
 
 @router.delete("/rules/{rule_id}", status_code=200)
+@trace
 def delete_rule(rule_id: str) -> dict:
     """Remove a rule by id."""
     if not rule_registry.remove(rule_id):
@@ -114,6 +120,7 @@ def delete_rule(rule_id: str) -> dict:
 
 
 @router.post("/test", response_model=ValidationResult)
+@trace
 def test_validation(body: dict) -> ValidationResult:
     """Run validation against provided fields without persisting anything.
 
@@ -153,12 +160,14 @@ def test_validation(body: dict) -> ValidationResult:
 
 
 @router.get("/failed", response_model=list[dict])
+@trace
 def list_failed() -> list[dict]:
     """Return all failed validation records."""
     return [fr.model_dump() for fr in _failed_records]
 
 
 @router.get("/failed/{document_id}", response_model=dict)
+@trace
 def get_failed(document_id: str) -> dict:
     """Return a single failed record by document_id."""
     for fr in _failed_records:
@@ -168,6 +177,7 @@ def get_failed(document_id: str) -> dict:
 
 
 @router.post("/failed/{document_id}/override", response_model=dict)
+@trace
 def override_failed(document_id: str, body: dict) -> dict:
     """Override a failed record if ALL its violations are overridable.
 

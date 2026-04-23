@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/purchase-order-extraction.schema.json",
+  "title": "Purchase Order Extraction",
+  "description": "Schema for extracting header and line-item details from a purchase order PDF. Document formats may vary by customer.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["header", "line_items"],
+  "properties": {
+    "header": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "customer_name",
+        "po_number",
+        "po_date",
+        "requested_date",
+        "ship_to_location",
+        "customer_contact",
+        "freight_terms",
+        "shipping_instructions",
+        "packing_instructions",
+        "carrier"
+      ],
+      "properties": {
+        "customer_name": {
+          "type": ["string", "null"],
+          "description": "Name of the customer placing the purchase order."
+        },
+        "po_number": {
+          "type": ["string", "null"],
+          "description": "Purchase order number."
+        },
+        "po_date": {
+          "type": ["string", "null"],
+          "description": "Purchase order date in ISO 8601 format when possible (YYYY-MM-DD), otherwise raw extracted text."
+        },
+        "requested_date": {
+          "type": ["string", "null"],
+          "description": "Requested delivery or requested ship date in ISO 8601 format when possible, otherwise raw extracted text."
+        },
+        "ship_to_location": {
+          "type": ["string", "null"],
+          "description": "Ship-to location or address."
+        },
+        "customer_contact": {
+          "type": ["string", "null"],
+          "description": "Customer contact name and/or contact details."
+        },
+        "freight_terms": {
+          "type": ["string", "null"],
+          "description": "Freight terms specified in the PO."
+        },
+        "shipping_instructions": {
+          "type": ["string", "null"],
+          "description": "Shipping instructions if provided."
+        },
+        "packing_instructions": {
+          "type": ["string", "null"],
+          "description": "Packing instructions if provided."
+        },
+        "carrier": {
+          "type": ["string", "null"],
+          "description": "Carrier specified in the PO, if any."
+        }
+      }
+    },
+    "line_items": {
+      "type": "array",
+      "description": "Extracted purchase order line items.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "item_description",
+          "unit_price",
+          "quantity",
+          "total_price"
+        ],
+        "properties": {
+          "item_description": {
+            "type": ["string", "null"],
+            "description": "Description of the line item."
+          },
+          "unit_price": {
+            "type": ["number", "string", "null"],
+            "description": "Unit price for the item. Prefer number when parsed confidently; otherwise raw text."
+          },
+          "quantity": {
+            "type": ["number", "string", "null"],
+            "description": "Ordered quantity. Prefer number when parsed confidently; otherwise raw text."
+          },
+          "total_price": {
+            "type": ["number", "string", "null"],
+            "description": "Total line price. Prefer number when parsed confidently; otherwise raw text."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "_fixture": "REALISTIC_SUPPLIER_INVOICE_DATASET/invoice_1.pdf",
+  "_note": "Same clean invoice but assert harder label-inference fields. 'customer' (BILL TO block, no label), 'po_number' (prefixed PO tag).",
+  "customer":       "Advanced Robotics Corp",
+  "po_number":      "PO309321"
+}

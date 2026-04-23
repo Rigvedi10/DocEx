@@ -1,0 +1,15 @@
+{
+  "_fixture": "Target 10.31 Payment Information Details.csv",
+  "_schema": "target_payment",
+  "_note": "Full first-row assertion plus row count — the most comprehensive CSV test.",
+  "_record_count":   51,
+  "VENDOR NUMBER":   "2684547",
+  "VENDOR NAME":     "IGLOO PRODUCTS CORP",
+  "PAYMENT DATE":    "2025-10-30",
+  "PAYMENT NUMBER":  "2000803262",
+  "DOCUMENT NUMBER": "CB501-6370696",
+  "DOCUMENT DATE":   "2025-10-15",
+  "DOCUMENT AMOUNT": -8151.91,
+  "DISCOUNT AMOUNT": 0,
+  "NET AMOUNT":      -8151.91
+}

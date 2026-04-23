@@ -1,22 +1,242 @@
 {
   "party_id": "ANK",
-  "profile_id": "ank_empty",
+  "profile_id": "ank_invoice_20260421_151959",
   "version": 1,
   "status": "draft",
   "doc_info_type": "INVOICE",
   "file_type": "pdf",
   "schema_id": "grainger_invoice",
   "schema_version": null,
-  "anchor_mappings": [],
+  "anchor_mappings": [
+    {
+      "source_key": "invoice_number",
+      "canonical_key": "invoice_number",
+      "approved_value": "INV2022-001",
+      "confidence": 0.92,
+      "anchor_context": null,
+      "transform_type": "strip_currency",
+      "transform_config": {},
+      "bounding_box": null
+    },
+    {
+      "source_key": "invoice_date",
+      "canonical_key": "invoice_date",
+      "approved_value": "2026-01-15",
+      "confidence": 1.0,
+      "anchor_context": null,
+      "transform_type": "strip_currency",
+      "transform_config": {},
+      "bounding_box": null
+    },
+    {
+      "source_key": "vendor_name",
+      "canonical_key": "vendor_name",
+      "approved_value": "Grainger",
+      "confidence": 1.0,
+      "anchor_context": null,
+      "transform_type": "strip_currency",
+      "transform_config": {},
+      "bounding_box": null
+    },
+    {
+      "source_key": "customer_name",
+      "canonical_key": "customer_name",
+      "approved_value": "ABC Company",
+      "confidence": 1.0,
+      "anchor_context": null,
+      "transform_type": "strip_currency",
+      "transform_config": {},
+      "bounding_box": null
+    },
+    {
+      "source_key": "subtotal",
+      "canonical_key": "subtotal",
+      "approved_value": "1234.56",
+      "confidence": 1.0,
+      "anchor_context": null,
+      "transform_type": "strip_currency",
+      "transform_config": {},
+      "bounding_box": null
+    },
+    {
+      "source_key": "tax",
+      "canonical_key": "tax",
+      "approved_value": "45.67",
+      "confidence": 1.0,
+      "anchor_context": null,
+      "transform_type": "strip_currency",
+      "transform_config": {},
+      "bounding_box": null
+    },
+    {
+      "source_key": "total",
+      "canonical_key": "total",
+      "approved_value": "1279.23",
+      "confidence": 0.85,
+      "anchor_context": null,
+      "transform_type": "strip_currency",
+      "transform_config": {},
+      "bounding_box": null
+    },
+    {
+      "source_key": "shipping",
+      "canonical_key": "shipping",
+      "approved_value": "44.67",
+      "confidence": 1.0,
+      "anchor_context": null,
+      "transform_type": "strip_currency",
+      "transform_config": {},
+      "bounding_box": null
+    },
+    {
+      "source_key": "payment_terms",
+      "canonical_key": "payment_terms",
+      "approved_value": "Net 30",
+      "confidence": 1.0,
+      "anchor_context": null,
+      "transform_type": "strip_currency",
+      "transform_config": {},
+      "bounding_box": null
+    }
+  ],
   "fallback_chains": [],
   "section_anchors": [],
   "row_filters": [],
-  "transforms": [],
+  "transforms": [
+    {
+      "type": "strip_currency",
+      "source_key": "invoice_number",
+      "config": {}
+    },
+    {
+      "type": "strip_currency",
+      "source_key": "invoice_date",
+      "config": {}
+    },
+    {
+      "type": "strip_currency",
+      "source_key": "vendor_name",
+      "config": {}
+    },
+    {
+      "type": "strip_currency",
+      "source_key": "customer_name",
+      "config": {}
+    },
+    {
+      "type": "strip_currency",
+      "source_key": "subtotal",
+      "config": {}
+    },
+    {
+      "type": "strip_currency",
+      "source_key": "tax",
+      "config": {}
+    },
+    {
+      "type": "strip_currency",
+      "source_key": "total",
+      "config": {}
+    },
+    {
+      "type": "strip_currency",
+      "source_key": "shipping",
+      "config": {}
+    },
+    {
+      "type": "strip_currency",
+      "source_key": "payment_terms",
+      "config": {}
+    }
+  ],
   "confidence_overrides": {},
-  "min_confidences": {},
+  "min_confidences": {
+    "invoice_number": 0.74,
+    "invoice_date": 0.8,
+    "vendor_name": 0.8,
+    "customer_name": 0.8,
+    "subtotal": 0.8,
+    "tax": 0.8,
+    "total": 0.68,
+    "shipping": 0.8,
+    "payment_terms": 0.8
+  },
   "validation_rules": {},
-  "mappings": [],
+  "mappings": [
+    {
+      "source_key": "invoice_number",
+      "canonical_key": "invoice_number",
+      "transform": "strip_currency",
+      "confidence_threshold": 0.92,
+      "origin": "ai",
+      "ai_reasoning": "From \"invoice number\". passes 1 of 2 validation rules. math checks out"
+    },
+    {
+      "source_key": "invoice_date",
+      "canonical_key": "invoice_date",
+      "transform": "strip_currency",
+      "confidence_threshold": 1.0,
+      "origin": "ai",
+      "ai_reasoning": "From \"invoice date\". passes all 2 validation rules. math checks out"
+    },
+    {
+      "source_key": "vendor_name",
+      "canonical_key": "vendor_name",
+      "transform": "strip_currency",
+      "confidence_threshold": 1.0,
+      "origin": "ai",
+      "ai_reasoning": "From \"vendor name\". passes all 1 validation rules. math checks out"
+    },
+    {
+      "source_key": "customer_name",
+      "canonical_key": "customer_name",
+      "transform": "strip_currency",
+      "confidence_threshold": 1.0,
+      "origin": "ai",
+      "ai_reasoning": "From \"customer name\". math checks out"
+    },
+    {
+      "source_key": "subtotal",
+      "canonical_key": "subtotal",
+      "transform": "strip_currency",
+      "confidence_threshold": 1.0,
+      "origin": "ai",
+      "ai_reasoning": "From \"subtotal\". passes all 3 validation rules. math checks out"
+    },
+    {
+      "source_key": "tax",
+      "canonical_key": "tax",
+      "transform": "strip_currency",
+      "confidence_threshold": 1.0,
+      "origin": "ai",
+      "ai_reasoning": "From \"tax\". passes all 2 validation rules. math checks out"
+    },
+    {
+      "source_key": "total",
+      "canonical_key": "total",
+      "transform": "strip_currency",
+      "confidence_threshold": 0.85,
+      "origin": "ai",
+      "ai_reasoning": "From \"total\". passes all 4 validation rules. math does NOT add up — verify"
+    },
+    {
+      "source_key": "shipping",
+      "canonical_key": "shipping",
+      "transform": "strip_currency",
+      "confidence_threshold": 1.0,
+      "origin": "ai",
+      "ai_reasoning": "From \"shipping\". passes all 2 validation rules. math checks out"
+    },
+    {
+      "source_key": "payment_terms",
+      "canonical_key": "payment_terms",
+      "transform": "strip_currency",
+      "confidence_threshold": 1.0,
+      "origin": "ai",
+      "ai_reasoning": "From \"payment terms\". math checks out"
+    }
+  ],
   "document_fingerprints": [],
-  "created_at": "2026-04-15T18:41:33.356459",
-  "last_updated": "2026-04-15T18:41:33.356466"
+  "created_at": "2026-04-21T15:19:59.859637",
+  "last_updated": "2026-04-21T15:19:59.859642"
 }

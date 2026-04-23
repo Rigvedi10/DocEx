@@ -18,6 +18,8 @@ from .api import app as screen1_app
 from .queue_api import router as queue_router
 from .profile_api import router as profile_router
 from .frontend_api import router as frontend_router
+from .live_api import router as live_router
+from ..logger.trace import trace
 
 app = FastAPI(
     title="Intelligent Document Extraction Pipeline",
@@ -45,6 +47,11 @@ app.include_router(profile_router)
 
 # Frontend adapter endpoints — matches the React frontend's expected contract
 app.include_router(frontend_router)
+
+# Production live-service endpoint: POST a document, get canonical JSON
+# back (or a pending-review session id when a field drops below the
+# confidence threshold defined in live_api.py).
+app.include_router(live_router)
 
 
 if __name__ == "__main__":

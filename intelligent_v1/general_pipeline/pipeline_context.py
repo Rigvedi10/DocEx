@@ -10,6 +10,7 @@ from typing import Any, Optional
 
 from .models import LayoutProfile
 from ..schema.schema import CanonicalSchema
+from ..logger.trace import trace
 
 
 @dataclass

@@ -27,6 +27,7 @@ from .validators import (
     validate_range,
     validate_referential,
 )
+from ..logger.trace import trace
 
 logger = logging.getLogger(__name__)
 
@@ -45,6 +46,7 @@ _CATEGORY_DISPATCHER = {
 }
 
 
+@trace
 def validate_record(
     fields: dict[str, Any],
     schema: Any,
@@ -110,6 +112,7 @@ def validate_record(
     )
 
 
+@trace
 def _dispatch(
     rule: ValidationRule,
     fields: dict,

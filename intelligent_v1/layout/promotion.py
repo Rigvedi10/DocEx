@@ -17,8 +17,10 @@ from datetime import datetime
 
 from ..general_pipeline.models import PartyProfile, FieldMapping, MappingOrigin
 from ..general_pipeline.store import profile_store
+from ..logger.trace import trace
 
 
+@trace
 def promote_profile(party_id: str, approved_mappings: list[FieldMapping],
                     document_fingerprint: str | None = None) -> PartyProfile:
     """Merge approved mappings into a party's profile.

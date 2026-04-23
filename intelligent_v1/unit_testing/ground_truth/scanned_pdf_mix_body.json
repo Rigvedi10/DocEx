@@ -1,0 +1,9 @@
+{
+  "_fixture": "intelligent_v1/tests/fixtures/graingerfive.pdf",
+  "_schema": "grainger_invoice",
+  "_note": "Every canonical body/numeric field — full balance-sheet assertion.",
+  "subtotal":       30707.60,
+  "shipping":       595.10,
+  "tax":            2575.42,
+  "total":          33878.12
+}

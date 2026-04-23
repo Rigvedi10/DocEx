@@ -1,0 +1,7 @@
+{
+  "_fixture": "intelligent_v1/tests/fixtures/graingerfive.pdf",
+  "_schema": "grainger_invoice",
+  "_note": "Body totals — subtotal is the 'NET INVOICE AMOUNT' line, total is the bottom-right summary.",
+  "subtotal":       30707.60,
+  "total":          33878.12
+}

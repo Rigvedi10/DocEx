@@ -25,7 +25,7 @@ from typing import Optional
 
 from fastapi import FastAPI, File, UploadFile, HTTPException, Header, Body, Form
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse, FileResponse
+from fastapi.responses import JSONResponse, FileResponse, Response
 from pydantic import BaseModel
 
 from ..general_pipeline.tokenizer import detect_file_type
@@ -35,6 +35,7 @@ from ..general_pipeline.human_review import (
     get_session, list_sessions, update_field, bulk_accept,
     approve_session, reject_session, get_final_extraction,
 )
+from ..logger.trace import trace
 
 app = FastAPI(
     title="Intelligent Document Extraction Pipeline", version="5.0",
@@ -47,6 +48,7 @@ app.add_middleware(CORSMiddleware, allow_origins=["*"],
 _UPLOADS_DIR = Path(__file__).parent.parent / "review_sessions" / "uploads"
 
 
+@trace
 def _save_upload(file: UploadFile, content: bytes) -> str:
     """Persist the upload under review_sessions/uploads/ so later endpoints
     (e.g. /review/{id}/document, /review/{id}/tokens) can serve it back.
@@ -69,6 +71,7 @@ def _save_upload(file: UploadFile, content: bytes) -> str:
 # ═══════════════════════════════════════════════════════════════════════════════
 
 @app.get("/health")
+@trace
 def health():
     client, model = make_client()
     return {
@@ -82,6 +85,7 @@ def health():
 
 
 @app.post("/extract")
+@trace
 async def extract(
     file: UploadFile = File(...),
     party_id: Optional[str] = Form(None),
@@ -153,6 +157,7 @@ async def extract(
 
 
 @app.post("/extract/up-to/{stage}")
+@trace
 async def extract_up_to(
     stage: str,
     file: UploadFile = File(...),
@@ -188,12 +193,14 @@ async def extract_up_to(
 # ═══════════════════════════════════════════════════════════════════════════════
 
 @app.get("/review")
+@trace
 def review_list():
     """List all review sessions with status summary."""
     return list_sessions()
 
 
 @app.get("/review/{session_id}")
+@trace
 def review_get(session_id: str):
     """Get a review session — the mapping screen data.
 
@@ -217,6 +224,7 @@ class FieldUpdate(BaseModel):
 
 
 @app.put("/review/{session_id}/field/{field_key}")
+@trace
 def review_update_field(session_id: str, field_key: str, body: FieldUpdate):
     """Accept, reject, or edit a single field.
 
@@ -241,6 +249,7 @@ class BulkAcceptRequest(BaseModel):
 
 
 @app.post("/review/{session_id}/bulk-accept")
+@trace
 def review_bulk_accept(session_id: str, body: BulkAcceptRequest = BulkAcceptRequest()):
     """Auto-accept all pending fields at or above a confidence threshold.
 
@@ -255,6 +264,7 @@ def review_bulk_accept(session_id: str, body: BulkAcceptRequest = BulkAcceptRequ
 
 
 @app.post("/review/{session_id}/approve")
+@trace
 def review_approve(session_id: str):
     """Approve the review session.
 
@@ -275,6 +285,7 @@ def review_approve(session_id: str):
 
 
 @app.post("/review/{session_id}/reject")
+@trace
 def review_reject(session_id: str):
     """Reject the review session. No profile is saved."""
     session = get_session(session_id)
@@ -285,6 +296,7 @@ def review_reject(session_id: str):
 
 
 @app.get("/review/{session_id}/final")
+@trace
 def review_final(session_id: str):
     """Get the final extraction with all human corrections applied.
 
@@ -304,28 +316,34 @@ def review_final(session_id: str):
 # ═══════════════════════════════════════════════════════════════════════════════
 
 
+@trace
 def _schema_summary(s) -> dict:
     """Serialize a CanonicalSchema for the frontend."""
+    @trace
+    def _field(f):
+        return {
+            "field_key": f.field_key,
+            "type": f.type,
+            "required_for_delivery": f.required_for_delivery,
+            "confidence_threshold": f.confidence_threshold,
+            "validation_rules": list(f.validation_rules or []),
+            "normalize": f.normalize,
+        }
+    line_items = list(getattr(s, "line_item_fields", []) or [])
     return {
         "schema_id": s.schema_id,
         "doc_info_type": s.doc_info_type,
         "version": s.version,
         "field_count": len(s.fields),
-        "fields": [
-            {
-                "field_key": f.field_key,
-                "type": f.type,
-                "required_for_delivery": f.required_for_delivery,
-                "confidence_threshold": f.confidence_threshold,
-                "validation_rules": list(f.validation_rules or []),
-                "normalize": f.normalize,
-            }
-            for f in s.fields
-        ],
+        "line_item_field_count": len(line_items),
+        "fields": [_field(f) for f in s.fields],
+        "line_item_fields": [_field(f) for f in line_items],
+        "has_source_json_schema": bool(getattr(s, "source_json_schema", None)),
     }
 
 
 @app.get("/api/schemas")
+@trace
 def list_schemas():
     """Return every canonical schema on disk with its fields summarised."""
     from ..schema.schema import schema_store
@@ -333,6 +351,7 @@ def list_schemas():
 
 
 @app.get("/api/schemas/{schema_id}")
+@trace
 def get_schema(schema_id: str):
     """Return a single schema (latest version)."""
     from ..schema.schema import schema_store
@@ -343,6 +362,7 @@ def get_schema(schema_id: str):
 
 
 @app.post("/api/schemas", status_code=201)
+@trace
 def create_schema(body: dict):
     """Create a new canonical schema.
 
@@ -357,6 +377,11 @@ def create_schema(body: dict):
                  "validation_rules": ["format_numeric", "range_positive"]}
             ]
         }
+
+    Alternatively, pass a full JSON Schema (Draft 2020-12) under
+    ``json_schema`` — it will be converted into canonical fields via
+    ``JsonSchemaAdapter``. When ``json_schema`` is provided, ``fields``
+    is ignored.
     """
     from ..schema.schema import schema_store, CanonicalSchema, CanonicalField
 
@@ -366,6 +391,43 @@ def create_schema(body: dict):
     if schema_store.get(schema_id):
         raise HTTPException(409, f"Schema {schema_id!r} already exists")
 
+    doc_info_type = (body.get("doc_info_type") or "").strip()
+    version = int(body.get("version") or 1)
+
+    # Path 1: caller supplied a full JSON Schema — adapt it.
+    json_schema = body.get("json_schema")
+    if json_schema:
+        if not isinstance(json_schema, dict):
+            raise HTTPException(422, "json_schema must be an object")
+        from ..schema.json_schema_adapter import JsonSchemaAdapter
+        try:
+            adapter = JsonSchemaAdapter(schema_id, json_schema)
+            canonical = adapter.to_canonical_schema(version=version)
+            line_item_canonical = adapter.line_item_canonical_schema()
+        except Exception as e:
+            raise HTTPException(422, f"Could not adapt json_schema: {e}")
+        if not canonical.fields:
+            raise HTTPException(
+                422,
+                "json_schema produced no header fields — "
+                "check that it has top-level `properties` "
+                "or a `header` object",
+            )
+        line_item_fields = (
+            line_item_canonical.fields if line_item_canonical else []
+        )
+        schema = CanonicalSchema(
+            schema_id=schema_id,
+            doc_info_type=doc_info_type or canonical.doc_info_type,
+            version=version,
+            fields=canonical.fields,
+            line_item_fields=line_item_fields,
+            source_json_schema=json_schema,
+        )
+        schema_store.save(schema)
+        return _schema_summary(schema)
+
+    # Path 2: explicit fields list.
     fields = []
     for f in body.get("fields", []) or []:
         try:
@@ -375,15 +437,92 @@ def create_schema(body: dict):
 
     schema = CanonicalSchema(
         schema_id=schema_id,
-        doc_info_type=(body.get("doc_info_type") or "").strip(),
-        version=int(body.get("version") or 1),
+        doc_info_type=doc_info_type,
+        version=version,
         fields=fields,
     )
     schema_store.save(schema)
     return _schema_summary(schema)
 
 
+@app.delete("/api/schemas/{schema_id}")
+@trace
+def delete_schema(schema_id: str):
+    """Remove a canonical schema (every version) from the store.
+
+    Always succeeds when the schema exists. Any LayoutProfile that
+    referenced the deleted schema is LEFT WITH A DANGLING ``schema_id``
+    — the response lists them under ``orphaned_profiles`` so the
+    caller can reassign / clean up downstream.
+    """
+    from ..schema.schema import schema_store
+    from ..general_pipeline.store import profile_store
+
+    if not schema_store.get(schema_id):
+        raise HTTPException(404, f"Schema not found: {schema_id}")
+
+    dependents = [
+        p.party_id for p in profile_store.list()
+        if p.schema_id == schema_id
+    ]
+    schema_store.delete(schema_id)
+    return {"deleted": schema_id, "orphaned_profiles": dependents}
+
+
+@app.post("/api/schemas/{schema_id}/clone", status_code=201)
+@trace
+def clone_schema(schema_id: str, body: dict):
+    """Clone an existing schema under a new ``schema_id`` (and optionally
+    a new ``doc_info_type``). Copies every field verbatim.
+
+    Body::
+
+        {
+            "new_schema_id": "purchase_order_forestry",
+            "doc_info_type": "FORESTRY_PO"   # optional; defaults to source
+        }
+
+    This is the "one field-set, many doc types" workflow: the source
+    schema keeps its original ``doc_info_type``, and the clone gets a
+    fresh id plus whatever label the caller passed in.
+    """
+    from ..schema.schema import schema_store, CanonicalSchema
+
+    source = schema_store.get(schema_id)
+    if not source:
+        raise HTTPException(404, f"Schema not found: {schema_id}")
+
+    new_id = (body.get("new_schema_id") or "").strip()
+    if not new_id:
+        raise HTTPException(422, "new_schema_id is required")
+    if new_id == schema_id:
+        raise HTTPException(422, "new_schema_id must differ from source")
+    if schema_store.get(new_id):
+        raise HTTPException(409, f"Schema {new_id!r} already exists")
+
+    doc_info_type = body.get("doc_info_type")
+    if doc_info_type is None or not str(doc_info_type).strip():
+        doc_info_type = source.doc_info_type
+    else:
+        doc_info_type = str(doc_info_type).strip()
+
+    clone = CanonicalSchema(
+        schema_id=new_id,
+        doc_info_type=doc_info_type,
+        version=1,
+        fields=[f.model_copy(deep=True) for f in source.fields],
+        line_item_fields=[
+            f.model_copy(deep=True)
+            for f in (source.line_item_fields or [])
+        ],
+        source_json_schema=source.source_json_schema,
+    )
+    schema_store.save(clone)
+    return _schema_summary(clone)
+
+
 @app.put("/api/schemas/{schema_id}")
+@trace
 def update_schema(schema_id: str, body: dict):
     """Replace the fields list (and optionally doc_info_type) of a schema.
 
@@ -415,12 +554,15 @@ def update_schema(schema_id: str, body: dict):
         doc_info_type=body.get("doc_info_type", existing.doc_info_type),
         version=existing.version,
         fields=fields,
+        line_item_fields=list(existing.line_item_fields or []),
+        source_json_schema=existing.source_json_schema,
     )
     schema_store.save(updated)
     return _schema_summary(updated)
 
 
 @app.post("/api/profiles", status_code=201)
+@trace
 def create_profile(body: dict):
     """Create an empty LayoutProfile for a party.
 
@@ -470,6 +612,7 @@ UPLOADS_DIR = Path(__file__).parent.parent / "review_sessions" / "uploads"
 
 
 @app.get("/review/{session_id}/document")
+@trace
 def review_document(session_id: str):
     """Serve the original uploaded document file for the review viewer.
 
@@ -504,6 +647,7 @@ def review_document(session_id: str):
     raise HTTPException(404, f"Document file not found for session {session_id}")
 
 
+@trace
 def _tokens_sidecar_path(session_id: str) -> Path:
     """Sidecar file path where tokens are cached alongside the session."""
     from ..general_pipeline.human_review import SESSIONS_DIR
@@ -511,6 +655,7 @@ def _tokens_sidecar_path(session_id: str) -> Path:
 
 
 @app.get("/review/{session_id}/tokens")
+@trace
 def review_tokens(session_id: str):
     """Return tokenized text with bounding boxes for the source document.
 

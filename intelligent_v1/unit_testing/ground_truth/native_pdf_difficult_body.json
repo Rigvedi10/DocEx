@@ -1,0 +1,8 @@
+{
+  "_fixture": "REALISTIC_SUPPLIER_INVOICE_DATASET/invoice_27.pdf",
+  "_note": "Large-total invoice ($184K) — tests that the model picks the correct summary line when many similar currency tokens appear. invoice_27 entry from ground_truth.json.",
+  "subtotal":       170287,
+  "tax":            14474.4,
+  "shipping":       117,
+  "total":          184878.4
+}

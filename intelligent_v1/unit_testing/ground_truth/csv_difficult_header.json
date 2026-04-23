@@ -1,0 +1,8 @@
+{
+  "_fixture": "Target 10.31 Payment Information Details.csv",
+  "_schema": "target_payment",
+  "_note": "Multi-word column labels with spaces (DISCOUNT AMOUNT, NET AMOUNT) — tests that the mapper handles spaces, not just underscores.",
+  "DOCUMENT NUMBER": "CB501-6370696",
+  "DISCOUNT AMOUNT": 0,
+  "NET AMOUNT":      -8151.91
+}

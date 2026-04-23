@@ -16,6 +16,7 @@ import logging
 from typing import Any, Callable, Optional
 
 from .validation_models import ValidationRule
+from ..logger.trace import trace
 
 logger = logging.getLogger(__name__)
 
@@ -23,17 +24,21 @@ logger = logging.getLogger(__name__)
 class RuleRegistry:
     """In-memory store of ValidationRule objects, keyed by rule_id."""
 
+    @trace
     def __init__(self) -> None:
         self._rules: dict[str, ValidationRule] = {}
 
+    @trace
     def register(self, rule: ValidationRule) -> None:
         """Add or replace a rule."""
         self._rules[rule.rule_id] = rule
 
+    @trace
     def remove(self, rule_id: str) -> bool:
         """Remove a rule by id. Returns True if it existed."""
         return self._rules.pop(rule_id, None) is not None
 
+    @trace
     def get_applicable_rules(
         self,
         document_type: Optional[str] = None,
@@ -64,10 +69,12 @@ class RuleRegistry:
             result.append(rule)
         return result
 
+    @trace
     def list_all(self) -> list[ValidationRule]:
         """Return every registered rule."""
         return list(self._rules.values())
 
+    @trace
     def clear(self) -> None:
         """Remove all rules."""
         self._rules.clear()
@@ -76,13 +83,16 @@ class RuleRegistry:
 class IntegrationHookRegistry:
     """Named callables for referential validation (e.g. PO lookups)."""
 
+    @trace
     def __init__(self) -> None:
         self._hooks: dict[str, Callable[..., bool]] = {}
 
+    @trace
     def register_hook(self, name: str, fn: Callable[..., bool]) -> None:
         """Register a hook function under *name*."""
         self._hooks[name] = fn
 
+    @trace
     def call_hook(self, name: str, value: Any) -> bool:
         """Invoke the named hook.  Returns True if the hook is missing."""
         fn = self._hooks.get(name)

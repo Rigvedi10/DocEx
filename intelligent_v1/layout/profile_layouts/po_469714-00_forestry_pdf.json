@@ -1,0 +1,22 @@
+{
+  "party_id": "PO 469714-00",
+  "profile_id": "po_469714-00_forestry_20260422_211437",
+  "version": 1,
+  "status": "draft",
+  "doc_info_type": "FORESTRY",
+  "file_type": "pdf",
+  "schema_id": "_po_schema.json",
+  "schema_version": null,
+  "anchor_mappings": [],
+  "fallback_chains": [],
+  "section_anchors": [],
+  "row_filters": [],
+  "transforms": [],
+  "confidence_overrides": {},
+  "min_confidences": {},
+  "validation_rules": {},
+  "mappings": [],
+  "document_fingerprints": [],
+  "created_at": "2026-04-22T21:14:37.225290",
+  "last_updated": "2026-04-22T21:14:37.225293"
+}

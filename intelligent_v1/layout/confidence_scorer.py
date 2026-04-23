@@ -32,6 +32,7 @@ Examples (PER_RULE_PENALTY = 0.08)
 
 import re
 from typing import Optional
+from ..logger.trace import trace
 
 
 # ── Tunable constants ────────────────────────────────────────────────────────
@@ -46,6 +47,7 @@ CROSS_FIELD_INCONSISTENT_PENALTY = 0.15
 # ═══════════════════════════════════════════════════════════════════════════════
 
 
+@trace
 def _passes_rule(rule: str, value: str) -> bool:
     """True iff the value satisfies the named rule. Unknown rules pass."""
     if rule == "presence":
@@ -93,6 +95,7 @@ def _passes_rule(rule: str, value: str) -> bool:
 # ═══════════════════════════════════════════════════════════════════════════════
 
 
+@trace
 def _extract_num(value) -> Optional[float]:
     try:
         return float(str(value).replace(",", "").replace("$", "").strip())
@@ -100,6 +103,7 @@ def _extract_num(value) -> Optional[float]:
         return None
 
 
+@trace
 def _cross_field_inconsistent(
     canonical_key: str, value: str, all_mapped: dict
 ) -> bool:
@@ -143,6 +147,7 @@ def _cross_field_inconsistent(
 # ═══════════════════════════════════════════════════════════════════════════════
 
 
+@trace
 def compute_confidence(
     value: str,
     canonical_key: str,

@@ -18,9 +18,11 @@ from collections import defaultdict
 from pathlib import Path
 
 from .classifier import TokenPage, DATE_RE, AMOUNT_RE
+from ..logger.trace import trace
 
 # ── Label normaliser ─────────────────────────────────────────────────────────
 
+@trace
 def normalise_label(label: str) -> str:
     """Convert 'Invoice #:' → 'invoice_number' (snake_case, no synonyms)."""
     s = label
@@ -34,6 +36,7 @@ def normalise_label(label: str) -> str:
 
 # ── Strategy A + B: colon-labels and gap-split ────────────────────────────────
 
+@trace
 def extract_label_value_pairs(page: TokenPage, y_min=0, y_max=9999,
                                min_gap=40, value_must_match=None) -> dict:
     """Extract label→value from colon-labels and large-gap rows."""
@@ -112,6 +115,7 @@ def extract_label_value_pairs(page: TokenPage, y_min=0, y_max=9999,
 
 # ── Strategy C: dollar-value pairs ────────────────────────────────────────────
 
+@trace
 def extract_dollar_value_pairs(page: TokenPage, y_min=0, y_max=9999) -> dict:
     """Extract "Label  $  amount" patterns."""
     fields = {}
@@ -134,6 +138,7 @@ def extract_dollar_value_pairs(page: TokenPage, y_min=0, y_max=9999) -> dict:
 
 # ── Strategy D: parenthesized IDs ────────────────────────────────────────────
 
+@trace
 def extract_parenthesized_ids(page: TokenPage) -> dict:
     """Find (DIGITS) tokens and label by preceding context."""
     fields = {}
@@ -155,6 +160,7 @@ def extract_parenthesized_ids(page: TokenPage) -> dict:
 
 # ── Strategy E: date-column pairs ─────────────────────────────────────────────
 
+@trace
 def extract_date_column_pairs(page: TokenPage, y_max=9999) -> dict:
     """Two+ dates on one row → match to column headers above."""
     fields = {}
@@ -196,6 +202,7 @@ def extract_date_column_pairs(page: TokenPage, y_max=9999) -> dict:
 
 # ── Strategy F: contextual dates ──────────────────────────────────────────────
 
+@trace
 def extract_contextual_dates(page: TokenPage) -> dict:
     """Dates embedded in text like '*** DUE ON 03/16/2026 ***'."""
     fields = {}
@@ -219,6 +226,7 @@ def extract_contextual_dates(page: TokenPage) -> dict:
 
 # ── Combined: run all strategies on a page ────────────────────────────────────
 
+@trace
 def extract_all_fields(page: TokenPage, table_y: int = 9999) -> dict:
     """Run all field-extraction strategies on one page, return merged dict."""
     fields = {}
@@ -235,6 +243,7 @@ def extract_all_fields(page: TokenPage, table_y: int = 9999) -> dict:
 
 # ── Confidence-scored output (common intermediate schema) ─────────────────────
 
+@trace
 def _find_bbox(page: TokenPage, value: str) -> list | None:
     """Find the bounding box of a value string on the page.
     Returns [x0, y0, x1, y1] or None."""
@@ -257,6 +266,7 @@ def _find_bbox(page: TokenPage, value: str) -> list | None:
     return None
 
 
+@trace
 def _strategy_confidence(strategy: str) -> float:
     """Assign a base confidence score per extraction strategy."""
     return {
@@ -271,6 +281,7 @@ def _strategy_confidence(strategy: str) -> float:
     }.get(strategy, 0.60)
 
 
+@trace
 def extract_all_fields_with_confidence(page: TokenPage,
                                         table_y: int = 9999) -> dict:
     """Run all strategies and return the common intermediate schema:
@@ -279,6 +290,7 @@ def extract_all_fields_with_confidence(page: TokenPage,
     This is the canonical output format for downstream stages."""
     schema = {}
 
+    @trace
     def _add(fields: dict, strategy: str):
         conf = _strategy_confidence(strategy)
         for k, v in fields.items():

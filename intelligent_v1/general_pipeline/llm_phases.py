@@ -20,25 +20,30 @@ import json, os, re, sys
 from pathlib import Path
 
 from .tokenizer import page_lines
+from ..logger.trace import trace
 
 # ── Token tracker ─────────────────────────────────────────────────────────────
 
 class Tokens:
     """Tracks LLM call count and token usage."""
+    @trace
     def __init__(self):
         self.calls = 0
         self.prompt = 0
         self.completion = 0
 
+    @trace
     def add(self, usage):
         self.calls += 1
         self.prompt += usage.prompt_tokens
         self.completion += usage.completion_tokens
 
     @property
+    @trace
     def total(self):
         return self.prompt + self.completion
 
+    @trace
     def to_dict(self):
         return {"calls": self.calls, "prompt": self.prompt,
                 "completion": self.completion, "total": self.total}
@@ -49,13 +54,17 @@ class Tokens:
 _cached_client = None
 _cached_model = None
 
-def make_client(model_hint="llama3"):
+@trace
+def make_client(model_hint="llama3.2:3b"):
     """Create OpenAI-compatible client. Cached after first call."""
     global _cached_client, _cached_model
     if _cached_client is not None:
         return _cached_client, _cached_model
 
-    env_path = Path(__file__).resolve().parent.parent / ".env"
+    # .env lives at backend/Final_pdf_planer/.env; this file is
+    # backend/Final_pdf_planer/intelligent_v1/general_pipeline/llm_phases.py
+    # so three .parent hops get us there.
+    env_path = Path(__file__).resolve().parent.parent.parent / ".env"
     env = {}
     if env_path.exists():
         for line in env_path.read_text().splitlines():
@@ -94,6 +103,7 @@ _SYSTEM_MSG = (
 )
 
 
+@trace
 def llm_call(client, model, prompt, tracker, max_tok=400, system=None):
     """Single LLM call. Returns raw text response."""
     msgs = []
@@ -105,6 +115,7 @@ def llm_call(client, model, prompt, tracker, max_tok=400, system=None):
     tracker.add(r.usage)
     return r.choices[0].message.content
 
+@trace
 def parse_json(text):
     """Robust JSON extractor: handles markdown fences, trailing commas."""
     if not text:
@@ -137,6 +148,7 @@ def parse_json(text):
 #  Legacy phases (kept for debugging / offline use — NOT called by pipeline)
 # ═══════════════════════════════════════════════════════════════════════════════
 
+@trace
 def phase_blueprint(td, client, model, tracker):
     """Ask LLM to describe the document's structure from page 1-2 text."""
     lines = []
@@ -151,6 +163,7 @@ def phase_blueprint(td, client, model, tracker):
     return parse_json(raw) or {}
 
 
+@trace
 def _extraction_digest(result):
     """Compact digest of an extraction result for audit."""
     fs = result.get("fields", {})
@@ -160,6 +173,7 @@ def _extraction_digest(result):
     return "{\n  " + ",\n  ".join(lines) + "\n}"
 
 
+@trace
 def phase_audit(bp, result, td, client, model, tracker):
     """Compare extraction digest to blueprint. Find missing / wrong fields."""
     digest = _extraction_digest(result)
@@ -172,6 +186,7 @@ def phase_audit(bp, result, td, client, model, tracker):
     return parse_json(raw) or {"is_complete": True, "issues": []}
 
 
+@trace
 def phase_repair_fields(issues, td, result, client, model, tracker):
     """Extract fields the audit flagged as missing."""
     missing = [i for i in issues if i.get("type") == "missing_field"]
@@ -194,6 +209,7 @@ def phase_repair_fields(issues, td, result, client, model, tracker):
 # ═══════════════════════════════════════════════════════════════════════════════
 
 
+@trace
 def _type_hint(field_type: str) -> str:
     """Return a format example for each canonical type. Generic — derived
     from the type name, not from any specific document."""
@@ -207,6 +223,7 @@ def _type_hint(field_type: str) -> str:
     return hints.get(field_type, "text value")
 
 
+@trace
 def _cross_field_constraints(schema) -> list[str]:
     """Generate cross-field constraint sentences from the schema's field set.
     Purely generic — derived from field names, never from any specific doc."""
@@ -236,9 +253,9 @@ def _cross_field_constraints(schema) -> list[str]:
     currency_fields = [fk for fk, ft in field_types.items() if ft == "currency"]
     if len(currency_fields) >= 2:
         constraints.append(
-            "Each currency field (subtotal, tax, shipping, total, etc.) must "
-            "come from a DIFFERENT line or label in the document. If two "
-            "fields have the same number, one is wrong."
+            "Every currency field must have a DISTINCT numeric value. "
+            "If two currency fields share the same number, at least one is "
+            "wrong — re-examine the document and pick the right line."
         )
 
     # Date disambiguation
@@ -261,6 +278,7 @@ def _cross_field_constraints(schema) -> list[str]:
     return constraints
 
 
+@trace
 def phase_refine_canonical(
     schema,
     current_mapped: dict,
@@ -302,11 +320,22 @@ def phase_refine_canonical(
             if human_rules:
                 rule_desc = f"  (must be: {', '.join(human_rules)})"
 
+        # If the caller's schema supplied a human-written description for
+        # this field (e.g. via JSON Schema `description`), surface it so
+        # the model knows what the field means semantically — this is the
+        # single biggest lift on accuracy for custom schemas where the
+        # field name alone (e.g. "carrier", "freight_terms") is ambiguous.
+        desc_line = ""
+        desc = (getattr(f, "description", None) or "").strip()
+        if desc:
+            # Bound to keep the prompt compact on 30-field schemas.
+            desc_line = f"\n    meaning: {desc[:200]}"
+
         if is_first_pass:
             # Pass 1: clean-slate — NO current values shown, so the LLM
             # reads the document without bias from bad algo-mapper seeds.
             field_lines.append(
-                f"- {fk} ({t}, expects {type_ex}){rule_desc}"
+                f"- {fk} ({t}, expects {type_ex}){rule_desc}{desc_line}"
             )
         else:
             # Passes 2+: show the current value from the previous pass
@@ -323,7 +352,7 @@ def phase_refine_canonical(
 
             cur_display = f'"{cur_val[:60]}"' if cur_val else "(empty)"
             field_lines.append(
-                f"- {fk} ({t}, expects {type_ex}){rule_desc}\n"
+                f"- {fk} ({t}, expects {type_ex}){rule_desc}{desc_line}\n"
                 f"    current: {cur_display}{flag}"
             )
 
@@ -400,16 +429,48 @@ def phase_refine_canonical(
             "schema. This is a FRESH extraction — ignore any pre-existing "
             "values and find each field by reading the document.\n\n"
             "IMPORTANT RULES:\n"
-            "- Read labels carefully: 'NET INVOICE AMOUNT' is the subtotal, "
-            "'PLEASE PAY THIS AMOUNT' or 'TOTAL' is the total, "
-            "'SHIPPING CHARGES' is shipping.\n"
-            "- The vendor is the company SENDING the invoice (often at the "
-            "top or in the return address). The customer is the company "
-            "RECEIVING the invoice (often next to 'Bill To' or 'Customer').\n"
-            "- An invoice number is an IDENTIFIER (letters/digits), never "
-            "a dollar amount.\n"
-            "- An account number or department number is NOT a shipping "
-            "cost or invoice number.\n"
+            "- NEVER invent or guess values. Every value you return MUST "
+            "come directly from the document text below. If the document "
+            "text is empty or a field is not present, return null.\n"
+            "- A field is 'present' only if the document has an EXPLICIT "
+            "labelled value for it, or an obviously corresponding entry "
+            "(e.g. a 'Via' row for a carrier). Do NOT pull an unrelated "
+            "token from the page just because you need SOMETHING to put "
+            "there — returning null is always better than returning the "
+            "wrong text.\n"
+            "- When the meaning hint on a field talks about 'customer', "
+            "the customer is the company PLACING the PO (usually in the "
+            "letterhead at the top, or the 'Bill To' block), NOT the "
+            "'Ship To' destination, which may be a different company.\n"
+            "- Read labels carefully. Map synonyms generously: "
+            "'NET AMOUNT' / 'NET INVOICE AMOUNT' / 'SUBTOTAL' are the "
+            "subtotal; 'PLEASE PAY THIS AMOUNT' / 'AMOUNT DUE' / 'TOTAL' "
+            "are the total; 'SHIPPING CHARGES' / 'FREIGHT' / 'DELIVERY' "
+            "are shipping; 'TAX' / 'VAT' / 'SALES TAX' are tax.\n"
+            "- An invoice_number is an IDENTIFIER (letters and/or digits, "
+            "usually 6-15 characters), never a dollar amount and never a "
+            "tax ID (a label like 'F.E.I.', 'EIN', 'TAX ID' marks a tax "
+            "ID, not an invoice number).\n"
+            "- If the document shows BOTH an aggregator-level identifier "
+            "(labels like 'SUMMARY BILL INVOICE', 'MASTER INVOICE', "
+            "'STATEMENT NUMBER') and a line-item-level 'Invoice #' "
+            "belonging to a single PO or shipment, invoice_number is the "
+            "line-item value — the individual invoice — not the roll-up.\n"
+            "- Return dates as plain calendar dates (MM/DD/YYYY or "
+            "YYYY-MM-DD). Never return ISO datetimes with a time part "
+            "like '2026-01-15T00:00:00Z'.\n"
+            "- When a totals row prints four money columns under headers "
+            "like 'NET AMOUNT / SHIPPING / TAX / INVOICE TOTAL', map each "
+            "number to the column DIRECTLY ABOVE it. Do not guess from "
+            "proximity to a label appearing elsewhere.\n"
+            "- The vendor is the company SENDING the invoice — usually "
+            "in the logo / letterhead at the top. The customer is the "
+            "recipient, usually in a 'BILL TO' or 'SOLD TO' block.\n"
+            "- 'FULL SUMMARY BILL DUE ON <date>' / 'Payable on' / "
+            "'Net 30' give payment_terms.\n"
+            "- For 'Date from' and 'Date to' ranges, invoice_date is "
+            "the 'Date from' value; the 'Date to' is the billing-period "
+            "end, not the invoice date.\n"
             "- Return values exactly as they appear in the document. "
             "For currency, return just the number (no $ or commas).\n"
             "- If a field genuinely does not appear, set it to null.\n"
@@ -423,6 +484,11 @@ def phase_refine_canonical(
             "each one against the document text. If a current value "
             "doesn't match what the document says, CHANGE it.\n"
         )
+
+    # If document text is empty/trivial, skip the LLM call entirely —
+    # the model would fabricate values from nothing.
+    if len(doc_text.strip()) < 20:
+        return {}
 
     prompt = (
         intro
@@ -445,6 +511,7 @@ def phase_refine_canonical(
         return {}
 
     canonical_keys = {f.field_key for f in schema.fields}
+    field_types = {f.field_key: f.type for f in schema.fields}
     out: dict = {}
     for k, v in parsed.items():
         if k not in canonical_keys:
@@ -453,6 +520,13 @@ def phase_refine_canonical(
             continue
         if isinstance(v, str) and not v.strip():
             continue
+        # Generic post-processing: if the LLM returned an ISO 8601 datetime
+        # for a date-typed field (e.g. '2026-01-15T00:00:00Z'), keep only
+        # the calendar portion so downstream validators accept it.
+        if field_types.get(k) == "date" and isinstance(v, str):
+            m = re.match(r"^(\d{4}-\d{2}-\d{2})[T ]\d", v)
+            if m:
+                v = m.group(1)
         out[k] = v
     return out
 

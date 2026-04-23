@@ -19,6 +19,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .tokenizer import page_lines
+from ..logger.trace import trace
 
 # ── Regex patterns (shared across modules) ────────────────────────────────────
 
@@ -31,6 +32,7 @@ CODE_RE   = re.compile(r'^[A-Z0-9]{2,}[-/]?[A-Z0-9]*$')
 
 class TokenPage:
     """Thin wrapper giving spatial queries over one page's words + boxes."""
+    @trace
     def __init__(self, d: dict):
         self.page_num = d['page']
         self.words    = d['words']
@@ -38,13 +40,16 @@ class TokenPage:
         self.image_w  = d.get('image_w', 1000)
         self.image_h  = d.get('image_h', 1000)
 
+    @trace
     def tokens_at_y(self, y, tol=8):
         return sorted([(b[0], w, b) for w, b in zip(self.words, self.boxes)
                         if abs(b[1] - y) <= tol], key=lambda t: t[0])
 
+    @trace
     def row_text(self, y, tol=8):
         return ' '.join(w for _, w, _ in self.tokens_at_y(y, tol))
 
+    @trace
     def unique_ys(self, tol=8, y_min=0, y_max=9999):
         raw = sorted({b[1] for b in self.boxes if y_min <= b[1] <= y_max})
         groups = []
@@ -65,6 +70,7 @@ class DocStructure:
 
 # ── Repeating-token finder ────────────────────────────────────────────────────
 
+@trace
 def find_repeating_tokens(pages: list[TokenPage]) -> set:
     """Tokens at the same position on >=50% of pages (boilerplate)."""
     if len(pages) < 3:
@@ -85,6 +91,7 @@ def find_repeating_tokens(pages: list[TokenPage]) -> set:
 STOP_WORDS = {'THE','OF','AND','TO','IN','FOR','A','AN','IS','AT','BY',
               'WITH','FROM','OR','BE','AS','ON','NOT','BUT','ARE','WAS'}
 
+@trace
 def find_block_anchor(pages, repeating):
     """Discover the repeating left-margin phrase that marks each block start.
     Returns (anchor_words, anchor_x_max, count) or None."""
@@ -150,6 +157,7 @@ def find_block_anchor(pages, repeating):
 
 # ── Main classifier ──────────────────────────────────────────────────────────
 
+@trace
 def analyze_structure(pages: list[TokenPage]) -> DocStructure:
     """Full structural analysis returning DocStructure."""
     repeating = find_repeating_tokens(pages)
@@ -160,6 +168,7 @@ def analyze_structure(pages: list[TokenPage]) -> DocStructure:
                             count, repeating)
     return DocStructure('flat', [], 0, 0, repeating)
 
+@trace
 def classify_document(td: dict) -> str:
     """Top-level: return 'block_repeat' or 'flat'. No hardcoded document types."""
     if not td.get("pages"):

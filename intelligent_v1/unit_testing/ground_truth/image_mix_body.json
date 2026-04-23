@@ -1,0 +1,10 @@
+{
+  "_fixture": "REALISTIC_SUPPLIER_INVOICE_DATASET/invoice_scan_50.png",
+  "_schema": "supplier_invoice",
+  "_note": "Mix of header + body fields on a mid-size scanned invoice. invoice_50 from ground_truth.json.",
+  "invoice_number": "INV584501",
+  "vendor":         "DigiKey Electronics",
+  "subtotal":       99240,
+  "tax":            8435.4,
+  "total":          107745.4
+}

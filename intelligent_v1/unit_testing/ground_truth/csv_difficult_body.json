@@ -1,0 +1,8 @@
+{
+  "_fixture": "Target 10.31 Payment Information Details.csv",
+  "_schema": "target_payment",
+  "_note": "Quoted-comma amounts and total record count — tests the CSV reader survives thousands-separator quoting and emits all 51 rows.",
+  "_record_count":   51,
+  "DOCUMENT AMOUNT": -8151.91,
+  "NET AMOUNT":      -8151.91
+}

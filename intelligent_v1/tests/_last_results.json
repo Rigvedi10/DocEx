@@ -1,0 +1,71 @@
+[
+  {
+    "name": "scanned_pdf",
+    "matched": 4,
+    "total": 8,
+    "accuracy": 0.5,
+    "false_positives": 4,
+    "fields": {
+      "invoice_number": {
+        "truth": "7135182082",
+        "got": "$ 30,707.60",
+        "conf": 0.92,
+        "match": false,
+        "false_positive": true
+      },
+      "invoice_date": {
+        "truth": "2026-01-01",
+        "got": "2026-01-15",
+        "conf": 1.0,
+        "match": false,
+        "false_positive": true
+      },
+      "vendor_name": {
+        "truth": "Grainger",
+        "got": "GRAINGER.",
+        "conf": 1.0,
+        "match": true,
+        "false_positive": false
+      },
+      "customer_name": {
+        "truth": "IGLOO CORP",
+        "got": "RUTH",
+        "conf": 1.0,
+        "match": false,
+        "false_positive": true
+      },
+      "subtotal": {
+        "truth": "30707.6",
+        "got": "30707.6",
+        "conf": 1.0,
+        "match": true,
+        "false_positive": false
+      },
+      "shipping": {
+        "truth": "595.1",
+        "got": "595.10",
+        "conf": 1.0,
+        "match": true,
+        "false_positive": false
+      },
+      "tax": {
+        "truth": "2575.42",
+        "got": "2,575.42",
+        "conf": 1.0,
+        "match": true,
+        "false_positive": false
+      },
+      "total": {
+        "truth": "33878.12",
+        "got": "33078.12",
+        "conf": 0.85,
+        "match": false,
+        "false_positive": true
+      }
+    },
+    "elapsed_s": 62229.2,
+    "needs_review": true,
+    "passes": 3,
+    "tokens": 6455
+  }
+]

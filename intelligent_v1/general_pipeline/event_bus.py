@@ -11,6 +11,7 @@ from __future__ import annotations
 import logging
 from collections import defaultdict
 from typing import Any, Callable
+from ..logger.trace import trace
 
 logger = logging.getLogger(__name__)
 
@@ -22,14 +23,17 @@ class EventBus:
     Subscribers are callables that receive **kwargs from the publisher.
     """
 
+    @trace
     def __init__(self) -> None:
         self._subscribers: dict[str, list[Callable[..., Any]]] = defaultdict(list)
 
+    @trace
     def subscribe(self, topic: str, fn: Callable[..., Any]) -> None:
         """Register *fn* to be called whenever *topic* is published."""
         if fn not in self._subscribers[topic]:
             self._subscribers[topic].append(fn)
 
+    @trace
     def publish(self, topic: str, **kwargs: Any) -> None:
         """Invoke every subscriber registered for *topic*.
 
@@ -45,6 +49,7 @@ class EventBus:
                     "EventBus: subscriber %r failed for topic %r", fn, topic
                 )
 
+    @trace
     def clear(self) -> None:
         """Remove all subscriptions (useful in tests)."""
         self._subscribers.clear()

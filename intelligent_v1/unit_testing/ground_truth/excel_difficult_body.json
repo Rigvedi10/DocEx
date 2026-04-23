@@ -1,0 +1,8 @@
+{
+  "_fixture": "intelligent_v1/unit_testing/fixtures/invoice_1_hard.xlsx",
+  "_schema": "supplier_invoice",
+  "_note": "Body values on a rehydrated Excel whose header row is not row 0 — the reader must skip the blank prefix and still pull numeric values correctly.",
+  "subtotal":       31191.00,
+  "tax":            2651.24,
+  "total":          33929.24
+}

@@ -1,0 +1,175 @@
+{
+  "session_id": "cee52de6-a92",
+  "created_at": "2026-04-21T15:19:46.567266",
+  "status": "approved",
+  "auto_approved": false,
+  "refine_passes": 3,
+  "schema_id": "grainger_invoice",
+  "document": {
+    "filename": "graingerfive_4.pdf",
+    "file_type": "pdf",
+    "doc_type": "flat",
+    "doc_info_type": "INVOICE"
+  },
+  "source_filepath": "C:\\Users\\raama\\ui\\backend\\Final_pdf_planer\\intelligent_v1\\review_sessions\\uploads\\graingerfive_4.pdf",
+  "party": {
+    "party_id": "ANK",
+    "party_name": "ANK",
+    "signal": null,
+    "confidence": 0.0
+  },
+  "fields": [
+    {
+      "field_key": "invoice_number",
+      "raw_value": "INV2022-001",
+      "raw_source": "invoice_number",
+      "confidence": 0.92,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "From \"invoice number\". passes 1 of 2 validation rules. math checks out",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "invoice_date",
+      "raw_value": "2026-01-15",
+      "raw_source": "invoice_date",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": "date_parse",
+      "transform_config": {
+        "input_format": "%m/%d/%Y",
+        "output_format": "%Y-%m-%d"
+      },
+      "required": true,
+      "canonical_type": "date",
+      "ai_reasoning": "From \"invoice date\". passes all 2 validation rules. math checks out",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "vendor_name",
+      "raw_value": "Grainger",
+      "raw_source": "vendor_name",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "From \"vendor name\". passes all 1 validation rules. math checks out",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "customer_name",
+      "raw_value": "ABC Company",
+      "raw_source": "customer_name",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "From \"customer name\". math checks out",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "subtotal",
+      "raw_value": "1234.56",
+      "raw_source": "subtotal",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "currency",
+      "ai_reasoning": "From \"subtotal\". passes all 3 validation rules. math checks out",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "tax",
+      "raw_value": "45.67",
+      "raw_source": "tax",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "currency",
+      "ai_reasoning": "From \"tax\". passes all 2 validation rules. math checks out",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "total",
+      "raw_value": "1279.23",
+      "raw_source": "total",
+      "confidence": 0.85,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "currency",
+      "ai_reasoning": "From \"total\". passes all 4 validation rules. math does NOT add up \u2014 verify",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "shipping",
+      "raw_value": "44.67",
+      "raw_source": "shipping",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "currency",
+      "ai_reasoning": "From \"shipping\". passes all 2 validation rules. math checks out",
+      "status": "accepted",
+      "edited_value": null
+    },
+    {
+      "field_key": "payment_terms",
+      "raw_value": "Net 30",
+      "raw_source": "payment_terms",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "From \"payment terms\". math checks out",
+      "status": "accepted",
+      "edited_value": null
+    }
+  ],
+  "records_count": 0,
+  "extraction": {
+    "profile_id": "flat_invoice_algo",
+    "fields": {
+      "invoice_number": "INV2022-001",
+      "invoice_date": "01/15/2026",
+      "vendor_name": "Grainger",
+      "customer_name": "ABC Company",
+      "subtotal": "1234.56",
+      "tax": "45.67",
+      "total": "1279.23",
+      "shipping": "44.67",
+      "payment_terms": "Net 30"
+    },
+    "records": []
+  },
+  "tokens_used": {
+    "calls": 3,
+    "prompt": 2622,
+    "completion": 682,
+    "total": 3304
+  },
+  "approved_at": "2026-04-21T15:19:55.641498"
+}

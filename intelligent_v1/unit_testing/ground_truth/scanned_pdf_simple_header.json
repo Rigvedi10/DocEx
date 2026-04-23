@@ -1,0 +1,7 @@
+{
+  "_fixture": "intelligent_v1/tests/fixtures/graingerfive.pdf",
+  "_schema": "grainger_invoice",
+  "_note": "Scanned-PDF, rotation=90 detected. Simple header fields: invoice number at top of page, date.",
+  "invoice_number": "7135182082",
+  "invoice_date":   "2026-01-01"
+}

@@ -1,0 +1,468 @@
+{
+  "session_id": "e2bf984e-c7a",
+  "created_at": "2026-04-22T20:24:24.561427",
+  "status": "pending_review",
+  "auto_approved": false,
+  "refine_passes": 5,
+  "schema_id": "forestry_suppliers__purchase_order_extraction",
+  "document": {
+    "filename": "forestry_po_469714_20.pdf",
+    "file_type": "pdf",
+    "doc_type": "flat",
+    "doc_info_type": "PO"
+  },
+  "source_filepath": "C:\\Users\\raama\\ui\\backend\\Final_pdf_planer\\intelligent_v1\\review_sessions\\uploads\\forestry_po_469714_20.pdf",
+  "party": {
+    "party_id": "forestry_suppliers",
+    "party_name": "forestry_suppliers",
+    "signal": null,
+    "confidence": 0.0
+  },
+  "fields": [
+    {
+      "field_key": "customer_name",
+      "raw_value": "Forestry Suppliers Inc.",
+      "raw_source": "customer_name",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": "strip_currency",
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Read from the \"Customer Name\" field \u2014 stripped the currency symbol (Forestry Suppliers, Inc. \u2192 Forestry Suppliers Inc.)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "po_number",
+      "raw_value": "4/12976",
+      "raw_source": "po_number",
+      "confidence": 1.0,
+      "bounding_box": [
+        2690,
+        442,
+        2730,
+        578
+      ],
+      "transform_type": "strip_currency",
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Read from the \"Po Number\" field, just below the \"3\" label \u2014 stripped the currency symbol",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "po_date",
+      "raw_value": "2026-04-01",
+      "raw_source": "po_date",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": "strip_currency",
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "date",
+      "ai_reasoning": "Read from the \"Po Date\" field \u2014 stripped the currency symbol",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "requested_date",
+      "raw_value": "2026-04-15",
+      "raw_source": "requested_date",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": "strip_currency",
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "date",
+      "ai_reasoning": "Read from the \"Requested Date\" field \u2014 stripped the currency symbol",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "ship_to_location",
+      "raw_value": "205 West Rankin Street, Post Office Box 8397, Jackson, MS 39284-8397",
+      "raw_source": "ship_to_location",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Read from the \"Ship To Location\" field",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "customer_contact",
+      "raw_value": "601-354-3565 Fax 601-292-0130 purch@forestry-suppliers.com",
+      "raw_source": "customer_contact",
+      "confidence": 1.0,
+      "bounding_box": [
+        3882,
+        582,
+        3912,
+        844
+      ],
+      "transform_type": "strip_currency",
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Read from the \"Customer Contact\" field, just below the \"Of Of\" label \u2014 stripped the currency symbol (601-354-3565 Fax 601-292-0130, purch@forestry-suppliers.com \u2192 601-354-3565 Fax 601-292-0130 purch@forestry-suppliers.com)",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "freight_terms",
+      "raw_value": "FOB Destination",
+      "raw_source": "freight_terms",
+      "confidence": 1.0,
+      "bounding_box": [
+        616,
+        2402,
+        664,
+        2528
+      ],
+      "transform_type": "strip_currency",
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Read from the \"Freight Terms\" field, just below the \"Be\" label \u2014 stripped the currency symbol",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "shipping_instructions",
+      "raw_value": "TO SHIPMENT.",
+      "raw_source": "shipping_instructions",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Read from the \"Shipping Instructions\" field",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "carrier",
+      "raw_value": "Forestry Suppliers, Inc.",
+      "raw_source": "carrier",
+      "confidence": 1.0,
+      "bounding_box": [
+        3046,
+        806,
+        3088,
+        870
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Read from the \"Carrier\" field, just below the \"*\" label",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "packing_instructions",
+      "raw_value": "",
+      "raw_source": null,
+      "confidence": 0.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Value is empty \u2014 not present in the document",
+      "status": "pending",
+      "edited_value": null
+    }
+  ],
+  "records_count": 2,
+  "extraction": {
+    "profile_id": "flat_invoice_algo",
+    "fields": {
+      "send_invoice_to": "PURCHASE ORDER NO.",
+      "purchase": "ORDER DATE",
+      "extended_cost": "183.60",
+      "customer_name": "Forestry Suppliers, Inc.",
+      "po_number": "4/12976",
+      "po_date": "2026-04-01",
+      "requested_date": "2026-04-15",
+      "ship_to_location": "205 West Rankin Street, Post Office Box 8397, Jackson, MS 39284-8397",
+      "freight_terms": "FOB Destination",
+      "carrier": "Forestry Suppliers, Inc.",
+      "customer_contact": "601-354-3565 Fax 601-292-0130, purch@forestry-suppliers.com",
+      "shipping_instructions": "TO SHIPMENT."
+    },
+    "records": [
+      {
+        "section": "#1",
+        "line_items": [
+          {
+            "601-354-3565": "205 WEST",
+            "+": "RANKIN",
+            "601-292-0130": "STREET"
+          },
+          {
+            "601-354-3565": "POST OFFICE",
+            "Fax": "BOX",
+            "601-292-0130": "8397"
+          },
+          {
+            "601-354-3565": "JACKSON,",
+            "+": "MS",
+            "601-292-0130": "39201-6126"
+          },
+          {
+            "601-354-3565": "CTN OF 2",
+            "+": "EA",
+            "601-292-0130": "31707}"
+          },
+          {
+            "601-354-3565": "8",
+            "+": "EA",
+            "601-292-0130": "31709]"
+          },
+          {
+            "601-354-3565": "30",
+            "+": "EA",
+            "601-292-0130": "31712/00000451"
+          },
+          {
+            "601-354-3565": "BX OF 12",
+            "+": "EA",
+            "601-292-0130": "31714"
+          },
+          {
+            "601-354-3565": "10",
+            "+": "EA",
+            "601-292-0130": "31718)"
+          },
+          {
+            "601-354-3565": "BX OF 10",
+            "+": "EA",
+            "601-292-0130": "31720/00024009"
+          },
+          {
+            "601-354-3565": "6",
+            "+": "EA",
+            "601-292-0130": "31774/"
+          },
+          {
+            "601-354-3565": "8",
+            "+": "EA",
+            "601-292-0130": "31777}"
+          },
+          {
+            "601-354-3565": "3 BX OF 2",
+            "+": "EA",
+            "601-292-0130": "31779)"
+          },
+          {
+            "601-354-3565": "is subject to Executive",
+            "+": "Order",
+            "601-292-0130": "11246 and"
+          }
+        ]
+      },
+      {
+        "section": "#2",
+        "line_items": [
+          {
+            "4/12926": "RESERVES THE",
+            "cage": "RIGHT TO",
+            "os": "PAY UNIT"
+          },
+          {
+            "4/12926": "UNLESS CONTACTED",
+            "cage": "BY SUPPLIER",
+            "os": "PRIOR"
+          },
+          {
+            "4/12926": "BE DETERMINED",
+            "cage": "FROM DATE",
+            "os": "SHIPMENT"
+          },
+          {
+            "4/12926": "TO INSPECTION",
+            "cage": "AND APPROVAL",
+            "os": "BY"
+          },
+          {
+            "4/12926": "TO CANGEL THIS",
+            "cage": "ORDER IF NOT",
+            "os": "FILLED"
+          },
+          {
+            "4/12926": "FREIGHT",
+            "cage": "PAID BY",
+            "os": "VENDOR"
+          },
+          {
+            "4/12926": "herein",
+            "cage": "by reference as",
+            "os": "if fully quoted herein."
+          }
+        ]
+      }
+    ]
+  },
+  "tokens_used": {
+    "calls": 5,
+    "prompt": 11368,
+    "completion": 932,
+    "total": 12300
+  },
+  "_live_json_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://example.com/schemas/purchase-order-extraction.schema.json",
+    "title": "Purchase Order Extraction",
+    "description": "Schema for extracting header and line-item details from a purchase order PDF.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "header",
+      "line_items"
+    ],
+    "properties": {
+      "header": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "customer_name",
+          "po_number",
+          "po_date",
+          "requested_date",
+          "ship_to_location",
+          "customer_contact",
+          "freight_terms",
+          "shipping_instructions",
+          "packing_instructions",
+          "carrier"
+        ],
+        "properties": {
+          "customer_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Name of the customer placing the purchase order."
+          },
+          "po_number": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Purchase order number."
+          },
+          "po_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Purchase order date in ISO 8601 when possible."
+          },
+          "requested_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Requested delivery or ship date."
+          },
+          "ship_to_location": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Ship-to location or address."
+          },
+          "customer_contact": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Customer contact name and/or details."
+          },
+          "freight_terms": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Freight terms specified in the PO."
+          },
+          "shipping_instructions": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Shipping instructions if provided."
+          },
+          "packing_instructions": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Packing instructions if provided."
+          },
+          "carrier": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Carrier specified in the PO, if any."
+          }
+        }
+      },
+      "line_items": {
+        "type": "array",
+        "description": "Extracted purchase order line items.",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "item_description",
+            "unit_price",
+            "quantity",
+            "total_price"
+          ],
+          "properties": {
+            "item_description": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Description of the line item."
+            },
+            "unit_price": {
+              "type": [
+                "number",
+                "string",
+                "null"
+              ],
+              "description": "Unit price for the item."
+            },
+            "quantity": {
+              "type": [
+                "number",
+                "string",
+                "null"
+              ],
+              "description": "Ordered quantity."
+            },
+            "total_price": {
+              "type": [
+                "number",
+                "string",
+                "null"
+              ],
+              "description": "Total line price."
+            }
+          }
+        }
+      }
+    }
+  }
+}

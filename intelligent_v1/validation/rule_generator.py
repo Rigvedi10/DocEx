@@ -16,8 +16,10 @@ from .validation_models import (
     FormatRule, RangeRule, PresenceRule, RuleSeverity, ValidationViolation,
 )
 from .validators import validate_format, validate_range, validate_presence
+from ..logger.trace import trace
 
 
+@trace
 def generate_rules_for_field(field) -> list:
     """Generate validation rules from a CanonicalField's type + validation_rules.
 
@@ -106,6 +108,7 @@ def generate_rules_for_field(field) -> list:
     return rules
 
 
+@trace
 def generate_rules_for_schema(schema) -> list:
     """Generate all validation rules for an entire CanonicalSchema."""
     rules = []
@@ -118,6 +121,7 @@ def generate_rules_for_schema(schema) -> list:
 #  Candidate filter — uses validators to test if a value fits a canonical field
 # ═══════════════════════════════════════════════════════════════════════════════
 
+@trace
 def _extract_numeric(value: str) -> Optional[float]:
     v = value.strip().replace(",", "").replace("$", "").strip()
     try:
@@ -126,6 +130,7 @@ def _extract_numeric(value: str) -> Optional[float]:
         return None
 
 
+@trace
 def value_passes_type(value: str, canonical_type: str) -> bool:
     """Quick check: does this value match the expected canonical type?
 
@@ -147,10 +152,20 @@ def value_passes_type(value: str, canonical_type: str) -> bool:
     if canonical_type == "float":
         return _extract_numeric(v) is not None
 
-    # string type — almost anything passes
+    # string type — rejects values that look like currency amounts.
+    # A string-typed canonical field (invoice_number, po_number, vendor
+    # name, etc.) can be alphanumeric or even pure-digit (invoice IDs
+    # like "9757344131") but never a dollar-and-cents number. This is
+    # generic — no per-field hardcoding.
+    if canonical_type == "string":
+        if re.match(r'^[\$\s]*[\-]?[\d,]+\.\d+$', v.strip()):
+            return False
+        return True
+
     return True
 
 
+@trace
 def filter_candidates(candidates: list[tuple], canonical_type: str,
                        validation_rules: list[str] = None) -> list[tuple]:
     """Filter (source_key, score, raw_value) candidates by type validation.

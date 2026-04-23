@@ -1,0 +1,304 @@
+{
+  "party_id": "forestry_suppliers",
+  "profile_id": "forestry_suppliers_po_20260422_174252",
+  "version": 1,
+  "status": "draft",
+  "doc_info_type": "PO",
+  "file_type": "pdf",
+  "schema_id": "forestry_suppliers__purchase_order_extraction",
+  "schema_version": null,
+  "anchor_mappings": [
+    {
+      "source_key": "customer_name",
+      "canonical_key": "customer_name",
+      "approved_value": "KATY 777 IGLOO VENDOR ‘Forestry",
+      "confidence": 1.0,
+      "anchor_context": null,
+      "transform_type": "strip_currency",
+      "transform_config": {},
+      "bounding_box": null
+    },
+    {
+      "source_key": "po_number",
+      "canonical_key": "po_number",
+      "approved_value": "0110",
+      "confidence": 1.0,
+      "anchor_context": {
+        "label_text": "3",
+        "label_position": "above",
+        "row_text": "0110",
+        "page_number": 1,
+        "region": "body",
+        "nearby_tokens": [],
+        "value_index": 0
+      },
+      "transform_type": "strip_currency",
+      "transform_config": {},
+      "bounding_box": [
+        2690,
+        442,
+        2730,
+        578
+      ]
+    },
+    {
+      "source_key": "po_date",
+      "canonical_key": "po_date",
+      "approved_value": "2026-01-15",
+      "confidence": 1.0,
+      "anchor_context": null,
+      "transform_type": "strip_currency",
+      "transform_config": {},
+      "bounding_box": null
+    },
+    {
+      "source_key": "requested_date",
+      "canonical_key": "requested_date",
+      "approved_value": "2026-04-15",
+      "confidence": 1.0,
+      "anchor_context": null,
+      "transform_type": "strip_currency",
+      "transform_config": {},
+      "bounding_box": null
+    },
+    {
+      "source_key": "ship_to_location",
+      "canonical_key": "ship_to_location",
+      "approved_value": "JACKSON, 205 POST FORESTRY Office",
+      "confidence": 1.0,
+      "anchor_context": null,
+      "transform_type": null,
+      "transform_config": {},
+      "bounding_box": null
+    },
+    {
+      "source_key": "customer_contact",
+      "canonical_key": "customer_contact",
+      "approved_value": "601-354-3565",
+      "confidence": 1.0,
+      "anchor_context": {
+        "label_text": "OF OF",
+        "label_position": "above",
+        "row_text": "601-354-3565",
+        "page_number": 1,
+        "region": "body",
+        "nearby_tokens": [],
+        "value_index": 0
+      },
+      "transform_type": "strip_currency",
+      "transform_config": {},
+      "bounding_box": [
+        3882,
+        582,
+        3912,
+        844
+      ]
+    },
+    {
+      "source_key": "freight_terms",
+      "canonical_key": "freight_terms",
+      "approved_value": "600T 10 2-5 5",
+      "confidence": 1.0,
+      "anchor_context": {
+        "label_text": "BE",
+        "label_position": "above",
+        "row_text": "600T 10 2-5 5",
+        "page_number": 1,
+        "region": "footer",
+        "nearby_tokens": [
+          "10",
+          "2-5"
+        ],
+        "value_index": 0
+      },
+      "transform_type": "strip_currency",
+      "transform_config": {},
+      "bounding_box": [
+        616,
+        2402,
+        664,
+        2528
+      ]
+    },
+    {
+      "source_key": "shipping_instructions",
+      "canonical_key": "shipping_instructions",
+      "approved_value": "CONTINUED-- 3-5 TO SUPPLIERS, IGLOQO UNLESS FREIGHT BE 600T 10 2-5 5 INSPECTION CANCEL RESERVES PRICE EACH DETERMINED APPEAR 5 3 2 GALLON EXTENDED EXTENDED GALLON EXTENDED EXTENDED EXTENDED",
+      "confidence": 1.0,
+      "anchor_context": null,
+      "transform_type": null,
+      "transform_config": {},
+      "bounding_box": null
+    },
+    {
+      "source_key": "packing_instructions",
+      "canonical_key": "packing_instructions",
+      "approved_value": "PAPERS. 4/15/26 GALLON GALLON GALLON GAL WITH CONTACTED HEREIN COOLER SHIPMENT. LIST THIS INC. ON $01 TERMS THE PAID AND IMMEDIATELY BY ALL ORDER REFERENCE FROM RIGHT APPROVAL 469714-00 CORRESPONDENCE, COST COST COST COST COST COST COST COST COST SPECIFIED. BY PAGE BY DATE IF SUPPLIER TO AS NOT PAY IF VENDOR ET FULLY SHIPMENT BY FILLED UNIT QUOTED 104.020 183.600 1 PRIOR 46.780 35.080 59.900 10.990 1035.00 34.500 34.070 25.340 51.500 PRICE 312.06 374.24 210.48 204.42 202.72 515.00 179.70 109.90 183.60",
+      "confidence": 1.0,
+      "anchor_context": null,
+      "transform_type": null,
+      "transform_config": {},
+      "bounding_box": null
+    },
+    {
+      "source_key": "carrier",
+      "canonical_key": "carrier",
+      "approved_value": "MS SUPPLIERS, Jackson,",
+      "confidence": 1.0,
+      "anchor_context": {
+        "label_text": "*",
+        "label_position": "above",
+        "row_text": "MS SUPPLIERS, Jackson,",
+        "page_number": 1,
+        "region": "body",
+        "nearby_tokens": [
+          "SUPPLIERS,",
+          "Jackson,"
+        ],
+        "value_index": 0
+      },
+      "transform_type": null,
+      "transform_config": {},
+      "bounding_box": [
+        3046,
+        806,
+        3088,
+        870
+      ]
+    }
+  ],
+  "fallback_chains": [],
+  "section_anchors": [],
+  "row_filters": [],
+  "transforms": [
+    {
+      "type": "strip_currency",
+      "source_key": "customer_name",
+      "config": {}
+    },
+    {
+      "type": "strip_currency",
+      "source_key": "po_number",
+      "config": {}
+    },
+    {
+      "type": "strip_currency",
+      "source_key": "po_date",
+      "config": {}
+    },
+    {
+      "type": "strip_currency",
+      "source_key": "requested_date",
+      "config": {}
+    },
+    {
+      "type": "strip_currency",
+      "source_key": "customer_contact",
+      "config": {}
+    },
+    {
+      "type": "strip_currency",
+      "source_key": "freight_terms",
+      "config": {}
+    }
+  ],
+  "confidence_overrides": {},
+  "min_confidences": {
+    "customer_name": 0.8,
+    "po_number": 0.8,
+    "po_date": 0.8,
+    "requested_date": 0.8,
+    "ship_to_location": 0.8,
+    "customer_contact": 0.8,
+    "freight_terms": 0.8,
+    "shipping_instructions": 0.8,
+    "packing_instructions": 0.8,
+    "carrier": 0.8
+  },
+  "validation_rules": {},
+  "mappings": [
+    {
+      "source_key": "customer_name",
+      "canonical_key": "customer_name",
+      "transform": "strip_currency",
+      "confidence_threshold": 1.0,
+      "origin": "ai",
+      "ai_reasoning": "Read from the \"Customer Name\" field"
+    },
+    {
+      "source_key": "po_number",
+      "canonical_key": "po_number",
+      "transform": "strip_currency",
+      "confidence_threshold": 1.0,
+      "origin": "ai",
+      "ai_reasoning": "Read from the \"Po Number\" field"
+    },
+    {
+      "source_key": "po_date",
+      "canonical_key": "po_date",
+      "transform": "strip_currency",
+      "confidence_threshold": 1.0,
+      "origin": "ai",
+      "ai_reasoning": "Read from the \"Po Date\" field"
+    },
+    {
+      "source_key": "requested_date",
+      "canonical_key": "requested_date",
+      "transform": "strip_currency",
+      "confidence_threshold": 1.0,
+      "origin": "ai",
+      "ai_reasoning": "Read from the \"Requested Date\" field"
+    },
+    {
+      "source_key": "ship_to_location",
+      "canonical_key": "ship_to_location",
+      "transform": null,
+      "confidence_threshold": 1.0,
+      "origin": "ai",
+      "ai_reasoning": "Read from the \"Ship To Location\" field"
+    },
+    {
+      "source_key": "customer_contact",
+      "canonical_key": "customer_contact",
+      "transform": "strip_currency",
+      "confidence_threshold": 1.0,
+      "origin": "ai",
+      "ai_reasoning": "Read from the \"Customer Contact\" field"
+    },
+    {
+      "source_key": "freight_terms",
+      "canonical_key": "freight_terms",
+      "transform": "strip_currency",
+      "confidence_threshold": 1.0,
+      "origin": "ai",
+      "ai_reasoning": "Read from the \"Freight Terms\" field"
+    },
+    {
+      "source_key": "shipping_instructions",
+      "canonical_key": "shipping_instructions",
+      "transform": null,
+      "confidence_threshold": 1.0,
+      "origin": "ai",
+      "ai_reasoning": "Read from the \"Shipping Instructions\" field"
+    },
+    {
+      "source_key": "packing_instructions",
+      "canonical_key": "packing_instructions",
+      "transform": null,
+      "confidence_threshold": 1.0,
+      "origin": "ai",
+      "ai_reasoning": "Read from the \"Packing Instructions\" field"
+    },
+    {
+      "source_key": "carrier",
+      "canonical_key": "carrier",
+      "transform": null,
+      "confidence_threshold": 1.0,
+      "origin": "ai",
+      "ai_reasoning": "Read from the \"Carrier\" field"
+    }
+  ],
+  "document_fingerprints": [],
+  "created_at": "2026-04-22T17:42:52.386548",
+  "last_updated": "2026-04-22T17:42:52.386550"
+}

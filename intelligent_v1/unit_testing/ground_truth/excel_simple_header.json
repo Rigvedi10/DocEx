@@ -1,0 +1,8 @@
+{
+  "_fixture": "intelligent_v1/unit_testing/fixtures/invoice_1_simple.xlsx",
+  "_schema": "supplier_invoice",
+  "_note": "Canonical column names — trivial mapping baseline.",
+  "invoice_number": "INV770958",
+  "vendor":         "DigiKey Electronics",
+  "date":           "2026-02-22"
+}

@@ -1,0 +1,10 @@
+{
+  "_fixture": "REALISTIC_SUPPLIER_INVOICE_DATASET/invoice_50.pdf",
+  "_note": "Mixed body + header assertion on invoice_50 (DigiKey) — balances clean numeric fields with a few harder string fields.",
+  "invoice_number": "INV584501",
+  "vendor":         "DigiKey Electronics",
+  "customer":       "Quantum Chip Manufacturing",
+  "subtotal":       99240,
+  "tax":            8435.4,
+  "total":          107745.4
+}

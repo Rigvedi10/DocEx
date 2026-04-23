@@ -30,6 +30,7 @@ from ..general_pipeline.human_review import (
 from ..general_pipeline.store import profile_store
 from ..general_pipeline.models import LayoutProfile
 from ..schema.schema import schema_store, CanonicalSchema, CanonicalField
+from ..logger.trace import trace
 
 router = APIRouter()
 
@@ -53,6 +54,7 @@ class TokenRequest(BaseModel):
 
 
 @router.post("/auth/token")
+@trace
 def auth_token(body: TokenRequest):
     """Login — validates credentials and returns an access token.
 
@@ -75,6 +77,7 @@ def auth_token(body: TokenRequest):
 # ═══════════════════════════════════════════════════════════════════════════════
 
 
+@trace
 def _schema_to_doctype(s: CanonicalSchema) -> dict:
     return {
         "id": s.schema_id,
@@ -101,6 +104,7 @@ def _schema_to_doctype(s: CanonicalSchema) -> dict:
 
 
 @router.get("/document-types")
+@trace
 def list_document_types():
     return [_schema_to_doctype(s) for s in schema_store.list_all()]
 
@@ -113,6 +117,7 @@ class CreateDocTypeRequest(BaseModel):
 
 
 @router.post("/document-types", status_code=201)
+@trace
 def create_document_type(body: CreateDocTypeRequest):
     sid = (body.schema_id or body.name).strip().lower().replace(" ", "_")
     if schema_store.get(sid):
@@ -135,6 +140,7 @@ def create_document_type(body: CreateDocTypeRequest):
 
 
 @router.delete("/document-types/{doc_type_id}", status_code=200)
+@trace
 def delete_document_type(doc_type_id: str):
     """Delete a document type (schema) by id."""
     s = schema_store.get(doc_type_id)
@@ -160,6 +166,7 @@ def delete_document_type(doc_type_id: str):
 # ═══════════════════════════════════════════════════════════════════════════════
 
 @router.get("/parties")
+@trace
 def list_parties():
     out = []
     for p in profile_store.list():
@@ -182,6 +189,7 @@ def list_parties():
 # ═══════════════════════════════════════════════════════════════════════════════
 
 @router.post("/documents/upload", status_code=201)
+@trace
 async def upload_document(
     file: UploadFile = File(...),
     party_id: Optional[str] = Form(None),
@@ -236,6 +244,7 @@ async def upload_document(
 
 
 @router.get("/documents/{doc_id}/extraction-json")
+@trace
 def get_extraction_json(doc_id: str):
     """Return the full canonical extraction as downloadable JSON."""
     session = get_session(doc_id)
@@ -274,6 +283,7 @@ def get_extraction_json(doc_id: str):
 
 
 @router.get("/documents/{doc_id}/mapping")
+@trace
 def get_document_mapping(doc_id: str):
     """Return AI-proposed field mappings for a document.
 
@@ -336,6 +346,7 @@ class SaveDraftRequest(BaseModel):
 
 
 @router.post("/documents/{doc_id}/save")
+@trace
 def save_document_draft(doc_id: str, body: SaveDraftRequest):
     """Bulk-save field values on a document draft.
 
@@ -356,6 +367,7 @@ def save_document_draft(doc_id: str, body: SaveDraftRequest):
 
 
 @router.post("/documents/{doc_id}/reject")
+@trace
 def reject_document(doc_id: str):
     session = get_session(doc_id)
     if not session:
@@ -365,6 +377,7 @@ def reject_document(doc_id: str):
 
 
 @router.post("/documents/{doc_id}/approve")
+@trace
 def approve_document(doc_id: str):
     session = get_session(doc_id)
     if not session:
@@ -379,6 +392,7 @@ def approve_document(doc_id: str):
 #  Exceptions
 # ═══════════════════════════════════════════════════════════════════════════════
 
+@trace
 def _sla_info(created_at_iso: str) -> dict:
     """Compute SLA percent and remaining time from created_at."""
     try:
@@ -400,6 +414,7 @@ def _sla_info(created_at_iso: str) -> dict:
     return {"sla_percent": pct, "sla_remaining": remaining_str}
 
 
+@trace
 def _document_excerpt(session: dict, max_lines: int = 8) -> str:
     """Build a short text excerpt from the session's fields."""
     lines = []
@@ -411,6 +426,7 @@ def _document_excerpt(session: dict, max_lines: int = 8) -> str:
 
 
 @router.get("/exceptions")
+@trace
 def list_exceptions():
     """List all exception documents with SLA and excerpt info."""
     sessions = list_sessions()
@@ -476,6 +492,7 @@ def list_exceptions():
 
 
 @router.post("/exceptions/{exception_id}/reject")
+@trace
 def reject_exception(exception_id: str):
     session = get_session(exception_id)
     if not session:
@@ -485,6 +502,7 @@ def reject_exception(exception_id: str):
 
 
 @router.post("/exceptions/{exception_id}/skip")
+@trace
 def skip_exception(exception_id: str):
     """Skip an exception for later review.
 

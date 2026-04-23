@@ -19,8 +19,10 @@ from ..general_pipeline.event_bus import event_bus
 from .rule_registry import hook_registry, rule_registry
 from .validation_engine import validate_record
 from .validation_models import FailedRecord, RuleSeverity
+from ..logger.trace import trace
 
 
+@trace
 def stage_validation(data: dict) -> dict:
     """Stage 7.5: Validation — runs between LLM (7) and review (8)."""
     fields = data.get("_fields", {})

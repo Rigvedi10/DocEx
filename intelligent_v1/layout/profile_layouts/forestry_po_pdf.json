@@ -1,0 +1,22 @@
+{
+  "party_id": "Forestry",
+  "profile_id": "forestry_empty",
+  "version": 1,
+  "status": "draft",
+  "doc_info_type": "PO",
+  "file_type": "pdf",
+  "schema_id": "purchase-order-extraction",
+  "schema_version": null,
+  "anchor_mappings": [],
+  "fallback_chains": [],
+  "section_anchors": [],
+  "row_filters": [],
+  "transforms": [],
+  "confidence_overrides": {},
+  "min_confidences": {},
+  "validation_rules": {},
+  "mappings": [],
+  "document_fingerprints": [],
+  "created_at": "2026-04-22T23:10:02.674772",
+  "last_updated": "2026-04-22T23:10:02.674778"
+}

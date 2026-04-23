@@ -1,0 +1,273 @@
+[
+  {
+    "name": "native_pdf::simple_header",
+    "doc_type": "native_pdf",
+    "difficulty": "simple_header",
+    "matched": 4,
+    "total": 4,
+    "accuracy": 1.0,
+    "false_positives": 0,
+    "passes": 2,
+    "tokens": 2968,
+    "elapsed_s": 19.66,
+    "needs_review": true,
+    "fields": {
+      "invoice_number": {
+        "truth": "INV770958",
+        "got": "INV770958",
+        "conf": 1.0,
+        "match": true,
+        "false_positive": false
+      },
+      "date": {
+        "truth": "2026-02-22",
+        "got": "2026-02-22",
+        "conf": 1.0,
+        "match": true,
+        "false_positive": false
+      },
+      "vendor": {
+        "truth": "DigiKey Electronics",
+        "got": "DigiKey Electronics",
+        "conf": 1.0,
+        "match": true,
+        "false_positive": false
+      },
+      "total": {
+        "truth": "33929.24",
+        "got": "33929.24",
+        "conf": 1.0,
+        "match": true,
+        "false_positive": false
+      }
+    },
+    "error": null
+  },
+  {
+    "name": "native_pdf::difficult_header",
+    "doc_type": "native_pdf",
+    "difficulty": "difficult_header",
+    "matched": 2,
+    "total": 2,
+    "accuracy": 1.0,
+    "false_positives": 0,
+    "passes": 2,
+    "tokens": 2686,
+    "elapsed_s": 6.75,
+    "needs_review": true,
+    "fields": {
+      "customer": {
+        "truth": "Advanced Robotics Corp",
+        "got": "Advanced Robotics Corp",
+        "conf": 1.0,
+        "match": true,
+        "false_positive": false
+      },
+      "po_number": {
+        "truth": "PO309321",
+        "got": "PO309321",
+        "conf": 1.0,
+        "match": true,
+        "false_positive": false
+      }
+    },
+    "error": null
+  },
+  {
+    "name": "native_pdf::mix_header",
+    "doc_type": "native_pdf",
+    "difficulty": "mix_header",
+    "matched": 5,
+    "total": 5,
+    "accuracy": 1.0,
+    "false_positives": 0,
+    "passes": 2,
+    "tokens": 2686,
+    "elapsed_s": 6.69,
+    "needs_review": true,
+    "fields": {
+      "invoice_number": {
+        "truth": "INV770958",
+        "got": "INV770958",
+        "conf": 1.0,
+        "match": true,
+        "false_positive": false
+      },
+      "po_number": {
+        "truth": "PO309321",
+        "got": "PO309321",
+        "conf": 1.0,
+        "match": true,
+        "false_positive": false
+      },
+      "vendor": {
+        "truth": "DigiKey Electronics",
+        "got": "DigiKey Electronics",
+        "conf": 1.0,
+        "match": true,
+        "false_positive": false
+      },
+      "customer": {
+        "truth": "Advanced Robotics Corp",
+        "got": "Advanced Robotics Corp",
+        "conf": 1.0,
+        "match": true,
+        "false_positive": false
+      },
+      "date": {
+        "truth": "2026-02-22",
+        "got": "2026-02-22",
+        "conf": 1.0,
+        "match": true,
+        "false_positive": false
+      }
+    },
+    "error": null
+  },
+  {
+    "name": "native_pdf::simple_body",
+    "doc_type": "native_pdf",
+    "difficulty": "simple_body",
+    "matched": 4,
+    "total": 4,
+    "accuracy": 1.0,
+    "false_positives": 0,
+    "passes": 2,
+    "tokens": 2686,
+    "elapsed_s": 6.64,
+    "needs_review": true,
+    "fields": {
+      "subtotal": {
+        "truth": "31191",
+        "got": "31191.00",
+        "conf": 1.0,
+        "match": true,
+        "false_positive": false
+      },
+      "tax": {
+        "truth": "2651.24",
+        "got": "2651.24",
+        "conf": 1.0,
+        "match": true,
+        "false_positive": false
+      },
+      "shipping": {
+        "truth": "87",
+        "got": "87.00",
+        "conf": 1.0,
+        "match": true,
+        "false_positive": false
+      },
+      "total": {
+        "truth": "33929.24",
+        "got": "33929.24",
+        "conf": 1.0,
+        "match": true,
+        "false_positive": false
+      }
+    },
+    "error": null
+  },
+  {
+    "name": "native_pdf::difficult_body",
+    "doc_type": "native_pdf",
+    "difficulty": "difficult_body",
+    "matched": 4,
+    "total": 4,
+    "accuracy": 1.0,
+    "false_positives": 0,
+    "passes": 2,
+    "tokens": 2799,
+    "elapsed_s": 7.07,
+    "needs_review": true,
+    "fields": {
+      "subtotal": {
+        "truth": "170287",
+        "got": "170287.00",
+        "conf": 1.0,
+        "match": true,
+        "false_positive": false
+      },
+      "tax": {
+        "truth": "14474.4",
+        "got": "14474.40",
+        "conf": 1.0,
+        "match": true,
+        "false_positive": false
+      },
+      "shipping": {
+        "truth": "117",
+        "got": "117.00",
+        "conf": 1.0,
+        "match": true,
+        "false_positive": false
+      },
+      "total": {
+        "truth": "184878.4",
+        "got": "184878.40",
+        "conf": 1.0,
+        "match": true,
+        "false_positive": false
+      }
+    },
+    "error": null
+  },
+  {
+    "name": "native_pdf::mix_body",
+    "doc_type": "native_pdf",
+    "difficulty": "mix_body",
+    "matched": 6,
+    "total": 6,
+    "accuracy": 1.0,
+    "false_positives": 0,
+    "passes": 2,
+    "tokens": 2770,
+    "elapsed_s": 9.31,
+    "needs_review": true,
+    "fields": {
+      "invoice_number": {
+        "truth": "INV584501",
+        "got": "INV584501",
+        "conf": 1.0,
+        "match": true,
+        "false_positive": false
+      },
+      "vendor": {
+        "truth": "DigiKey Electronics",
+        "got": "DigiKey Electronics",
+        "conf": 1.0,
+        "match": true,
+        "false_positive": false
+      },
+      "customer": {
+        "truth": "Quantum Chip Manufacturing",
+        "got": "Quantum Chip Manufacturing",
+        "conf": 1.0,
+        "match": true,
+        "false_positive": false
+      },
+      "subtotal": {
+        "truth": "99240",
+        "got": "99240.00",
+        "conf": 1.0,
+        "match": true,
+        "false_positive": false
+      },
+      "tax": {
+        "truth": "8435.4",
+        "got": "8435.40",
+        "conf": 1.0,
+        "match": true,
+        "false_positive": false
+      },
+      "total": {
+        "truth": "107745.4",
+        "got": "107745.40",
+        "conf": 1.0,
+        "match": true,
+        "false_positive": false
+      }
+    },
+    "error": null
+  }
+]

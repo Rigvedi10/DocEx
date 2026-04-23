@@ -29,6 +29,7 @@ Standalone usage:
 import json, re, sys
 from pathlib import Path
 from .tokenizer import page_lines
+from ..logger.trace import trace
 
 # ── Configurable party registry ──────────────────────────────────────────────
 # In production, load from a config file or database.
@@ -49,6 +50,7 @@ PARTY_REGISTRY: list[dict] = [
 
 # ── Signal checkers (priority order) ─────────────────────────────────────────
 
+@trace
 def _check_submitter_token(submitter: str | None) -> dict | None:
     """Check if a submitter token matches a known party."""
     if not submitter:
@@ -62,6 +64,7 @@ def _check_submitter_token(submitter: str | None) -> dict | None:
     return None
 
 
+@trace
 def _check_sender_email(email: str | None) -> dict | None:
     """Check if a sender email matches a known party."""
     if not email:
@@ -75,6 +78,7 @@ def _check_sender_email(email: str | None) -> dict | None:
     return None
 
 
+@trace
 def _check_filename(filename: str | None) -> dict | None:
     """Check if the filename matches a known party pattern."""
     if not filename:
@@ -88,6 +92,7 @@ def _check_filename(filename: str | None) -> dict | None:
     return None
 
 
+@trace
 def _check_content_fingerprint(first_page_text: str) -> dict | None:
     """Check if page-1 text matches a known party's content fingerprint."""
     if not first_page_text:
@@ -103,6 +108,7 @@ def _check_content_fingerprint(first_page_text: str) -> dict | None:
 
 # ── Main identification function ──────────────────────────────────────────────
 
+@trace
 def identify_party(data: dict, submitter: str = None,
                    sender_email: str = None) -> dict:
     """Identify the sending party using all available signals.
@@ -156,6 +162,7 @@ def identify_party(data: dict, submitter: str = None,
 
 # ── Pipeline stage function ───────────────────────────────────────────────────
 
+@trace
 def stage_party_id(data: dict, submitter: str = None,
                    sender_email: str = None) -> dict:
     """Pipeline stage: adds _party to the data dict."""

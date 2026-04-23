@@ -1,0 +1,8 @@
+{
+  "_fixture": "REALISTIC_SUPPLIER_INVOICE_DATASET/invoice_1.pdf",
+  "_note": "Body-level numeric totals on a clean invoice layout.",
+  "subtotal":       31191,
+  "tax":            2651.24,
+  "shipping":       87,
+  "total":          33929.24
+}

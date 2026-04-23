@@ -1,0 +1,6 @@
+{
+  "schema_id": "grainger_invoice_v1.json",
+  "doc_info_type": "INVOICE_ONE",
+  "version": 1,
+  "fields": []
+}

@@ -1,0 +1,9 @@
+{
+  "_fixture": "intelligent_v1/tests/fixtures/graingerfive.pdf",
+  "_schema": "grainger_invoice",
+  "_note": "All canonical header fields together.",
+  "invoice_number": "7135182082",
+  "invoice_date":   "2026-01-01",
+  "vendor_name":    "Grainger",
+  "customer_name":  "IGLOO CORP"
+}

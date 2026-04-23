@@ -1,0 +1,7 @@
+{
+  "_fixture": "REALISTIC_SUPPLIER_INVOICE_DATASET/invoice_scan_1.png",
+  "_schema": "supplier_invoice",
+  "_note": "OCR-only — customer name (unlabeled BILL TO block) and PO number with prefix tend to be harder than the top-line invoice #.",
+  "customer":       "Advanced Robotics Corp",
+  "po_number":      "PO309321"
+}

@@ -1,0 +1,7 @@
+{
+  "_fixture": "Target 10.31 Payment Information Details.csv",
+  "_schema": "target_payment",
+  "_note": "First row body cells, clean values.",
+  "DOCUMENT AMOUNT": -8151.91,
+  "NET AMOUNT":      -8151.91
+}

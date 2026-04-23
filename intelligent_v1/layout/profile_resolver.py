@@ -18,6 +18,7 @@ from enum import Enum
 from typing import Optional
 
 from ..general_pipeline.models import LayoutProfile
+from ..logger.trace import trace
 
 
 class ResolutionStrategy(str, Enum):
@@ -34,6 +35,7 @@ class ProfileResolutionResult:
     confidence_penalty: float
 
 
+@trace
 def resolve_profile(
     party_id: Optional[str],
     doc_info_type: Optional[str],

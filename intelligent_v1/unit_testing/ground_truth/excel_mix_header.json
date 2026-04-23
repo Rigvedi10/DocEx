@@ -1,0 +1,11 @@
+{
+  "_fixture": "intelligent_v1/unit_testing/fixtures/invoice_1_mixed.xlsx",
+  "_schema": "supplier_invoice",
+  "_note": "Mix of canonical and abbreviated column labels.",
+  "invoice_number": "INV770958",
+  "po_number":      "PO309321",
+  "vendor":         "DigiKey Electronics",
+  "customer":       "Advanced Robotics Corp",
+  "subtotal":       31191.00,
+  "total":          33929.24
+}

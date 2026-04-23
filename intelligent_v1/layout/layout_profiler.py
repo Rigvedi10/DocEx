@@ -21,12 +21,14 @@ from ..general_pipeline.models import LayoutProfile
 from ..schema.schema import schema_store
 from ..general_pipeline.store import profile_store
 from .profile_resolver import resolve_profile, ResolutionStrategy
+from ..logger.trace import trace
 
 # ── Profile directory (for JSON-file-based profiles) ──────────────────────────
 
 PROFILE_DIR = Path(__file__).parent / "profile_layouts"
 
 
+@trace
 def _load_file_profiles() -> list[LayoutProfile]:
     """Load LayoutProfile JSONs from the profile_layouts/ directory."""
     if not PROFILE_DIR.exists():
@@ -45,6 +47,7 @@ def _load_file_profiles() -> list[LayoutProfile]:
 
 # ── Pipeline stage function ───────────────────────────────────────────────────
 
+@trace
 def stage_layout_profile(data: dict) -> dict:
     """Stage 4: Resolve the best layout profile and load its canonical schema.
 

@@ -1,0 +1,214 @@
+{
+  "session_id": "96c3666d-c5f",
+  "created_at": "2026-04-22T14:29:40.665908",
+  "status": "pending_review",
+  "auto_approved": false,
+  "refine_passes": 2,
+  "schema_id": "supplier_invoice",
+  "document": {
+    "filename": "invoice_scan_1.png",
+    "file_type": "image",
+    "doc_type": "flat",
+    "doc_info_type": "INVOICE"
+  },
+  "source_filepath": "C:\\Users\\raama\\ui\\backend\\Final_pdf_planer\\REALISTIC_SUPPLIER_INVOICE_DATASET\\invoice_scan_1.png",
+  "party": {
+    "party_id": null,
+    "party_name": null,
+    "signal": null,
+    "confidence": 0.0
+  },
+  "fields": [
+    {
+      "field_key": "invoice_number",
+      "raw_value": "PO236321",
+      "raw_source": "invoice_number",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Read from the \"Invoice Number\" field",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "po_number",
+      "raw_value": "PO236321",
+      "raw_source": "po_number",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Read from the \"Po Number\" field",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "vendor",
+      "raw_value": "Advanced Corp",
+      "raw_source": "vendor",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Read from the \"Vendor\" field",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "customer",
+      "raw_value": "Ship To MA",
+      "raw_source": "customer",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "string",
+      "ai_reasoning": "Read from the \"Customer\" field",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "date",
+      "raw_value": "2020-02-22",
+      "raw_source": "date",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "date",
+      "ai_reasoning": "Read from the \"Date\" field",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "subtotal",
+      "raw_value": "120.00",
+      "raw_source": "subtotal",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "currency",
+      "ai_reasoning": "Read from the \"Subtotal\" field",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "tax",
+      "raw_value": "129.00",
+      "raw_source": "tax",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": true,
+      "canonical_type": "currency",
+      "ai_reasoning": "Read from the \"Tax\" field",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "shipping",
+      "raw_value": "150,560.00",
+      "raw_source": "shipping",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": "regex_capture",
+      "transform_config": {
+        "pattern": "[\\d,]+\\.?\\d*",
+        "group": 0
+      },
+      "required": false,
+      "canonical_type": "currency",
+      "ai_reasoning": "Read from the \"Shipping\" field \u2014 extracted via pattern match",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "total",
+      "raw_value": "208,400",
+      "raw_source": "total",
+      "confidence": 0.85,
+      "bounding_box": null,
+      "transform_type": "regex_capture",
+      "transform_config": {
+        "pattern": "[\\d,]+\\.?\\d*",
+        "group": 0
+      },
+      "required": true,
+      "canonical_type": "currency",
+      "ai_reasoning": "Read from the \"Total\" field \u2014 extracted via pattern match. totals do not add up \u2014 please verify",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "part_number",
+      "raw_value": "SKU#1478 Speed ADC",
+      "raw_source": "part_number",
+      "confidence": 1.0,
+      "bounding_box": null,
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "string",
+      "ai_reasoning": "Read from the \"Part Number\" field",
+      "status": "pending",
+      "edited_value": null
+    },
+    {
+      "field_key": "new_field",
+      "raw_value": "18",
+      "raw_source": "arm",
+      "confidence": 1.0,
+      "bounding_box": [
+        520,
+        844,
+        540,
+        900
+      ],
+      "transform_type": null,
+      "transform_config": {},
+      "required": false,
+      "canonical_type": "integer",
+      "ai_reasoning": "Read from the \"Arm\" field",
+      "status": "pending",
+      "edited_value": null
+    }
+  ],
+  "records_count": 0,
+  "extraction": {
+    "profile_id": "flat_invoice_algo",
+    "fields": {
+      "digikay_s_thief_invoice": "$1,185.00 $1,320.00 $1,360.00 $120.00 $129.00 $150,560.00 $151.00 $161.00 $208,400 $2851.24** $3119** $360.00 $462.00 $527.00 $65.16 $9,410.00 **$33029-24** **Bill **Date: **Item **Shipping: **Subtotal: **Total:** --- 1 1 12 2020-02-22** Board Board Boston Controller Controller DDR4 Embedded Embedded FPGA FPGA High IN/770958** Module PO236321** Processor Processor Qty Robotics SKU#902-163 SKU#903-131 SKU#904-831 SKU#904-831 SKU#907-163 SKU#907-163 SKU#91-1473 To | | | | | | | | | | | | | | | | | | |",
+      "sku_1478": "Speed ADC $43.00",
+      "arm": "18",
+      "invoice_number": "PO236321",
+      "po_number": "PO236321",
+      "vendor": "Advanced Corp",
+      "customer": "Ship To MA",
+      "date": "2020-02-22",
+      "subtotal": "120.00",
+      "tax": "129.00",
+      "shipping": "150,560.00",
+      "total": "208,400",
+      "part_number": "SKU#1478 Speed ADC"
+    },
+    "records": []
+  },
+  "tokens_used": {
+    "calls": 2,
+    "prompt": 2493,
+    "completion": 368,
+    "total": 2861
+  }
+}

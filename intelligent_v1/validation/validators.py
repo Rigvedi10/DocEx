@@ -28,6 +28,7 @@ from .validation_models import (
     RuleSeverity,
     ValidationViolation,
 )
+from ..logger.trace import trace
 
 logger = logging.getLogger(__name__)
 
@@ -44,6 +45,7 @@ SAFE_BUILTINS = {
 }
 
 
+@trace
 def _render_message(
     template: str,
     field_key: str = "",
@@ -57,6 +59,7 @@ def _render_message(
         return template
 
 
+@trace
 def _is_overridable(severity: RuleSeverity) -> bool:
     return severity != RuleSeverity.HARD_FAIL
 
@@ -64,6 +67,7 @@ def _is_overridable(severity: RuleSeverity) -> bool:
 # ── 1. Presence ──────────────────────────────────────────────────────────────
 
 
+@trace
 def validate_presence(
     rule: PresenceRule, fields: dict
 ) -> Optional[ValidationViolation]:
@@ -87,6 +91,7 @@ def validate_presence(
 # ── 2. Format ────────────────────────────────────────────────────────────────
 
 
+@trace
 def _check_iso8601(value: str) -> bool:
     """Return True if value looks like an ISO-8601 date or datetime."""
     for fmt in ("%Y-%m-%d", "%Y-%m-%dT%H:%M:%S", "%Y-%m-%dT%H:%M:%S.%f", "%Y-%m-%d %H:%M:%S"):
@@ -98,6 +103,7 @@ def _check_iso8601(value: str) -> bool:
     return False
 
 
+@trace
 def _check_numeric(value: str) -> bool:
     try:
         float(value.replace(",", "").strip())
@@ -106,10 +112,12 @@ def _check_numeric(value: str) -> bool:
         return False
 
 
+@trace
 def _check_email(value: str) -> bool:
     return "@" in value and "." in value.split("@")[-1]
 
 
+@trace
 def validate_format(
     rule: FormatRule, fields: dict
 ) -> Optional[ValidationViolation]:
@@ -152,6 +160,7 @@ def validate_format(
 # ── 3. Range ─────────────────────────────────────────────────────────────────
 
 
+@trace
 def validate_range(
     rule: RangeRule, fields: dict
 ) -> Optional[ValidationViolation]:
@@ -220,6 +229,7 @@ def validate_range(
 # ── 4. Cross-field ───────────────────────────────────────────────────────────
 
 
+@trace
 def validate_cross_field(
     rule: CrossFieldRule, fields: dict
 ) -> Optional[ValidationViolation]:
@@ -285,6 +295,7 @@ def validate_cross_field(
 # ── 5. Referential ───────────────────────────────────────────────────────────
 
 
+@trace
 def validate_referential(
     rule: ReferentialRule,
     fields: dict,
@@ -314,6 +325,7 @@ def validate_referential(
 # ── 6. Confidence floor ─────────────────────────────────────────────────────
 
 
+@trace
 def validate_confidence_floor(
     rule: ConfidenceFloorRule,
     fields: dict,
@@ -353,6 +365,7 @@ def validate_confidence_floor(
 # ── 7. Business ──────────────────────────────────────────────────────────────
 
 
+@trace
 def validate_business(
     rule: BusinessRule, fields: dict
 ) -> Optional[ValidationViolation]:

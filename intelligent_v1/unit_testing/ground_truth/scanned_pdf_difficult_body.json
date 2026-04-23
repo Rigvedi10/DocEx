@@ -1,0 +1,7 @@
+{
+  "_fixture": "intelligent_v1/tests/fixtures/graingerfive.pdf",
+  "_schema": "grainger_invoice",
+  "_note": "Hard body fields — shipping charges and tax, values easy to confuse with per-line-item shipping in detail pages.",
+  "shipping":       595.10,
+  "tax":            2575.42
+}

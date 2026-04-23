@@ -21,6 +21,7 @@ from ..general_pipeline.models import (
 )
 from ..general_pipeline.store import profile_store
 from ..layout.promotion import promote_profile
+from ..logger.trace import trace
 
 router = APIRouter(prefix="/api/profiles", tags=["Screen 3 — Profile Builder"])
 
@@ -28,6 +29,7 @@ router = APIRouter(prefix="/api/profiles", tags=["Screen 3 — Profile Builder"]
 # ── List / Get ────────────────────────────────────────────────────────────────
 
 @router.get("", response_model=list[PartyProfileSummary])
+@trace
 def list_profiles():
     """Screen 3 — List all party profiles with summary stats.
 
@@ -47,6 +49,7 @@ def list_profiles():
 
 
 @router.get("/{party_id}")
+@trace
 def get_profile(party_id: str):
     """Screen 3 — Get a full party profile with all field mappings.
 
@@ -70,6 +73,7 @@ def get_profile(party_id: str):
 # ── Replace all mappings ──────────────────────────────────────────────────────
 
 @router.put("/{party_id}/mappings", response_model=PartyProfile)
+@trace
 def replace_mappings(party_id: str, mappings: list[FieldMapping]):
     """Screen 3 — Replace all mappings for a party.
 
@@ -100,6 +104,7 @@ def replace_mappings(party_id: str, mappings: list[FieldMapping]):
 # ── Patch single mapping ──────────────────────────────────────────────────────
 
 @router.patch("/{party_id}/mappings/{source_key}", response_model=FieldMapping)
+@trace
 def patch_mapping(party_id: str, source_key: str, body: FieldMappingPatch):
     """Screen 3 — Update a single mapping's canonical_key, transform,
     or confidence_threshold.
@@ -131,6 +136,7 @@ def patch_mapping(party_id: str, source_key: str, body: FieldMappingPatch):
 
 @router.post("/{party_id}/mappings", response_model=FieldMapping,
              status_code=201)
+@trace
 def add_mapping(party_id: str, body: FieldMappingCreate):
     """Screen 3 — Add a manually-authored mapping (always origin=HUMAN).
 
@@ -165,6 +171,7 @@ def add_mapping(party_id: str, body: FieldMappingCreate):
 # ── Delete single mapping ────────────────────────────────────────────────────
 
 @router.delete("/{party_id}/mappings/{source_key}", status_code=204)
+@trace
 def delete_mapping(party_id: str, source_key: str):
     """Screen 3 — Remove a single field mapping.
 
@@ -187,6 +194,7 @@ def delete_mapping(party_id: str, source_key: str):
 # ── Promote mappings ─────────────────────────────────────────────────────────
 
 @router.post("/{party_id}/promote", response_model=PartyProfile)
+@trace
 def promote(party_id: str, body: PromoteRequest):
     """Screen 3 — Promote approved mappings into a party's profile.
 
@@ -206,6 +214,7 @@ def promote(party_id: str, body: PromoteRequest):
 
 @router.post("/{party_id}/clone/{new_party_id}", response_model=PartyProfile,
              status_code=201)
+@trace
 def clone_profile(party_id: str, new_party_id: str):
     """Screen 3 — Duplicate a profile under a new party_id.
 
